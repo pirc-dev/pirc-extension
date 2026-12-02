@@ -1,4 +1,4 @@
-// PiRC extension 0.3.14. Third-party code in this file: @bufbuild/protobuf@2.16.0, ws@8.22.0; see NOTICE.
+// PiRC extension 0.4.0. Third-party code in this file: @bufbuild/protobuf@2.16.0, libsodium-sumo@0.8.4, libsodium-wrappers-sumo@0.8.4, uqr@0.1.3, ws@8.22.0; see NOTICE.
 import { createRequire as __pircCreateRequire } from "node:module";
 const require = __pircCreateRequire(import.meta.url);
 var __create = Object.create;
@@ -7,20 +7,12 @@ var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
 var __getOwnPropNames = Object.getOwnPropertyNames;
 var __getProtoOf = Object.getPrototypeOf;
 var __hasOwnProp = Object.prototype.hasOwnProperty;
-var __require = /* @__PURE__ */ ((x) => typeof require !== "undefined" ? require : typeof Proxy !== "undefined" ? new Proxy(x, {
-  get: (a, b) => (typeof require !== "undefined" ? require : a)[b]
-}) : x)(function(x) {
+var __require = /* @__PURE__ */ ((x2) => typeof require !== "undefined" ? require : typeof Proxy !== "undefined" ? new Proxy(x2, {
+  get: (a2, b2) => (typeof require !== "undefined" ? require : a2)[b2]
+}) : x2)(function(x2) {
   if (typeof require !== "undefined") return require.apply(this, arguments);
-  throw Error('Dynamic require of "' + x + '" is not supported');
+  throw Error('Dynamic require of "' + x2 + '" is not supported');
 });
-var __esm = (fn, res, err) => function __init() {
-  if (err) throw err[0];
-  try {
-    return fn && (res = (0, fn[__getOwnPropNames(fn)[0]])(fn = 0)), res;
-  } catch (e) {
-    throw err = [e], e;
-  }
-};
 var __commonJS = (cb, mod) => function __require2() {
   try {
     return mod || (0, cb[__getOwnPropNames(cb)[0]])((mod = { exports: {} }).exports, mod), mod.exports;
@@ -30,9 +22,9 @@ var __commonJS = (cb, mod) => function __require2() {
 };
 var __copyProps = (to, from, except, desc) => {
   if (from && typeof from === "object" || typeof from === "function") {
-    for (let key2 of __getOwnPropNames(from))
-      if (!__hasOwnProp.call(to, key2) && key2 !== except)
-        __defProp(to, key2, { get: () => from[key2], enumerable: !(desc = __getOwnPropDesc(from, key2)) || desc.enumerable });
+    for (let key4 of __getOwnPropNames(from))
+      if (!__hasOwnProp.call(to, key4) && key4 !== except)
+        __defProp(to, key4, { get: () => from[key4], enumerable: !(desc = __getOwnPropDesc(from, key4)) || desc.enumerable });
   }
   return to;
 };
@@ -74,13 +66,13 @@ var require_buffer_util = __commonJS({
     "use strict";
     var { EMPTY_BUFFER: EMPTY_BUFFER2 } = require_constants();
     var FastBuffer = Buffer[Symbol.species];
-    function concat(list, totalLength) {
+    function concat2(list, totalLength) {
       if (list.length === 0) return EMPTY_BUFFER2;
       if (list.length === 1) return list[0];
       const target = Buffer.allocUnsafe(totalLength);
       let offset = 0;
-      for (let i = 0; i < list.length; i++) {
-        const buf = list[i];
+      for (let i2 = 0; i2 < list.length; i2++) {
+        const buf = list[i2];
         target.set(buf, offset);
         offset += buf.length;
       }
@@ -90,13 +82,13 @@ var require_buffer_util = __commonJS({
       return target;
     }
     function _mask(source, mask, output, offset, length) {
-      for (let i = 0; i < length; i++) {
-        output[offset + i] = source[i] ^ mask[i & 3];
+      for (let i2 = 0; i2 < length; i2++) {
+        output[offset + i2] = source[i2] ^ mask[i2 & 3];
       }
     }
     function _unmask(buffer, mask) {
-      for (let i = 0; i < buffer.length; i++) {
-        buffer[i] ^= mask[i & 3];
+      for (let i2 = 0; i2 < buffer.length; i2++) {
+        buffer[i2] ^= mask[i2 & 3];
       }
     }
     function toArrayBuffer(buf) {
@@ -120,7 +112,7 @@ var require_buffer_util = __commonJS({
       return buf;
     }
     module.exports = {
-      concat,
+      concat: concat2,
       mask: _mask,
       toArrayBuffer,
       toBuffer,
@@ -378,44 +370,44 @@ var require_permessage_deflate = __commonJS({
        */
       normalizeParams(configurations) {
         configurations.forEach((params) => {
-          Object.keys(params).forEach((key2) => {
-            let value = params[key2];
+          Object.keys(params).forEach((key4) => {
+            let value = params[key4];
             if (value.length > 1) {
-              throw new Error(`Parameter "${key2}" must have only a single value`);
+              throw new Error(`Parameter "${key4}" must have only a single value`);
             }
             value = value[0];
-            if (key2 === "client_max_window_bits") {
+            if (key4 === "client_max_window_bits") {
               if (value !== true) {
                 const num2 = +value;
                 if (!Number.isInteger(num2) || num2 < 8 || num2 > 15) {
                   throw new TypeError(
-                    `Invalid value for parameter "${key2}": ${value}`
+                    `Invalid value for parameter "${key4}": ${value}`
                   );
                 }
                 value = num2;
               } else if (!this._isServer) {
                 throw new TypeError(
-                  `Invalid value for parameter "${key2}": ${value}`
+                  `Invalid value for parameter "${key4}": ${value}`
                 );
               }
-            } else if (key2 === "server_max_window_bits") {
+            } else if (key4 === "server_max_window_bits") {
               const num2 = +value;
               if (!Number.isInteger(num2) || num2 < 8 || num2 > 15) {
                 throw new TypeError(
-                  `Invalid value for parameter "${key2}": ${value}`
+                  `Invalid value for parameter "${key4}": ${value}`
                 );
               }
               value = num2;
-            } else if (key2 === "client_no_context_takeover" || key2 === "server_no_context_takeover") {
+            } else if (key4 === "client_no_context_takeover" || key4 === "server_no_context_takeover") {
               if (value !== true) {
                 throw new TypeError(
-                  `Invalid value for parameter "${key2}": ${value}`
+                  `Invalid value for parameter "${key4}": ${value}`
                 );
               }
             } else {
-              throw new Error(`Unknown parameter "${key2}"`);
+              throw new Error(`Unknown parameter "${key4}"`);
             }
-            params[key2] = value;
+            params[key4] = value;
           });
         });
         return configurations;
@@ -463,8 +455,8 @@ var require_permessage_deflate = __commonJS({
       _decompress(data, fin, callback) {
         const endpoint = this._isServer ? "client" : "server";
         if (!this._inflate) {
-          const key2 = `${endpoint}_max_window_bits`;
-          const windowBits = typeof this.params[key2] !== "number" ? zlib.Z_DEFAULT_WINDOWBITS : this.params[key2];
+          const key4 = `${endpoint}_max_window_bits`;
+          const windowBits = typeof this.params[key4] !== "number" ? zlib.Z_DEFAULT_WINDOWBITS : this.params[key4];
           this._inflate = zlib.createInflateRaw({
             ...this._options.zlibInflateOptions,
             windowBits
@@ -514,8 +506,8 @@ var require_permessage_deflate = __commonJS({
       _compress(data, fin, callback) {
         const endpoint = this._isServer ? "server" : "client";
         if (!this._deflate) {
-          const key2 = `${endpoint}_max_window_bits`;
-          const windowBits = typeof this.params[key2] !== "number" ? zlib.Z_DEFAULT_WINDOWBITS : this.params[key2];
+          const key4 = `${endpoint}_max_window_bits`;
+          const windowBits = typeof this.params[key4] !== "number" ? zlib.Z_DEFAULT_WINDOWBITS : this.params[key4];
           this._deflate = zlib.createDeflateRaw({
             ...this._options.zlibDeflateOptions,
             windowBits
@@ -725,27 +717,27 @@ var require_validation = __commonJS({
     }
     function _isValidUTF8(buf) {
       const len = buf.length;
-      let i = 0;
-      while (i < len) {
-        if ((buf[i] & 128) === 0) {
-          i++;
-        } else if ((buf[i] & 224) === 192) {
-          if (i + 1 === len || (buf[i + 1] & 192) !== 128 || (buf[i] & 254) === 192) {
+      let i2 = 0;
+      while (i2 < len) {
+        if ((buf[i2] & 128) === 0) {
+          i2++;
+        } else if ((buf[i2] & 224) === 192) {
+          if (i2 + 1 === len || (buf[i2 + 1] & 192) !== 128 || (buf[i2] & 254) === 192) {
             return false;
           }
-          i += 2;
-        } else if ((buf[i] & 240) === 224) {
-          if (i + 2 >= len || (buf[i + 1] & 192) !== 128 || (buf[i + 2] & 192) !== 128 || buf[i] === 224 && (buf[i + 1] & 224) === 128 || // Overlong
-          buf[i] === 237 && (buf[i + 1] & 224) === 160) {
+          i2 += 2;
+        } else if ((buf[i2] & 240) === 224) {
+          if (i2 + 2 >= len || (buf[i2 + 1] & 192) !== 128 || (buf[i2 + 2] & 192) !== 128 || buf[i2] === 224 && (buf[i2 + 1] & 224) === 128 || // Overlong
+          buf[i2] === 237 && (buf[i2 + 1] & 224) === 160) {
             return false;
           }
-          i += 3;
-        } else if ((buf[i] & 248) === 240) {
-          if (i + 3 >= len || (buf[i + 1] & 192) !== 128 || (buf[i + 2] & 192) !== 128 || (buf[i + 3] & 192) !== 128 || buf[i] === 240 && (buf[i + 1] & 240) === 128 || // Overlong
-          buf[i] === 244 && buf[i + 1] > 143 || buf[i] > 244) {
+          i2 += 3;
+        } else if ((buf[i2] & 248) === 240) {
+          if (i2 + 3 >= len || (buf[i2 + 1] & 192) !== 128 || (buf[i2 + 2] & 192) !== 128 || (buf[i2 + 3] & 192) !== 128 || buf[i2] === 240 && (buf[i2 + 1] & 240) === 128 || // Overlong
+          buf[i2] === 244 && buf[i2 + 1] > 143 || buf[i2] > 244) {
             return false;
           }
-          i += 4;
+          i2 += 4;
         } else {
           return false;
         }
@@ -789,7 +781,7 @@ var require_receiver = __commonJS({
       kStatusCode,
       kWebSocket
     } = require_constants();
-    var { concat, toArrayBuffer, unmask } = require_buffer_util();
+    var { concat: concat2, toArrayBuffer, unmask } = require_buffer_util();
     var { isValidStatusCode, isValidUTF8 } = require_validation();
     var FastBuffer = Buffer[Symbol.species];
     var GET_INFO = 0;
@@ -881,34 +873,34 @@ var require_receiver = __commonJS({
        * @return {Buffer} The consumed bytes
        * @private
        */
-      consume(n) {
-        this._bufferedBytes -= n;
-        if (n === this._buffers[0].length) return this._buffers.shift();
-        if (n < this._buffers[0].length) {
+      consume(n2) {
+        this._bufferedBytes -= n2;
+        if (n2 === this._buffers[0].length) return this._buffers.shift();
+        if (n2 < this._buffers[0].length) {
           const buf = this._buffers[0];
           this._buffers[0] = new FastBuffer(
             buf.buffer,
-            buf.byteOffset + n,
-            buf.length - n
+            buf.byteOffset + n2,
+            buf.length - n2
           );
-          return new FastBuffer(buf.buffer, buf.byteOffset, n);
+          return new FastBuffer(buf.buffer, buf.byteOffset, n2);
         }
-        const dst = Buffer.allocUnsafe(n);
+        const dst = Buffer.allocUnsafe(n2);
         do {
           const buf = this._buffers[0];
-          const offset = dst.length - n;
-          if (n >= buf.length) {
+          const offset = dst.length - n2;
+          if (n2 >= buf.length) {
             dst.set(this._buffers.shift(), offset);
           } else {
-            dst.set(new Uint8Array(buf.buffer, buf.byteOffset, n), offset);
+            dst.set(new Uint8Array(buf.buffer, buf.byteOffset, n2), offset);
             this._buffers[0] = new FastBuffer(
               buf.buffer,
-              buf.byteOffset + n,
-              buf.length - n
+              buf.byteOffset + n2,
+              buf.length - n2
             );
           }
-          n -= buf.length;
-        } while (n > 0);
+          n2 -= buf.length;
+        } while (n2 > 0);
         return dst;
       }
       /**
@@ -1266,9 +1258,9 @@ var require_receiver = __commonJS({
         if (this._opcode === 2) {
           let data;
           if (this._binaryType === "nodebuffer") {
-            data = concat(fragments, messageLength);
+            data = concat2(fragments, messageLength);
           } else if (this._binaryType === "arraybuffer") {
-            data = toArrayBuffer(concat(fragments, messageLength));
+            data = toArrayBuffer(concat2(fragments, messageLength));
           } else if (this._binaryType === "blob") {
             data = new Blob(fragments);
           } else {
@@ -1286,7 +1278,7 @@ var require_receiver = __commonJS({
             });
           }
         } else {
-          const buf = concat(fragments, messageLength);
+          const buf = concat2(fragments, messageLength);
           if (!this._skipUTF8Validation && !isValidUTF8(buf)) {
             const error = this.createError(
               Error,
@@ -1384,11 +1376,11 @@ var require_receiver = __commonJS({
        * @return {(Error|RangeError)} The error
        * @private
        */
-      createError(ErrorCtor, message, prefix, statusCode, errorCode) {
+      createError(ErrorCtor, message, prefix2, statusCode, errorCode) {
         this._loop = false;
         this._errored = true;
         const err = new ErrorCtor(
-          prefix ? `Invalid WebSocket frame: ${message}` : message
+          prefix2 ? `Invalid WebSocket frame: ${message}` : message
         );
         Error.captureStackTrace(err, this.createError);
         err.code = errorCode;
@@ -1822,7 +1814,7 @@ var require_sender = __commonJS({
         const perMessageDeflate = this._extensions[PerMessageDeflate2.extensionName];
         this._bufferedBytes += options[kByteLength];
         this._state = DEFLATING;
-        perMessageDeflate.compress(data, options.fin, (_, buf) => {
+        perMessageDeflate.compress(data, options.fin, (_2, buf) => {
           if (this._socket.destroyed) {
             const err = new Error(
               "The socket was closed while data was being compressed"
@@ -1880,8 +1872,8 @@ var require_sender = __commonJS({
     module.exports = Sender2;
     function callCallbacks(sender, err, cb) {
       if (typeof cb === "function") cb(err);
-      for (let i = 0; i < sender._queue.length; i++) {
-        const params = sender._queue[i];
+      for (let i2 = 0; i2 < sender._queue.length; i2++) {
+        const params = sender._queue[i2];
         const callback = params[params.length - 1];
         if (typeof callback === "function") callback(err);
       }
@@ -2142,19 +2134,19 @@ var require_extension = __commonJS({
       let start = -1;
       let code = -1;
       let end = -1;
-      let i = 0;
-      for (; i < header.length; i++) {
-        code = header.charCodeAt(i);
+      let i2 = 0;
+      for (; i2 < header.length; i2++) {
+        code = header.charCodeAt(i2);
         if (extensionName === void 0) {
           if (end === -1 && tokenChars[code] === 1) {
-            if (start === -1) start = i;
-          } else if (i !== 0 && (code === 32 || code === 9)) {
-            if (end === -1 && start !== -1) end = i;
+            if (start === -1) start = i2;
+          } else if (i2 !== 0 && (code === 32 || code === 9)) {
+            if (end === -1 && start !== -1) end = i2;
           } else if (code === 59 || code === 44) {
             if (start === -1) {
-              throw new SyntaxError(`Unexpected character at index ${i}`);
+              throw new SyntaxError(`Unexpected character at index ${i2}`);
             }
-            if (end === -1) end = i;
+            if (end === -1) end = i2;
             const name = header.slice(start, end);
             if (code === 44) {
               push(offers, name, params);
@@ -2164,18 +2156,18 @@ var require_extension = __commonJS({
             }
             start = end = -1;
           } else {
-            throw new SyntaxError(`Unexpected character at index ${i}`);
+            throw new SyntaxError(`Unexpected character at index ${i2}`);
           }
         } else if (paramName === void 0) {
           if (end === -1 && tokenChars[code] === 1) {
-            if (start === -1) start = i;
+            if (start === -1) start = i2;
           } else if (code === 32 || code === 9) {
-            if (end === -1 && start !== -1) end = i;
+            if (end === -1 && start !== -1) end = i2;
           } else if (code === 59 || code === 44) {
             if (start === -1) {
-              throw new SyntaxError(`Unexpected character at index ${i}`);
+              throw new SyntaxError(`Unexpected character at index ${i2}`);
             }
-            if (end === -1) end = i;
+            if (end === -1) end = i2;
             push(params, header.slice(start, end), true);
             if (code === 44) {
               push(offers, extensionName, params);
@@ -2184,41 +2176,41 @@ var require_extension = __commonJS({
             }
             start = end = -1;
           } else if (code === 61 && start !== -1 && end === -1) {
-            paramName = header.slice(start, i);
+            paramName = header.slice(start, i2);
             start = end = -1;
           } else {
-            throw new SyntaxError(`Unexpected character at index ${i}`);
+            throw new SyntaxError(`Unexpected character at index ${i2}`);
           }
         } else {
           if (isEscaping) {
             if (tokenChars[code] !== 1) {
-              throw new SyntaxError(`Unexpected character at index ${i}`);
+              throw new SyntaxError(`Unexpected character at index ${i2}`);
             }
-            if (start === -1) start = i;
+            if (start === -1) start = i2;
             else if (!mustUnescape) mustUnescape = true;
             isEscaping = false;
           } else if (inQuotes) {
             if (tokenChars[code] === 1) {
-              if (start === -1) start = i;
+              if (start === -1) start = i2;
             } else if (code === 34 && start !== -1) {
               inQuotes = false;
-              end = i;
+              end = i2;
             } else if (code === 92) {
               isEscaping = true;
             } else {
-              throw new SyntaxError(`Unexpected character at index ${i}`);
+              throw new SyntaxError(`Unexpected character at index ${i2}`);
             }
-          } else if (code === 34 && header.charCodeAt(i - 1) === 61) {
+          } else if (code === 34 && header.charCodeAt(i2 - 1) === 61) {
             inQuotes = true;
           } else if (end === -1 && tokenChars[code] === 1) {
-            if (start === -1) start = i;
+            if (start === -1) start = i2;
           } else if (start !== -1 && (code === 32 || code === 9)) {
-            if (end === -1) end = i;
+            if (end === -1) end = i2;
           } else if (code === 59 || code === 44) {
             if (start === -1) {
-              throw new SyntaxError(`Unexpected character at index ${i}`);
+              throw new SyntaxError(`Unexpected character at index ${i2}`);
             }
-            if (end === -1) end = i;
+            if (end === -1) end = i2;
             let value = header.slice(start, end);
             if (mustUnescape) {
               value = value.replace(/\\/g, "");
@@ -2233,14 +2225,14 @@ var require_extension = __commonJS({
             paramName = void 0;
             start = end = -1;
           } else {
-            throw new SyntaxError(`Unexpected character at index ${i}`);
+            throw new SyntaxError(`Unexpected character at index ${i2}`);
           }
         }
       }
       if (start === -1 || inQuotes || code === 32 || code === 9) {
         throw new SyntaxError("Unexpected end of input");
       }
-      if (end === -1) end = i;
+      if (end === -1) end = i2;
       const token = header.slice(start, end);
       if (extensionName === void 0) {
         push(offers, token, params);
@@ -2262,10 +2254,10 @@ var require_extension = __commonJS({
         if (!Array.isArray(configurations)) configurations = [configurations];
         return configurations.map((params) => {
           return [extension2].concat(
-            Object.keys(params).map((k) => {
-              let values = params[k];
+            Object.keys(params).map((k2) => {
+              let values = params[k2];
               if (!Array.isArray(values)) values = [values];
-              return values.map((v) => v === true ? k : `${k}=${v}`).join("; ");
+              return values.map((v2) => v2 === true ? k2 : `${k2}=${v2}`).join("; ");
             })
           ).join("; ");
         }).join(", ");
@@ -2284,7 +2276,7 @@ var require_websocket = __commonJS({
     var http = __require("http");
     var net = __require("net");
     var tls = __require("tls");
-    var { randomBytes: randomBytes5, createHash } = __require("crypto");
+    var { randomBytes: randomBytes8, createHash: createHash2 } = __require("crypto");
     var { Duplex, Readable } = __require("stream");
     var { URL: URL2 } = __require("url");
     var PerMessageDeflate2 = require_permessage_deflate();
@@ -2311,7 +2303,7 @@ var require_websocket = __commonJS({
     var protocolVersions = [8, 13];
     var readyStates = ["CONNECTING", "OPEN", "CLOSING", "CLOSED"];
     var subprotocolRegex = /^[!#$%&'*+\-.0-9A-Z^_`|a-z~]+$/;
-    var WebSocket2 = class _WebSocket extends EventEmitter {
+    var WebSocket3 = class _WebSocket extends EventEmitter {
       /**
        * Create a new `WebSocket`.
        *
@@ -2699,35 +2691,35 @@ var require_websocket = __commonJS({
         }
       }
     };
-    Object.defineProperty(WebSocket2, "CONNECTING", {
+    Object.defineProperty(WebSocket3, "CONNECTING", {
       enumerable: true,
       value: readyStates.indexOf("CONNECTING")
     });
-    Object.defineProperty(WebSocket2.prototype, "CONNECTING", {
+    Object.defineProperty(WebSocket3.prototype, "CONNECTING", {
       enumerable: true,
       value: readyStates.indexOf("CONNECTING")
     });
-    Object.defineProperty(WebSocket2, "OPEN", {
+    Object.defineProperty(WebSocket3, "OPEN", {
       enumerable: true,
       value: readyStates.indexOf("OPEN")
     });
-    Object.defineProperty(WebSocket2.prototype, "OPEN", {
+    Object.defineProperty(WebSocket3.prototype, "OPEN", {
       enumerable: true,
       value: readyStates.indexOf("OPEN")
     });
-    Object.defineProperty(WebSocket2, "CLOSING", {
+    Object.defineProperty(WebSocket3, "CLOSING", {
       enumerable: true,
       value: readyStates.indexOf("CLOSING")
     });
-    Object.defineProperty(WebSocket2.prototype, "CLOSING", {
+    Object.defineProperty(WebSocket3.prototype, "CLOSING", {
       enumerable: true,
       value: readyStates.indexOf("CLOSING")
     });
-    Object.defineProperty(WebSocket2, "CLOSED", {
+    Object.defineProperty(WebSocket3, "CLOSED", {
       enumerable: true,
       value: readyStates.indexOf("CLOSED")
     });
-    Object.defineProperty(WebSocket2.prototype, "CLOSED", {
+    Object.defineProperty(WebSocket3.prototype, "CLOSED", {
       enumerable: true,
       value: readyStates.indexOf("CLOSED")
     });
@@ -2740,10 +2732,10 @@ var require_websocket = __commonJS({
       "readyState",
       "url"
     ].forEach((property) => {
-      Object.defineProperty(WebSocket2.prototype, property, { enumerable: true });
+      Object.defineProperty(WebSocket3.prototype, property, { enumerable: true });
     });
     ["open", "error", "close", "message"].forEach((method) => {
-      Object.defineProperty(WebSocket2.prototype, `on${method}`, {
+      Object.defineProperty(WebSocket3.prototype, `on${method}`, {
         enumerable: true,
         get() {
           for (const listener of this.listeners(method)) {
@@ -2765,9 +2757,9 @@ var require_websocket = __commonJS({
         }
       });
     });
-    WebSocket2.prototype.addEventListener = addEventListener;
-    WebSocket2.prototype.removeEventListener = removeEventListener;
-    module.exports = WebSocket2;
+    WebSocket3.prototype.addEventListener = addEventListener;
+    WebSocket3.prototype.removeEventListener = removeEventListener;
+    module.exports = WebSocket3;
     function initAsClient(websocket, address, protocols, options) {
       const opts = {
         allowSynchronousEvents: true,
@@ -2835,7 +2827,7 @@ var require_websocket = __commonJS({
         }
       }
       const defaultPort = isSecure ? 443 : 80;
-      const key2 = randomBytes5(16).toString("base64");
+      const key4 = randomBytes8(16).toString("base64");
       const request = isSecure ? https.request : http.request;
       const protocolSet = /* @__PURE__ */ new Set();
       let perMessageDeflate;
@@ -2846,7 +2838,7 @@ var require_websocket = __commonJS({
       opts.headers = {
         ...opts.headers,
         "Sec-WebSocket-Version": opts.protocolVersion,
-        "Sec-WebSocket-Key": key2,
+        "Sec-WebSocket-Key": key4,
         Connection: "Upgrade",
         Upgrade: "websocket"
       };
@@ -2897,8 +2889,8 @@ var require_websocket = __commonJS({
           const headers = options && options.headers;
           options = { ...options, headers: {} };
           if (headers) {
-            for (const [key3, value] of Object.entries(headers)) {
-              options.headers[key3.toLowerCase()] = value;
+            for (const [key5, value] of Object.entries(headers)) {
+              options.headers[key5.toLowerCase()] = value;
             }
           }
         } else if (websocket.listenerCount("redirect") === 0) {
@@ -2958,14 +2950,14 @@ var require_websocket = __commonJS({
       });
       req.on("upgrade", (res, socket, head) => {
         websocket.emit("upgrade", res);
-        if (websocket.readyState !== WebSocket2.CONNECTING) return;
+        if (websocket.readyState !== WebSocket3.CONNECTING) return;
         req = websocket._req = null;
         const upgrade = res.headers.upgrade;
         if (upgrade === void 0 || upgrade.toLowerCase() !== "websocket") {
           abortHandshake(websocket, socket, "Invalid Upgrade header");
           return;
         }
-        const digest = createHash("sha1").update(key2 + GUID).digest("base64");
+        const digest = createHash2("sha1").update(key4 + GUID).digest("base64");
         if (res.headers["sec-websocket-accept"] !== digest) {
           abortHandshake(websocket, socket, "Invalid Sec-WebSocket-Accept header");
           return;
@@ -3032,7 +3024,7 @@ var require_websocket = __commonJS({
       }
     }
     function emitErrorAndClose(websocket, err) {
-      websocket._readyState = WebSocket2.CLOSING;
+      websocket._readyState = WebSocket3.CLOSING;
       websocket._errorEmitted = true;
       websocket.emit("error", err);
       websocket.emitClose();
@@ -3049,7 +3041,7 @@ var require_websocket = __commonJS({
       return tls.connect(options);
     }
     function abortHandshake(websocket, stream, message) {
-      websocket._readyState = WebSocket2.CLOSING;
+      websocket._readyState = WebSocket3.CLOSING;
       const err = new Error(message);
       Error.captureStackTrace(err, abortHandshake);
       if (stream.setHeader) {
@@ -3124,9 +3116,9 @@ var require_websocket = __commonJS({
     }
     function senderOnError(err) {
       const websocket = this[kWebSocket];
-      if (websocket.readyState === WebSocket2.CLOSED) return;
-      if (websocket.readyState === WebSocket2.OPEN) {
-        websocket._readyState = WebSocket2.CLOSING;
+      if (websocket.readyState === WebSocket3.CLOSED) return;
+      if (websocket.readyState === WebSocket3.OPEN) {
+        websocket._readyState = WebSocket3.CLOSING;
         setCloseTimer(websocket);
       }
       this._socket.end();
@@ -3146,7 +3138,7 @@ var require_websocket = __commonJS({
       this.removeListener("close", socketOnClose);
       this.removeListener("data", socketOnData);
       this.removeListener("end", socketOnEnd);
-      websocket._readyState = WebSocket2.CLOSING;
+      websocket._readyState = WebSocket3.CLOSING;
       if (!this._readableState.endEmitted && !websocket._closeFrameReceived && !websocket._receiver._writableState.errorEmitted && this._readableState.length !== 0) {
         const chunk = this.read(this._readableState.length);
         websocket._receiver.write(chunk);
@@ -3168,7 +3160,7 @@ var require_websocket = __commonJS({
     }
     function socketOnEnd() {
       const websocket = this[kWebSocket];
-      websocket._readyState = WebSocket2.CLOSING;
+      websocket._readyState = WebSocket3.CLOSING;
       websocket._receiver.end();
       this.end();
     }
@@ -3177,7 +3169,7 @@ var require_websocket = __commonJS({
       this.removeListener("error", socketOnError);
       this.on("error", NOOP);
       if (websocket) {
-        websocket._readyState = WebSocket2.CLOSING;
+        websocket._readyState = WebSocket3.CLOSING;
         this.destroy();
       }
     }
@@ -3188,7 +3180,7 @@ var require_websocket = __commonJS({
 var require_stream = __commonJS({
   "node_modules/.pnpm/ws@8.22.0/node_modules/ws/lib/stream.js"(exports, module) {
     "use strict";
-    var WebSocket2 = require_websocket();
+    var WebSocket3 = require_websocket();
     var { Duplex } = __require("stream");
     function emitClose(stream) {
       stream.emit("close");
@@ -3291,18 +3283,18 @@ var require_subprotocol = __commonJS({
       const protocols = /* @__PURE__ */ new Set();
       let start = -1;
       let end = -1;
-      let i = 0;
-      for (i; i < header.length; i++) {
-        const code = header.charCodeAt(i);
+      let i2 = 0;
+      for (i2; i2 < header.length; i2++) {
+        const code = header.charCodeAt(i2);
         if (end === -1 && tokenChars[code] === 1) {
-          if (start === -1) start = i;
-        } else if (i !== 0 && (code === 32 || code === 9)) {
-          if (end === -1 && start !== -1) end = i;
+          if (start === -1) start = i2;
+        } else if (i2 !== 0 && (code === 32 || code === 9)) {
+          if (end === -1 && start !== -1) end = i2;
         } else if (code === 44) {
           if (start === -1) {
-            throw new SyntaxError(`Unexpected character at index ${i}`);
+            throw new SyntaxError(`Unexpected character at index ${i2}`);
           }
-          if (end === -1) end = i;
+          if (end === -1) end = i2;
           const protocol2 = header.slice(start, end);
           if (protocols.has(protocol2)) {
             throw new SyntaxError(`The "${protocol2}" subprotocol is duplicated`);
@@ -3310,13 +3302,13 @@ var require_subprotocol = __commonJS({
           protocols.add(protocol2);
           start = end = -1;
         } else {
-          throw new SyntaxError(`Unexpected character at index ${i}`);
+          throw new SyntaxError(`Unexpected character at index ${i2}`);
         }
       }
       if (start === -1 || end !== -1) {
         throw new SyntaxError("Unexpected end of input");
       }
-      const protocol = header.slice(start, i);
+      const protocol = header.slice(start, i2);
       if (protocols.has(protocol)) {
         throw new SyntaxError(`The "${protocol}" subprotocol is duplicated`);
       }
@@ -3334,11 +3326,11 @@ var require_websocket_server = __commonJS({
     var EventEmitter = __require("events");
     var http = __require("http");
     var { Duplex } = __require("stream");
-    var { createHash } = __require("crypto");
+    var { createHash: createHash2 } = __require("crypto");
     var extension2 = require_extension();
     var PerMessageDeflate2 = require_permessage_deflate();
     var subprotocol2 = require_subprotocol();
-    var WebSocket2 = require_websocket();
+    var WebSocket3 = require_websocket();
     var { CLOSE_TIMEOUT, GUID, kWebSocket } = require_constants();
     var keyRegex = /^[+/0-9A-Za-z]{22}==$/;
     var RUNNING = 0;
@@ -3404,7 +3396,7 @@ var require_websocket_server = __commonJS({
           host: null,
           path: null,
           port: null,
-          WebSocket: WebSocket2,
+          WebSocket: WebSocket3,
           ...options
         };
         if (options.port == null && !options.server && !options.noServer || options.port != null && (options.server || options.noServer) || options.server && options.noServer) {
@@ -3533,7 +3525,7 @@ var require_websocket_server = __commonJS({
        */
       handleUpgrade(req, socket, head, cb) {
         socket.on("error", socketOnError);
-        const key2 = req.headers["sec-websocket-key"];
+        const key4 = req.headers["sec-websocket-key"];
         const upgrade = req.headers.upgrade;
         const version = +req.headers["sec-websocket-version"];
         if (req.method !== "GET") {
@@ -3546,7 +3538,7 @@ var require_websocket_server = __commonJS({
           abortHandshakeOrEmitwsClientError(this, req, socket, 400, message);
           return;
         }
-        if (key2 === void 0 || !keyRegex.test(key2)) {
+        if (key4 === void 0 || !keyRegex.test(key4)) {
           const message = "Missing or invalid Sec-WebSocket-Key header";
           abortHandshakeOrEmitwsClientError(this, req, socket, 400, message);
           return;
@@ -3606,7 +3598,7 @@ var require_websocket_server = __commonJS({
               }
               this.completeUpgrade(
                 extensions,
-                key2,
+                key4,
                 protocols,
                 req,
                 socket,
@@ -3618,7 +3610,7 @@ var require_websocket_server = __commonJS({
           }
           if (!this.options.verifyClient(info)) return abortHandshake(socket, 401);
         }
-        this.completeUpgrade(extensions, key2, protocols, req, socket, head, cb);
+        this.completeUpgrade(extensions, key4, protocols, req, socket, head, cb);
       }
       /**
        * Upgrade the connection to WebSocket.
@@ -3633,7 +3625,7 @@ var require_websocket_server = __commonJS({
        * @throws {Error} If called more than once with the same socket
        * @private
        */
-      completeUpgrade(extensions, key2, protocols, req, socket, head, cb) {
+      completeUpgrade(extensions, key4, protocols, req, socket, head, cb) {
         if (!socket.readable || !socket.writable) return socket.destroy();
         if (socket[kWebSocket]) {
           throw new Error(
@@ -3641,7 +3633,7 @@ var require_websocket_server = __commonJS({
           );
         }
         if (this._state > RUNNING) return abortHandshake(socket, 503);
-        const digest = createHash("sha1").update(key2 + GUID).digest("base64");
+        const digest = createHash2("sha1").update(key4 + GUID).digest("base64");
         const headers = [
           "HTTP/1.1 101 Switching Protocols",
           "Upgrade: websocket",
@@ -3713,7 +3705,7 @@ var require_websocket_server = __commonJS({
       socket.once("finish", socket.destroy);
       socket.end(
         `HTTP/1.1 ${code} ${http.STATUS_CODES[code]}\r
-` + Object.keys(headers).map((h) => `${h}: ${headers[h]}`).join("\r\n") + "\r\n\r\n" + message
+` + Object.keys(headers).map((h2) => `${h2}: ${headers[h2]}`).join("\r\n") + "\r\n\r\n" + message
       );
     }
     function abortHandshakeOrEmitwsClientError(server, req, socket, code, message, headers) {
@@ -3728,36 +3720,8 @@ var require_websocket_server = __commonJS({
   }
 });
 
-// no-hosted:./hosted/anchor.ts
-var anchor_exports = {};
-var init_anchor = __esm({
-  "no-hosted:./hosted/anchor.ts"() {
-  }
-});
-
-// no-hosted:./hosted/transport.ts
-var transport_exports = {};
-var init_transport = __esm({
-  "no-hosted:./hosted/transport.ts"() {
-  }
-});
-
-// no-hosted:@pirc/relay-client/hosted
-var hosted_exports = {};
-var init_hosted = __esm({
-  "no-hosted:@pirc/relay-client/hosted"() {
-  }
-});
-
-// no-hosted:./hosted/join.ts
-var join_exports = {};
-var init_join = __esm({
-  "no-hosted:./hosted/join.ts"() {
-  }
-});
-
 // extension/src/index.ts
-import { randomBytes as randomBytes4 } from "node:crypto";
+import { randomBytes as randomBytes7 } from "node:crypto";
 
 // node_modules/.pnpm/@bufbuild+protobuf@2.16.0/node_modules/@bufbuild/protobuf/dist/esm/is-message.js
 function isMessage(arg, schema) {
@@ -3798,9 +3762,9 @@ function varint64read() {
   let lo = 0;
   let hi = 0;
   for (let shift = 0; shift < 28; shift += 7) {
-    const b = buf[pos++];
-    lo |= (b & 127) << shift;
-    if ((b & 128) == 0) {
+    const b2 = buf[pos++];
+    lo |= (b2 & 127) << shift;
+    if ((b2 & 128) == 0) {
       this.pos = pos;
       this.assertBounds();
       this.varint64Lo = lo;
@@ -3819,9 +3783,9 @@ function varint64read() {
     return;
   }
   for (let shift = 3; shift <= 31; shift += 7) {
-    const b = buf[pos++];
-    hi |= (b & 127) << shift;
-    if ((b & 128) == 0) {
+    const b2 = buf[pos++];
+    hi |= (b2 & 127) << shift;
+    if ((b2 & 128) == 0) {
       this.pos = pos;
       this.assertBounds();
       this.varint64Lo = lo;
@@ -3917,7 +3881,7 @@ function varint32write(value, bytes) {
     }
     bytes.push(value);
   } else {
-    for (let i = 0; i < 9; i++) {
+    for (let i2 = 0; i2 < 9; i2++) {
       bytes.push(value & 127 | 128);
       value = value >> 7;
     }
@@ -3925,35 +3889,35 @@ function varint32write(value, bytes) {
   }
 }
 function varint32read() {
-  let b = this.buf[this.pos++];
-  if ((b & 128) === 0) {
+  let b2 = this.buf[this.pos++];
+  if ((b2 & 128) === 0) {
     this.assertBounds();
-    return b;
+    return b2;
   }
-  let result = b & 127;
-  b = this.buf[this.pos++];
-  result |= (b & 127) << 7;
-  if ((b & 128) === 0) {
-    this.assertBounds();
-    return result;
-  }
-  b = this.buf[this.pos++];
-  result |= (b & 127) << 14;
-  if ((b & 128) === 0) {
+  let result = b2 & 127;
+  b2 = this.buf[this.pos++];
+  result |= (b2 & 127) << 7;
+  if ((b2 & 128) === 0) {
     this.assertBounds();
     return result;
   }
-  b = this.buf[this.pos++];
-  result |= (b & 127) << 21;
-  if ((b & 128) === 0) {
+  b2 = this.buf[this.pos++];
+  result |= (b2 & 127) << 14;
+  if ((b2 & 128) === 0) {
     this.assertBounds();
     return result;
   }
-  b = this.buf[this.pos++];
-  result |= (b & 15) << 28;
-  for (let readBytes = 5; (b & 128) !== 0 && readBytes < 10; readBytes++)
-    b = this.buf[this.pos++];
-  if ((b & 128) !== 0)
+  b2 = this.buf[this.pos++];
+  result |= (b2 & 127) << 21;
+  if ((b2 & 128) === 0) {
+    this.assertBounds();
+    return result;
+  }
+  b2 = this.buf[this.pos++];
+  result |= (b2 & 15) << 28;
+  for (let readBytes = 5; (b2 & 128) !== 0 && readBytes < 10; readBytes++)
+    b2 = this.buf[this.pos++];
+  if ((b2 & 128) !== 0)
     throw new Error("invalid varint");
   this.assertBounds();
   return result >>> 0;
@@ -4089,8 +4053,8 @@ function scalarZeroValue(type, longAsString) {
 function unsafeIsSetExplicit(target, localName) {
   return Object.prototype.hasOwnProperty.call(target, localName) && target[localName] !== void 0;
 }
-function setOwn(obj, key2, value) {
-  if (key2 === "__proto__") {
+function setOwn(obj, key4, value) {
+  if (key4 === "__proto__") {
     Object.defineProperty(obj, "__proto__", {
       value,
       writable: true,
@@ -4098,7 +4062,7 @@ function setOwn(obj, key2, value) {
       configurable: true
     });
   } else {
-    obj[key2] = value;
+    obj[key4] = value;
   }
 }
 
@@ -4109,8 +4073,8 @@ function isObject(arg) {
 
 // node_modules/.pnpm/@bufbuild+protobuf@2.16.0/node_modules/@bufbuild/protobuf/dist/esm/wkt/wrappers.js
 function isWrapperDesc(messageDesc2) {
-  const f = messageDesc2.fields[0];
-  return isWrapperTypeName(messageDesc2.typeName) && f !== void 0 && f.fieldKind == "scalar" && f.name == "value" && f.number == 1;
+  const f2 = messageDesc2.fields[0];
+  return isWrapperTypeName(messageDesc2.typeName) && f2 !== void 0 && f2.fieldKind == "scalar" && f2.name == "value" && f2.number == 1;
 }
 var wrapperTypeNames = /* @__PURE__ */ new Set([
   "google.protobuf.DoubleValue",
@@ -4161,8 +4125,8 @@ function compileCreate(desc) {
     } else {
       message = { $typeName: typeName };
     }
-    for (let i = 0; i < properties.length; i++) {
-      const property = properties[i];
+    for (let i2 = 0; i2 < properties.length; i2++) {
+      const property = properties[i2];
       const name = property.name;
       const initValue = init === null || init === void 0 ? void 0 : init[name];
       switch (property.kind) {
@@ -4182,8 +4146,8 @@ function compileCreate(desc) {
           } else {
             const converted2 = {};
             const keys = Object.keys(initValue);
-            for (let k = 0; k < keys.length; k++) {
-              setOwn(converted2, keys[k], property.convert(initValue[keys[k]]));
+            for (let k2 = 0; k2 < keys.length; k2++) {
+              setOwn(converted2, keys[k2], property.convert(initValue[keys[k2]]));
             }
             message[name] = converted2;
           }
@@ -4209,7 +4173,7 @@ function compileCreate(desc) {
   };
 }
 function compileInitMessage(desc) {
-  var _a, _b;
+  var _a2, _b;
   const properties = [];
   const prototype = {};
   const usePrototype = needsPrototypeChain(desc);
@@ -4239,7 +4203,7 @@ function compileInitMessage(desc) {
           name,
           kind: INIT_LIST,
           constant: void 0,
-          convert: member.listKind == "message" ? (_a = compileConvertMessage(member)) !== null && _a !== void 0 ? _a : ((value) => value) : member.scalar == ScalarType.BYTES ? toU8Arr : void 0
+          convert: member.listKind == "message" ? (_a2 = compileConvertMessage(member)) !== null && _a2 !== void 0 ? _a2 : ((value) => value) : member.scalar == ScalarType.BYTES ? toU8Arr : void 0
         });
         break;
       }
@@ -4312,7 +4276,7 @@ function needsPrototypeChain(desc) {
     case EDITION_PROTO2:
       return true;
     default:
-      return desc.fields.some((f) => f.presence != IMPLICIT && f.fieldKind != "message" && !f.oneof);
+      return desc.fields.some((f2) => f2.presence != IMPLICIT && f2.fieldKind != "message" && !f2.oneof);
   }
 }
 function createZeroValue(field) {
@@ -4335,8 +4299,8 @@ var FieldError = class extends Error {
 // node_modules/.pnpm/@bufbuild+protobuf@2.16.0/node_modules/@bufbuild/protobuf/dist/esm/wire/text-encoding.js
 var te;
 function configureTextEncoding(textEncoding) {
-  var _a;
-  te = Object.assign(Object.assign({}, textEncoding), { encodeUtf8Into: (_a = textEncoding.encodeUtf8Into) !== null && _a !== void 0 ? _a : emulateEncodeInto(textEncoding.encodeUtf8.bind(textEncoding)) });
+  var _a2;
+  te = Object.assign(Object.assign({}, textEncoding), { encodeUtf8Into: (_a2 = textEncoding.encodeUtf8Into) !== null && _a2 !== void 0 ? _a2 : emulateEncodeInto(textEncoding.encodeUtf8.bind(textEncoding)) });
 }
 function getTextEncoding() {
   if (!te) {
@@ -4366,7 +4330,7 @@ function getTextEncoding() {
         try {
           encodeURIComponent(text);
           return true;
-        } catch (_) {
+        } catch (_2) {
           return false;
         }
       }
@@ -4523,7 +4487,7 @@ var BinaryWriter = class {
       return this.uint32(value);
     }
     this.ensureCapacity(10);
-    for (let i = 0; i < 9; i++) {
+    for (let i2 = 0; i2 < 9; i2++) {
       this.buffer[this.pos++] = value & 127 | 128;
       value >>= 7;
     }
@@ -4558,14 +4522,14 @@ var BinaryWriter = class {
       const ascii = this.buffer;
       let pos = this.pos;
       ascii[pos++] = len;
-      let i = 0;
-      for (; i < len; i++) {
-        const code = value.charCodeAt(i);
+      let i2 = 0;
+      for (; i2 < len; i2++) {
+        const code = value.charCodeAt(i2);
         if (code > 127)
           break;
         ascii[pos++] = code;
       }
-      if (i == len) {
+      if (i2 == len) {
         this.pos = pos;
         return this;
       }
@@ -4664,7 +4628,7 @@ var BinaryWriter = class {
    * Write a `sint64` value, a signed, zig-zag-encoded 64-bit varint.
    */
   sint64(value) {
-    const tc = protoInt64.enc(value), sign2 = tc.hi >> 31, lo = tc.lo << 1 ^ sign2, hi = (tc.hi << 1 | tc.lo >>> 31) ^ sign2;
+    const tc = protoInt64.enc(value), sign3 = tc.hi >> 31, lo = tc.lo << 1 ^ sign3, hi = (tc.hi << 1 | tc.lo >>> 31) ^ sign3;
     return this.writeVarint64(lo, hi);
   }
   /**
@@ -4685,8 +4649,8 @@ var BinaryWriter = class {
     this.ensureCapacity(10);
     const buf = this.buffer;
     let pos = this.pos;
-    for (let i = 0; i < 28; i = i + 7) {
-      const shift = lo >>> i;
+    for (let i2 = 0; i2 < 28; i2 = i2 + 7) {
+      const shift = lo >>> i2;
       const hasNext = !(shift >>> 7 == 0 && hi == 0);
       buf[pos++] = (hasNext ? shift | 128 : shift) & 255;
       if (!hasNext) {
@@ -4701,8 +4665,8 @@ var BinaryWriter = class {
       this.pos = pos;
       return this;
     }
-    for (let i = 3; i < 31; i = i + 7) {
-      const shift = hi >>> i;
+    for (let i2 = 3; i2 < 31; i2 = i2 + 7) {
+      const shift = hi >>> i2;
       const hasNext = !(shift >>> 7 == 0);
       buf[pos++] = (hasNext ? shift | 128 : shift) & 255;
       if (!hasNext) {
@@ -4791,14 +4755,14 @@ var BinaryReader = class {
           throw new Error("maximum recursion depth reached");
         }
         for (; ; ) {
-          const [fn, wt] = this.tag();
-          if (wt === WireType.EndGroup) {
+          const [fn, wt2] = this.tag();
+          if (wt2 === WireType.EndGroup) {
             if (fieldNo !== void 0 && fn !== fieldNo) {
               throw new Error("invalid end group tag");
             }
             break;
           }
-          this.skip(wt, fn, recursionLimit - 1);
+          this.skip(wt2, fn, recursionLimit - 1);
         }
         break;
       default:
@@ -4848,19 +4812,19 @@ var BinaryReader = class {
     this.varint64();
     let lo = this.varint64Lo;
     let hi = this.varint64Hi;
-    let s = -(lo & 1);
-    lo = (lo >>> 1 | (hi & 1) << 31) ^ s;
-    hi = hi >>> 1 ^ s;
+    let s2 = -(lo & 1);
+    lo = (lo >>> 1 | (hi & 1) << 31) ^ s2;
+    hi = hi >>> 1 ^ s2;
     return protoInt64.dec(lo, hi);
   }
   /**
    * Read a `bool` field, a variant.
    */
   bool() {
-    const b = this.buf[this.pos];
-    if (b < 128) {
+    const b2 = this.buf[this.pos];
+    if (b2 < 128) {
       this.pos++;
-      return b !== 0;
+      return b2 !== 0;
     }
     this.varint64();
     return this.varint64Lo !== 0 || this.varint64Hi !== 0;
@@ -4919,12 +4883,12 @@ var BinaryReader = class {
     const len = bytes.length;
     if (len <= ASCII_MAX_LENGTH) {
       const codes = new Array(len);
-      for (let i = 0; i < len; i++) {
-        const byte = bytes[i];
+      for (let i2 = 0; i2 < len; i2++) {
+        const byte = bytes[i2];
         if (byte > 127) {
           return this.decodeUtf8(bytes, strict);
         }
-        codes[i] = byte;
+        codes[i2] = byte;
       }
       return String.fromCharCode.apply(String, codes);
     }
@@ -4951,10 +4915,10 @@ function assertUInt32(arg) {
 }
 function assertFloat32(arg) {
   if (typeof arg == "string") {
-    const o = arg;
+    const o2 = arg;
     arg = Number(arg);
-    if (Number.isNaN(arg) && o !== "NaN") {
-      throw new Error("invalid float32: " + o);
+    if (Number.isNaN(arg) && o2 !== "NaN") {
+      throw new Error("invalid float32: " + o2);
     }
   } else if (typeof arg != "number") {
     throw new Error("invalid float32: " + typeof arg);
@@ -5002,16 +4966,16 @@ function wktStructToReflect(json) {
     fields: {}
   };
   if (isObject(json)) {
-    for (const k of Object.keys(json)) {
-      setOwn(struct.fields, k, wktValueToReflect(json[k]));
+    for (const k2 of Object.keys(json)) {
+      setOwn(struct.fields, k2, wktValueToReflect(json[k2]));
     }
   }
   return struct;
 }
 function wktStructToLocal(val) {
   const json = {};
-  for (const k of Object.keys(val.fields)) {
-    setOwn(json, k, wktValueToLocal(val.fields[k]));
+  for (const k2 of Object.keys(val.fields)) {
+    setOwn(json, k2, wktValueToLocal(val.fields[k2]));
   }
   return json;
 }
@@ -5087,7 +5051,7 @@ function base64Decode(base64Str) {
       if (result.read == len) {
         written = result.written;
       }
-    } catch (_a) {
+    } catch (_a2) {
     }
   }
   if (written < 0) {
@@ -5097,11 +5061,11 @@ function base64Decode(base64Str) {
 }
 function setFromBase64(bytes, base64Str) {
   const table = getDecodeTable();
-  let bytePos = 0, groupPos = 0, b, p = 0;
-  for (let i = 0; i < base64Str.length; i++) {
-    b = table[base64Str.charCodeAt(i)];
-    if (b === void 0) {
-      switch (base64Str[i]) {
+  let bytePos = 0, groupPos = 0, b2, p2 = 0;
+  for (let i2 = 0; i2 < base64Str.length; i2++) {
+    b2 = table[base64Str.charCodeAt(i2)];
+    if (b2 === void 0) {
+      switch (base64Str[i2]) {
         // @ts-ignore TS7029: Fallthrough case in switch -- ignore instead of expect-error for compiler settings without noFallthroughCasesInSwitch: true
         case "=":
           groupPos = 0;
@@ -5118,21 +5082,21 @@ function setFromBase64(bytes, base64Str) {
     }
     switch (groupPos) {
       case 0:
-        p = b;
+        p2 = b2;
         groupPos = 1;
         break;
       case 1:
-        bytes[bytePos++] = p << 2 | (b & 48) >> 4;
-        p = b;
+        bytes[bytePos++] = p2 << 2 | (b2 & 48) >> 4;
+        p2 = b2;
         groupPos = 2;
         break;
       case 2:
-        bytes[bytePos++] = (p & 15) << 4 | (b & 60) >> 2;
-        p = b;
+        bytes[bytePos++] = (p2 & 15) << 4 | (b2 & 60) >> 2;
+        p2 = b2;
         groupPos = 3;
         break;
       case 3:
-        bytes[bytePos++] = (p & 3) << 6 | b;
+        bytes[bytePos++] = (p2 & 3) << 6 | b2;
         groupPos = 0;
         break;
     }
@@ -5159,8 +5123,8 @@ function getDecodeTable() {
   if (!decodeTable) {
     decodeTable = [];
     const encodeTable = getEncodeTable("std");
-    for (let i = 0; i < encodeTable.length; i++)
-      decodeTable[encodeTable[i].charCodeAt(0)] = i;
+    for (let i2 = 0; i2 < encodeTable.length; i2++)
+      decodeTable[encodeTable[i2].charCodeAt(0)] = i2;
     decodeTable["-".charCodeAt(0)] = encodeTable.indexOf("+");
     decodeTable["_".charCodeAt(0)] = encodeTable.indexOf("/");
   }
@@ -5170,10 +5134,10 @@ function getDecodeTable() {
 // node_modules/.pnpm/@bufbuild+protobuf@2.16.0/node_modules/@bufbuild/protobuf/dist/esm/reflect/names.js
 function protoCamelCase(snakeCase) {
   let capNext = false;
-  const b = [];
-  for (let i = 0; i < snakeCase.length; i++) {
-    let c = snakeCase.charAt(i);
-    switch (c) {
+  const b2 = [];
+  for (let i2 = 0; i2 < snakeCase.length; i2++) {
+    let c2 = snakeCase.charAt(i2);
+    switch (c2) {
       case "_":
         capNext = true;
         break;
@@ -5187,19 +5151,19 @@ function protoCamelCase(snakeCase) {
       case "7":
       case "8":
       case "9":
-        b.push(c);
+        b2.push(c2);
         capNext = false;
         break;
       default:
         if (capNext) {
           capNext = false;
-          c = c.toUpperCase();
+          c2 = c2.toUpperCase();
         }
-        b.push(c);
+        b2.push(c2);
         break;
     }
   }
-  return b.join("");
+  return b2.join("");
 }
 var reservedObjectProperties = /* @__PURE__ */ new Set([
   // names reserved by JavaScript
@@ -5214,9 +5178,9 @@ function safeObjectProperty(name) {
 
 // node_modules/.pnpm/@bufbuild+protobuf@2.16.0/node_modules/@bufbuild/protobuf/dist/esm/codegenv2/restore-json-names.js
 function restoreJsonNames(message) {
-  for (const f of message.field) {
-    if (!unsafeIsSetExplicit(f, "jsonName")) {
-      f.jsonName = protoCamelCase(f.name);
+  for (const f2 of message.field) {
+    if (!unsafeIsSetExplicit(f2, "jsonName")) {
+      f2.jsonName = protoCamelCase(f2.name);
     }
   }
   message.nestedType.forEach(restoreJsonNames);
@@ -5224,7 +5188,7 @@ function restoreJsonNames(message) {
 
 // node_modules/.pnpm/@bufbuild+protobuf@2.16.0/node_modules/@bufbuild/protobuf/dist/esm/wire/text-format.js
 function parseTextFormatEnumValue(descEnum, value) {
-  const enumValue = descEnum.values.find((v) => v.name === value);
+  const enumValue = descEnum.values.find((v2) => v2.name === value);
   if (!enumValue) {
     throw new Error(`cannot parse ${descEnum} default value: ${value}`);
   }
@@ -5235,11 +5199,11 @@ function parseTextFormatScalarValue(type, value) {
     case ScalarType.STRING:
       return value;
     case ScalarType.BYTES: {
-      const u = unescapeBytesDefaultValue(value);
-      if (u === false) {
+      const u2 = unescapeBytesDefaultValue(value);
+      if (u2 === false) {
         throw new Error(`cannot parse ${ScalarType[type]} default value: ${value}`);
       }
-      return u;
+      return u2;
     }
     case ScalarType.INT64:
     case ScalarType.SFIXED64:
@@ -5270,10 +5234,10 @@ function parseTextFormatScalarValue(type, value) {
       return parseInt(value, 10);
   }
 }
-function unescapeBytesDefaultValue(str) {
-  const b = [];
+function unescapeBytesDefaultValue(str3) {
+  const b2 = [];
   const input = {
-    tail: str,
+    tail: str3,
     c: "",
     next() {
       if (this.tail.length == 0) {
@@ -5283,11 +5247,11 @@ function unescapeBytesDefaultValue(str) {
       this.tail = this.tail.substring(1);
       return true;
     },
-    take(n) {
-      if (this.tail.length >= n) {
-        const r = this.tail.substring(0, n);
-        this.tail = this.tail.substring(n);
-        return r;
+    take(n2) {
+      if (this.tail.length >= n2) {
+        const r2 = this.tail.substring(0, n2);
+        this.tail = this.tail.substring(n2);
+        return r2;
       }
       return false;
     }
@@ -5298,25 +5262,25 @@ function unescapeBytesDefaultValue(str) {
         if (input.next()) {
           switch (input.c) {
             case "\\":
-              b.push(input.c.charCodeAt(0));
+              b2.push(input.c.charCodeAt(0));
               break;
             case "b":
-              b.push(8);
+              b2.push(8);
               break;
             case "f":
-              b.push(12);
+              b2.push(12);
               break;
             case "n":
-              b.push(10);
+              b2.push(10);
               break;
             case "r":
-              b.push(13);
+              b2.push(13);
               break;
             case "t":
-              b.push(9);
+              b2.push(9);
               break;
             case "v":
-              b.push(11);
+              b2.push(11);
               break;
             case "0":
             case "1":
@@ -5326,69 +5290,69 @@ function unescapeBytesDefaultValue(str) {
             case "5":
             case "6":
             case "7": {
-              const s = input.c;
-              const t = input.take(2);
-              if (t === false) {
+              const s2 = input.c;
+              const t2 = input.take(2);
+              if (t2 === false) {
                 return false;
               }
-              const n = parseInt(s + t, 8);
-              if (Number.isNaN(n)) {
+              const n2 = parseInt(s2 + t2, 8);
+              if (Number.isNaN(n2)) {
                 return false;
               }
-              b.push(n);
+              b2.push(n2);
               break;
             }
             case "x": {
-              const s = input.c;
-              const t = input.take(2);
-              if (t === false) {
+              const s2 = input.c;
+              const t2 = input.take(2);
+              if (t2 === false) {
                 return false;
               }
-              const n = parseInt(s + t, 16);
-              if (Number.isNaN(n)) {
+              const n2 = parseInt(s2 + t2, 16);
+              if (Number.isNaN(n2)) {
                 return false;
               }
-              b.push(n);
+              b2.push(n2);
               break;
             }
             case "u": {
-              const s = input.c;
-              const t = input.take(4);
-              if (t === false) {
+              const s2 = input.c;
+              const t2 = input.take(4);
+              if (t2 === false) {
                 return false;
               }
-              const n = parseInt(s + t, 16);
-              if (Number.isNaN(n)) {
+              const n2 = parseInt(s2 + t2, 16);
+              if (Number.isNaN(n2)) {
                 return false;
               }
               const chunk = new Uint8Array(4);
               const view = new DataView(chunk.buffer);
-              view.setInt32(0, n, true);
-              b.push(chunk[0], chunk[1], chunk[2], chunk[3]);
+              view.setInt32(0, n2, true);
+              b2.push(chunk[0], chunk[1], chunk[2], chunk[3]);
               break;
             }
             case "U": {
-              const s = input.c;
-              const t = input.take(8);
-              if (t === false) {
+              const s2 = input.c;
+              const t2 = input.take(8);
+              if (t2 === false) {
                 return false;
               }
-              const tc = protoInt64.uEnc(s + t);
+              const tc = protoInt64.uEnc(s2 + t2);
               const chunk = new Uint8Array(8);
               const view = new DataView(chunk.buffer);
               view.setInt32(0, tc.lo, true);
               view.setInt32(4, tc.hi, true);
-              b.push(chunk[0], chunk[1], chunk[2], chunk[3], chunk[4], chunk[5], chunk[6], chunk[7]);
+              b2.push(chunk[0], chunk[1], chunk[2], chunk[3], chunk[4], chunk[5], chunk[6], chunk[7]);
               break;
             }
           }
         }
         break;
       default:
-        b.push(input.c.charCodeAt(0));
+        b2.push(input.c.charCodeAt(0));
     }
   }
-  return new Uint8Array(b);
+  return new Uint8Array(b2);
 }
 
 // node_modules/.pnpm/@bufbuild+protobuf@2.16.0/node_modules/@bufbuild/protobuf/dist/esm/reflect/nested-types.js
@@ -5486,8 +5450,8 @@ function createBaseRegistry() {
         }
       }
       if (withDeps) {
-        for (const f of file.dependencies) {
-          this.addFile(f, skipTypes, withDeps);
+        for (const f2 of file.dependencies) {
+          this.addFile(f2, skipTypes, withDeps);
         }
       }
     },
@@ -5512,24 +5476,24 @@ function createBaseRegistry() {
       return files.get(fileName);
     },
     getMessage(typeName) {
-      const t = types.get(typeName);
-      return (t === null || t === void 0 ? void 0 : t.kind) == "message" ? t : void 0;
+      const t2 = types.get(typeName);
+      return (t2 === null || t2 === void 0 ? void 0 : t2.kind) == "message" ? t2 : void 0;
     },
     getEnum(typeName) {
-      const t = types.get(typeName);
-      return (t === null || t === void 0 ? void 0 : t.kind) == "enum" ? t : void 0;
+      const t2 = types.get(typeName);
+      return (t2 === null || t2 === void 0 ? void 0 : t2.kind) == "enum" ? t2 : void 0;
     },
     getExtension(typeName) {
-      const t = types.get(typeName);
-      return (t === null || t === void 0 ? void 0 : t.kind) == "extension" ? t : void 0;
+      const t2 = types.get(typeName);
+      return (t2 === null || t2 === void 0 ? void 0 : t2.kind) == "extension" ? t2 : void 0;
     },
     getExtensionFor(extendee, no) {
-      var _a;
-      return (_a = extendees.get(extendee.typeName)) === null || _a === void 0 ? void 0 : _a.get(no);
+      var _a2;
+      return (_a2 = extendees.get(extendee.typeName)) === null || _a2 === void 0 ? void 0 : _a2.get(no);
     },
     getService(typeName) {
-      const t = types.get(typeName);
-      return (t === null || t === void 0 ? void 0 : t.kind) == "service" ? t : void 0;
+      const t2 = types.get(typeName);
+      return (t2 === null || t2 === void 0 ? void 0 : t2.kind) == "service" ? t2 : void 0;
     }
   };
 }
@@ -5661,11 +5625,11 @@ var featureDefaults = {
   }
 };
 function addFile(proto, reg) {
-  var _a, _b;
+  var _a2, _b;
   const file = {
     kind: "file",
     proto,
-    deprecated: (_b = (_a = proto.options) === null || _a === void 0 ? void 0 : _a.deprecated) !== null && _b !== void 0 ? _b : false,
+    deprecated: (_b = (_a2 = proto.options) === null || _a2 === void 0 ? void 0 : _a2.deprecated) !== null && _b !== void 0 ? _b : false,
     edition: getFileEdition(proto),
     name: proto.name.replace(/\.proto$/, ""),
     dependencies: findFileDependencies(proto, reg),
@@ -5683,8 +5647,8 @@ function addFile(proto, reg) {
       return mapEntriesStore.get(typeName);
     },
     add(desc) {
-      var _a2;
-      assert(((_a2 = desc.proto.options) === null || _a2 === void 0 ? void 0 : _a2.mapEntry) === true);
+      var _a3;
+      assert(((_a3 = desc.proto.options) === null || _a3 === void 0 ? void 0 : _a3.mapEntry) === true);
       mapEntriesStore.set(desc.typeName, desc);
     }
   };
@@ -5746,7 +5710,7 @@ function addFields(message, reg, mapEntries) {
       }
     }
   }
-  for (const oneof of allOneofs.filter((o) => oneofsSeen.has(o))) {
+  for (const oneof of allOneofs.filter((o2) => oneofsSeen.has(o2))) {
     message.oneofs.push(oneof);
   }
   for (const child of message.nestedMessages) {
@@ -5754,12 +5718,12 @@ function addFields(message, reg, mapEntries) {
   }
 }
 function addEnum(proto, file, parent, reg) {
-  var _a, _b, _c, _d, _e, _f;
+  var _a2, _b, _c, _d, _e2, _f;
   const sharedPrefix = findEnumSharedPrefix(proto.name, proto.value);
   const desc = {
     kind: "enum",
     proto,
-    deprecated: (_b = (_a = proto.options) === null || _a === void 0 ? void 0 : _a.deprecated) !== null && _b !== void 0 ? _b : false,
+    deprecated: (_b = (_a2 = proto.options) === null || _a2 === void 0 ? void 0 : _a2.deprecated) !== null && _b !== void 0 ? _b : false,
     file,
     parent,
     open: true,
@@ -5774,19 +5738,19 @@ function addEnum(proto, file, parent, reg) {
   };
   desc.open = isEnumOpen(desc);
   reg.add(desc);
-  for (const p of proto.value) {
-    const name = p.name;
+  for (const p2 of proto.value) {
+    const name = p2.name;
     desc.values.push(
       // biome-ignore lint/suspicious/noAssignInExpressions: no
-      desc.value[p.number] = {
+      desc.value[p2.number] = {
         kind: "enum_value",
-        proto: p,
-        deprecated: (_d = (_c = p.options) === null || _c === void 0 ? void 0 : _c.deprecated) !== null && _d !== void 0 ? _d : false,
+        proto: p2,
+        deprecated: (_d = (_c = p2.options) === null || _c === void 0 ? void 0 : _c.deprecated) !== null && _d !== void 0 ? _d : false,
         parent: desc,
         name,
         localName: safeObjectProperty(sharedPrefix == void 0 ? name : name.substring(sharedPrefix.length)),
-        number: p.number,
-        jsonName: (_e = findEnumValueJsonName(p)) !== null && _e !== void 0 ? _e : name,
+        number: p2.number,
+        jsonName: (_e2 = findEnumValueJsonName(p2)) !== null && _e2 !== void 0 ? _e2 : name,
         toString() {
           return `enum value ${desc.typeName}.${name}`;
         }
@@ -5796,11 +5760,11 @@ function addEnum(proto, file, parent, reg) {
   ((_f = parent === null || parent === void 0 ? void 0 : parent.nestedEnums) !== null && _f !== void 0 ? _f : file.enums).push(desc);
 }
 function addMessage(proto, file, parent, reg, mapEntries) {
-  var _a, _b, _c, _d;
+  var _a2, _b, _c, _d;
   const desc = {
     kind: "message",
     proto,
-    deprecated: (_b = (_a = proto.options) === null || _a === void 0 ? void 0 : _a.deprecated) !== null && _b !== void 0 ? _b : false,
+    deprecated: (_b = (_a2 = proto.options) === null || _a2 === void 0 ? void 0 : _a2.deprecated) !== null && _b !== void 0 ? _b : false,
     file,
     parent,
     name: proto.name,
@@ -5830,11 +5794,11 @@ function addMessage(proto, file, parent, reg, mapEntries) {
   }
 }
 function addService(proto, file, reg) {
-  var _a, _b;
+  var _a2, _b;
   const desc = {
     kind: "service",
     proto,
-    deprecated: (_b = (_a = proto.options) === null || _a === void 0 ? void 0 : _a.deprecated) !== null && _b !== void 0 ? _b : false,
+    deprecated: (_b = (_a2 = proto.options) === null || _a2 === void 0 ? void 0 : _a2.deprecated) !== null && _b !== void 0 ? _b : false,
     file,
     name: proto.name,
     typeName: makeTypeName(proto, void 0, file),
@@ -5853,7 +5817,7 @@ function addService(proto, file, reg) {
   }
 }
 function newMethod(proto, parent, reg) {
-  var _a, _b, _c, _d;
+  var _a2, _b, _c, _d;
   let methodKind;
   if (proto.clientStreaming && proto.serverStreaming) {
     methodKind = "bidi_streaming";
@@ -5872,7 +5836,7 @@ function newMethod(proto, parent, reg) {
   return {
     kind: "rpc",
     proto,
-    deprecated: (_b = (_a = proto.options) === null || _a === void 0 ? void 0 : _a.deprecated) !== null && _b !== void 0 ? _b : false,
+    deprecated: (_b = (_a2 = proto.options) === null || _a2 === void 0 ? void 0 : _a2.deprecated) !== null && _b !== void 0 ? _b : false,
     parent,
     name,
     localName: safeObjectProperty(name.length ? safeObjectProperty(name[0].toLowerCase() + name.substring(1)) : name),
@@ -5900,12 +5864,12 @@ function newOneof(proto, parent) {
   };
 }
 function newField(proto, parentOrFile, reg, oneof, mapEntries) {
-  var _a, _b, _c;
+  var _a2, _b, _c;
   const isExtension = mapEntries === void 0;
   const field = {
     kind: "field",
     proto,
-    deprecated: (_b = (_a = proto.options) === null || _a === void 0 ? void 0 : _a.deprecated) !== null && _b !== void 0 ? _b : false,
+    deprecated: (_b = (_a2 = proto.options) === null || _a2 === void 0 ? void 0 : _a2.deprecated) !== null && _b !== void 0 ? _b : false,
     name: proto.name,
     number: proto.number,
     scalar: void 0,
@@ -5958,8 +5922,8 @@ function newField(proto, parentOrFile, reg, oneof, mapEntries) {
     const mapEntry = type == TYPE_MESSAGE ? mapEntries === null || mapEntries === void 0 ? void 0 : mapEntries.get(trimLeadingDot(proto.typeName)) : void 0;
     if (mapEntry) {
       field.fieldKind = "map";
-      const { key: key2, value } = findMapEntryFields(mapEntry);
-      field.mapKey = key2.scalar;
+      const { key: key4, value } = findMapEntryFields(mapEntry);
+      field.mapKey = key4.scalar;
       field.mapKind = value.fieldKind;
       field.message = value.message;
       field.delimitedEncoding = false;
@@ -6050,12 +6014,12 @@ function findFileDependencies(proto, reg) {
   });
 }
 function findEnumSharedPrefix(enumName, values) {
-  const prefix = camelToSnakeCase(enumName) + "_";
+  const prefix2 = camelToSnakeCase(enumName) + "_";
   for (const value of values) {
-    if (!value.name.toLowerCase().startsWith(prefix)) {
+    if (!value.name.toLowerCase().startsWith(prefix2)) {
       return void 0;
     }
-    const shortName = value.name.substring(prefix.length);
+    const shortName = value.name.substring(prefix2.length);
     if (shortName.length == 0) {
       return void 0;
     }
@@ -6063,14 +6027,14 @@ function findEnumSharedPrefix(enumName, values) {
       return void 0;
     }
   }
-  return prefix;
+  return prefix2;
 }
 function findEnumValueJsonName(proto) {
-  var _a, _b;
+  var _a2, _b;
   const extensionNumber = 998;
   const fieldNumber = 1;
   let jsonName;
-  for (const uf of (_b = (_a = proto.options) === null || _a === void 0 ? void 0 : _a.$unknown) !== null && _b !== void 0 ? _b : []) {
+  for (const uf of (_b = (_a2 = proto.options) === null || _a2 === void 0 ? void 0 : _a2.$unknown) !== null && _b !== void 0 ? _b : []) {
     if (uf.no !== extensionNumber || uf.wireType !== WireType.LengthDelimited) {
       continue;
     }
@@ -6087,7 +6051,7 @@ function findEnumValueJsonName(proto) {
   return jsonName;
 }
 function camelToSnakeCase(camel) {
-  return (camel.substring(0, 1) + camel.substring(1).replace(/[A-Z]/g, (c) => "_" + c)).toLowerCase();
+  return (camel.substring(0, 1) + camel.substring(1).replace(/[A-Z]/g, (c2) => "_" + c2)).toLowerCase();
 }
 function makeTypeName(proto, parent, file) {
   let typeName;
@@ -6144,9 +6108,9 @@ function isPackedField(proto, parent) {
     case TYPE_MESSAGE:
       return false;
   }
-  const o = proto.options;
-  if (o && unsafeIsSetExplicit(o, "packed")) {
-    return o.packed;
+  const o2 = proto.options;
+  if (o2 && unsafeIsSetExplicit(o2, "packed")) {
+    return o2.packed;
   }
   return PACKED == resolveFeature("repeatedFieldEncoding", {
     proto,
@@ -6154,16 +6118,16 @@ function isPackedField(proto, parent) {
   });
 }
 function findMapEntryFields(mapEntry) {
-  const key2 = mapEntry.fields.find((f) => f.number === 1);
-  const value = mapEntry.fields.find((f) => f.number === 2);
-  assert(key2 && key2.fieldKind == "scalar" && key2.scalar != ScalarType.BYTES && key2.scalar != ScalarType.FLOAT && key2.scalar != ScalarType.DOUBLE && value && value.fieldKind != "list" && value.fieldKind != "map");
-  return { key: key2, value };
+  const key4 = mapEntry.fields.find((f2) => f2.number === 1);
+  const value = mapEntry.fields.find((f2) => f2.number === 2);
+  assert(key4 && key4.fieldKind == "scalar" && key4.scalar != ScalarType.BYTES && key4.scalar != ScalarType.FLOAT && key4.scalar != ScalarType.DOUBLE && value && value.fieldKind != "list" && value.fieldKind != "map");
+  return { key: key4, value };
 }
 function isEnumOpen(desc) {
-  var _a;
+  var _a2;
   return OPEN == resolveFeature("enumType", {
     proto: desc.proto,
-    parent: (_a = desc.parent) !== null && _a !== void 0 ? _a : desc.file
+    parent: (_a2 = desc.parent) !== null && _a2 !== void 0 ? _a2 : desc.file
   });
 }
 function isDelimitedEncoding(proto, parent) {
@@ -6182,8 +6146,8 @@ function isUtf8Validated(proto, parent) {
   });
 }
 function resolveFeature(name, ref) {
-  var _a, _b;
-  const featureSet = (_a = ref.proto.options) === null || _a === void 0 ? void 0 : _a.features;
+  var _a2, _b;
+  const featureSet = (_a2 = ref.proto.options) === null || _a2 === void 0 ? void 0 : _a2.features;
   if (featureSet) {
     const val = featureSet[name];
     if (val != 0) {
@@ -6223,17 +6187,17 @@ function bootFileDescriptorProto(init) {
   return Object.assign(proto, Object.assign(Object.assign({ $typeName: "google.protobuf.FileDescriptorProto", dependency: [], publicDependency: [], weakDependency: [], optionDependency: [], service: [], extension: [] }, init), { messageType: init.messageType.map(bootDescriptorProto), enumType: init.enumType.map(bootEnumDescriptorProto) }));
 }
 function bootDescriptorProto(init) {
-  var _a, _b, _c, _d, _e, _f, _g, _h;
+  var _a2, _b, _c, _d, _e2, _f, _g, _h;
   const proto = /* @__PURE__ */ Object.create({
     visibility: 0
   });
   return Object.assign(proto, {
     $typeName: "google.protobuf.DescriptorProto",
     name: init.name,
-    field: (_b = (_a = init.field) === null || _a === void 0 ? void 0 : _a.map(bootFieldDescriptorProto)) !== null && _b !== void 0 ? _b : [],
+    field: (_b = (_a2 = init.field) === null || _a2 === void 0 ? void 0 : _a2.map(bootFieldDescriptorProto)) !== null && _b !== void 0 ? _b : [],
     extension: [],
     nestedType: (_d = (_c = init.nestedType) === null || _c === void 0 ? void 0 : _c.map(bootDescriptorProto)) !== null && _d !== void 0 ? _d : [],
-    enumType: (_f = (_e = init.enumType) === null || _e === void 0 ? void 0 : _e.map(bootEnumDescriptorProto)) !== null && _f !== void 0 ? _f : [],
+    enumType: (_f = (_e2 = init.enumType) === null || _e2 === void 0 ? void 0 : _e2.map(bootEnumDescriptorProto)) !== null && _f !== void 0 ? _f : [],
     extensionRange: (_h = (_g = init.extensionRange) === null || _g === void 0 ? void 0 : _g.map((e) => Object.assign({ $typeName: "google.protobuf.DescriptorProto.ExtensionRange" }, e))) !== null && _h !== void 0 ? _h : [],
     oneofDecl: [],
     reservedRange: [],
@@ -6253,7 +6217,7 @@ function bootFieldDescriptorProto(init) {
   return Object.assign(proto, Object.assign(Object.assign({ $typeName: "google.protobuf.FieldDescriptorProto" }, init), { options: init.options ? bootFieldOptions(init.options) : void 0 }));
 }
 function bootFieldOptions(init) {
-  var _a, _b, _c;
+  var _a2, _b, _c;
   const proto = /* @__PURE__ */ Object.create({
     ctype: 0,
     packed: false,
@@ -6265,7 +6229,7 @@ function bootFieldOptions(init) {
     debugRedact: false,
     retention: 0
   });
-  return Object.assign(proto, Object.assign(Object.assign({ $typeName: "google.protobuf.FieldOptions" }, init), { targets: (_a = init.targets) !== null && _a !== void 0 ? _a : [], editionDefaults: (_c = (_b = init.editionDefaults) === null || _b === void 0 ? void 0 : _b.map((e) => Object.assign({ $typeName: "google.protobuf.FieldOptions.EditionDefault" }, e))) !== null && _c !== void 0 ? _c : [], uninterpretedOption: [] }));
+  return Object.assign(proto, Object.assign(Object.assign({ $typeName: "google.protobuf.FieldOptions" }, init), { targets: (_a2 = init.targets) !== null && _a2 !== void 0 ? _a2 : [], editionDefaults: (_c = (_b = init.editionDefaults) === null || _b === void 0 ? void 0 : _b.map((e) => Object.assign({ $typeName: "google.protobuf.FieldOptions.EditionDefault" }, e))) !== null && _c !== void 0 ? _c : [], uninterpretedOption: [] }));
 }
 function bootEnumDescriptorProto(init) {
   const proto = /* @__PURE__ */ Object.create({
@@ -6483,12 +6447,12 @@ function compileMessage(desc) {
 }
 function compileMessageReader(descString, fieldReaders) {
   return (message, reader, ctx, length) => {
-    var _a;
+    var _a2;
     if (++ctx.depth > ctx.recursionLimit) {
       throw new Error(`cannot decode ${descString} from binary: maximum recursion depth of ${ctx.recursionLimit} reached`);
     }
     const end = reader.pos + length;
-    const unknownFields = (_a = message.$unknown) !== null && _a !== void 0 ? _a : [];
+    const unknownFields = (_a2 = message.$unknown) !== null && _a2 !== void 0 ? _a2 : [];
     while (reader.pos < end) {
       const [fieldNo, wireType] = reader.tag();
       const fieldReader = fieldReaders.get(fieldNo);
@@ -6509,13 +6473,13 @@ function compileMessageReader(descString, fieldReaders) {
 }
 function compileGroupReader(descString, fieldReaders) {
   return (message, reader, ctx, fieldNo) => {
-    var _a;
+    var _a2;
     if (++ctx.depth > ctx.recursionLimit) {
       throw new Error(`cannot decode ${descString} from binary: maximum recursion depth of ${ctx.recursionLimit} reached`);
     }
     let recordFieldNo;
     let wireType;
-    const unknownFields = (_a = message.$unknown) !== null && _a !== void 0 ? _a : [];
+    const unknownFields = (_a2 = message.$unknown) !== null && _a2 !== void 0 ? _a2 : [];
     while (reader.pos < reader.len) {
       [recordFieldNo, wireType] = reader.tag();
       if (wireType == WireType.EndGroup) {
@@ -6571,9 +6535,9 @@ function compileScalarFieldReader(field) {
   };
 }
 function compileEnumFieldReader(field) {
-  var _a;
+  var _a2;
   const localName = field.localName;
-  const oneofLocalName = (_a = field.oneof) === null || _a === void 0 ? void 0 : _a.localName;
+  const oneofLocalName = (_a2 = field.oneof) === null || _a2 === void 0 ? void 0 : _a2.localName;
   if (field.enum.open) {
     if (oneofLocalName !== void 0) {
       return (message, reader) => {
@@ -6587,9 +6551,9 @@ function compileEnumFieldReader(field) {
   const values = field.enum.values;
   const fieldNo = field.number;
   return (message, reader, ctx, wireType) => {
-    var _a2;
+    var _a3;
     const val = reader.int32();
-    if (values.some((v) => v.number === val)) {
+    if (values.some((v2) => v2.number === val)) {
       if (oneofLocalName !== void 0) {
         message[oneofLocalName] = { case: localName, value: val };
       } else {
@@ -6598,7 +6562,7 @@ function compileEnumFieldReader(field) {
     } else if (ctx.readUnknownFields) {
       const bytes = [];
       varint32write(val, bytes);
-      const unknownFields = (_a2 = message.$unknown) !== null && _a2 !== void 0 ? _a2 : [];
+      const unknownFields = (_a3 = message.$unknown) !== null && _a3 !== void 0 ? _a3 : [];
       unknownFields.push({
         no: fieldNo,
         wireType,
@@ -6701,7 +6665,7 @@ function compileMapFieldReader(field) {
   }
   return (message, reader, ctx) => {
     const record = message[localName];
-    let key2;
+    let key4;
     let val;
     const len = reader.uint32();
     const end = reader.pos + len;
@@ -6709,20 +6673,20 @@ function compileMapFieldReader(field) {
       const [fieldNo] = reader.tag();
       switch (fieldNo) {
         case 1:
-          key2 = readKey(reader);
+          key4 = readKey(reader);
           break;
         case 2:
           val = readValue(reader, ctx, val);
           break;
       }
     }
-    if (key2 === void 0) {
-      key2 = keyZero;
+    if (key4 === void 0) {
+      key4 = keyZero;
     }
     if (val === void 0) {
       val = valueDefault();
     }
-    setOwn(record, key2, val);
+    setOwn(record, key4, val);
   };
 }
 function compileScalarReader(type, utf8Validation, longAsString) {
@@ -6776,12 +6740,12 @@ function compileScalarReader(type, utf8Validation, longAsString) {
 }
 
 // node_modules/.pnpm/@bufbuild+protobuf@2.16.0/node_modules/@bufbuild/protobuf/dist/esm/codegenv2/file.js
-function fileDesc(b64, imports) {
-  var _a;
-  const root = fromBinary(FileDescriptorProtoSchema, base64Decode(b64));
+function fileDesc(b642, imports) {
+  var _a2;
+  const root = fromBinary(FileDescriptorProtoSchema, base64Decode(b642));
   root.messageType.forEach(restoreJsonNames);
-  root.dependency = (_a = imports === null || imports === void 0 ? void 0 : imports.map((f) => f.proto.name)) !== null && _a !== void 0 ? _a : [];
-  const reg = createFileRegistry(root, (protoFileName) => imports === null || imports === void 0 ? void 0 : imports.find((f) => f.proto.name === protoFileName));
+  root.dependency = (_a2 = imports === null || imports === void 0 ? void 0 : imports.map((f2) => f2.proto.name)) !== null && _a2 !== void 0 ? _a2 : [];
+  const reg = createFileRegistry(root, (protoFileName) => imports === null || imports === void 0 ? void 0 : imports.find((f2) => f2.proto.name === protoFileName));
   return reg.getFile(root.name);
 }
 
@@ -6831,20 +6795,20 @@ function compiledWriter(desc) {
 }
 function compileMessage2(desc) {
   const typeName = desc.typeName;
-  const sortedFields = desc.fields.concat().sort((a, b) => a.number - b.number);
+  const sortedFields = desc.fields.concat().sort((a2, b2) => a2.number - b2.number);
   const foreignField = sortedFields[0];
   const fieldWriters = [];
   const compiled = (writer, opts, message) => {
     if (message.$typeName !== typeName && foreignField !== void 0) {
       throw new FieldError(foreignField, `cannot use ${foreignField} with message ${message.$typeName}`, "ForeignFieldError");
     }
-    for (let i = 0; i < fieldWriters.length; i++) {
-      fieldWriters[i](writer, opts, message);
+    for (let i2 = 0; i2 < fieldWriters.length; i2++) {
+      fieldWriters[i2](writer, opts, message);
     }
     const unknown = message.$unknown;
     if (unknown !== void 0 && opts.writeUnknownFields) {
-      for (let i = 0; i < unknown.length; i++) {
-        const { no, wireType, data } = unknown[i];
+      for (let i2 = 0; i2 < unknown.length; i2++) {
+        const { no, wireType, data } = unknown[i2];
         writer.tag(no, wireType).raw(data);
       }
     }
@@ -6969,8 +6933,8 @@ function compileListField(field) {
       const writeChild = compileChildWriter(field);
       return (writer, opts, message) => {
         const items = message[localName];
-        for (let i = 0; i < items.length; i++) {
-          writeChild(writer, opts, toMessage(items[i]));
+        for (let i2 = 0; i2 < items.length; i2++) {
+          writeChild(writer, opts, toMessage(items[i2]));
         }
       };
     }
@@ -6985,8 +6949,8 @@ function compileListField(field) {
             return;
           }
           writer.tag(fieldNo, WireType.LengthDelimited).fork();
-          for (let i = 0; i < items.length; i++) {
-            writeScalar(writer, items[i]);
+          for (let i2 = 0; i2 < items.length; i2++) {
+            writeScalar(writer, items[i2]);
           }
           writer.join();
         };
@@ -6994,9 +6958,9 @@ function compileListField(field) {
       const wireType = writeTypeOfScalar(scalarType);
       return (writer, opts, message) => {
         const items = message[localName];
-        for (let i = 0; i < items.length; i++) {
+        for (let i2 = 0; i2 < items.length; i2++) {
           writer.tag(fieldNo, wireType);
-          writeScalar(writer, items[i]);
+          writeScalar(writer, items[i2]);
         }
       };
     }
@@ -7012,12 +6976,12 @@ function compileMapField(field) {
     return (writer, opts, message) => {
       const record = message[localName];
       const keys = Object.keys(record);
-      for (let i = 0; i < keys.length; i++) {
-        const key2 = keys[i];
+      for (let i2 = 0; i2 < keys.length; i2++) {
+        const key4 = keys[i2];
         writer.tag(fieldNo, WireType.LengthDelimited).fork();
-        writeKey(writer, key2);
+        writeKey(writer, key4);
         writer.tag(2, WireType.LengthDelimited).fork();
-        writeMessage(writer, opts, toMessage(record[key2]));
+        writeMessage(writer, opts, toMessage(record[key4]));
         writer.join();
         writer.join();
       }
@@ -7029,12 +6993,12 @@ function compileMapField(field) {
   return (writer, opts, message) => {
     const record = message[localName];
     const keys = Object.keys(record);
-    for (let i = 0; i < keys.length; i++) {
-      const key2 = keys[i];
+    for (let i2 = 0; i2 < keys.length; i2++) {
+      const key4 = keys[i2];
       writer.tag(fieldNo, WireType.LengthDelimited).fork();
-      writeKey(writer, key2);
+      writeKey(writer, key4);
       writer.tag(2, valueWireType);
-      writeScalar(writer, record[key2]);
+      writeScalar(writer, record[key4]);
       writer.join();
     }
   };
@@ -7043,40 +7007,40 @@ function compileMapKey(field) {
   const wireType = writeTypeOfScalar(field.mapKey);
   const writeScalar = compileScalarValue(field.mapKey, field.parent.typeName, field.name);
   const convertKey = compileMapKeyConverter(field.mapKey);
-  return (writer, key2) => {
+  return (writer, key4) => {
     writer.tag(1, wireType);
-    writeScalar(writer, convertKey(key2));
+    writeScalar(writer, convertKey(key4));
   };
 }
 function compileMapKeyConverter(type) {
   switch (type) {
     case ScalarType.STRING:
-      return (key2) => key2;
+      return (key4) => key4;
     case ScalarType.BOOL:
-      return (key2) => key2 === "true" ? true : key2 === "false" ? false : key2;
+      return (key4) => key4 === "true" ? true : key4 === "false" ? false : key4;
     case ScalarType.UINT64:
     case ScalarType.FIXED64:
-      return (key2) => {
+      return (key4) => {
         try {
-          return protoInt64.uParse(key2);
-        } catch (_a) {
-          return key2;
+          return protoInt64.uParse(key4);
+        } catch (_a2) {
+          return key4;
         }
       };
     case ScalarType.INT64:
     case ScalarType.SFIXED64:
     case ScalarType.SINT64:
-      return (key2) => {
+      return (key4) => {
         try {
-          return protoInt64.parse(key2);
-        } catch (_a) {
-          return key2;
+          return protoInt64.parse(key4);
+        } catch (_a2) {
+          return key4;
         }
       };
     default:
-      return (key2) => {
-        const n = Number.parseInt(key2);
-        return Number.isFinite(n) ? n : key2;
+      return (key4) => {
+        const n2 = Number.parseInt(key4);
+        return Number.isFinite(n2) ? n2 : key4;
       };
   }
 }
@@ -7180,20 +7144,21 @@ var file_pirc_v1alpha1_relay = /* @__PURE__ */ fileDesc("ChlwaXJjL3YxYWxwaGExL3J
 var FrameSchema = /* @__PURE__ */ messageDesc(file_pirc_v1alpha1_relay, 0);
 
 // protocol/gen/pirc/v1alpha1/session_pb.ts
-var file_pirc_v1alpha1_session = /* @__PURE__ */ fileDesc("ChtwaXJjL3YxYWxwaGExL3Nlc3Npb24ucHJvdG8SDXBpcmMudjFhbHBoYTEilQUKE1Nlc3Npb25Bbm5vdW5jZW1lbnQSDAoEbmFtZRgBIAEoCRILCgNjd2QYAiABKAkSEAoIaG9zdG5hbWUYAyABKAkSIwoFbW9kZWwYBCABKAsyFC5waXJjLnYxYWxwaGExLk1vZGVsEjQKDnRoaW5raW5nX2xldmVsGAUgASgOMhwucGlyYy52MWFscGhhMS5UaGlua2luZ0xldmVsEg8KB3dvcmtpbmcYBiABKAgSLgoKc3RhcnRlZF9hdBgHIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASGwoTcmVwbGFjZXNfc2Vzc2lvbl9pZBgIIAEoCRIsCgZvcmlnaW4YCSABKA4yHC5waXJjLnYxYWxwaGExLlNlc3Npb25PcmlnaW4SEgoKcGlfdmVyc2lvbhgKIAEoCRIZChFleHRlbnNpb25fdmVyc2lvbhgLIAEoCRISCgpjb21wYWN0aW5nGAwgASgIEiMKBXBsYWNlGA0gASgLMhQucGlyYy52MWFscGhhMS5QbGFjZRIUCgxmaXJzdF9wcm9tcHQYDiABKAkSEAoIcmVxdWVzdHMYDyADKAkSEAoIbGF1bmNoZXIYECABKAkSEQoJbGF1bmNoX2lkGBEgASgJEioKCXF1ZXN0aW9ucxgSIAMoCzIXLnBpcmMudjFhbHBoYTEuUXVlc3Rpb24SJQoGbm90aWNlGBMgASgLMhUucGlyYy52MWFscGhhMS5Ob3RpY2USEQoEY29zdBgUIAEoAUgAiAEBEhsKDmNvbnRleHRfdG9rZW5zGBUgASgESAGIAQESFgoOY29udGV4dF93aW5kb3cYFiABKARCBwoFX2Nvc3RCEQoPX2NvbnRleHRfdG9rZW5zIk8KBk5vdGljZRIOCgZudW1iZXIYASABKAQSJwoEa2luZBgCIAEoDjIZLnBpcmMudjFhbHBoYTEuTm90aWNlS2luZBIMCgR0ZXh0GAMgASgJIskBCghRdWVzdGlvbhIKCgJpZBgBIAEoCRIpCgRraW5kGAIgASgOMhsucGlyYy52MWFscGhhMS5RdWVzdGlvbktpbmQSDQoFdGl0bGUYAyABKAkSDwoHbWVzc2FnZRgEIAEoCRIPCgdvcHRpb25zGAUgAygJEhMKC3BsYWNlaG9sZGVyGAYgASgJEhIKCmFuc3dlcmFibGUYByABKAgSLAoIYXNrZWRfYXQYCCABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wIq0BCgVQbGFjZRIMCgRraW5kGAEgASgJEg0KBWdyb3VwGAIgASgJEhkKDGdyb3VwX251bWJlchgDIAEoDUgAiAEBEg4KBndpbmRvdxgEIAEoCRIaCg13aW5kb3dfbnVtYmVyGAUgASgNSAGIAQESDAoEcGFuZRgGIAEoCRIPCgdkaXNwbGF5GAcgASgJQg8KDV9ncm91cF9udW1iZXJCEAoOX3dpbmRvd19udW1iZXIiMwoFTW9kZWwSEAoIcHJvdmlkZXIYASABKAkSCgoCaWQYAiABKAkSDAoEbmFtZRgDIAEoCSKECwoOU2Vzc2lvbk1lc3NhZ2USEgoKcmVxdWVzdF9pZBgyIAEoCRInCgZwcm9tcHQYASABKAsyFS5waXJjLnYxYWxwaGExLlByb21wdEgAEiUKBWFib3J0GAIgASgLMhQucGlyYy52MWFscGhhMS5BYm9ydEgAEjgKD2hpc3RvcnlfcmVxdWVzdBgDIAEoCzIdLnBpcmMudjFhbHBoYTEuSGlzdG9yeVJlcXVlc3RIABIwCgtsaXN0X21vZGVscxgEIAEoCzIZLnBpcmMudjFhbHBoYTEuTGlzdE1vZGVsc0gAEiwKCXNldF9tb2RlbBgFIAEoCzIXLnBpcmMudjFhbHBoYTEuU2V0TW9kZWxIABI9ChJzZXRfdGhpbmtpbmdfbGV2ZWwYBiABKAsyHy5waXJjLnYxYWxwaGExLlNldFRoaW5raW5nTGV2ZWxIABIpCgdjb21wYWN0GAcgASgLMhYucGlyYy52MWFscGhhMS5Db21wYWN0SAASMAoLbmV3X3Nlc3Npb24YCCABKAsyGS5waXJjLnYxYWxwaGExLk5ld1Nlc3Npb25IABInCgZyZW5hbWUYCSABKAsyFS5waXJjLnYxYWxwaGExLlJlbmFtZUgAEjQKDXN0YXRzX3JlcXVlc3QYESABKAsyGy5waXJjLnYxYWxwaGExLlN0YXRzUmVxdWVzdEgAEjQKDWxpc3RfY29tbWFuZHMYEiABKAsyGy5waXJjLnYxYWxwaGExLkxpc3RDb21tYW5kc0gAEiMKBGZvcmsYEyABKAsyEy5waXJjLnYxYWxwaGExLkZvcmtIABIlCgVjbG9uZRgUIAEoCzIULnBpcmMudjFhbHBoYTEuQ2xvbmVIABI9ChJsaXN0X3Bhc3Rfc2Vzc2lvbnMYFSABKAsyHy5waXJjLnYxYWxwaGExLkxpc3RQYXN0U2Vzc2lvbnNIABInCgZyZXN1bWUYFiABKAsyFS5waXJjLnYxYWxwaGExLlJlc3VtZUgAEicKBnJlbG9hZBgYIAEoCzIVLnBpcmMudjFhbHBoYTEuUmVsb2FkSAASNAoNbmF2aWdhdGVfdHJlZRgZIAEoCzIbLnBpcmMudjFhbHBoYTEuTmF2aWdhdGVUcmVlSAASLAoJbGlzdF90cmVlGBogASgLMhcucGlyYy52MWFscGhhMS5MaXN0VHJlZUgAEiMKBHN0b3AYHCABKAsyEy5waXJjLnYxYWxwaGExLlN0b3BIABInCgZsYXVuY2gYHSABKAsyFS5waXJjLnYxYWxwaGExLkxhdW5jaEgAEicKBmFuc3dlchgeIAEoCzIVLnBpcmMudjFhbHBoYTEuQW5zd2VySAASLAoFZXZlbnQYCiABKAsyGy5waXJjLnYxYWxwaGExLlNlc3Npb25FdmVudEgAEikKB2hpc3RvcnkYCyABKAsyFi5waXJjLnYxYWxwaGExLkhpc3RvcnlIABIrCghhY2NlcHRlZBgMIAEoCzIXLnBpcmMudjFhbHBoYTEuQWNjZXB0ZWRIABIlCgVlcnJvchgNIAEoCzIULnBpcmMudjFhbHBoYTEuRXJyb3JIABInCgZtb2RlbHMYDiABKAsyFS5waXJjLnYxYWxwaGExLk1vZGVsc0gAEiUKBXN0YXRzGA8gASgLMhQucGlyYy52MWFscGhhMS5TdGF0c0gAEisKCGNvbW1hbmRzGBAgASgLMhcucGlyYy52MWFscGhhMS5Db21tYW5kc0gAEjQKDXBhc3Rfc2Vzc2lvbnMYFyABKAsyGy5waXJjLnYxYWxwaGExLlBhc3RTZXNzaW9uc0gAEiMKBHRyZWUYGyABKAsyEy5waXJjLnYxYWxwaGExLlRyZWVIAEIGCgRib2R5IiAKCkxpc3RNb2RlbHMSEgoKcmVxdWVzdF9pZBgBIAEoCSJxCgZNb2RlbHMSEgoKcmVxdWVzdF9pZBgBIAEoCRIoCgZtb2RlbHMYAiADKAsyGC5waXJjLnYxYWxwaGExLk1vZGVsSW5mbxIpCgdjdXJyZW50GAMgASgLMhgucGlyYy52MWFscGhhMS5Nb2RlbEluZm8iawoJTW9kZWxJbmZvEiMKBW1vZGVsGAEgASgLMhQucGlyYy52MWFscGhhMS5Nb2RlbBIRCglyZWFzb25pbmcYAiABKAgSFgoOY29udGV4dF93aW5kb3cYAyABKAQSDgoGaW1hZ2VzGAQgASgIIkMKCFNldE1vZGVsEhIKCnJlcXVlc3RfaWQYASABKAkSIwoFbW9kZWwYAiABKAsyFC5waXJjLnYxYWxwaGExLk1vZGVsIlMKEFNldFRoaW5raW5nTGV2ZWwSEgoKcmVxdWVzdF9pZBgBIAEoCRIrCgVsZXZlbBgCIAEoDjIcLnBpcmMudjFhbHBoYTEuVGhpbmtpbmdMZXZlbCIzCgdDb21wYWN0EhIKCnJlcXVlc3RfaWQYASABKAkSFAoMaW5zdHJ1Y3Rpb25zGAIgASgJIiAKCk5ld1Nlc3Npb24SEgoKcmVxdWVzdF9pZBgBIAEoCSIsCgRGb3JrEhIKCnJlcXVlc3RfaWQYASABKAkSEAoIZW50cnlfaWQYAiABKAkiGwoFQ2xvbmUSEgoKcmVxdWVzdF9pZBgBIAEoCSI7ChBMaXN0UGFzdFNlc3Npb25zEhIKCnJlcXVlc3RfaWQYASABKAkSEwoLYWxsX2ZvbGRlcnMYAiABKAgiYwoMUGFzdFNlc3Npb25zEhIKCnJlcXVlc3RfaWQYASABKAkSLAoIc2Vzc2lvbnMYAiADKAsyGi5waXJjLnYxYWxwaGExLlBhc3RTZXNzaW9uEhEKCXRydW5jYXRlZBgDIAEoCCLYAQoLUGFzdFNlc3Npb24SDAoEcGF0aBgBIAEoCRISCgpzZXNzaW9uX2lkGAIgASgJEgsKA2N3ZBgDIAEoCRIMCgRuYW1lGAQgASgJEhQKDGZpcnN0X3Byb21wdBgFIAEoCRIuCgpjcmVhdGVkX2F0GAYgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIvCgttb2RpZmllZF9hdBgHIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASFQoNbWVzc2FnZV9jb3VudBgIIAEoDSIqCgZSZXN1bWUSEgoKcmVxdWVzdF9pZBgBIAEoCRIMCgRwYXRoGAIgASgJIhwKBlJlbG9hZBISCgpyZXF1ZXN0X2lkGAEgASgJIhoKBFN0b3ASEgoKcmVxdWVzdF9pZBgBIAEoCSI3CgZMYXVuY2gSEgoKcmVxdWVzdF9pZBgBIAEoCRILCgNjd2QYAiABKAkSDAoEbmFtZRgDIAEoCSKUAQoGQW5zd2VyEhIKCnJlcXVlc3RfaWQYASABKAkSEwoLcXVlc3Rpb25faWQYAiABKAkSEAoGb3B0aW9uGAMgASgNSAASEwoJY29uZmlybWVkGAQgASgISAASDgoEdGV4dBgFIAEoCUgAEhMKCWRpc21pc3NlZBgGIAEoCEgAEgwKBG5vdGUYByABKAlCBwoFdmFsdWUiRwoMTmF2aWdhdGVUcmVlEhIKCnJlcXVlc3RfaWQYASABKAkSEAoIZW50cnlfaWQYAiABKAkSEQoJc3VtbWFyaXplGAMgASgIIh4KCExpc3RUcmVlEhIKCnJlcXVlc3RfaWQYASABKAkiVgoEVHJlZRISCgpyZXF1ZXN0X2lkGAEgASgJEicKCGJyYW5jaGVzGAIgAygLMhUucGlyYy52MWFscGhhMS5CcmFuY2gSEQoJdHJ1bmNhdGVkGAMgASgIIpABCgZCcmFuY2gSDwoHbGVhZl9pZBgBIAEoCRIPCgdjdXJyZW50GAIgASgIEg4KBnByb21wdBgDIAEoCRIMCgRsYXN0GAQgASgJEi8KC21vZGlmaWVkX2F0GAUgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIVCg1tZXNzYWdlX2NvdW50GAYgASgNIioKBlJlbmFtZRISCgpyZXF1ZXN0X2lkGAEgASgJEgwKBG5hbWUYAiABKAkiIgoMU3RhdHNSZXF1ZXN0EhIKCnJlcXVlc3RfaWQYASABKAkiiAEKBVN0YXRzEhIKCnJlcXVlc3RfaWQYASABKAkSIwoFdG90YWwYAiABKAsyFC5waXJjLnYxYWxwaGExLlVzYWdlEhsKDmNvbnRleHRfdG9rZW5zGAMgASgESACIAQESFgoOY29udGV4dF93aW5kb3cYBCABKARCEQoPX2NvbnRleHRfdG9rZW5zIiIKDExpc3RDb21tYW5kcxISCgpyZXF1ZXN0X2lkGAEgASgJIkwKCENvbW1hbmRzEhIKCnJlcXVlc3RfaWQYASABKAkSLAoIY29tbWFuZHMYAiADKAsyGi5waXJjLnYxYWxwaGExLkNvbW1hbmRJbmZvIl4KC0NvbW1hbmRJbmZvEgwKBG5hbWUYASABKAkSEwoLZGVzY3JpcHRpb24YAiABKAkSLAoGc291cmNlGAMgASgOMhwucGlyYy52MWFscGhhMS5Db21tYW5kU291cmNlInsKBlByb21wdBISCgpyZXF1ZXN0X2lkGAEgASgJEgwKBHRleHQYAiABKAkSJAoGaW1hZ2VzGAMgAygLMhQucGlyYy52MWFscGhhMS5JbWFnZRIpCghkZWxpdmVyeRgEIAEoDjIXLnBpcmMudjFhbHBoYTEuRGVsaXZlcnkiKAoFSW1hZ2USEQoJbWltZV90eXBlGAEgASgJEgwKBGRhdGEYAiABKAwiGwoFQWJvcnQSEgoKcmVxdWVzdF9pZBgBIAEoCSJLCg5IaXN0b3J5UmVxdWVzdBISCgpyZXF1ZXN0X2lkGAEgASgJEg0KBWxpbWl0GAIgASgNEhYKDmFmdGVyX2VudHJ5X2lkGAMgASgJIoEBCgdIaXN0b3J5EhIKCnJlcXVlc3RfaWQYASABKAkSLgoFaXRlbXMYAiADKAsyHy5waXJjLnYxYWxwaGExLkNvbnZlcnNhdGlvbkl0ZW0SCwoDc2VxGAMgASgEEhEKCXRydW5jYXRlZBgEIAEoCBISCgpmcm9tX2VudHJ5GAUgASgIIh4KCEFjY2VwdGVkEhIKCnJlcXVlc3RfaWQYASABKAkimgMKDFNlc3Npb25FdmVudBILCgNzZXEYASABKAQSJgoCYXQYAiABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEi8KBGl0ZW0YAyABKAsyHy5waXJjLnYxYWxwaGExLkNvbnZlcnNhdGlvbkl0ZW1IABI4Cg9hc3Npc3RhbnRfZGVsdGEYBCABKAsyHS5waXJjLnYxYWxwaGExLkFzc2lzdGFudERlbHRhSAASNAoNdG9vbF9wcm9ncmVzcxgFIAEoCzIbLnBpcmMudjFhbHBoYTEuVG9vbFByb2dyZXNzSAASOAoPd29ya2luZ19jaGFuZ2VkGAYgASgLMh0ucGlyYy52MWFscGhhMS5Xb3JraW5nQ2hhbmdlZEgAEjoKDGFubm91bmNlbWVudBgHIAEoCzIiLnBpcmMudjFhbHBoYTEuU2Vzc2lvbkFubm91bmNlbWVudEgAEjYKDmJyYW5jaF9jaGFuZ2VkGAggASgLMhwucGlyYy52MWFscGhhMS5CcmFuY2hDaGFuZ2VkSABCBgoEYm9keSLVAwoQQ29udmVyc2F0aW9uSXRlbRIQCghlbnRyeV9pZBgBIAEoCRIPCgd0dXJuX2lkGAIgASgJEiYKAmF0GAMgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIyCgx1c2VyX21lc3NhZ2UYBCABKAsyGi5waXJjLnYxYWxwaGExLlVzZXJNZXNzYWdlSAASPAoRYXNzaXN0YW50X21lc3NhZ2UYBSABKAsyHy5waXJjLnYxYWxwaGExLkFzc2lzdGFudE1lc3NhZ2VIABIsCgl0b29sX2NhbGwYBiABKAsyFy5waXJjLnYxYWxwaGExLlRvb2xDYWxsSAASMAoLdG9vbF9yZXN1bHQYByABKAsyGS5waXJjLnYxYWxwaGExLlRvb2xSZXN1bHRIABIvCgpjb21wYWN0aW9uGAggASgLMhkucGlyYy52MWFscGhhMS5Db21wYWN0aW9uSAASNgoOYnJhbmNoX3N1bW1hcnkYCSABKAsyHC5waXJjLnYxYWxwaGExLkJyYW5jaFN1bW1hcnlIABIzCgxub3RpZmljYXRpb24YCiABKAsyGy5waXJjLnYxYWxwaGExLk5vdGlmaWNhdGlvbkgAQgYKBGJvZHkiWQoMTm90aWZpY2F0aW9uEgoKAmlkGAEgASgJEi8KBWxldmVsGAIgASgOMiAucGlyYy52MWFscGhhMS5Ob3RpZmljYXRpb25MZXZlbBIMCgR0ZXh0GAMgASgJIlUKC1VzZXJNZXNzYWdlEgwKBHRleHQYASABKAkSJAoGaW1hZ2VzGAIgAygLMhQucGlyYy52MWFscGhhMS5JbWFnZRISCgpyZXF1ZXN0X2lkGAMgASgJIuUBChBBc3Npc3RhbnRNZXNzYWdlEhIKCm1lc3NhZ2VfaWQYASABKAkSLAoHY29udGVudBgCIAMoCzIbLnBpcmMudjFhbHBoYTEuQ29udGVudEJsb2NrEiMKBXVzYWdlGAMgASgLMhQucGlyYy52MWFscGhhMS5Vc2FnZRIuCgtzdG9wX3JlYXNvbhgEIAEoDjIZLnBpcmMudjFhbHBoYTEuU3RvcFJlYXNvbhIjCgVtb2RlbBgFIAEoCzIULnBpcmMudjFhbHBoYTEuTW9kZWwSFQoNZXJyb3JfbWVzc2FnZRgGIAEoCSI6CgxDb250ZW50QmxvY2sSDgoEdGV4dBgBIAEoCUgAEhIKCHRoaW5raW5nGAIgASgJSABCBgoEYm9keSJ5CgVVc2FnZRIUCgxpbnB1dF90b2tlbnMYASABKAQSFQoNb3V0cHV0X3Rva2VucxgCIAEoBBIZChFjYWNoZV9yZWFkX3Rva2VucxgDIAEoBBIaChJjYWNoZV93cml0ZV90b2tlbnMYBCABKAQSDAoEY29zdBgFIAEoASJ2Cg5Bc3Npc3RhbnREZWx0YRISCgptZXNzYWdlX2lkGAEgASgJEg8KB3R1cm5faWQYAiABKAkSEwoLYmxvY2tfaW5kZXgYAyABKA0SDgoEdGV4dBgEIAEoCUgAEhIKCHRoaW5raW5nGAUgASgJSABCBgoEYm9keSJLCghUb29sQ2FsbBIUCgx0b29sX2NhbGxfaWQYASABKAkSEQoJdG9vbF9uYW1lGAIgASgJEhYKDmFyZ3VtZW50c19qc29uGAMgASgJIqABCgpUb29sUmVzdWx0EhQKDHRvb2xfY2FsbF9pZBgBIAEoCRIQCghpc19lcnJvchgCIAEoCBIMCgR0ZXh0GAMgASgJEhgKC2R1cmF0aW9uX21zGAQgASgNSACIAQESFgoJZXhpdF9jb2RlGAUgASgFSAGIAQESDAoEZGlmZhgGIAEoCUIOCgxfZHVyYXRpb25fbXNCDAoKX2V4aXRfY29kZSJDCgxUb29sUHJvZ3Jlc3MSFAoMdG9vbF9jYWxsX2lkGAEgASgJEg8KB3R1cm5faWQYAiABKAkSDAoEdGV4dBgDIAEoCSIhCg5Xb3JraW5nQ2hhbmdlZBIPCgd3b3JraW5nGAEgASgIIjQKCkNvbXBhY3Rpb24SDwoHc3VtbWFyeRgBIAEoCRIVCg10b2tlbnNfYmVmb3JlGAIgASgEIiAKDUJyYW5jaFN1bW1hcnkSDwoHc3VtbWFyeRgBIAEoCSIgCg1CcmFuY2hDaGFuZ2VkEg8KB2xlYWZfaWQYASABKAkqdQoKTm90aWNlS2luZBIbChdOT1RJQ0VfS0lORF9VTlNQRUNJRklFRBAAEhgKFE5PVElDRV9LSU5EX0ZJTklTSEVEEAESFgoSTk9USUNFX0tJTkRfRkFJTEVEEAISGAoUTk9USUNFX0tJTkRfUVVFU1RJT04QAyqvAQoMUXVlc3Rpb25LaW5kEh0KGVFVRVNUSU9OX0tJTkRfVU5TUEVDSUZJRUQQABIYChRRVUVTVElPTl9LSU5EX1NFTEVDVBABEhkKFVFVRVNUSU9OX0tJTkRfQ09ORklSTRACEhcKE1FVRVNUSU9OX0tJTkRfSU5QVVQQAxIYChRRVUVTVElPTl9LSU5EX0VESVRPUhAEEhgKFFFVRVNUSU9OX0tJTkRfQ1VTVE9NEAUqsgEKDVNlc3Npb25PcmlnaW4SHgoaU0VTU0lPTl9PUklHSU5fVU5TUEVDSUZJRUQQABIaChZTRVNTSU9OX09SSUdJTl9TVEFSVFVQEAESFgoSU0VTU0lPTl9PUklHSU5fTkVXEAISGQoVU0VTU0lPTl9PUklHSU5fUkVTVU1FEAMSFwoTU0VTU0lPTl9PUklHSU5fRk9SSxAEEhkKFVNFU1NJT05fT1JJR0lOX1JFTE9BRBAFKuEBCg1UaGlua2luZ0xldmVsEh4KGlRISU5LSU5HX0xFVkVMX1VOU1BFQ0lGSUVEEAASFgoSVEhJTktJTkdfTEVWRUxfT0ZGEAESGgoWVEhJTktJTkdfTEVWRUxfTUlOSU1BTBACEhYKElRISU5LSU5HX0xFVkVMX0xPVxADEhkKFVRISU5LSU5HX0xFVkVMX01FRElVTRAEEhcKE1RISU5LSU5HX0xFVkVMX0hJR0gQBRIYChRUSElOS0lOR19MRVZFTF9YSElHSBAGEhYKElRISU5LSU5HX0xFVkVMX01BWBAHKoIBCg1Db21tYW5kU291cmNlEh4KGkNPTU1BTkRfU09VUkNFX1VOU1BFQ0lGSUVEEAASHAoYQ09NTUFORF9TT1VSQ0VfRVhURU5TSU9OEAESGQoVQ09NTUFORF9TT1VSQ0VfUFJPTVBUEAISGAoUQ09NTUFORF9TT1VSQ0VfU0tJTEwQAypQCghEZWxpdmVyeRIYChRERUxJVkVSWV9VTlNQRUNJRklFRBAAEhIKDkRFTElWRVJZX1NURUVSEAESFgoSREVMSVZFUllfRk9MTE9XX1VQEAIqkgEKEU5vdGlmaWNhdGlvbkxldmVsEiIKHk5PVElGSUNBVElPTl9MRVZFTF9VTlNQRUNJRklFRBAAEhsKF05PVElGSUNBVElPTl9MRVZFTF9JTkZPEAESHgoaTk9USUZJQ0FUSU9OX0xFVkVMX1dBUk5JTkcQAhIcChhOT1RJRklDQVRJT05fTEVWRUxfRVJST1IQAyq7AQoKU3RvcFJlYXNvbhIbChdTVE9QX1JFQVNPTl9VTlNQRUNJRklFRBAAEhQKEFNUT1BfUkVBU09OX1NUT1AQARIWChJTVE9QX1JFQVNPTl9MRU5HVEgQAhIYChRTVE9QX1JFQVNPTl9UT09MX1VTRRADEhcKE1NUT1BfUkVBU09OX0FCT1JURUQQBBIVChFTVE9QX1JFQVNPTl9FUlJPUhAFEhgKFFNUT1BfUkVBU09OX0RFRkVSUkVEEAZCrQEKEWNvbS5waXJjLnYxYWxwaGExQgxTZXNzaW9uUHJvdG9QAVo1cGlyYy5kZXYvcmVsYXkvaW50ZXJuYWwvcGIvcGlyYy92MWFscGhhMTtwaXJjdjFhbHBoYTGiAgNQWFiqAg1QaXJjLlYxYWxwaGExygINUGlyY1xWMWFscGhhMeICGVBpcmNcVjFhbHBoYTFcR1BCTWV0YWRhdGHqAg5QaXJjOjpWMWFscGhhMWIGcHJvdG8z", [file_google_protobuf_timestamp, file_pirc_v1alpha1_common]);
+var file_pirc_v1alpha1_session = /* @__PURE__ */ fileDesc("ChtwaXJjL3YxYWxwaGExL3Nlc3Npb24ucHJvdG8SDXBpcmMudjFhbHBoYTEimQYKE1Nlc3Npb25Bbm5vdW5jZW1lbnQSDAoEbmFtZRgBIAEoCRILCgNjd2QYAiABKAkSEAoIaG9zdG5hbWUYAyABKAkSIwoFbW9kZWwYBCABKAsyFC5waXJjLnYxYWxwaGExLk1vZGVsEjQKDnRoaW5raW5nX2xldmVsGAUgASgOMhwucGlyYy52MWFscGhhMS5UaGlua2luZ0xldmVsEg8KB3dvcmtpbmcYBiABKAgSLgoKc3RhcnRlZF9hdBgHIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASGwoTcmVwbGFjZXNfc2Vzc2lvbl9pZBgIIAEoCRIsCgZvcmlnaW4YCSABKA4yHC5waXJjLnYxYWxwaGExLlNlc3Npb25PcmlnaW4SEgoKcGlfdmVyc2lvbhgKIAEoCRIZChFleHRlbnNpb25fdmVyc2lvbhgLIAEoCRISCgpjb21wYWN0aW5nGAwgASgIEiMKBXBsYWNlGA0gASgLMhQucGlyYy52MWFscGhhMS5QbGFjZRIUCgxmaXJzdF9wcm9tcHQYDiABKAkSEAoIcmVxdWVzdHMYDyADKAkSEAoIbGF1bmNoZXIYECABKAkSEQoJbGF1bmNoX2lkGBEgASgJEioKCXF1ZXN0aW9ucxgSIAMoCzIXLnBpcmMudjFhbHBoYTEuUXVlc3Rpb24SJQoGbm90aWNlGBMgASgLMhUucGlyYy52MWFscGhhMS5Ob3RpY2USEQoEY29zdBgUIAEoAUgAiAEBEhsKDmNvbnRleHRfdG9rZW5zGBUgASgESAGIAQESFgoOY29udGV4dF93aW5kb3cYFiABKAQSFQoNc3RhcnRzX2FnZW50cxgXIAEoCBIWCg5sYXVuY2hlcl9sYWJlbBgYIAEoCRIcChRsYXVuY2hlcl9kZXNjcmlwdGlvbhgZIAEoCRIYChB1cGRhdGVfYXZhaWxhYmxlGBogASgJEhsKE25vdGlmaWNhdGlvbnNfbXV0ZWQYGyABKAhCBwoFX2Nvc3RCEQoPX2NvbnRleHRfdG9rZW5zIk8KBk5vdGljZRIOCgZudW1iZXIYASABKAQSJwoEa2luZBgCIAEoDjIZLnBpcmMudjFhbHBoYTEuTm90aWNlS2luZBIMCgR0ZXh0GAMgASgJIvoBCghRdWVzdGlvbhIKCgJpZBgBIAEoCRIpCgRraW5kGAIgASgOMhsucGlyYy52MWFscGhhMS5RdWVzdGlvbktpbmQSDQoFdGl0bGUYAyABKAkSDwoHbWVzc2FnZRgEIAEoCRIPCgdvcHRpb25zGAUgAygJEhMKC3BsYWNlaG9sZGVyGAYgASgJEhIKCmFuc3dlcmFibGUYByABKAgSLAoIYXNrZWRfYXQYCCABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEi8KBWl0ZW1zGAkgAygLMiAucGlyYy52MWFscGhhMS5RdWVzdGlvbm5haXJlSXRlbSKAAQoRUXVlc3Rpb25uYWlyZUl0ZW0SDgoGaGVhZGVyGAEgASgJEhAKCHF1ZXN0aW9uGAIgASgJEjMKB29wdGlvbnMYAyADKAsyIi5waXJjLnYxYWxwaGExLlF1ZXN0aW9ubmFpcmVPcHRpb24SFAoMbXVsdGlfc2VsZWN0GAQgASgIIjkKE1F1ZXN0aW9ubmFpcmVPcHRpb24SDQoFbGFiZWwYASABKAkSEwoLZGVzY3JpcHRpb24YAiABKAkirQEKBVBsYWNlEgwKBGtpbmQYASABKAkSDQoFZ3JvdXAYAiABKAkSGQoMZ3JvdXBfbnVtYmVyGAMgASgNSACIAQESDgoGd2luZG93GAQgASgJEhoKDXdpbmRvd19udW1iZXIYBSABKA1IAYgBARIMCgRwYW5lGAYgASgJEg8KB2Rpc3BsYXkYByABKAlCDwoNX2dyb3VwX251bWJlckIQCg5fd2luZG93X251bWJlciIzCgVNb2RlbBIQCghwcm92aWRlchgBIAEoCRIKCgJpZBgCIAEoCRIMCgRuYW1lGAMgASgJIqIMCg5TZXNzaW9uTWVzc2FnZRISCgpyZXF1ZXN0X2lkGDIgASgJEicKBnByb21wdBgBIAEoCzIVLnBpcmMudjFhbHBoYTEuUHJvbXB0SAASJQoFYWJvcnQYAiABKAsyFC5waXJjLnYxYWxwaGExLkFib3J0SAASOAoPaGlzdG9yeV9yZXF1ZXN0GAMgASgLMh0ucGlyYy52MWFscGhhMS5IaXN0b3J5UmVxdWVzdEgAEjAKC2xpc3RfbW9kZWxzGAQgASgLMhkucGlyYy52MWFscGhhMS5MaXN0TW9kZWxzSAASLAoJc2V0X21vZGVsGAUgASgLMhcucGlyYy52MWFscGhhMS5TZXRNb2RlbEgAEj0KEnNldF90aGlua2luZ19sZXZlbBgGIAEoCzIfLnBpcmMudjFhbHBoYTEuU2V0VGhpbmtpbmdMZXZlbEgAEikKB2NvbXBhY3QYByABKAsyFi5waXJjLnYxYWxwaGExLkNvbXBhY3RIABIwCgtuZXdfc2Vzc2lvbhgIIAEoCzIZLnBpcmMudjFhbHBoYTEuTmV3U2Vzc2lvbkgAEicKBnJlbmFtZRgJIAEoCzIVLnBpcmMudjFhbHBoYTEuUmVuYW1lSAASNAoNc3RhdHNfcmVxdWVzdBgRIAEoCzIbLnBpcmMudjFhbHBoYTEuU3RhdHNSZXF1ZXN0SAASNAoNbGlzdF9jb21tYW5kcxgSIAEoCzIbLnBpcmMudjFhbHBoYTEuTGlzdENvbW1hbmRzSAASIwoEZm9yaxgTIAEoCzITLnBpcmMudjFhbHBoYTEuRm9ya0gAEiUKBWNsb25lGBQgASgLMhQucGlyYy52MWFscGhhMS5DbG9uZUgAEj0KEmxpc3RfcGFzdF9zZXNzaW9ucxgVIAEoCzIfLnBpcmMudjFhbHBoYTEuTGlzdFBhc3RTZXNzaW9uc0gAEicKBnJlc3VtZRgWIAEoCzIVLnBpcmMudjFhbHBoYTEuUmVzdW1lSAASJwoGcmVsb2FkGBggASgLMhUucGlyYy52MWFscGhhMS5SZWxvYWRIABI0Cg1uYXZpZ2F0ZV90cmVlGBkgASgLMhsucGlyYy52MWFscGhhMS5OYXZpZ2F0ZVRyZWVIABIsCglsaXN0X3RyZWUYGiABKAsyFy5waXJjLnYxYWxwaGExLkxpc3RUcmVlSAASIwoEc3RvcBgcIAEoCzITLnBpcmMudjFhbHBoYTEuU3RvcEgAEicKBmxhdW5jaBgdIAEoCzIVLnBpcmMudjFhbHBoYTEuTGF1bmNoSAASJwoGYW5zd2VyGB4gASgLMhUucGlyYy52MWFscGhhMS5BbnN3ZXJIABI6ChBhdHRhY2htZW50X2NodW5rGB8gASgLMh4ucGlyYy52MWFscGhhMS5BdHRhY2htZW50Q2h1bmtIABIyCgxjaGVja19mb2xkZXIYICABKAsyGi5waXJjLnYxYWxwaGExLkNoZWNrRm9sZGVySAASLAoJc2V0X211dGVkGCEgASgLMhcucGlyYy52MWFscGhhMS5TZXRNdXRlZEgAEiwKBWV2ZW50GAogASgLMhsucGlyYy52MWFscGhhMS5TZXNzaW9uRXZlbnRIABIpCgdoaXN0b3J5GAsgASgLMhYucGlyYy52MWFscGhhMS5IaXN0b3J5SAASKwoIYWNjZXB0ZWQYDCABKAsyFy5waXJjLnYxYWxwaGExLkFjY2VwdGVkSAASJQoFZXJyb3IYDSABKAsyFC5waXJjLnYxYWxwaGExLkVycm9ySAASJwoGbW9kZWxzGA4gASgLMhUucGlyYy52MWFscGhhMS5Nb2RlbHNIABIlCgVzdGF0cxgPIAEoCzIULnBpcmMudjFhbHBoYTEuU3RhdHNIABIrCghjb21tYW5kcxgQIAEoCzIXLnBpcmMudjFhbHBoYTEuQ29tbWFuZHNIABI0Cg1wYXN0X3Nlc3Npb25zGBcgASgLMhsucGlyYy52MWFscGhhMS5QYXN0U2Vzc2lvbnNIABIjCgR0cmVlGBsgASgLMhMucGlyYy52MWFscGhhMS5UcmVlSABCBgoEYm9keSIgCgpMaXN0TW9kZWxzEhIKCnJlcXVlc3RfaWQYASABKAkicQoGTW9kZWxzEhIKCnJlcXVlc3RfaWQYASABKAkSKAoGbW9kZWxzGAIgAygLMhgucGlyYy52MWFscGhhMS5Nb2RlbEluZm8SKQoHY3VycmVudBgDIAEoCzIYLnBpcmMudjFhbHBoYTEuTW9kZWxJbmZvImsKCU1vZGVsSW5mbxIjCgVtb2RlbBgBIAEoCzIULnBpcmMudjFhbHBoYTEuTW9kZWwSEQoJcmVhc29uaW5nGAIgASgIEhYKDmNvbnRleHRfd2luZG93GAMgASgEEg4KBmltYWdlcxgEIAEoCCJDCghTZXRNb2RlbBISCgpyZXF1ZXN0X2lkGAEgASgJEiMKBW1vZGVsGAIgASgLMhQucGlyYy52MWFscGhhMS5Nb2RlbCJTChBTZXRUaGlua2luZ0xldmVsEhIKCnJlcXVlc3RfaWQYASABKAkSKwoFbGV2ZWwYAiABKA4yHC5waXJjLnYxYWxwaGExLlRoaW5raW5nTGV2ZWwiMwoHQ29tcGFjdBISCgpyZXF1ZXN0X2lkGAEgASgJEhQKDGluc3RydWN0aW9ucxgCIAEoCSIgCgpOZXdTZXNzaW9uEhIKCnJlcXVlc3RfaWQYASABKAkiLAoERm9yaxISCgpyZXF1ZXN0X2lkGAEgASgJEhAKCGVudHJ5X2lkGAIgASgJIhsKBUNsb25lEhIKCnJlcXVlc3RfaWQYASABKAkiOwoQTGlzdFBhc3RTZXNzaW9ucxISCgpyZXF1ZXN0X2lkGAEgASgJEhMKC2FsbF9mb2xkZXJzGAIgASgIImMKDFBhc3RTZXNzaW9ucxISCgpyZXF1ZXN0X2lkGAEgASgJEiwKCHNlc3Npb25zGAIgAygLMhoucGlyYy52MWFscGhhMS5QYXN0U2Vzc2lvbhIRCgl0cnVuY2F0ZWQYAyABKAgi2AEKC1Bhc3RTZXNzaW9uEgwKBHBhdGgYASABKAkSEgoKc2Vzc2lvbl9pZBgCIAEoCRILCgNjd2QYAyABKAkSDAoEbmFtZRgEIAEoCRIUCgxmaXJzdF9wcm9tcHQYBSABKAkSLgoKY3JlYXRlZF9hdBgGIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASLwoLbW9kaWZpZWRfYXQYByABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEhUKDW1lc3NhZ2VfY291bnQYCCABKA0iKgoGUmVzdW1lEhIKCnJlcXVlc3RfaWQYASABKAkSDAoEcGF0aBgCIAEoCSIcCgZSZWxvYWQSEgoKcmVxdWVzdF9pZBgBIAEoCSIaCgRTdG9wEhIKCnJlcXVlc3RfaWQYASABKAkiLwoLQ2hlY2tGb2xkZXISEgoKcmVxdWVzdF9pZBgBIAEoCRIMCgRwYXRoGAIgASgJIi0KCFNldE11dGVkEhIKCnJlcXVlc3RfaWQYASABKAkSDQoFbXV0ZWQYAiABKAgiNwoGTGF1bmNoEhIKCnJlcXVlc3RfaWQYASABKAkSCwoDY3dkGAIgASgJEgwKBG5hbWUYAyABKAki0QEKBkFuc3dlchISCgpyZXF1ZXN0X2lkGAEgASgJEhMKC3F1ZXN0aW9uX2lkGAIgASgJEhAKBm9wdGlvbhgDIAEoDUgAEhMKCWNvbmZpcm1lZBgEIAEoCEgAEg4KBHRleHQYBSABKAlIABITCglkaXNtaXNzZWQYBiABKAhIABI7Cg1xdWVzdGlvbm5haXJlGAggASgLMiIucGlyYy52MWFscGhhMS5RdWVzdGlvbm5haXJlQW5zd2VySAASDAoEbm90ZRgHIAEoCUIHCgV2YWx1ZSJJChNRdWVzdGlvbm5haXJlQW5zd2VyEjIKB3JlcGxpZXMYASADKAsyIS5waXJjLnYxYWxwaGExLlF1ZXN0aW9ubmFpcmVSZXBseSJBChJRdWVzdGlvbm5haXJlUmVwbHkSDwoHb3B0aW9ucxgBIAMoDRIMCgR0ZXh0GAIgASgJEgwKBG5vdGUYAyABKAkiRwoMTmF2aWdhdGVUcmVlEhIKCnJlcXVlc3RfaWQYASABKAkSEAoIZW50cnlfaWQYAiABKAkSEQoJc3VtbWFyaXplGAMgASgIIh4KCExpc3RUcmVlEhIKCnJlcXVlc3RfaWQYASABKAkiVgoEVHJlZRISCgpyZXF1ZXN0X2lkGAEgASgJEicKCGJyYW5jaGVzGAIgAygLMhUucGlyYy52MWFscGhhMS5CcmFuY2gSEQoJdHJ1bmNhdGVkGAMgASgIIpABCgZCcmFuY2gSDwoHbGVhZl9pZBgBIAEoCRIPCgdjdXJyZW50GAIgASgIEg4KBnByb21wdBgDIAEoCRIMCgRsYXN0GAQgASgJEi8KC21vZGlmaWVkX2F0GAUgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIVCg1tZXNzYWdlX2NvdW50GAYgASgNIioKBlJlbmFtZRISCgpyZXF1ZXN0X2lkGAEgASgJEgwKBG5hbWUYAiABKAkiIgoMU3RhdHNSZXF1ZXN0EhIKCnJlcXVlc3RfaWQYASABKAkiiAEKBVN0YXRzEhIKCnJlcXVlc3RfaWQYASABKAkSIwoFdG90YWwYAiABKAsyFC5waXJjLnYxYWxwaGExLlVzYWdlEhsKDmNvbnRleHRfdG9rZW5zGAMgASgESACIAQESFgoOY29udGV4dF93aW5kb3cYBCABKARCEQoPX2NvbnRleHRfdG9rZW5zIiIKDExpc3RDb21tYW5kcxISCgpyZXF1ZXN0X2lkGAEgASgJIkwKCENvbW1hbmRzEhIKCnJlcXVlc3RfaWQYASABKAkSLAoIY29tbWFuZHMYAiADKAsyGi5waXJjLnYxYWxwaGExLkNvbW1hbmRJbmZvIl4KC0NvbW1hbmRJbmZvEgwKBG5hbWUYASABKAkSEwoLZGVzY3JpcHRpb24YAiABKAkSLAoGc291cmNlGAMgASgOMhwucGlyYy52MWFscGhhMS5Db21tYW5kU291cmNlIqsBCgZQcm9tcHQSEgoKcmVxdWVzdF9pZBgBIAEoCRIMCgR0ZXh0GAIgASgJEiQKBmltYWdlcxgDIAMoCzIULnBpcmMudjFhbHBoYTEuSW1hZ2USKQoIZGVsaXZlcnkYBCABKA4yFy5waXJjLnYxYWxwaGExLkRlbGl2ZXJ5Ei4KC2F0dGFjaG1lbnRzGAUgAygLMhkucGlyYy52MWFscGhhMS5BdHRhY2htZW50IkcKCkF0dGFjaG1lbnQSCgoCaWQYASABKAkSDAoEbmFtZRgCIAEoCRIRCgltaW1lX3R5cGUYAyABKAkSDAoEc2l6ZRgEIAEoBCI7Cg9BdHRhY2htZW50Q2h1bmsSCgoCaWQYASABKAkSDgoGb2Zmc2V0GAIgASgEEgwKBGRhdGEYAyABKAwiKAoFSW1hZ2USEQoJbWltZV90eXBlGAEgASgJEgwKBGRhdGEYAiABKAwiGwoFQWJvcnQSEgoKcmVxdWVzdF9pZBgBIAEoCSJLCg5IaXN0b3J5UmVxdWVzdBISCgpyZXF1ZXN0X2lkGAEgASgJEg0KBWxpbWl0GAIgASgNEhYKDmFmdGVyX2VudHJ5X2lkGAMgASgJIrMBCgdIaXN0b3J5EhIKCnJlcXVlc3RfaWQYASABKAkSLgoFaXRlbXMYAiADKAsyHy5waXJjLnYxYWxwaGExLkNvbnZlcnNhdGlvbkl0ZW0SCwoDc2VxGAMgASgEEhEKCXRydW5jYXRlZBgEIAEoCBISCgpmcm9tX2VudHJ5GAUgASgIEjAKDGV4dGVuc2lvbl91aRgGIAEoCzIaLnBpcmMudjFhbHBoYTEuRXh0ZW5zaW9uVWkiHgoIQWNjZXB0ZWQSEgoKcmVxdWVzdF9pZBgBIAEoCSLOAwoMU2Vzc2lvbkV2ZW50EgsKA3NlcRgBIAEoBBImCgJhdBgCIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASLwoEaXRlbRgDIAEoCzIfLnBpcmMudjFhbHBoYTEuQ29udmVyc2F0aW9uSXRlbUgAEjgKD2Fzc2lzdGFudF9kZWx0YRgEIAEoCzIdLnBpcmMudjFhbHBoYTEuQXNzaXN0YW50RGVsdGFIABI0Cg10b29sX3Byb2dyZXNzGAUgASgLMhsucGlyYy52MWFscGhhMS5Ub29sUHJvZ3Jlc3NIABI4Cg93b3JraW5nX2NoYW5nZWQYBiABKAsyHS5waXJjLnYxYWxwaGExLldvcmtpbmdDaGFuZ2VkSAASOgoMYW5ub3VuY2VtZW50GAcgASgLMiIucGlyYy52MWFscGhhMS5TZXNzaW9uQW5ub3VuY2VtZW50SAASNgoOYnJhbmNoX2NoYW5nZWQYCCABKAsyHC5waXJjLnYxYWxwaGExLkJyYW5jaENoYW5nZWRIABIyCgxleHRlbnNpb25fdWkYCSABKAsyGi5waXJjLnYxYWxwaGExLkV4dGVuc2lvblVpSABCBgoEYm9keSJeCgtFeHRlbnNpb25VaRImCgd3aWRnZXRzGAEgAygLMhUucGlyYy52MWFscGhhMS5XaWRnZXQSJwoIc3RhdHVzZXMYAiADKAsyFS5waXJjLnYxYWxwaGExLlN0YXR1cyI6CgZXaWRnZXQSCwoDa2V5GAEgASgJEg0KBWxpbmVzGAIgAygJEhQKDGJlbG93X2VkaXRvchgDIAEoCCIjCgZTdGF0dXMSCwoDa2V5GAEgASgJEgwKBHRleHQYAiABKAkikwQKEENvbnZlcnNhdGlvbkl0ZW0SEAoIZW50cnlfaWQYASABKAkSDwoHdHVybl9pZBgCIAEoCRImCgJhdBgDIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASMgoMdXNlcl9tZXNzYWdlGAQgASgLMhoucGlyYy52MWFscGhhMS5Vc2VyTWVzc2FnZUgAEjwKEWFzc2lzdGFudF9tZXNzYWdlGAUgASgLMh8ucGlyYy52MWFscGhhMS5Bc3Npc3RhbnRNZXNzYWdlSAASLAoJdG9vbF9jYWxsGAYgASgLMhcucGlyYy52MWFscGhhMS5Ub29sQ2FsbEgAEjAKC3Rvb2xfcmVzdWx0GAcgASgLMhkucGlyYy52MWFscGhhMS5Ub29sUmVzdWx0SAASLwoKY29tcGFjdGlvbhgIIAEoCzIZLnBpcmMudjFhbHBoYTEuQ29tcGFjdGlvbkgAEjYKDmJyYW5jaF9zdW1tYXJ5GAkgASgLMhwucGlyYy52MWFscGhhMS5CcmFuY2hTdW1tYXJ5SAASMwoMbm90aWZpY2F0aW9uGAogASgLMhsucGlyYy52MWFscGhhMS5Ob3RpZmljYXRpb25IABI8ChFleHRlbnNpb25fbWVzc2FnZRgLIAEoCzIfLnBpcmMudjFhbHBoYTEuRXh0ZW5zaW9uTWVzc2FnZUgAQgYKBGJvZHkiVAoQRXh0ZW5zaW9uTWVzc2FnZRIMCgR0eXBlGAEgASgJEgwKBHRleHQYAiABKAkSJAoGaW1hZ2VzGAMgAygLMhQucGlyYy52MWFscGhhMS5JbWFnZSJZCgxOb3RpZmljYXRpb24SCgoCaWQYASABKAkSLwoFbGV2ZWwYAiABKA4yIC5waXJjLnYxYWxwaGExLk5vdGlmaWNhdGlvbkxldmVsEgwKBHRleHQYAyABKAkihQEKC1VzZXJNZXNzYWdlEgwKBHRleHQYASABKAkSJAoGaW1hZ2VzGAIgAygLMhQucGlyYy52MWFscGhhMS5JbWFnZRISCgpyZXF1ZXN0X2lkGAMgASgJEi4KC2F0dGFjaG1lbnRzGAQgAygLMhkucGlyYy52MWFscGhhMS5BdHRhY2htZW50IuUBChBBc3Npc3RhbnRNZXNzYWdlEhIKCm1lc3NhZ2VfaWQYASABKAkSLAoHY29udGVudBgCIAMoCzIbLnBpcmMudjFhbHBoYTEuQ29udGVudEJsb2NrEiMKBXVzYWdlGAMgASgLMhQucGlyYy52MWFscGhhMS5Vc2FnZRIuCgtzdG9wX3JlYXNvbhgEIAEoDjIZLnBpcmMudjFhbHBoYTEuU3RvcFJlYXNvbhIjCgVtb2RlbBgFIAEoCzIULnBpcmMudjFhbHBoYTEuTW9kZWwSFQoNZXJyb3JfbWVzc2FnZRgGIAEoCSI6CgxDb250ZW50QmxvY2sSDgoEdGV4dBgBIAEoCUgAEhIKCHRoaW5raW5nGAIgASgJSABCBgoEYm9keSJ5CgVVc2FnZRIUCgxpbnB1dF90b2tlbnMYASABKAQSFQoNb3V0cHV0X3Rva2VucxgCIAEoBBIZChFjYWNoZV9yZWFkX3Rva2VucxgDIAEoBBIaChJjYWNoZV93cml0ZV90b2tlbnMYBCABKAQSDAoEY29zdBgFIAEoASJ2Cg5Bc3Npc3RhbnREZWx0YRISCgptZXNzYWdlX2lkGAEgASgJEg8KB3R1cm5faWQYAiABKAkSEwoLYmxvY2tfaW5kZXgYAyABKA0SDgoEdGV4dBgEIAEoCUgAEhIKCHRoaW5raW5nGAUgASgJSABCBgoEYm9keSJLCghUb29sQ2FsbBIUCgx0b29sX2NhbGxfaWQYASABKAkSEQoJdG9vbF9uYW1lGAIgASgJEhYKDmFyZ3VtZW50c19qc29uGAMgASgJIsYBCgpUb29sUmVzdWx0EhQKDHRvb2xfY2FsbF9pZBgBIAEoCRIQCghpc19lcnJvchgCIAEoCBIMCgR0ZXh0GAMgASgJEhgKC2R1cmF0aW9uX21zGAQgASgNSACIAQESFgoJZXhpdF9jb2RlGAUgASgFSAGIAQESDAoEZGlmZhgGIAEoCRIkCgZpbWFnZXMYByADKAsyFC5waXJjLnYxYWxwaGExLkltYWdlQg4KDF9kdXJhdGlvbl9tc0IMCgpfZXhpdF9jb2RlIkMKDFRvb2xQcm9ncmVzcxIUCgx0b29sX2NhbGxfaWQYASABKAkSDwoHdHVybl9pZBgCIAEoCRIMCgR0ZXh0GAMgASgJIiEKDldvcmtpbmdDaGFuZ2VkEg8KB3dvcmtpbmcYASABKAgiNAoKQ29tcGFjdGlvbhIPCgdzdW1tYXJ5GAEgASgJEhUKDXRva2Vuc19iZWZvcmUYAiABKAQiIAoNQnJhbmNoU3VtbWFyeRIPCgdzdW1tYXJ5GAEgASgJIiAKDUJyYW5jaENoYW5nZWQSDwoHbGVhZl9pZBgBIAEoCSp1CgpOb3RpY2VLaW5kEhsKF05PVElDRV9LSU5EX1VOU1BFQ0lGSUVEEAASGAoUTk9USUNFX0tJTkRfRklOSVNIRUQQARIWChJOT1RJQ0VfS0lORF9GQUlMRUQQAhIYChROT1RJQ0VfS0lORF9RVUVTVElPThADKtABCgxRdWVzdGlvbktpbmQSHQoZUVVFU1RJT05fS0lORF9VTlNQRUNJRklFRBAAEhgKFFFVRVNUSU9OX0tJTkRfU0VMRUNUEAESGQoVUVVFU1RJT05fS0lORF9DT05GSVJNEAISFwoTUVVFU1RJT05fS0lORF9JTlBVVBADEhgKFFFVRVNUSU9OX0tJTkRfRURJVE9SEAQSGAoUUVVFU1RJT05fS0lORF9DVVNUT00QBRIfChtRVUVTVElPTl9LSU5EX1FVRVNUSU9OTkFJUkUQBiqyAQoNU2Vzc2lvbk9yaWdpbhIeChpTRVNTSU9OX09SSUdJTl9VTlNQRUNJRklFRBAAEhoKFlNFU1NJT05fT1JJR0lOX1NUQVJUVVAQARIWChJTRVNTSU9OX09SSUdJTl9ORVcQAhIZChVTRVNTSU9OX09SSUdJTl9SRVNVTUUQAxIXChNTRVNTSU9OX09SSUdJTl9GT1JLEAQSGQoVU0VTU0lPTl9PUklHSU5fUkVMT0FEEAUq4QEKDVRoaW5raW5nTGV2ZWwSHgoaVEhJTktJTkdfTEVWRUxfVU5TUEVDSUZJRUQQABIWChJUSElOS0lOR19MRVZFTF9PRkYQARIaChZUSElOS0lOR19MRVZFTF9NSU5JTUFMEAISFgoSVEhJTktJTkdfTEVWRUxfTE9XEAMSGQoVVEhJTktJTkdfTEVWRUxfTUVESVVNEAQSFwoTVEhJTktJTkdfTEVWRUxfSElHSBAFEhgKFFRISU5LSU5HX0xFVkVMX1hISUdIEAYSFgoSVEhJTktJTkdfTEVWRUxfTUFYEAcqggEKDUNvbW1hbmRTb3VyY2USHgoaQ09NTUFORF9TT1VSQ0VfVU5TUEVDSUZJRUQQABIcChhDT01NQU5EX1NPVVJDRV9FWFRFTlNJT04QARIZChVDT01NQU5EX1NPVVJDRV9QUk9NUFQQAhIYChRDT01NQU5EX1NPVVJDRV9TS0lMTBADKlAKCERlbGl2ZXJ5EhgKFERFTElWRVJZX1VOU1BFQ0lGSUVEEAASEgoOREVMSVZFUllfU1RFRVIQARIWChJERUxJVkVSWV9GT0xMT1dfVVAQAiqSAQoRTm90aWZpY2F0aW9uTGV2ZWwSIgoeTk9USUZJQ0FUSU9OX0xFVkVMX1VOU1BFQ0lGSUVEEAASGwoXTk9USUZJQ0FUSU9OX0xFVkVMX0lORk8QARIeChpOT1RJRklDQVRJT05fTEVWRUxfV0FSTklORxACEhwKGE5PVElGSUNBVElPTl9MRVZFTF9FUlJPUhADKrsBCgpTdG9wUmVhc29uEhsKF1NUT1BfUkVBU09OX1VOU1BFQ0lGSUVEEAASFAoQU1RPUF9SRUFTT05fU1RPUBABEhYKElNUT1BfUkVBU09OX0xFTkdUSBACEhgKFFNUT1BfUkVBU09OX1RPT0xfVVNFEAMSFwoTU1RPUF9SRUFTT05fQUJPUlRFRBAEEhUKEVNUT1BfUkVBU09OX0VSUk9SEAUSGAoUU1RPUF9SRUFTT05fREVGRVJSRUQQBkKtAQoRY29tLnBpcmMudjFhbHBoYTFCDFNlc3Npb25Qcm90b1ABWjVwaXJjLmRldi9yZWxheS9pbnRlcm5hbC9wYi9waXJjL3YxYWxwaGExO3BpcmN2MWFscGhhMaICA1BYWKoCDVBpcmMuVjFhbHBoYTHKAg1QaXJjXFYxYWxwaGEx4gIZUGlyY1xWMWFscGhhMVxHUEJNZXRhZGF0YeoCDlBpcmM6OlYxYWxwaGExYgZwcm90bzM", [file_google_protobuf_timestamp, file_pirc_v1alpha1_common]);
 var SessionAnnouncementSchema = /* @__PURE__ */ messageDesc(file_pirc_v1alpha1_session, 0);
 var NoticeSchema = /* @__PURE__ */ messageDesc(file_pirc_v1alpha1_session, 1);
 var QuestionSchema = /* @__PURE__ */ messageDesc(file_pirc_v1alpha1_session, 2);
-var PlaceSchema = /* @__PURE__ */ messageDesc(file_pirc_v1alpha1_session, 3);
-var ModelSchema = /* @__PURE__ */ messageDesc(file_pirc_v1alpha1_session, 4);
-var SessionMessageSchema = /* @__PURE__ */ messageDesc(file_pirc_v1alpha1_session, 5);
-var ModelInfoSchema = /* @__PURE__ */ messageDesc(file_pirc_v1alpha1_session, 8);
-var BranchSchema = /* @__PURE__ */ messageDesc(file_pirc_v1alpha1_session, 26);
-var ImageSchema = /* @__PURE__ */ messageDesc(file_pirc_v1alpha1_session, 34);
-var HistorySchema = /* @__PURE__ */ messageDesc(file_pirc_v1alpha1_session, 37);
-var ConversationItemSchema = /* @__PURE__ */ messageDesc(file_pirc_v1alpha1_session, 40);
-var ContentBlockSchema = /* @__PURE__ */ messageDesc(file_pirc_v1alpha1_session, 44);
-var UsageSchema = /* @__PURE__ */ messageDesc(file_pirc_v1alpha1_session, 45);
+var PlaceSchema = /* @__PURE__ */ messageDesc(file_pirc_v1alpha1_session, 5);
+var ModelSchema = /* @__PURE__ */ messageDesc(file_pirc_v1alpha1_session, 6);
+var SessionMessageSchema = /* @__PURE__ */ messageDesc(file_pirc_v1alpha1_session, 7);
+var ModelInfoSchema = /* @__PURE__ */ messageDesc(file_pirc_v1alpha1_session, 10);
+var BranchSchema = /* @__PURE__ */ messageDesc(file_pirc_v1alpha1_session, 32);
+var ImageSchema = /* @__PURE__ */ messageDesc(file_pirc_v1alpha1_session, 42);
+var HistorySchema = /* @__PURE__ */ messageDesc(file_pirc_v1alpha1_session, 45);
+var ExtensionUiSchema = /* @__PURE__ */ messageDesc(file_pirc_v1alpha1_session, 48);
+var ConversationItemSchema = /* @__PURE__ */ messageDesc(file_pirc_v1alpha1_session, 51);
+var ContentBlockSchema = /* @__PURE__ */ messageDesc(file_pirc_v1alpha1_session, 56);
+var UsageSchema = /* @__PURE__ */ messageDesc(file_pirc_v1alpha1_session, 57);
 
 // protocol/helpers.ts
 function errorReply(requestId, code, message) {
@@ -7205,15 +7170,15 @@ function accepted(requestId) {
 function requestIdOf(body) {
   return body?.value?.requestId ?? "";
 }
-function messageRequestId(m) {
-  return requestIdOf(m.body) || m.requestId;
+function messageRequestId(m2) {
+  return requestIdOf(m2.body) || m2.requestId;
 }
 function requestName(bodyCase) {
-  return bodyCase.replace(/[A-Z]/g, (c) => `_${c.toLowerCase()}`);
+  return bodyCase.replace(/[A-Z]/g, (c2) => `_${c2.toLowerCase()}`);
 }
-var hex = (b) => Array.from(b, (x) => x.toString(16).padStart(2, "0")).join("");
-function sameBytes(a, b) {
-  return a.length === b.length && a.every((x, i) => x === b[i]);
+var hex = (b2) => Array.from(b2, (x2) => x2.toString(16).padStart(2, "0")).join("");
+function sameBytes(a2, b2) {
+  return a2.length === b2.length && a2.every((x2, i2) => x2 === b2[i2]);
 }
 var THINKING_NAMES = ["off", "minimal", "low", "medium", "high", "xhigh", "max"];
 var LEVEL = {
@@ -7229,7 +7194,7 @@ function thinkingLevel(name) {
   return name !== void 0 && Object.hasOwn(LEVEL, name) ? LEVEL[name] : void 0;
 }
 function thinkingName(level) {
-  return THINKING_NAMES.find((n) => LEVEL[n] === level);
+  return THINKING_NAMES.find((n2) => LEVEL[n2] === level);
 }
 
 // relay-client/keys.ts
@@ -7265,8 +7230,8 @@ function loadOrCreateKey(path) {
   }
   return fromPem(pem);
 }
-function signWith(key2, data) {
-  return new Uint8Array(sign(null, data, key2.privateKey));
+function signWith(key4, data) {
+  return new Uint8Array(sign(null, data, key4.privateKey));
 }
 
 // relay-client/connection.ts
@@ -7274,21 +7239,21 @@ var AUTH_CONTEXT = new TextEncoder().encode("pirc-auth-v1alpha1\0");
 var PROTOCOL_PATH = "/v1alpha1";
 function relayURL(url) {
   if (!URL.canParse(url)) throw new Error(`not a relay URL: ${url}`);
-  const u = new URL(url);
-  if (u.protocol === "http:" || u.protocol === "https:") {
-    const ws = u.protocol === "http:" ? "ws" : "wss";
-    throw new Error(`relay URL must start with ws:// or wss://: ${url} (did you mean ${ws}://${url.slice(u.protocol.length + 2)}?)`);
+  const u2 = new URL(url);
+  if (u2.protocol === "http:" || u2.protocol === "https:") {
+    const ws = u2.protocol === "http:" ? "ws" : "wss";
+    throw new Error(`relay URL must start with ws:// or wss://: ${url} (did you mean ${ws}://${url.slice(u2.protocol.length + 2)}?)`);
   }
-  if (u.protocol !== "ws:" && u.protocol !== "wss:") {
+  if (u2.protocol !== "ws:" && u2.protocol !== "wss:") {
     throw new Error(`relay URL must start with ws:// or wss://: ${url}`);
   }
-  if (u.pathname === "" || u.pathname === "/") u.pathname = PROTOCOL_PATH;
-  return u.toString();
+  if (u2.pathname === "" || u2.pathname === "/") u2.pathname = PROTOCOL_PATH;
+  return u2.toString();
 }
 var MAX_STRING_BYTES = 128;
-function cutUtf8(s, max = MAX_STRING_BYTES) {
-  const bytes = new TextEncoder().encode(s);
-  if (bytes.length <= max) return s;
+function cutUtf8(s2, max = MAX_STRING_BYTES) {
+  const bytes = new TextEncoder().encode(s2);
+  if (bytes.length <= max) return s2;
   let end = max;
   while (end > 0 && (bytes[end] & 192) === 128) end--;
   return new TextDecoder().decode(bytes.subarray(0, end));
@@ -7359,9 +7324,9 @@ var RelayConnection = class {
       }
     }
   }
-  setState(s) {
-    this.state = s;
-    this.call("onState", this.opts.onState, s);
+  setState(s2) {
+    this.state = s2;
+    this.call("onState", this.opts.onState, s2);
   }
   teardown() {
     clearInterval(this.pingTimer);
@@ -7494,6 +7459,259 @@ var RelayConnection = class {
   }
 };
 
+// e2e/framed.ts
+var NUMBER_LIMIT = 1n << 63n;
+function leb128(n2) {
+  if (!Number.isSafeInteger(n2) || n2 < 0) throw new RangeError(`leb128: ${n2} is not a length`);
+  const out = [];
+  do {
+    const low = n2 % 128;
+    n2 = Math.floor(n2 / 128);
+    out.push(n2 > 0 ? low + 128 : low);
+  } while (n2 > 0);
+  return out;
+}
+function framed(context, ...parts) {
+  if (context.length === 0) throw new RangeError("framed: empty context");
+  for (let i2 = 0; i2 < context.length; i2++) {
+    const c2 = context.charCodeAt(i2);
+    if (c2 < 32 || c2 > 126) throw new RangeError(`framed: context character 0x${c2.toString(16)} at ${i2}`);
+  }
+  const prefixes = parts.map((p2) => leb128(p2.length));
+  let size = context.length + 1;
+  for (let i2 = 0; i2 < parts.length; i2++) size += prefixes[i2].length + parts[i2].length;
+  const out = new Uint8Array(size);
+  for (let i2 = 0; i2 < context.length; i2++) out[i2] = context.charCodeAt(i2);
+  let at2 = context.length + 1;
+  for (let i2 = 0; i2 < parts.length; i2++) {
+    out.set(prefixes[i2], at2);
+    at2 += prefixes[i2].length;
+    out.set(parts[i2], at2);
+    at2 += parts[i2].length;
+  }
+  return out;
+}
+function framedNumber(value) {
+  if (typeof value !== "bigint") throw new TypeError("framedNumber: not a bigint");
+  if (value < 0n || value >= NUMBER_LIMIT) throw new RangeError(`framedNumber: ${value} is outside 0 to 2^63-1`);
+  const out = new Uint8Array(8);
+  new DataView(out.buffer).setBigUint64(0, value);
+  return out;
+}
+
+// protocol/gen/pirc/v1alpha2/relay_pb.ts
+var file_pirc_v1alpha2_relay = /* @__PURE__ */ fileDesc("ChlwaXJjL3YxYWxwaGEyL3JlbGF5LnByb3RvEg1waXJjLnYxYWxwaGEyIvYPCgVGcmFtZRIlCgVoZWxsbxgBIAEoCzIULnBpcmMudjFhbHBoYTIuSGVsbG9IABItCgljaGFsbGVuZ2UYAiABKAsyGC5waXJjLnYxYWxwaGEyLkNoYWxsZW5nZUgAEiMKBGF1dGgYAyABKAsyEy5waXJjLnYxYWxwaGEyLkF1dGhIABIpCgd3ZWxjb21lGAQgASgLMhYucGlyYy52MWFscGhhMi5XZWxjb21lSAASOgoQc2Vzc2lvbl9hbm5vdW5jZRgKIAEoCzIeLnBpcmMudjFhbHBoYTIuU2Vzc2lvbkFubm91bmNlSAASMAoLc2Vzc2lvbl9lbmQYCyABKAsyGS5waXJjLnYxYWxwaGEyLlNlc3Npb25FbmRIABI+ChJzdWJzY3JpYmVfc2Vzc2lvbnMYFCABKAsyIC5waXJjLnYxYWxwaGEyLlN1YnNjcmliZVNlc3Npb25zSAASNAoNd2F0Y2hfZGV2aWNlcxgXIAEoCzIbLnBpcmMudjFhbHBoYTIuV2F0Y2hEZXZpY2VzSAASMgoMc2Vzc2lvbl9saXN0GB4gASgLMhoucGlyYy52MWFscGhhMi5TZXNzaW9uTGlzdEgAEjgKD3Nlc3Npb25fdXBkYXRlZBgfIAEoCzIdLnBpcmMudjFhbHBoYTIuU2Vzc2lvblVwZGF0ZWRIABI0Cg1zZXNzaW9uX2VuZGVkGCAgASgLMhsucGlyYy52MWFscGhhMi5TZXNzaW9uRW5kZWRIABIpCgdkZXZpY2VzGCEgASgLMhYucGlyYy52MWFscGhhMi5EZXZpY2VzSAASMgoMcHVibGlzaF9saXN0GDwgASgLMhoucGlyYy52MWFscGhhMi5QdWJsaXNoTGlzdEgAEiMKBGxpc3QYPSABKAsyEy5waXJjLnYxYWxwaGEyLkxpc3RIABIyCgxvcGVuX2NoYW5uZWwYKSABKAsyGi5waXJjLnYxYWxwaGEyLk9wZW5DaGFubmVsSAASNgoOY2hhbm5lbF9vcGVuZWQYKiABKAsyHC5waXJjLnYxYWxwaGEyLkNoYW5uZWxPcGVuZWRIABI4Cg9jaGFubmVsX21lc3NhZ2UYKyABKAsyHS5waXJjLnYxYWxwaGEyLkNoYW5uZWxNZXNzYWdlSAASNAoNY2xvc2VfY2hhbm5lbBgsIAEoCzIbLnBpcmMudjFhbHBoYTIuQ2xvc2VDaGFubmVsSAASNAoNcHVibGlzaF9uYW1lcxg+IAEoCzIbLnBpcmMudjFhbHBoYTIuUHVibGlzaE5hbWVzSAASNAoNZmV0Y2hfbm90aWNlcxg/IAEoCzIbLnBpcmMudjFhbHBoYTIuRmV0Y2hOb3RpY2VzSAASKQoHbm90aWNlcxhAIAEoCzIWLnBpcmMudjFhbHBoYTIuTm90aWNlc0gAEiMKBGRvbmUYTyABKAsyEy5waXJjLnYxYWxwaGEyLkRvbmVIABIsCglqb2luX3dhaXQYUCABKAsyFy5waXJjLnYxYWxwaGEyLkpvaW5XYWl0SAASMAoLam9pbl9sb29rdXAYUSABKAsyGS5waXJjLnYxYWxwaGEyLkpvaW5Mb29rdXBIABIwCgtqb2luX3BhaXJlZBhSIAEoCzIZLnBpcmMudjFhbHBoYTIuSm9pblBhaXJlZEgAEjIKDGpvaW5fbWVzc2FnZRhTIAEoCzIaLnBpcmMudjFhbHBoYTIuSm9pbk1lc3NhZ2VIABIuCgpqb2luX2VuZGVkGFQgASgLMhgucGlyYy52MWFscGhhMi5Kb2luRW5kZWRIABIoCgdzaWduX3VwGFogASgLMhUucGlyYy52MWFscGhhMi5TaWduVXBIABIsCglzaWduZWRfdXAYWyABKAsyFy5waXJjLnYxYWxwaGEyLlNpZ25lZFVwSAASNgoOZGVsZXRlX2FjY291bnQYXCABKAsyHC5waXJjLnYxYWxwaGEyLkRlbGV0ZUFjY291bnRIABI0Cg1yZWdpc3Rlcl9wdXNoGF0gASgLMhsucGlyYy52MWFscGhhMi5SZWdpc3RlclB1c2hIABI4Cg91bnJlZ2lzdGVyX3B1c2gYXiABKAsyHS5waXJjLnYxYWxwaGEyLlVucmVnaXN0ZXJQdXNoSAASPgoScmVuZXdfc3Vic2NyaXB0aW9uGF8gASgLMiAucGlyYy52MWFscGhhMi5SZW5ld1N1YnNjcmlwdGlvbkgAEjIKDGNoZWNrX2ludml0ZRhgIAEoCzIaLnBpcmMudjFhbHBoYTIuQ2hlY2tJbnZpdGVIABI2Cg5pbnZpdGVfY2hlY2tlZBhhIAEoCzIcLnBpcmMudjFhbHBoYTIuSW52aXRlQ2hlY2tlZEgAEiUKBWVycm9yGDIgASgLMhQucGlyYy52MWFscGhhMS5FcnJvckgAQgYKBGJvZHlKBAgMEA1KBAgVEBZKBAgWEBdKBAgoEClKBAhGEE9SBmF0dGFjaFIGZGV0YWNoUgZyb3V0ZWRSDnB1Ymxpc2hfYnVuZGxlUg9wdWJsaXNoX3ZlcnNpb25SEnB1Ymxpc2hfd2l0aGRyYXdhbFIMZ2V0X3ZlcnNpb25zUgh2ZXJzaW9uc1IPcHVibGlzaF9wcmVfa2V5UghwcmVfa2V5c1IOcHVibGlzaF9sYWJlbHNSF3B1Ymxpc2hfbGFiZWxfa2V5X3dyYXBzUgtsYWJlbF9zdGF0ZSKUAQoFSGVsbG8SOAoQcHJvdG9jb2xfdmVyc2lvbhgBIAEoDjIeLnBpcmMudjFhbHBoYTIuUHJvdG9jb2xWZXJzaW9uEhIKCnB1YmxpY19rZXkYAiABKAwSEgoKYWNjb3VudF9pZBgDIAEoDBIUCgxsaXN0X2NvdW50ZXIYBCABKAQSEwoLaW5zdGFuY2VfaWQYBSABKAkiGgoJQ2hhbGxlbmdlEg0KBW5vbmNlGAEgASgMIhkKBEF1dGgSEQoJc2lnbmF0dXJlGAEgASgMIogCCgdXZWxjb21lEjgKEHByb3RvY29sX3ZlcnNpb24YASABKA4yHi5waXJjLnYxYWxwaGEyLlByb3RvY29sVmVyc2lvbhIXCg9tYXhfZnJhbWVfYnl0ZXMYAiABKA0SJwoEcm9sZRgDIAEoDjIZLnBpcmMudjFhbHBoYTIuRGV2aWNlUm9sZRIOCgZsb2NrZWQYBSABKAgSOQoNc3Vic2NyaXB0aW9ucxgGIAMoCzIiLnBpcmMudjFhbHBoYTIuQWNjb3VudFN1YnNjcmlwdGlvbhIUCgxsaXN0X2NvdW50ZXIYByABKAQSDAoEbGlzdBgIIAEoDEoECAQQBVIMbGlzdF92ZXJzaW9uIp8BChNBY2NvdW50U3Vic2NyaXB0aW9uEi8KBXN0b3JlGAEgASgOMiAucGlyYy52MWFscGhhMi5TdWJzY3JpcHRpb25TdG9yZRIoCgRlbmRzGAIgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIOCgZyZW5ld3MYAyABKAgSDQoFdHJpYWwYBCABKAgSDgoGbGFwc2VkGAUgASgIIjMKClNlYWxlZENvcHkSFQoNcmVjaXBpZW50X2tleRgBIAEoDBIOCgZzZWFsZWQYAiABKAwixAEKD1Nlc3Npb25Bbm5vdW5jZRIqCgdzZXNzaW9uGAEgASgLMhkucGlyYy52MWFscGhhMS5TZXNzaW9uUmVmEgwKBHB1c2gYBCABKAgSMAoNYW5ub3VuY2VtZW50cxgFIAMoCzIZLnBpcmMudjFhbHBoYTIuU2VhbGVkQ29weRIqCgdub3RpY2VzGAYgAygLMhkucGlyYy52MWFscGhhMi5TZWFsZWRDb3B5SgQIAhADSgQIAxAEUgRrZXlzUgdwYXlsb2FkIjgKClNlc3Npb25FbmQSKgoHc2Vzc2lvbhgBIAEoCzIZLnBpcmMudjFhbHBoYTEuU2Vzc2lvblJlZiITChFTdWJzY3JpYmVTZXNzaW9ucyKmAQoMU2Vzc2lvbkVudHJ5EioKB3Nlc3Npb24YASABKAsyGS5waXJjLnYxYWxwaGExLlNlc3Npb25SZWYSMAoMYW5ub3VuY2VkX2F0GAQgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIOCgZzZWFsZWQYBiABKAxKBAgCEANKBAgDEARKBAgFEAZSBGtleXNSB3BheWxvYWRSB2J1bmRsZXMiSgoLU2Vzc2lvbkxpc3QSLQoIc2Vzc2lvbnMYASADKAsyGy5waXJjLnYxYWxwaGEyLlNlc3Npb25FbnRyeRIMCgRtb3JlGAIgASgIIjwKDlNlc3Npb25VcGRhdGVkEioKBWVudHJ5GAEgASgLMhsucGlyYy52MWFscGhhMi5TZXNzaW9uRW50cnkiOgoMU2Vzc2lvbkVuZGVkEioKB3Nlc3Npb24YASABKAsyGS5waXJjLnYxYWxwaGExLlNlc3Npb25SZWYiDgoMV2F0Y2hEZXZpY2VzIm8KDERldmljZVN0YXR1cxISCgpwdWJsaWNfa2V5GAEgASgMEg4KBm9ubGluZRgCIAEoCBItCglsYXN0X3NlZW4YAyABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEgwKBHB1c2gYBCABKAgiRgoHRGV2aWNlcxIsCgdkZXZpY2VzGAEgAygLMhsucGlyYy52MWFscGhhMi5EZXZpY2VTdGF0dXMSDQoFbmFtZXMYAiABKAwiTQoMUHVibGlzaE5hbWVzEhIKCnJlcXVlc3RfaWQYASABKAkSKQoGY29waWVzGAIgAygLMhkucGlyYy52MWFscGhhMi5TZWFsZWRDb3B5IiIKDEZldGNoTm90aWNlcxISCgpyZXF1ZXN0X2lkGAEgASgJIlkKB05vdGljZXMSEgoKcmVxdWVzdF9pZBgBIAEoCRIsCgdub3RpY2VzGAIgAygLMhsucGlyYy52MWFscGhhMi5TdG9yZWROb3RpY2USDAoEbW9yZRgDIAEoCCJ5CgxTdG9yZWROb3RpY2USKgoHc2Vzc2lvbhgBIAEoCzIZLnBpcmMudjFhbHBoYTEuU2Vzc2lvblJlZhIOCgZzZWFsZWQYAiABKAwSLQoJc3RvcmVkX2F0GAMgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcCJtCgtPcGVuQ2hhbm5lbBISCgpyZXF1ZXN0X2lkGAEgASgJEhAKCGhvc3Rfa2V5GAIgASgMEhMKC2luc3RhbmNlX2lkGAMgASgJEg8KB21lc3NhZ2UYBCABKAwSEgoKY2hhbm5lbF9pZBgFIAEoBCI3Cg1DaGFubmVsT3BlbmVkEhIKCnJlcXVlc3RfaWQYASABKAkSEgoKY2hhbm5lbF9pZBgCIAEoBCI1Cg5DaGFubmVsTWVzc2FnZRISCgpjaGFubmVsX2lkGAEgASgEEg8KB21lc3NhZ2UYAiABKAwiSgoMQ2xvc2VDaGFubmVsEhIKCmNoYW5uZWxfaWQYASABKAQSJgoEY29kZRgCIAEoDjIYLnBpcmMudjFhbHBoYTEuRXJyb3JDb2RlIhoKBERvbmUSEgoKcmVxdWVzdF9pZBgBIAEoCSJLCghKb2luV2FpdBIOCgZsb29rdXAYASABKAkSLwoLYXR0ZXN0YXRpb24YAiABKAsyGi5waXJjLnYxYWxwaGEyLkF0dGVzdGF0aW9uIjAKCkpvaW5Mb29rdXASEgoKcmVxdWVzdF9pZBgBIAEoCRIOCgZsb29rdXAYAiABKAkiMQoKSm9pblBhaXJlZBISCgpyZXF1ZXN0X2lkGAEgASgJEg8KB2pvaW5faWQYAiABKAkiLAoLSm9pbk1lc3NhZ2USDwoHam9pbl9pZBgBIAEoCRIMCgRzdGVwGAIgASgMIhwKCUpvaW5FbmRlZBIPCgdqb2luX2lkGAEgASgJIn8KBlNpZ25VcBISCgpyZXF1ZXN0X2lkGAEgASgJEi8KC2F0dGVzdGF0aW9uGAMgASgLMhoucGlyYy52MWFscGhhMi5BdHRlc3RhdGlvbhITCgtpbnZpdGVfY29kZRgEIAEoCRIMCgRsaXN0GAUgASgMSgQIAhADUgd2ZXJzaW9uIjYKC0NoZWNrSW52aXRlEhIKCnJlcXVlc3RfaWQYASABKAkSEwoLaW52aXRlX2NvZGUYAiABKAkisgEKDUludml0ZUNoZWNrZWQSEgoKcmVxdWVzdF9pZBgBIAEoCRInCgRtb2RlGAIgASgOMhkucGlyYy52MWFscGhhMi5TaWduVXBNb2RlEg0KBXZhbGlkGAMgASgIEg4KBnJldmlldxgEIAEoCBIUCgxsYXVuY2hfb2ZmZXIYBSABKAgSGAoQYXBwbGVfb2ZmZXJfY29kZRgGIAEoCRIVCg1wbGF5X29mZmVyX2lkGAcgASgJInkKCFNpZ25lZFVwEhIKCnJlcXVlc3RfaWQYASABKAkSEgoKYWNjb3VudF9pZBgCIAEoDBIUCgxsYXVuY2hfb2ZmZXIYAyABKAgSGAoQYXBwbGVfb2ZmZXJfY29kZRgEIAEoCRIVCg1wbGF5X29mZmVyX2lkGAUgASgJIi8KC1B1Ymxpc2hMaXN0EhIKCnJlcXVlc3RfaWQYASABKAkSDAoEbGlzdBgCIAEoDCIUCgRMaXN0EgwKBGxpc3QYASABKAwiowEKC0F0dGVzdGF0aW9uEi4KCmFwcF9hdHRlc3QYASABKAsyGC5waXJjLnYxYWxwaGEyLkFwcEF0dGVzdEgAEjYKDnBsYXlfaW50ZWdyaXR5GAIgASgLMhwucGlyYy52MWFscGhhMi5QbGF5SW50ZWdyaXR5SAASDgoEdGVzdBgDIAEoDEgAEhQKDHN1YnNjcmlwdGlvbhgEIAEoCUIGCgRraW5kIjAKCUFwcEF0dGVzdBIOCgZrZXlfaWQYASABKAwSEwoLYXR0ZXN0YXRpb24YAiABKAwiHgoNUGxheUludGVncml0eRINCgV0b2tlbhgBIAEoCSJuChFSZW5ld1N1YnNjcmlwdGlvbhISCgpyZXF1ZXN0X2lkGAEgASgJEh8KFWFwcF9zdG9yZV90cmFuc2FjdGlvbhgCIAEoCUgAEhsKEWdvb2dsZV9wbGF5X3Rva2VuGAMgASgJSABCBwoFcHJvb2YiIwoNRGVsZXRlQWNjb3VudBISCgpyZXF1ZXN0X2lkGAEgASgJIjIKDFJlZ2lzdGVyUHVzaBISCgpyZXF1ZXN0X2lkGAEgASgJEg4KBmhhbmRsZRgCIAEoCSIkCg5VbnJlZ2lzdGVyUHVzaBISCgpyZXF1ZXN0X2lkGAEgASgJKlIKD1Byb3RvY29sVmVyc2lvbhIgChxQUk9UT0NPTF9WRVJTSU9OX1VOU1BFQ0lGSUVEEAASHQoZUFJPVE9DT0xfVkVSU0lPTl9WMUFMUEhBMhACKnIKCkRldmljZVJvbGUSGwoXREVWSUNFX1JPTEVfVU5TUEVDSUZJRUQQABIUChBERVZJQ0VfUk9MRV9IT1NUEAESFgoSREVWSUNFX1JPTEVfQ0xJRU5UEAISGQoVREVWSUNFX1JPTEVfUkVBRF9PTkxZEAMquQEKEVN1YnNjcmlwdGlvblN0b3JlEiIKHlNVQlNDUklQVElPTl9TVE9SRV9VTlNQRUNJRklFRBAAEiAKHFNVQlNDUklQVElPTl9TVE9SRV9BUFBfU1RPUkUQARIiCh5TVUJTQ1JJUFRJT05fU1RPUkVfR09PR0xFX1BMQVkQAhIbChdTVUJTQ1JJUFRJT05fU1RPUkVfVEVTVBADEh0KGVNVQlNDUklQVElPTl9TVE9SRV9SRVZJRVcQBCpzCgpTaWduVXBNb2RlEhwKGFNJR05fVVBfTU9ERV9VTlNQRUNJRklFRBAAEhUKEVNJR05fVVBfTU9ERV9PUEVOEAESFwoTU0lHTl9VUF9NT0RFX0lOVklURRACEhcKE1NJR05fVVBfTU9ERV9DTE9TRUQQA0KrAQoRY29tLnBpcmMudjFhbHBoYTJCClJlbGF5UHJvdG9QAVo1cGlyYy5kZXYvcmVsYXkvaW50ZXJuYWwvcGIvcGlyYy92MWFscGhhMjtwaXJjdjFhbHBoYTKiAgNQWFiqAg1QaXJjLlYxYWxwaGEyygINUGlyY1xWMWFscGhhMuICGVBpcmNcVjFhbHBoYTJcR1BCTWV0YWRhdGHqAg5QaXJjOjpWMWFscGhhMmIGcHJvdG8z", [file_google_protobuf_timestamp, file_pirc_v1alpha1_common]);
+var FrameSchema2 = /* @__PURE__ */ messageDesc(file_pirc_v1alpha2_relay, 0);
+
+// protocol/gen/pirc/v1alpha2/account_pb.ts
+var file_pirc_v1alpha2_account = /* @__PURE__ */ fileDesc("ChtwaXJjL3YxYWxwaGEyL2FjY291bnQucHJvdG8SDXBpcmMudjFhbHBoYTIiggEKBkRldmljZRIMCgRyb2xlGAEgASgNEhMKC3NpZ25pbmdfa2V5GAIgASgMEhMKC2NoYW5uZWxfa2V5GAMgASgMEg8KB2JveF9rZXkYBCABKAwSFQoNcmVhZF9vbmx5X2tleRgFIAEoDBIYChBub3RpZmljYXRpb25fa2V5GAYgASgMIm4KCExpc3RCb2R5EhIKCmFjY291bnRfaWQYASABKAwSDwoHY291bnRlchgCIAEoBBIVCg1wcmV2aW91c19oYXNoGAMgASgMEiYKB2RldmljZXMYBCADKAsyFS5waXJjLnYxYWxwaGEyLkRldmljZSJTCgVOYW1lcxIUCgxsaXN0X2NvdW50ZXIYASABKAQSEAoIb3JkZXJpbmcYAiABKAQSIgoFbmFtZXMYAyADKAsyEy5waXJjLnYxYWxwaGEyLk5hbWUiKQoETmFtZRITCgtzaWduaW5nX2tleRgBIAEoDBIMCgRuYW1lGAIgASgMImoKDEFubm91bmNlbWVudBIUCgxzZXNzaW9uX25hbWUYASABKAwSDgoGZm9sZGVyGAIgASgMEg0KBW1vZGVsGAMgASgMEhUKDWNvbXB1dGVyX25hbWUYBCABKAwSDgoGbm90aWNlGAUgASgMIkUKBk5vdGljZRIUCgxzZXNzaW9uX25hbWUYASABKAwSFQoNY29tcHV0ZXJfbmFtZRgCIAEoDBIOCgZub3RpY2UYAyABKAwiRQoJSm9pbk9mZmVyEiUKBmRldmljZRgBIAEoCzIVLnBpcmMudjFhbHBoYTIuRGV2aWNlEhEKCXNpZ25hdHVyZRgCIAEoDCJmCgpKb2luQWNjZXB0EicKBXBob25lGAEgASgLMhgucGlyYy52MWFscGhhMi5Kb2luT2ZmZXISDQoFZmlyc3QYAiABKAwSDAoEbGlzdBgDIAEoDBISCgpwaG9uZV9uYW1lGAQgASgMQq0BChFjb20ucGlyYy52MWFscGhhMkIMQWNjb3VudFByb3RvUAFaNXBpcmMuZGV2L3JlbGF5L2ludGVybmFsL3BiL3BpcmMvdjFhbHBoYTI7cGlyY3YxYWxwaGEyogIDUFhYqgINUGlyYy5WMWFscGhhMsoCDVBpcmNcVjFhbHBoYTLiAhlQaXJjXFYxYWxwaGEyXEdQQk1ldGFkYXRh6gIOUGlyYzo6VjFhbHBoYTJiBnByb3RvMw");
+var DeviceSchema = /* @__PURE__ */ messageDesc(file_pirc_v1alpha2_account, 0);
+var ListBodySchema = /* @__PURE__ */ messageDesc(file_pirc_v1alpha2_account, 1);
+var NamesSchema = /* @__PURE__ */ messageDesc(file_pirc_v1alpha2_account, 2);
+var AnnouncementSchema = /* @__PURE__ */ messageDesc(file_pirc_v1alpha2_account, 4);
+var NoticeSchema2 = /* @__PURE__ */ messageDesc(file_pirc_v1alpha2_account, 5);
+var JoinOfferSchema = /* @__PURE__ */ messageDesc(file_pirc_v1alpha2_account, 6);
+var JoinAcceptSchema = /* @__PURE__ */ messageDesc(file_pirc_v1alpha2_account, 7);
+
+// protocol/gen/pirc/v1alpha2/channel_pb.ts
+var file_pirc_v1alpha2_channel = /* @__PURE__ */ fileDesc("ChtwaXJjL3YxYWxwaGEyL2NoYW5uZWwucHJvdG8SDXBpcmMudjFhbHBoYTIimgEKDENoYW5uZWxGcmFtZRIOCgRsaXN0GAEgASgMSAASLgoKbGlzdF9zdGF0ZRgCIAEoCzIYLnBpcmMudjFhbHBoYTIuTGlzdFN0YXRlSAASLgoHc2Vzc2lvbhgDIAEoCzIbLnBpcmMudjFhbHBoYTIuU2Vzc2lvbkZyYW1lSAASEgoIcmVjZWl2ZWQYBCABKARIAEIGCgRib2R5IioKCUxpc3RTdGF0ZRIPCgdjb3VudGVyGAEgASgEEgwKBGxpc3QYAiABKAwiVQoMU2Vzc2lvbkZyYW1lEhIKCnNlc3Npb25faWQYASABKAkSEQoHbWVzc2FnZRgCIAEoDEgAEhYKDGFubm91bmNlbWVudBgDIAEoDEgAQgYKBGJvZHlCrQEKEWNvbS5waXJjLnYxYWxwaGEyQgxDaGFubmVsUHJvdG9QAVo1cGlyYy5kZXYvcmVsYXkvaW50ZXJuYWwvcGIvcGlyYy92MWFscGhhMjtwaXJjdjFhbHBoYTKiAgNQWFiqAg1QaXJjLlYxYWxwaGEyygINUGlyY1xWMWFscGhhMuICGVBpcmNcVjFhbHBoYTJcR1BCTWV0YWRhdGHqAg5QaXJjOjpWMWFscGhhMmIGcHJvdG8z");
+var ChannelFrameSchema = /* @__PURE__ */ messageDesc(file_pirc_v1alpha2_channel, 0);
+
+// relay-client/hosted.ts
+var AUTH_CONTEXT2 = "pirc-auth-v1alpha2";
+var utf8 = (s2) => new TextEncoder().encode(s2);
+var HOSTED_PATH = "/v1alpha2";
+function hostedOrigin(s2) {
+  if (!URL.canParse(s2)) throw new Error(`not a relay origin: ${s2}`);
+  const u2 = new URL(s2);
+  if (u2.protocol !== "ws:" && u2.protocol !== "wss:" || !u2.host || u2.username || u2.password || u2.search || u2.hash || u2.pathname !== "" && u2.pathname !== "/") {
+    throw new Error(`a relay origin is ws:// or wss:// and a host, with nothing after it: ${s2}`);
+  }
+  return `${u2.protocol}//${u2.host}`;
+}
+var HostedConnection = class {
+  constructor(opts) {
+    this.opts = opts;
+    this.origin = hostedOrigin(opts.origin);
+    this.accountId = opts.accountId;
+  }
+  opts;
+  socket;
+  state = { kind: "stopped" };
+  stopped = true;
+  attempt = 0;
+  retryTimer;
+  pingTimer;
+  loginTimer;
+  accountId;
+  origin;
+  get current() {
+    return this.state;
+  }
+  get account() {
+    return this.accountId;
+  }
+  start() {
+    if (!this.stopped) return;
+    this.stopped = false;
+    this.connect();
+  }
+  stop() {
+    this.stopped = true;
+    clearTimeout(this.retryTimer);
+    this.teardown();
+    this.setState({ kind: "stopped" });
+  }
+  /** Logs in again, to another account: after signing up, or joining. */
+  switchAccount(accountId) {
+    this.accountId = accountId;
+    this.attempt = 0;
+    clearTimeout(this.retryTimer);
+    this.teardown();
+    if (!this.stopped) this.connect();
+  }
+  /** Sends a frame if logged in; false when it could not be sent. */
+  send(frame) {
+    const s2 = this.state;
+    if (s2.kind !== "ready" || !this.socket) return false;
+    const bytes = toBinary(FrameSchema2, frame);
+    if (bytes.length > s2.welcome.maxFrameBytes) return false;
+    if (this.socket.bufferedAmount > 16 * s2.welcome.maxFrameBytes) {
+      this.retry("relay is not reading");
+      return false;
+    }
+    this.socket.send(bytes);
+    return true;
+  }
+  call(where, fn, ...args) {
+    try {
+      fn?.(...args);
+    } catch (e) {
+      try {
+        this.opts.onError?.(where, e);
+      } catch {
+      }
+    }
+  }
+  setState(s2) {
+    this.state = s2;
+    this.call("onState", this.opts.onState?.bind(this.opts), s2);
+  }
+  teardown() {
+    clearInterval(this.pingTimer);
+    clearTimeout(this.loginTimer);
+    const s2 = this.socket;
+    this.socket = void 0;
+    try {
+      s2?.close();
+    } catch {
+    }
+  }
+  retry(reason, refused) {
+    this.teardown();
+    if (this.stopped) return;
+    this.setState(refused ? { kind: "refused", code: refused.code, reason } : { kind: "offline", reason });
+    if (this.stopped) return;
+    const min = this.opts.minBackoffMs ?? 1e3;
+    const max = this.opts.maxBackoffMs ?? 3e4;
+    const backoff = Math.min(max, min * 2 ** this.attempt++);
+    const wait = refused ? this.opts.refusedRetryMs ?? 5 * 6e4 : backoff / 2 + Math.random() * (backoff / 2);
+    this.retryTimer = setTimeout(() => this.connect(), wait);
+  }
+  connect() {
+    if (this.stopped) return;
+    this.setState({ kind: "connecting" });
+    let phase = "hello";
+    let alive = true;
+    const account = this.accountId;
+    let socket = void 0;
+    const mine = () => this.socket === socket && socket !== void 0;
+    const events = {
+      open: () => {
+        if (!mine()) return;
+        this.write(
+          create(FrameSchema2, {
+            body: { case: "hello", value: { protocolVersion: 2 /* V1ALPHA2 */, publicKey: this.opts.signer.publicKey, accountId: account, listCounter: this.opts.listCounter?.() ?? 0n, instanceId: this.opts.instanceId ?? "" } }
+          })
+        );
+      },
+      pong: () => alive = true,
+      message: (data) => {
+        if (!mine()) return;
+        let frame;
+        try {
+          frame = fromBinary(FrameSchema2, data);
+        } catch {
+          return this.retry("relay sent an undecodable frame");
+        }
+        const body = frame.body;
+        if (phase === "ready") return this.call("onFrame", this.opts.onFrame.bind(this.opts), frame);
+        if (phase === "auth" && body.case === "list") return this.call("onFrame", this.opts.onFrame.bind(this.opts), frame);
+        if (body.case === "error") {
+          const { code, message } = body.value;
+          if (code === 3 /* VERSION_UNSUPPORTED */) {
+            this.teardown();
+            this.stopped = true;
+            return this.setState({ kind: "unsupported", reason: message });
+          }
+          if (code === 1 /* UNAUTHENTICATED */ || code === 2 /* PERMISSION_DENIED */) return this.retry(message, { code });
+          return this.retry(message || "login failed");
+        }
+        if (phase === "hello" && body.case === "challenge") {
+          phase = "auth";
+          const signed = framed(AUTH_CONTEXT2, account, utf8(this.origin), body.value.nonce);
+          void this.opts.signer.sign(signed).then(
+            (signature) => {
+              if (mine()) this.write(create(FrameSchema2, { body: { case: "auth", value: { signature } } }));
+            },
+            (e) => this.retry(`signing failed: ${e.message}`)
+          );
+          return;
+        }
+        if (phase === "auth" && body.case === "welcome") {
+          phase = "ready";
+          clearTimeout(this.loginTimer);
+          this.attempt = 0;
+          const s2 = socket;
+          if (s2.ping) {
+            this.pingTimer = setInterval(() => {
+              if (!alive) return this.retry("relay stopped answering");
+              alive = false;
+              s2.ping();
+            }, this.opts.pingIntervalMs ?? 25e3);
+          }
+          return this.setState({ kind: "ready", welcome: body.value });
+        }
+        this.retry(`unexpected ${body.case ?? "empty frame"} during login`);
+      },
+      close: (code, reason) => {
+        if (!mine()) return;
+        this.retry(`connection closed (${code}${reason ? ` ${reason}` : ""})`);
+      },
+      error: (message) => {
+        if (!mine()) return;
+        this.retry(message);
+      }
+    };
+    try {
+      socket = this.opts.open(this.origin + HOSTED_PATH, events);
+    } catch (e) {
+      return this.retry(e.message);
+    }
+    this.socket = socket;
+    this.loginTimer = setTimeout(() => {
+      if (mine() && phase !== "ready") this.retry("relay did not finish the login in time");
+    }, this.opts.loginTimeoutMs ?? 15e3);
+  }
+  write(frame) {
+    try {
+      this.socket?.send(toBinary(FrameSchema2, frame));
+    } catch (e) {
+      this.retry(e.message);
+    }
+  }
+};
+
 // extension/src/config.ts
 import { mkdirSync as mkdirSync2, readFileSync as readFileSync2, renameSync, writeFileSync as writeFileSync2 } from "node:fs";
 import { homedir, hostname } from "node:os";
@@ -7514,33 +7732,29 @@ function readFile(path) {
 }
 function loadConfig() {
   const path = configPath();
-  const f = readFile(path);
+  const f2 = readFile(path);
   return {
-    relay: process.env.PIRC_RELAY || f.relay,
-    keyFile: f.keyFile || join(dirname2(path), "host.key"),
-    label: f.label || hostname(),
+    relay: process.env.PIRC_RELAY || f2.relay,
+    keyFile: f2.keyFile || join(dirname2(path), "host.key"),
+    label: f2.label || hostname(),
     token: process.env.PIRC_TOKEN || void 0,
-    removed: f.removed,
+    removed: f2.removed,
     path
   };
 }
 function saveRelay(relay) {
-  const { removed: _, ...f } = readFile(configPath());
-  write({ ...f, relay });
+  const { removed: _2, ...f2 } = readFile(configPath());
+  write({ ...f2, relay });
 }
 var HOSTED_MARKER = "pirc-e2e:anchor";
-function clearRelay() {
-  const { relay: _, removed: __, ...f } = readFile(configPath());
-  write(f);
+function saveRemoved(at2) {
+  write({ ...readFile(configPath()), removed: at2.toISOString() });
 }
-function saveRemoved(at) {
-  write({ ...readFile(configPath()), removed: at.toISOString() });
-}
-function write(f) {
+function write(f2) {
   const path = configPath();
   mkdirSync2(dirname2(path), { recursive: true, mode: 448 });
   const tmp = `${path}.${process.pid}.tmp`;
-  writeFileSync2(tmp, JSON.stringify(f, null, 2) + "\n", { mode: 384 });
+  writeFileSync2(tmp, JSON.stringify(f2, null, 2) + "\n", { mode: 384 });
   renameSync(tmp, path);
 }
 
@@ -7576,366 +7790,6324 @@ function claimLoad(events, root) {
 // extension/src/host.ts
 import { appendFileSync } from "node:fs";
 
-// extension/src/live.ts
-import { randomBytes as randomBytes2 } from "node:crypto";
-import { existsSync as existsSync2 } from "node:fs";
-import { hostname as hostname2 } from "node:os";
-
-// extension/src/convert.ts
-var MAX_TEXT = 256 * 1024;
-function clip(s, max = MAX_TEXT) {
-  return s.length <= max ? s : s.slice(0, max) + `
-[\u2026 ${s.length - max} more characters not sent]`;
-}
-function modelRef(m) {
-  return create(ModelSchema, { provider: m.provider, id: m.id, name: m.name ?? "" });
-}
-function modelInfo(m) {
-  return create(ModelInfoSchema, {
-    model: modelRef(m),
-    reasoning: m.reasoning === true,
-    contextWindow: count(m.contextWindow),
-    images: m.input?.includes("image") === true
-  });
-}
-function sessionTotals(entries) {
-  const t = { input: 0, output: 0, cacheRead: 0, cacheWrite: 0, cost: 0 };
-  const add = (u) => {
-    if (!u) return;
-    t.input += u.input ?? 0;
-    t.output += u.output ?? 0;
-    t.cacheRead += u.cacheRead ?? 0;
-    t.cacheWrite += u.cacheWrite ?? 0;
-    t.cost += u.cost?.total ?? 0;
-  };
-  for (const e of entries) {
-    if (e.type === "usage" || e.type === "compaction" || e.type === "branch_summary") add(e.usage);
-    else if (e.type === "message" && (e.message?.role === "assistant" || e.message?.role === "toolResult")) add(e.message.usage);
+// node_modules/.pnpm/libsodium-sumo@0.8.4/node_modules/libsodium-sumo/dist/modules-sumo-esm/libsodium-sumo.mjs
+async function A(A3 = {}) {
+  var I2, g2 = A3, C2 = !!globalThis.window, B2 = !!globalThis.WorkerGlobalScope, Q2 = (globalThis.process?.versions?.node && globalThis.process, import.meta.url);
+  if (C2 || B2) {
+    try {
+      new URL(".", Q2).href;
+    } catch {
+    }
+    B2 && (I2 = (A4) => {
+      var I3 = new XMLHttpRequest();
+      return I3.open("GET", A4, false), I3.responseType = "arraybuffer", I3.send(null), new Uint8Array(I3.response);
+    });
   }
-  return create(UsageSchema, {
-    inputTokens: count(t.input),
-    outputTokens: count(t.output),
-    cacheReadTokens: count(t.cacheRead),
-    cacheWriteTokens: count(t.cacheWrite),
-    cost: t.cost
+  (function() {
+  }).bind();
+  var E2, i2, D2, o2, y2, h2, w2, F2, c2, S2, a2, k2 = function() {
+  }.bind(), M2 = false, G2 = false;
+  function N2() {
+    var A4 = e.buffer;
+    w2 = new Int8Array(A4), y2 = new Int16Array(A4), g2.HEAPU8 = a2 = new Uint8Array(A4), new Uint16Array(A4), h2 = new Int32Array(A4), S2 = new Uint32Array(A4), F2 = new Float32Array(A4), c2 = new Float64Array(A4);
+  }
+  function J2(A4) {
+    g2.onAbort?.(A4), k2(A4 = `Aborted(${A4})`), M2 = true, A4 += ". Build with -sASSERTIONS for more info.";
+    var I3 = new WebAssembly.RuntimeError(A4);
+    throw D2?.(I3), I3;
+  }
+  for (var U2 = (A4) => {
+    for (; A4.length > 0; ) A4.shift()(g2);
+  }, Y2 = [], K2 = (A4) => Y2.push(A4), H2 = [], s2 = (A4) => H2.push(A4), f2 = globalThis.TextDecoder && new TextDecoder(), t2 = (A4, I3, g3) => A4 ? ((A5, I4 = 0, g4, C3) => {
+    var B3 = ((A6, I5, g5, C4) => {
+      var B4 = I5 + g5;
+      if (C4) return B4;
+      for (; A6[I5] && !(I5 >= B4); ) ++I5;
+      return I5;
+    })(A5, I4, g4, C3);
+    if (B3 - I4 > 16 && A5.buffer && f2) return f2.decode(A5.subarray(I4, B3));
+    for (var Q3 = ""; I4 < B3; ) {
+      var E3 = A5[I4++];
+      if (128 & E3) {
+        var i3 = 63 & A5[I4++];
+        if (192 != (224 & E3)) {
+          var D3 = 63 & A5[I4++];
+          if ((E3 = 224 == (240 & E3) ? (15 & E3) << 12 | i3 << 6 | D3 : (7 & E3) << 18 | i3 << 12 | D3 << 6 | 63 & A5[I4++]) < 65536) Q3 += String.fromCharCode(E3);
+          else {
+            var o3 = E3 - 65536;
+            Q3 += String.fromCharCode(55296 | o3 >> 10, 56320 | 1023 & o3);
+          }
+        } else Q3 += String.fromCharCode((31 & E3) << 6 | i3);
+      } else Q3 += String.fromCharCode(E3);
+    }
+    return Q3;
+  })(a2, A4, I3, g3) : "", p2 = [], L2 = (A4, I3) => Math.ceil(A4 / I3) * I3, r2 = (A4) => {
+    var I3 = (A4 - e.buffer.byteLength + 65535) / 65536 | 0;
+    try {
+      return e.grow(I3), N2(), 1;
+    } catch (A5) {
+    }
+  }, R2 = new Uint8Array(123), n2 = 25; n2 >= 0; --n2) R2[48 + n2] = 52 + n2, R2[65 + n2] = n2, R2[97 + n2] = 26 + n2;
+  if (R2[43] = 62, R2[47] = 63, g2.noExitRuntime && g2.noExitRuntime, g2.print && g2.print, g2.printErr && (k2 = g2.printErr), g2.wasmBinary && (E2 = g2.wasmBinary), g2.arguments && g2.arguments, g2.thisProgram && g2.thisProgram, g2.preInit) for ("function" == typeof g2.preInit && (g2.preInit = [g2.preInit]); g2.preInit.length > 0; ) g2.preInit.shift()();
+  g2.setValue = function(A4, I3, g3 = "i8") {
+    switch (g3.endsWith("*") && (g3 = "*"), g3) {
+      case "i1":
+      case "i8":
+        w2[A4] = I3;
+        break;
+      case "i16":
+        y2[A4 >> 1] = I3;
+        break;
+      case "i32":
+        h2[A4 >> 2] = I3;
+        break;
+      case "i64":
+        J2("to do setValue(i64) use WASM_BIGINT");
+      case "float":
+        F2[A4 >> 2] = I3;
+        break;
+      case "double":
+        c2[A4 >> 3] = I3;
+        break;
+      case "*":
+        S2[A4 >> 2] = I3;
+        break;
+      default:
+        J2(`invalid type for setValue: ${g3}`);
+    }
+  }, g2.getValue = function(A4, I3 = "i8") {
+    switch (I3.endsWith("*") && (I3 = "*"), I3) {
+      case "i1":
+      case "i8":
+        return w2[A4];
+      case "i16":
+        return y2[A4 >> 1];
+      case "i32":
+        return h2[A4 >> 2];
+      case "i64":
+        J2("to do getValue(i64) use WASM_BIGINT");
+      case "float":
+        return F2[A4 >> 2];
+      case "double":
+        return c2[A4 >> 3];
+      case "*":
+        return S2[A4 >> 2];
+      default:
+        J2(`invalid type for getValue: ${I3}`);
+    }
+  }, g2.UTF8ToString = t2;
+  var e, _2, d2 = { 40712: () => g2.getRandomValue(), 40748: () => {
+    if (void 0 === g2.getRandomValue) try {
+      var A4 = "object" == typeof window ? window : self, I3 = void 0 !== A4.crypto ? A4.crypto : A4.msCrypto;
+      I3 = void 0 === I3 ? B3 : I3;
+      var C3 = function() {
+        var A5 = new Uint32Array(1);
+        return I3.getRandomValues(A5), A5[0] >>> 0;
+      };
+      C3(), g2.getRandomValue = C3;
+    } catch (A5) {
+      try {
+        var B3 = __require("crypto"), Q3 = function() {
+          var A6 = B3.randomBytes(4);
+          return (A6[0] << 24 | A6[1] << 16 | A6[2] << 8 | A6[3]) >>> 0;
+        };
+        Q3(), g2.getRandomValue = Q3;
+      } catch (A6) {
+        throw "No secure random number generator found";
+      }
+    }
+  } }, q2 = { a: (A4, I3, g3, C3) => J2(`Assertion failed: ${t2(A4)}, at: ` + [I3 ? t2(I3) : "unknown filename", g3, C3 ? t2(C3) : "unknown function"]), c: () => J2(""), b: (A4, I3, g3) => ((A5, I4, g4) => {
+    var C3 = ((A6, I5) => {
+      var g5;
+      for (p2.length = 0; g5 = a2[A6++]; ) {
+        var C4 = 105 != g5;
+        I5 += (C4 &= 112 != g5) && I5 % 8 ? 4 : 0, p2.push(112 == g5 ? S2[I5 >> 2] : 105 == g5 ? h2[I5 >> 2] : c2[I5 >> 3]), I5 += C4 ? 8 : 4;
+      }
+      return p2;
+    })(I4, g4);
+    return d2[A5](...C3);
+  })(A4, I3, g3), d: (A4) => {
+    var I3 = a2.length, g3 = 2147483648;
+    if ((A4 >>>= 0) > g3) return false;
+    for (var C3 = 1; C3 <= 4; C3 *= 2) {
+      var B3 = I3 * (1 + 0.2 / C3);
+      B3 = Math.min(B3, A4 + 100663296);
+      var Q3 = Math.min(g3, L2(Math.max(A4, B3), 65536));
+      if (r2(Q3)) return true;
+    }
+    return false;
+  } };
+  return _2 = await (async function() {
+    function A4(A5, I3) {
+      return (function(A6) {
+        g2._crypto_aead_aegis128l_keybytes = A6.f, g2._crypto_aead_aegis128l_nsecbytes = A6.g, g2._crypto_aead_aegis128l_npubbytes = A6.h, g2._crypto_aead_aegis128l_abytes = A6.i, g2._crypto_aead_aegis128l_messagebytes_max = A6.j, g2._crypto_aead_aegis128l_keygen = A6.k, g2._crypto_aead_aegis128l_encrypt = A6.l, g2._crypto_aead_aegis128l_encrypt_detached = A6.m, g2._crypto_aead_aegis128l_decrypt = A6.n, g2._crypto_aead_aegis128l_decrypt_detached = A6.o, g2._crypto_aead_aegis256_keybytes = A6.p, g2._crypto_aead_aegis256_nsecbytes = A6.q, g2._crypto_aead_aegis256_npubbytes = A6.r, g2._crypto_aead_aegis256_abytes = A6.s, g2._crypto_aead_aegis256_messagebytes_max = A6.t, g2._crypto_aead_aegis256_keygen = A6.u, g2._crypto_aead_aegis256_encrypt = A6.v, g2._crypto_aead_aegis256_encrypt_detached = A6.w, g2._crypto_aead_aegis256_decrypt = A6.x, g2._crypto_aead_aegis256_decrypt_detached = A6.y, g2._crypto_aead_aes256gcm_is_available = A6.z, g2._crypto_aead_chacha20poly1305_encrypt_detached = A6.A, g2._crypto_aead_chacha20poly1305_encrypt = A6.B, g2._crypto_aead_chacha20poly1305_ietf_encrypt_detached = A6.C, g2._crypto_aead_chacha20poly1305_ietf_encrypt = A6.D, g2._crypto_aead_chacha20poly1305_decrypt_detached = A6.E, g2._crypto_aead_chacha20poly1305_decrypt = A6.F, g2._crypto_aead_chacha20poly1305_ietf_decrypt_detached = A6.G, g2._crypto_aead_chacha20poly1305_ietf_decrypt = A6.H, g2._crypto_aead_chacha20poly1305_ietf_keybytes = A6.I, g2._crypto_aead_chacha20poly1305_ietf_npubbytes = A6.J, g2._crypto_aead_chacha20poly1305_ietf_nsecbytes = A6.K, g2._crypto_aead_chacha20poly1305_ietf_abytes = A6.L, g2._crypto_aead_chacha20poly1305_ietf_messagebytes_max = A6.M, g2._crypto_aead_chacha20poly1305_ietf_keygen = A6.N, g2._crypto_aead_chacha20poly1305_keybytes = A6.O, g2._crypto_aead_chacha20poly1305_npubbytes = A6.P, g2._crypto_aead_chacha20poly1305_nsecbytes = A6.Q, g2._crypto_aead_chacha20poly1305_abytes = A6.R, g2._crypto_aead_chacha20poly1305_messagebytes_max = A6.S, g2._crypto_aead_chacha20poly1305_keygen = A6.T, g2._crypto_aead_xchacha20poly1305_ietf_encrypt_detached = A6.U, g2._crypto_aead_xchacha20poly1305_ietf_encrypt = A6.V, g2._crypto_aead_xchacha20poly1305_ietf_decrypt_detached = A6.W, g2._crypto_aead_xchacha20poly1305_ietf_decrypt = A6.X, g2._crypto_aead_xchacha20poly1305_ietf_keybytes = A6.Y, g2._crypto_aead_xchacha20poly1305_ietf_npubbytes = A6.Z, g2._crypto_aead_xchacha20poly1305_ietf_nsecbytes = A6._, g2._crypto_aead_xchacha20poly1305_ietf_abytes = A6.$, g2._crypto_aead_xchacha20poly1305_ietf_messagebytes_max = A6.aa, g2._crypto_aead_xchacha20poly1305_ietf_keygen = A6.ba, g2._crypto_auth_bytes = A6.ca, g2._crypto_auth_keybytes = A6.da, g2._crypto_auth_primitive = A6.ea, g2._crypto_auth = A6.fa, g2._crypto_auth_verify = A6.ga, g2._crypto_auth_keygen = A6.ha, g2._crypto_auth_hmacsha256_bytes = A6.ia, g2._crypto_auth_hmacsha256_keybytes = A6.ja, g2._crypto_auth_hmacsha256_statebytes = A6.ka, g2._crypto_auth_hmacsha256_keygen = A6.la, g2._crypto_auth_hmacsha256_init = A6.ma, g2._crypto_auth_hmacsha256_update = A6.na, g2._crypto_auth_hmacsha256_final = A6.oa, g2._crypto_auth_hmacsha256 = A6.pa, g2._crypto_auth_hmacsha256_verify = A6.qa, g2._crypto_auth_hmacsha512_bytes = A6.ra, g2._crypto_auth_hmacsha512_keybytes = A6.sa, g2._crypto_auth_hmacsha512_statebytes = A6.ta, g2._crypto_auth_hmacsha512_keygen = A6.ua, g2._crypto_auth_hmacsha512_init = A6.va, g2._crypto_auth_hmacsha512_update = A6.wa, g2._crypto_auth_hmacsha512_final = A6.xa, g2._crypto_auth_hmacsha512 = A6.ya, g2._crypto_auth_hmacsha512_verify = A6.za, g2._crypto_auth_hmacsha512256_bytes = A6.Aa, g2._crypto_auth_hmacsha512256_keybytes = A6.Ba, g2._crypto_auth_hmacsha512256_statebytes = A6.Ca, g2._crypto_auth_hmacsha512256_keygen = A6.Da, g2._crypto_auth_hmacsha512256_init = A6.Ea, g2._crypto_auth_hmacsha512256_update = A6.Fa, g2._crypto_auth_hmacsha512256_final = A6.Ga, g2._crypto_auth_hmacsha512256 = A6.Ha, g2._crypto_auth_hmacsha512256_verify = A6.Ia, g2._crypto_box_seedbytes = A6.Ja, g2._crypto_box_publickeybytes = A6.Ka, g2._crypto_box_secretkeybytes = A6.La, g2._crypto_box_beforenmbytes = A6.Ma, g2._crypto_box_noncebytes = A6.Na, g2._crypto_box_zerobytes = A6.Oa, g2._crypto_box_boxzerobytes = A6.Pa, g2._crypto_box_macbytes = A6.Qa, g2._crypto_box_messagebytes_max = A6.Ra, g2._crypto_box_primitive = A6.Sa, g2._crypto_box_seed_keypair = A6.Ta, g2._crypto_box_keypair = A6.Ua, g2._crypto_box_beforenm = A6.Va, g2._crypto_box_afternm = A6.Wa, g2._crypto_box_open_afternm = A6.Xa, g2._crypto_box = A6.Ya, g2._crypto_box_open = A6.Za, g2._crypto_box_detached_afternm = A6._a, g2._crypto_box_detached = A6.$a, g2._crypto_box_easy_afternm = A6.ab, g2._crypto_box_easy = A6.bb, g2._crypto_box_open_detached_afternm = A6.cb, g2._crypto_box_open_detached = A6.db, g2._crypto_box_open_easy_afternm = A6.eb, g2._crypto_box_open_easy = A6.fb, g2._crypto_box_seal = A6.gb, g2._crypto_box_seal_open = A6.hb, g2._crypto_box_sealbytes = A6.ib, g2._crypto_box_curve25519xsalsa20poly1305_seed_keypair = A6.jb, g2._crypto_box_curve25519xsalsa20poly1305_keypair = A6.kb, g2._crypto_box_curve25519xsalsa20poly1305_beforenm = A6.lb, g2._crypto_box_curve25519xsalsa20poly1305_afternm = A6.mb, g2._crypto_box_curve25519xsalsa20poly1305_open_afternm = A6.nb, g2._crypto_box_curve25519xsalsa20poly1305 = A6.ob, g2._crypto_box_curve25519xsalsa20poly1305_open = A6.pb, g2._crypto_box_curve25519xsalsa20poly1305_seedbytes = A6.qb, g2._crypto_box_curve25519xsalsa20poly1305_publickeybytes = A6.rb, g2._crypto_box_curve25519xsalsa20poly1305_secretkeybytes = A6.sb, g2._crypto_box_curve25519xsalsa20poly1305_beforenmbytes = A6.tb, g2._crypto_box_curve25519xsalsa20poly1305_noncebytes = A6.ub, g2._crypto_box_curve25519xsalsa20poly1305_zerobytes = A6.vb, g2._crypto_box_curve25519xsalsa20poly1305_boxzerobytes = A6.wb, g2._crypto_box_curve25519xsalsa20poly1305_macbytes = A6.xb, g2._crypto_box_curve25519xsalsa20poly1305_messagebytes_max = A6.yb, g2._crypto_core_hchacha20 = A6.zb, g2._crypto_core_hchacha20_outputbytes = A6.Ab, g2._crypto_core_hchacha20_inputbytes = A6.Bb, g2._crypto_core_hchacha20_keybytes = A6.Cb, g2._crypto_core_hchacha20_constbytes = A6.Db, g2._crypto_core_hsalsa20 = A6.Eb, g2._crypto_core_hsalsa20_outputbytes = A6.Fb, g2._crypto_core_hsalsa20_inputbytes = A6.Gb, g2._crypto_core_hsalsa20_keybytes = A6.Hb, g2._crypto_core_hsalsa20_constbytes = A6.Ib, g2._crypto_core_keccak1600_statebytes = A6.Jb, g2._crypto_core_keccak1600_init = A6.Kb, g2._crypto_core_keccak1600_xor_bytes = A6.Lb, g2._crypto_core_keccak1600_extract_bytes = A6.Mb, g2._crypto_core_keccak1600_permute_24 = A6.Nb, g2._crypto_core_keccak1600_permute_12 = A6.Ob, g2._crypto_core_salsa20 = A6.Pb, g2._crypto_core_salsa20_outputbytes = A6.Qb, g2._crypto_core_salsa20_inputbytes = A6.Rb, g2._crypto_core_salsa20_keybytes = A6.Sb, g2._crypto_core_salsa20_constbytes = A6.Tb, g2._crypto_core_salsa2012 = A6.Ub, g2._crypto_core_salsa2012_outputbytes = A6.Vb, g2._crypto_core_salsa2012_inputbytes = A6.Wb, g2._crypto_core_salsa2012_keybytes = A6.Xb, g2._crypto_core_salsa2012_constbytes = A6.Yb, g2._crypto_core_salsa208 = A6.Zb, g2._crypto_core_salsa208_outputbytes = A6._b, g2._crypto_core_salsa208_inputbytes = A6.$b, g2._crypto_core_salsa208_keybytes = A6.ac, g2._crypto_core_salsa208_constbytes = A6.bc, g2._crypto_generichash_bytes_min = A6.cc, g2._crypto_generichash_bytes_max = A6.dc, g2._crypto_generichash_bytes = A6.ec, g2._crypto_generichash_keybytes_min = A6.fc, g2._crypto_generichash_keybytes_max = A6.gc, g2._crypto_generichash_keybytes = A6.hc, g2._crypto_generichash_primitive = A6.ic, g2._crypto_generichash_statebytes = A6.jc, g2._crypto_generichash = A6.kc, g2._crypto_generichash_init = A6.lc, g2._crypto_generichash_update = A6.mc, g2._crypto_generichash_final = A6.nc, g2._crypto_generichash_keygen = A6.oc, g2._crypto_generichash_blake2b_bytes_min = A6.pc, g2._crypto_generichash_blake2b_bytes_max = A6.qc, g2._crypto_generichash_blake2b_bytes = A6.rc, g2._crypto_generichash_blake2b_keybytes_min = A6.sc, g2._crypto_generichash_blake2b_keybytes_max = A6.tc, g2._crypto_generichash_blake2b_keybytes = A6.uc, g2._crypto_generichash_blake2b_saltbytes = A6.vc, g2._crypto_generichash_blake2b_personalbytes = A6.wc, g2._crypto_generichash_blake2b_statebytes = A6.xc, g2._crypto_generichash_blake2b_keygen = A6.yc, g2._crypto_generichash_blake2b = A6.zc, g2._crypto_generichash_blake2b_salt_personal = A6.Ac, g2._crypto_generichash_blake2b_init = A6.Bc, g2._crypto_generichash_blake2b_init_salt_personal = A6.Cc, g2._crypto_generichash_blake2b_update = A6.Dc, g2._crypto_generichash_blake2b_final = A6.Ec, g2._crypto_hash_bytes = A6.Fc, g2._crypto_hash = A6.Gc, g2._crypto_hash_primitive = A6.Hc, g2._crypto_hash_sha256_bytes = A6.Ic, g2._crypto_hash_sha256_statebytes = A6.Jc, g2._crypto_hash_sha256_init = A6.Kc, g2._crypto_hash_sha256_update = A6.Lc, g2._crypto_hash_sha256_final = A6.Mc, g2._crypto_hash_sha256 = A6.Nc, g2._crypto_hash_sha512_bytes = A6.Oc, g2._crypto_hash_sha512_statebytes = A6.Pc, g2._crypto_hash_sha512_init = A6.Qc, g2._crypto_hash_sha512_update = A6.Rc, g2._crypto_hash_sha512_final = A6.Sc, g2._crypto_hash_sha512 = A6.Tc, g2._crypto_hash_sha3256_bytes = A6.Uc, g2._crypto_hash_sha3256_statebytes = A6.Vc, g2._crypto_hash_sha3256_init = A6.Wc, g2._crypto_hash_sha3256_update = A6.Xc, g2._crypto_hash_sha3256_final = A6.Yc, g2._crypto_hash_sha3256 = A6.Zc, g2._crypto_hash_sha3512_bytes = A6._c, g2._crypto_hash_sha3512_statebytes = A6.$c, g2._crypto_hash_sha3512_init = A6.ad, g2._crypto_hash_sha3512_update = A6.bd, g2._crypto_hash_sha3512_final = A6.cd, g2._crypto_hash_sha3512 = A6.dd, g2._crypto_ipcrypt_bytes = A6.ed, g2._crypto_ipcrypt_keybytes = A6.fd, g2._crypto_ipcrypt_nd_keybytes = A6.gd, g2._crypto_ipcrypt_nd_tweakbytes = A6.hd, g2._crypto_ipcrypt_nd_inputbytes = A6.id, g2._crypto_ipcrypt_nd_outputbytes = A6.jd, g2._crypto_ipcrypt_ndx_keybytes = A6.kd, g2._crypto_ipcrypt_ndx_tweakbytes = A6.ld, g2._crypto_ipcrypt_ndx_inputbytes = A6.md, g2._crypto_ipcrypt_ndx_outputbytes = A6.nd, g2._crypto_ipcrypt_pfx_keybytes = A6.od, g2._crypto_ipcrypt_pfx_bytes = A6.pd, g2._crypto_ipcrypt_keygen = A6.qd, g2._crypto_ipcrypt_nd_keygen = A6.rd, g2._crypto_ipcrypt_ndx_keygen = A6.sd, g2._crypto_ipcrypt_pfx_keygen = A6.td, g2._crypto_ipcrypt_encrypt = A6.ud, g2._crypto_ipcrypt_decrypt = A6.vd, g2._crypto_ipcrypt_nd_encrypt = A6.wd, g2._crypto_ipcrypt_nd_decrypt = A6.xd, g2._crypto_ipcrypt_ndx_encrypt = A6.yd, g2._crypto_ipcrypt_ndx_decrypt = A6.zd, g2._crypto_ipcrypt_pfx_encrypt = A6.Ad, g2._crypto_ipcrypt_pfx_decrypt = A6.Bd, g2._crypto_kdf_blake2b_bytes_min = A6.Cd, g2._crypto_kdf_blake2b_bytes_max = A6.Dd, g2._crypto_kdf_blake2b_contextbytes = A6.Ed, g2._crypto_kdf_blake2b_keybytes = A6.Fd, g2._crypto_kdf_blake2b_derive_from_key = A6.Gd, g2._crypto_kdf_primitive = A6.Hd, g2._crypto_kdf_bytes_min = A6.Id, g2._crypto_kdf_bytes_max = A6.Jd, g2._crypto_kdf_contextbytes = A6.Kd, g2._crypto_kdf_keybytes = A6.Ld, g2._crypto_kdf_derive_from_key = A6.Md, g2._crypto_kdf_keygen = A6.Nd, g2._crypto_kdf_hkdf_sha256_extract_init = A6.Od, g2._crypto_kdf_hkdf_sha256_extract_update = A6.Pd, g2._crypto_kdf_hkdf_sha256_extract_final = A6.Qd, g2._crypto_kdf_hkdf_sha256_extract = A6.Rd, g2._crypto_kdf_hkdf_sha256_keygen = A6.Sd, g2._crypto_kdf_hkdf_sha256_expand = A6.Td, g2._crypto_kdf_hkdf_sha256_keybytes = A6.Ud, g2._crypto_kdf_hkdf_sha256_bytes_min = A6.Vd, g2._crypto_kdf_hkdf_sha256_bytes_max = A6.Wd, g2._crypto_kdf_hkdf_sha256_statebytes = A6.Xd, g2._crypto_kdf_hkdf_sha512_extract_init = A6.Yd, g2._crypto_kdf_hkdf_sha512_extract_update = A6.Zd, g2._crypto_kdf_hkdf_sha512_extract_final = A6._d, g2._crypto_kdf_hkdf_sha512_extract = A6.$d, g2._crypto_kdf_hkdf_sha512_keygen = A6.ae, g2._crypto_kdf_hkdf_sha512_expand = A6.be, g2._crypto_kdf_hkdf_sha512_keybytes = A6.ce, g2._crypto_kdf_hkdf_sha512_bytes_min = A6.de, g2._crypto_kdf_hkdf_sha512_bytes_max = A6.ee, g2._crypto_kdf_hkdf_sha512_statebytes = A6.fe, g2._crypto_kem_publickeybytes = A6.ge, g2._crypto_kem_secretkeybytes = A6.he, g2._crypto_kem_ciphertextbytes = A6.ie, g2._crypto_kem_sharedsecretbytes = A6.je, g2._crypto_kem_seedbytes = A6.ke, g2._crypto_kem_primitive = A6.le, g2._crypto_kem_seed_keypair = A6.me, g2._crypto_kem_keypair = A6.ne, g2._crypto_kem_enc = A6.oe, g2._crypto_kem_dec = A6.pe, g2._crypto_kem_mlkem768_publickeybytes = A6.qe, g2._crypto_kem_mlkem768_secretkeybytes = A6.re, g2._crypto_kem_mlkem768_ciphertextbytes = A6.se, g2._crypto_kem_mlkem768_sharedsecretbytes = A6.te, g2._crypto_kem_mlkem768_seedbytes = A6.ue, g2._crypto_kem_mlkem768_seed_keypair = A6.ve, g2._crypto_kem_mlkem768_keypair = A6.we, g2._crypto_kem_mlkem768_enc = A6.xe, g2._crypto_kem_mlkem768_enc_deterministic = A6.ye, g2._crypto_kem_mlkem768_dec = A6.ze, g2._crypto_kem_xwing_publickeybytes = A6.Ae, g2._crypto_kem_xwing_secretkeybytes = A6.Be, g2._crypto_kem_xwing_ciphertextbytes = A6.Ce, g2._crypto_kem_xwing_sharedsecretbytes = A6.De, g2._crypto_kem_xwing_seedbytes = A6.Ee, g2._crypto_kem_xwing_seed_keypair = A6.Fe, g2._crypto_kem_xwing_keypair = A6.Ge, g2._crypto_kem_xwing_enc_deterministic = A6.He, g2._crypto_kem_xwing_enc = A6.Ie, g2._crypto_kem_xwing_dec = A6.Je, g2._crypto_kx_seed_keypair = A6.Ke, g2._crypto_kx_keypair = A6.Le, g2._crypto_kx_client_session_keys = A6.Me, g2._crypto_kx_server_session_keys = A6.Ne, g2._crypto_kx_publickeybytes = A6.Oe, g2._crypto_kx_secretkeybytes = A6.Pe, g2._crypto_kx_seedbytes = A6.Qe, g2._crypto_kx_sessionkeybytes = A6.Re, g2._crypto_kx_primitive = A6.Se, g2._crypto_onetimeauth_statebytes = A6.Te, g2._crypto_onetimeauth_bytes = A6.Ue, g2._crypto_onetimeauth_keybytes = A6.Ve, g2._crypto_onetimeauth = A6.We, g2._crypto_onetimeauth_verify = A6.Xe, g2._crypto_onetimeauth_init = A6.Ye, g2._crypto_onetimeauth_update = A6.Ze, g2._crypto_onetimeauth_final = A6._e, g2._crypto_onetimeauth_primitive = A6.$e, g2._crypto_onetimeauth_keygen = A6.af, g2._crypto_onetimeauth_poly1305 = A6.bf, g2._crypto_onetimeauth_poly1305_verify = A6.cf, g2._crypto_onetimeauth_poly1305_init = A6.df, g2._crypto_onetimeauth_poly1305_update = A6.ef, g2._crypto_onetimeauth_poly1305_final = A6.ff, g2._crypto_onetimeauth_poly1305_bytes = A6.gf, g2._crypto_onetimeauth_poly1305_keybytes = A6.hf, g2._crypto_onetimeauth_poly1305_statebytes = A6.jf, g2._crypto_onetimeauth_poly1305_keygen = A6.kf, g2._crypto_pwhash_argon2i_alg_argon2i13 = A6.lf, g2._crypto_pwhash_argon2i_bytes_min = A6.mf, g2._crypto_pwhash_argon2i_bytes_max = A6.nf, g2._crypto_pwhash_argon2i_passwd_min = A6.of, g2._crypto_pwhash_argon2i_passwd_max = A6.pf, g2._crypto_pwhash_argon2i_saltbytes = A6.qf, g2._crypto_pwhash_argon2i_strbytes = A6.rf, g2._crypto_pwhash_argon2i_strprefix = A6.sf, g2._crypto_pwhash_argon2i_opslimit_min = A6.tf, g2._crypto_pwhash_argon2i_opslimit_max = A6.uf, g2._crypto_pwhash_argon2i_memlimit_min = A6.vf, g2._crypto_pwhash_argon2i_memlimit_max = A6.wf, g2._crypto_pwhash_argon2i_opslimit_interactive = A6.xf, g2._crypto_pwhash_argon2i_memlimit_interactive = A6.yf, g2._crypto_pwhash_argon2i_opslimit_moderate = A6.zf, g2._crypto_pwhash_argon2i_memlimit_moderate = A6.Af, g2._crypto_pwhash_argon2i_opslimit_sensitive = A6.Bf, g2._crypto_pwhash_argon2i_memlimit_sensitive = A6.Cf, g2._crypto_pwhash_argon2i = A6.Df, g2._crypto_pwhash_argon2i_str = A6.Ef, g2._crypto_pwhash_argon2i_str_verify = A6.Ff, g2._crypto_pwhash_argon2i_str_needs_rehash = A6.Gf, g2._crypto_pwhash_argon2id_str_needs_rehash = A6.Hf, g2._crypto_pwhash_argon2id_alg_argon2id13 = A6.If, g2._crypto_pwhash_argon2id_bytes_min = A6.Jf, g2._crypto_pwhash_argon2id_bytes_max = A6.Kf, g2._crypto_pwhash_argon2id_passwd_min = A6.Lf, g2._crypto_pwhash_argon2id_passwd_max = A6.Mf, g2._crypto_pwhash_argon2id_saltbytes = A6.Nf, g2._crypto_pwhash_argon2id_strbytes = A6.Of, g2._crypto_pwhash_argon2id_strprefix = A6.Pf, g2._crypto_pwhash_argon2id_opslimit_min = A6.Qf, g2._crypto_pwhash_argon2id_opslimit_max = A6.Rf, g2._crypto_pwhash_argon2id_memlimit_min = A6.Sf, g2._crypto_pwhash_argon2id_memlimit_max = A6.Tf, g2._crypto_pwhash_argon2id_opslimit_interactive = A6.Uf, g2._crypto_pwhash_argon2id_memlimit_interactive = A6.Vf, g2._crypto_pwhash_argon2id_opslimit_moderate = A6.Wf, g2._crypto_pwhash_argon2id_memlimit_moderate = A6.Xf, g2._crypto_pwhash_argon2id_opslimit_sensitive = A6.Yf, g2._crypto_pwhash_argon2id_memlimit_sensitive = A6.Zf, g2._crypto_pwhash_argon2id = A6._f, g2._crypto_pwhash_argon2id_str = A6.$f, g2._crypto_pwhash_argon2id_str_verify = A6.ag, g2._crypto_pwhash_alg_argon2i13 = A6.bg, g2._crypto_pwhash_alg_argon2id13 = A6.cg, g2._crypto_pwhash_alg_default = A6.dg, g2._crypto_pwhash_bytes_min = A6.eg, g2._crypto_pwhash_bytes_max = A6.fg, g2._crypto_pwhash_passwd_min = A6.gg, g2._crypto_pwhash_passwd_max = A6.hg, g2._crypto_pwhash_saltbytes = A6.ig, g2._crypto_pwhash_strbytes = A6.jg, g2._crypto_pwhash_strprefix = A6.kg, g2._crypto_pwhash_opslimit_min = A6.lg, g2._crypto_pwhash_opslimit_max = A6.mg, g2._crypto_pwhash_memlimit_min = A6.ng, g2._crypto_pwhash_memlimit_max = A6.og, g2._crypto_pwhash_opslimit_interactive = A6.pg, g2._crypto_pwhash_memlimit_interactive = A6.qg, g2._crypto_pwhash_opslimit_moderate = A6.rg, g2._crypto_pwhash_memlimit_moderate = A6.sg, g2._crypto_pwhash_opslimit_sensitive = A6.tg, g2._crypto_pwhash_memlimit_sensitive = A6.ug, g2._crypto_pwhash = A6.vg, g2._crypto_pwhash_str = A6.wg, g2._crypto_pwhash_str_alg = A6.xg, g2._crypto_pwhash_str_verify = A6.yg, g2._crypto_pwhash_str_needs_rehash = A6.zg, g2._crypto_pwhash_primitive = A6.Ag, g2._crypto_scalarmult_primitive = A6.Bg, g2._crypto_scalarmult_base = A6.Cg, g2._crypto_scalarmult = A6.Dg, g2._crypto_scalarmult_bytes = A6.Eg, g2._crypto_scalarmult_scalarbytes = A6.Fg, g2._crypto_scalarmult_curve25519 = A6.Gg, g2._crypto_scalarmult_curve25519_base = A6.Hg, g2._crypto_scalarmult_curve25519_bytes = A6.Ig, g2._crypto_scalarmult_curve25519_scalarbytes = A6.Jg, g2._crypto_secretbox_keybytes = A6.Kg, g2._crypto_secretbox_noncebytes = A6.Lg, g2._crypto_secretbox_zerobytes = A6.Mg, g2._crypto_secretbox_boxzerobytes = A6.Ng, g2._crypto_secretbox_macbytes = A6.Og, g2._crypto_secretbox_messagebytes_max = A6.Pg, g2._crypto_secretbox_primitive = A6.Qg, g2._crypto_secretbox = A6.Rg, g2._crypto_secretbox_open = A6.Sg, g2._crypto_secretbox_keygen = A6.Tg, g2._crypto_secretbox_detached = A6.Ug, g2._crypto_secretbox_easy = A6.Vg, g2._crypto_secretbox_open_detached = A6.Wg, g2._crypto_secretbox_open_easy = A6.Xg, g2._crypto_secretbox_xsalsa20poly1305 = A6.Yg, g2._crypto_secretbox_xsalsa20poly1305_open = A6.Zg, g2._crypto_secretbox_xsalsa20poly1305_keybytes = A6._g, g2._crypto_secretbox_xsalsa20poly1305_noncebytes = A6.$g, g2._crypto_secretbox_xsalsa20poly1305_zerobytes = A6.ah, g2._crypto_secretbox_xsalsa20poly1305_boxzerobytes = A6.bh, g2._crypto_secretbox_xsalsa20poly1305_macbytes = A6.ch, g2._crypto_secretbox_xsalsa20poly1305_messagebytes_max = A6.dh, g2._crypto_secretbox_xsalsa20poly1305_keygen = A6.eh, g2._crypto_secretstream_xchacha20poly1305_keygen = A6.fh, g2._crypto_secretstream_xchacha20poly1305_init_push = A6.gh, g2._crypto_secretstream_xchacha20poly1305_init_pull = A6.hh, g2._crypto_secretstream_xchacha20poly1305_rekey = A6.ih, g2._crypto_secretstream_xchacha20poly1305_push = A6.jh, g2._crypto_secretstream_xchacha20poly1305_pull = A6.kh, g2._crypto_secretstream_xchacha20poly1305_statebytes = A6.lh, g2._crypto_secretstream_xchacha20poly1305_abytes = A6.mh, g2._crypto_secretstream_xchacha20poly1305_headerbytes = A6.nh, g2._crypto_secretstream_xchacha20poly1305_keybytes = A6.oh, g2._crypto_secretstream_xchacha20poly1305_messagebytes_max = A6.ph, g2._crypto_secretstream_xchacha20poly1305_tag_message = A6.qh, g2._crypto_secretstream_xchacha20poly1305_tag_push = A6.rh, g2._crypto_secretstream_xchacha20poly1305_tag_rekey = A6.sh, g2._crypto_secretstream_xchacha20poly1305_tag_final = A6.th, g2._crypto_shorthash_bytes = A6.uh, g2._crypto_shorthash_keybytes = A6.vh, g2._crypto_shorthash_primitive = A6.wh, g2._crypto_shorthash = A6.xh, g2._crypto_shorthash_keygen = A6.yh, g2._crypto_shorthash_siphash24_bytes = A6.zh, g2._crypto_shorthash_siphash24_keybytes = A6.Ah, g2._crypto_shorthash_siphash24 = A6.Bh, g2._crypto_sign_statebytes = A6.Ch, g2._crypto_sign_bytes = A6.Dh, g2._crypto_sign_seedbytes = A6.Eh, g2._crypto_sign_publickeybytes = A6.Fh, g2._crypto_sign_secretkeybytes = A6.Gh, g2._crypto_sign_messagebytes_max = A6.Hh, g2._crypto_sign_primitive = A6.Ih, g2._crypto_sign_seed_keypair = A6.Jh, g2._crypto_sign_keypair = A6.Kh, g2._crypto_sign = A6.Lh, g2._crypto_sign_open = A6.Mh, g2._crypto_sign_detached = A6.Nh, g2._crypto_sign_verify_detached = A6.Oh, g2._crypto_sign_init = A6.Ph, g2._crypto_sign_update = A6.Qh, g2._crypto_sign_final_create = A6.Rh, g2._crypto_sign_final_verify = A6.Sh, g2._crypto_sign_ed25519ph_statebytes = A6.Th, g2._crypto_sign_ed25519_bytes = A6.Uh, g2._crypto_sign_ed25519_seedbytes = A6.Vh, g2._crypto_sign_ed25519_publickeybytes = A6.Wh, g2._crypto_sign_ed25519_secretkeybytes = A6.Xh, g2._crypto_sign_ed25519_messagebytes_max = A6.Yh, g2._crypto_sign_ed25519_sk_to_seed = A6.Zh, g2._crypto_sign_ed25519_sk_to_pk = A6._h, g2._crypto_sign_ed25519ph_init = A6.$h, g2._crypto_sign_ed25519ph_update = A6.ai, g2._crypto_sign_ed25519ph_final_create = A6.bi, g2._crypto_sign_ed25519ph_final_verify = A6.ci, g2._crypto_sign_ed25519_seed_keypair = A6.di, g2._crypto_sign_ed25519_keypair = A6.ei, g2._crypto_sign_ed25519_pk_to_curve25519 = A6.fi, g2._crypto_sign_ed25519_sk_to_curve25519 = A6.gi, g2._crypto_sign_ed25519_verify_detached = A6.hi, g2._crypto_sign_ed25519_open = A6.ii, g2._crypto_sign_ed25519_detached = A6.ji, g2._crypto_sign_ed25519 = A6.ki, g2._crypto_stream_chacha20_keybytes = A6.li, g2._crypto_stream_chacha20_noncebytes = A6.mi, g2._crypto_stream_chacha20_messagebytes_max = A6.ni, g2._crypto_stream_chacha20_ietf_keybytes = A6.oi, g2._crypto_stream_chacha20_ietf_noncebytes = A6.pi, g2._crypto_stream_chacha20_ietf_messagebytes_max = A6.qi, g2._crypto_stream_chacha20 = A6.ri, g2._crypto_stream_chacha20_xor_ic = A6.si, g2._crypto_stream_chacha20_xor = A6.ti, g2._crypto_stream_chacha20_ietf = A6.ui, g2._crypto_stream_chacha20_ietf_xor_ic = A6.vi, g2._crypto_stream_chacha20_ietf_xor = A6.wi, g2._crypto_stream_chacha20_ietf_keygen = A6.xi, g2._crypto_stream_chacha20_keygen = A6.yi, g2._crypto_stream_keybytes = A6.zi, g2._crypto_stream_noncebytes = A6.Ai, g2._crypto_stream_messagebytes_max = A6.Bi, g2._crypto_stream_primitive = A6.Ci, g2._crypto_stream = A6.Di, g2._crypto_stream_xor = A6.Ei, g2._crypto_stream_keygen = A6.Fi, g2._crypto_stream_salsa20_keybytes = A6.Gi, g2._crypto_stream_salsa20_noncebytes = A6.Hi, g2._crypto_stream_salsa20_messagebytes_max = A6.Ii, g2._crypto_stream_salsa20 = A6.Ji, g2._crypto_stream_salsa20_xor_ic = A6.Ki, g2._crypto_stream_salsa20_xor = A6.Li, g2._crypto_stream_salsa20_keygen = A6.Mi, g2._crypto_stream_xsalsa20 = A6.Ni, g2._crypto_stream_xsalsa20_xor_ic = A6.Oi, g2._crypto_stream_xsalsa20_xor = A6.Pi, g2._crypto_stream_xsalsa20_keybytes = A6.Qi, g2._crypto_stream_xsalsa20_noncebytes = A6.Ri, g2._crypto_stream_xsalsa20_messagebytes_max = A6.Si, g2._crypto_stream_xsalsa20_keygen = A6.Ti, g2._crypto_verify_16_bytes = A6.Ui, g2._crypto_verify_32_bytes = A6.Vi, g2._crypto_verify_64_bytes = A6.Wi, g2._crypto_verify_16 = A6.Xi, g2._crypto_verify_32 = A6.Yi, g2._crypto_verify_64 = A6.Zi, g2._crypto_xof_shake128_blockbytes = A6._i, g2._crypto_xof_shake128_statebytes = A6.$i, g2._crypto_xof_shake128_domain_standard = A6.aj, g2._crypto_xof_shake128 = A6.bj, g2._crypto_xof_shake128_init = A6.cj, g2._crypto_xof_shake128_init_with_domain = A6.dj, g2._crypto_xof_shake128_update = A6.ej, g2._crypto_xof_shake128_squeeze = A6.fj, g2._crypto_xof_shake256_blockbytes = A6.gj, g2._crypto_xof_shake256_statebytes = A6.hj, g2._crypto_xof_shake256_domain_standard = A6.ij, g2._crypto_xof_shake256 = A6.jj, g2._crypto_xof_shake256_init = A6.kj, g2._crypto_xof_shake256_init_with_domain = A6.lj, g2._crypto_xof_shake256_update = A6.mj, g2._crypto_xof_shake256_squeeze = A6.nj, g2._crypto_xof_turboshake128_blockbytes = A6.oj, g2._crypto_xof_turboshake128_statebytes = A6.pj, g2._crypto_xof_turboshake128_domain_standard = A6.qj, g2._crypto_xof_turboshake128 = A6.rj, g2._crypto_xof_turboshake128_init = A6.sj, g2._crypto_xof_turboshake128_init_with_domain = A6.tj, g2._crypto_xof_turboshake128_update = A6.uj, g2._crypto_xof_turboshake128_squeeze = A6.vj, g2._crypto_xof_turboshake256_blockbytes = A6.wj, g2._crypto_xof_turboshake256_statebytes = A6.xj, g2._crypto_xof_turboshake256_domain_standard = A6.yj, g2._crypto_xof_turboshake256 = A6.zj, g2._crypto_xof_turboshake256_init = A6.Aj, g2._crypto_xof_turboshake256_init_with_domain = A6.Bj, g2._crypto_xof_turboshake256_update = A6.Cj, g2._crypto_xof_turboshake256_squeeze = A6.Dj, g2._randombytes_implementation_name = A6.Ej, g2._randombytes_random = A6.Fj, g2._randombytes_stir = A6.Gj, g2._randombytes_uniform = A6.Hj, g2._randombytes_buf = A6.Ij, g2._randombytes_buf_deterministic = A6.Jj, g2._randombytes_seedbytes = A6.Kj, g2._randombytes_close = A6.Lj, g2._randombytes = A6.Mj, g2._sodium_bin2hex = A6.Nj, g2._sodium_hex2bin = A6.Oj, g2._sodium_base64_encoded_len = A6.Pj, g2._sodium_bin2base64 = A6.Qj, g2._sodium_base642bin = A6.Rj, g2._sodium_ip2bin = A6.Sj, g2._sodium_bin2ip = A6.Tj, g2._sodium_init = A6.Uj, g2._sodium_pad = A6.Vj, g2._sodium_unpad = A6.Wj, g2._sodium_version_string = A6.Xj, g2._sodium_library_version_major = A6.Yj, g2._sodium_library_version_minor = A6.Zj, g2._sodium_library_minimal = A6._j, g2._crypto_box_curve25519xchacha20poly1305_seed_keypair = A6.$j, g2._crypto_box_curve25519xchacha20poly1305_keypair = A6.ak, g2._crypto_box_curve25519xchacha20poly1305_beforenm = A6.bk, g2._crypto_box_curve25519xchacha20poly1305_detached_afternm = A6.ck, g2._crypto_box_curve25519xchacha20poly1305_detached = A6.dk, g2._crypto_box_curve25519xchacha20poly1305_easy_afternm = A6.ek, g2._crypto_box_curve25519xchacha20poly1305_easy = A6.fk, g2._crypto_box_curve25519xchacha20poly1305_open_detached_afternm = A6.gk, g2._crypto_box_curve25519xchacha20poly1305_open_detached = A6.hk, g2._crypto_box_curve25519xchacha20poly1305_open_easy_afternm = A6.ik, g2._crypto_box_curve25519xchacha20poly1305_open_easy = A6.jk, g2._crypto_box_curve25519xchacha20poly1305_seedbytes = A6.kk, g2._crypto_box_curve25519xchacha20poly1305_publickeybytes = A6.lk, g2._crypto_box_curve25519xchacha20poly1305_secretkeybytes = A6.mk, g2._crypto_box_curve25519xchacha20poly1305_beforenmbytes = A6.nk, g2._crypto_box_curve25519xchacha20poly1305_noncebytes = A6.ok, g2._crypto_box_curve25519xchacha20poly1305_macbytes = A6.pk, g2._crypto_box_curve25519xchacha20poly1305_messagebytes_max = A6.qk, g2._crypto_box_curve25519xchacha20poly1305_seal = A6.rk, g2._crypto_box_curve25519xchacha20poly1305_seal_open = A6.sk, g2._crypto_box_curve25519xchacha20poly1305_sealbytes = A6.tk, g2._crypto_core_ed25519_is_valid_point = A6.uk, g2._crypto_core_ed25519_add = A6.vk, g2._crypto_core_ed25519_sub = A6.wk, g2._crypto_core_ed25519_from_uniform = A6.xk, g2._crypto_core_ed25519_from_hash = A6.yk, g2._crypto_core_ed25519_random = A6.zk, g2._crypto_core_ed25519_scalar_random = A6.Ak, g2._crypto_core_ed25519_scalar_invert = A6.Bk, g2._crypto_core_ed25519_scalar_negate = A6.Ck, g2._crypto_core_ed25519_scalar_complement = A6.Dk, g2._crypto_core_ed25519_scalar_add = A6.Ek, g2._crypto_core_ed25519_scalar_reduce = A6.Fk, g2._crypto_core_ed25519_scalar_sub = A6.Gk, g2._crypto_core_ed25519_scalar_mul = A6.Hk, g2._crypto_core_ed25519_bytes = A6.Ik, g2._crypto_core_ed25519_nonreducedscalarbytes = A6.Jk, g2._crypto_core_ed25519_uniformbytes = A6.Kk, g2._crypto_core_ed25519_hashbytes = A6.Lk, g2._crypto_core_ed25519_scalarbytes = A6.Mk, g2._crypto_core_ristretto255_is_valid_point = A6.Nk, g2._crypto_core_ristretto255_add = A6.Ok, g2._crypto_core_ristretto255_sub = A6.Pk, g2._crypto_core_ristretto255_from_hash = A6.Qk, g2._crypto_core_ristretto255_random = A6.Rk, g2._crypto_core_ristretto255_scalar_random = A6.Sk, g2._crypto_core_ristretto255_scalar_invert = A6.Tk, g2._crypto_core_ristretto255_scalar_negate = A6.Uk, g2._crypto_core_ristretto255_scalar_complement = A6.Vk, g2._crypto_core_ristretto255_scalar_add = A6.Wk, g2._crypto_core_ristretto255_scalar_sub = A6.Xk, g2._crypto_core_ristretto255_scalar_mul = A6.Yk, g2._crypto_core_ristretto255_scalar_reduce = A6.Zk, g2._crypto_core_ristretto255_bytes = A6._k, g2._crypto_core_ristretto255_nonreducedscalarbytes = A6.$k, g2._crypto_core_ristretto255_hashbytes = A6.al, g2._crypto_core_ristretto255_scalarbytes = A6.bl, g2._crypto_pwhash_scryptsalsa208sha256_ll = A6.cl, g2._crypto_pwhash_scryptsalsa208sha256_bytes_min = A6.dl, g2._crypto_pwhash_scryptsalsa208sha256_bytes_max = A6.el, g2._crypto_pwhash_scryptsalsa208sha256_passwd_min = A6.fl, g2._crypto_pwhash_scryptsalsa208sha256_passwd_max = A6.gl, g2._crypto_pwhash_scryptsalsa208sha256_saltbytes = A6.hl, g2._crypto_pwhash_scryptsalsa208sha256_strbytes = A6.il, g2._crypto_pwhash_scryptsalsa208sha256_strprefix = A6.jl, g2._crypto_pwhash_scryptsalsa208sha256_opslimit_min = A6.kl, g2._crypto_pwhash_scryptsalsa208sha256_opslimit_max = A6.ll, g2._crypto_pwhash_scryptsalsa208sha256_memlimit_min = A6.ml, g2._crypto_pwhash_scryptsalsa208sha256_memlimit_max = A6.nl, g2._crypto_pwhash_scryptsalsa208sha256_opslimit_interactive = A6.ol, g2._crypto_pwhash_scryptsalsa208sha256_memlimit_interactive = A6.pl, g2._crypto_pwhash_scryptsalsa208sha256_opslimit_sensitive = A6.ql, g2._crypto_pwhash_scryptsalsa208sha256_memlimit_sensitive = A6.rl, g2._crypto_pwhash_scryptsalsa208sha256 = A6.sl, g2._crypto_pwhash_scryptsalsa208sha256_str = A6.tl, g2._crypto_pwhash_scryptsalsa208sha256_str_verify = A6.ul, g2._crypto_pwhash_scryptsalsa208sha256_str_needs_rehash = A6.vl, g2._crypto_scalarmult_ed25519 = A6.wl, g2._crypto_scalarmult_ed25519_noclamp = A6.xl, g2._crypto_scalarmult_ed25519_base = A6.yl, g2._crypto_scalarmult_ed25519_base_noclamp = A6.zl, g2._crypto_scalarmult_ed25519_bytes = A6.Al, g2._crypto_scalarmult_ed25519_scalarbytes = A6.Bl, g2._crypto_scalarmult_ristretto255 = A6.Cl, g2._crypto_scalarmult_ristretto255_base = A6.Dl, g2._crypto_scalarmult_ristretto255_bytes = A6.El, g2._crypto_scalarmult_ristretto255_scalarbytes = A6.Fl, g2._crypto_secretbox_xchacha20poly1305_detached = A6.Gl, g2._crypto_secretbox_xchacha20poly1305_easy = A6.Hl, g2._crypto_secretbox_xchacha20poly1305_open_detached = A6.Il, g2._crypto_secretbox_xchacha20poly1305_open_easy = A6.Jl, g2._crypto_secretbox_xchacha20poly1305_keybytes = A6.Kl, g2._crypto_secretbox_xchacha20poly1305_noncebytes = A6.Ll, g2._crypto_secretbox_xchacha20poly1305_macbytes = A6.Ml, g2._crypto_secretbox_xchacha20poly1305_messagebytes_max = A6.Nl, g2._crypto_shorthash_siphashx24_bytes = A6.Ol, g2._crypto_shorthash_siphashx24_keybytes = A6.Pl, g2._crypto_shorthash_siphashx24 = A6.Ql, g2._crypto_sign_edwards25519sha512batch_keypair = A6.Rl, g2._crypto_sign_edwards25519sha512batch = A6.Sl, g2._crypto_sign_edwards25519sha512batch_open = A6.Tl, g2._crypto_stream_salsa2012 = A6.Ul, g2._crypto_stream_salsa2012_xor = A6.Vl, g2._crypto_stream_salsa2012_keybytes = A6.Wl, g2._crypto_stream_salsa2012_noncebytes = A6.Xl, g2._crypto_stream_salsa2012_messagebytes_max = A6.Yl, g2._crypto_stream_salsa2012_keygen = A6.Zl, g2._crypto_stream_salsa208 = A6._l, g2._crypto_stream_salsa208_xor = A6.$l, g2._crypto_stream_salsa208_keybytes = A6.am, g2._crypto_stream_salsa208_noncebytes = A6.bm, g2._crypto_stream_salsa208_messagebytes_max = A6.cm, g2._crypto_stream_salsa208_keygen = A6.dm, g2._crypto_stream_xchacha20_keybytes = A6.em, g2._crypto_stream_xchacha20_noncebytes = A6.fm, g2._crypto_stream_xchacha20_messagebytes_max = A6.gm, g2._crypto_stream_xchacha20 = A6.hm, g2._crypto_stream_xchacha20_xor_ic = A6.im, g2._crypto_stream_xchacha20_xor = A6.jm, g2._crypto_stream_xchacha20_keygen = A6.km, g2._malloc = A6.lm, g2._free = A6.mm, A6.dynCall_iiiji, A6.dynCall_iiij, A6.dynCall_iijii, A6.dynCall_iiijiji, A6.dynCall_iiijiii, e = A6.e, A6.__indirect_function_table;
+      })(_2 = A5.exports), N2(), _2;
+    }
+    var C3 = { a: q2 };
+    return g2.instantiateWasm ? new Promise((I3, B3) => {
+      g2.instantiateWasm(C3, (g3, C4) => {
+        I3(A4(g3));
+      });
+    }) : (o2 ??= ((A5) => {
+      for (var I3, g3, C4 = 0, B3 = 0, Q3 = 379996, E3 = new Uint8Array(284997 - ("=" == A5[379994]) - ("=" == A5[379995])); C4 < Q3; C4 += 4, B3 += 3) I3 = R2[A5.charCodeAt(C4 + 1)], g3 = R2[A5.charCodeAt(C4 + 2)], E3[B3] = R2[A5.charCodeAt(C4)] << 2 | I3 >> 4, E3[B3 + 1] = I3 << 4 | g3 >> 2, E3[B3 + 2] = g3 << 6 | R2[A5.charCodeAt(C4 + 3)];
+      return E3;
+    })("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aQDkAQJmaQDNAwJnaQDMAwJoaQC0AQJpaQC2AQJqaQC1AQJraQC3AQJsaQAJAm1pACkCbmkAGQJvaQAJAnBpAJcCAnFpABkCcmkA0gICc2kA0QICdGkA0AICdWkAzwICdmkAzgICd2kAzQICeGkAEQJ5aQARAnppAAkCQWkAKAJCaQAZAkNpAM4DAkRpALMBAkVpALIBAkZpABECR2kACQJIaQApAklpABkCSmkAzAICS2kAywICTGkAygICTWkAEQJOaQCzAQJPaQDJAgJQaQCyAQJRaQAJAlJpACgCU2kAGQJUaQARAlVpAAoCVmkACQJXaQAUAlhpAEcCWWkARgJaaQDjAQJfaQCHAgIkaQA8AmFqAHUCYmoAyAICY2oAcwJkagByAmVqAMcCAmZqAOkDAmdqAIkCAmhqADwCaWoAdQJqagDGAgJragBzAmxqAHICbWoAxQICbmoA7AMCb2oAhwICcGoAPAJxagB1AnJqAMQCAnNqAHMCdGoAcgJ1agDDAgJ2agCQAwJ3agCJAgJ4agA8AnlqAHUCemoAwgICQWoAcwJCagByAkNqAMECAkRqAM8DAkVqAJ8EAkZqAJkEAkdqAJUCAkhqAJgEAklqABYCSmoAlwQCS2oACQJMagCWBAJNagDAAgJOagDbAwJPagDaAwJQagDZAwJRagCWAQJSagCVAQJTagDYAwJUagDXAwJVagClBAJWagCgBAJXagCaBAJYagCIAwJZagCHAwJaagBpAl9qACECJGoAjwECYWsATAJiawDQAwJjawCxAQJkawC/AgJlawC+AgJmawC9AgJnawCwAQJoawC8AgJpawCvAQJqawC7AgJrawAJAmxrAAkCbWsACQJuawAJAm9rACgCcGsACgJxawA3AnJrALoCAnNrALkCAnRrAN0BAnVrAI8EAnZrAI4EAndrAI0EAnhrAIwEAnlrAIsEAnprAIoEAkFrAJMCAkJrAJICAkNrAJECAkRrAJACAkVrAI8CAkZrAI4CAkdrAI0CAkhrAIwCAklrAAkCSmsAFAJLawAJAkxrABQCTWsACQJOawCJBAJPawCIBAJQawCHBAJRawCGBAJSawCFBAJTawCEBAJUawCDBAJVawCCBAJWawCBBAJXawCABAJYawD/AwJZawCMAgJaawD+AwJfawAJAiRrABQCYWwAFAJibAAJAmNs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fnwgCiAPfnwgEiAefnwgBiAffnwgDiAafnwgByAMfnwgBCAbfnwgBSAIfnwgKkETbKwgGH4gAyAJfnwgCiAhfnwgDyAZfnwgBiASfnwgFCAffnwgByAOfnwgDCAVfnwgBCAIfnwgBSAXfnwiIUKAgIAQfCImQhqHfCInQoCAgAh8IihCGYd8Ig8gD0KAgIAQfCIpQoCAgOAPg30+AgggACAGIAt+IAMgHn58IA0gGn58IAcgEH58IBEgG358IAggFn58IBwgIH58IAkgM6wiD358IAQgHX58IAUgCn58IBNCGod8IhMgE0KAgIAIfCITQoCAgPAPg30+AhwgACAIIAt+IAMgG358IA0gHH58IAkgEH58IBIgHX58IAogH358IA4gHn58IAYgDH58IAQgGn58IAUgB358IClCGod8IgQgBEKAgIAIfCIEQoCAgPAPg30+AgwgACALIBl+IAMgCn58IAYgDX58IBAgFH58IAcgEX58IBUgFn58IAggIH58IA8gF358IAkgNawiDH58IAUgGH58IBNCGYd8IgUgBUKAgIAQfCIFQoCAgOAPg30+AiAgACAkICVCgICA8A+DfSAiICNCgICAYIN9IARCGYd8IgRCgICAEHwiDkIaiHw+AhQgACAEIA5CgICA4A+DfT4CECAAIAogC34gAyAdfnwgDSAefnwgBiAQfnwgESAafnwgByAWfnwgGyAgfnwgCCAPfnwgDCAcfnwgCSACrH58IAVCGod8IgMgA0KAgIAIfCIDQoCAgPAPg30+AiQgACAnIChCgICA8A+DfSAhICZCgICAYIN9IANCGYdCE358IgNCgICAEHwiBkIaiHw+AgQgACADIAZCgICA4A+DfT4CAAvgAgEDfyAAIAIoAgAgASgCDCIDQRZ2QfwHcUHApAJqKAIAIAEoAggiBEEOdkH8B3FBwJwCaigCACABKAIEIgVBBnZB/AdxQcCUAmooAgAgASgCACIBQf8BcUECdEHAjAJqKAIAc3NzczYCACAAIAIoAgQgAUEWdkH8B3FBwKQCaigCACADQQ52QfwHcUHAnAJqKAIAIARBBnZB/AdxQcCUAmooAgAgBUH/AXFBAnRBwIwCaigCAHNzc3M2AgQgACACKAIIIAVBFnZB/AdxQcCkAmooAgAgAUEOdkH8B3FBwJwCaigCACADQQZ2QfwHcUHAlAJqKAIAIARB/wFxQQJ0QcCMAmooAgBzc3NzNgIIIAAgAigCDCAEQRZ2QfwHcUHApAJqKAIAIAVBDnZB/AdxQcCcAmooAgAgAUEGdkH8B3FBwJQCaigCACADQf8BcUECdEHAjAJqKAIAc3NzczYCDAvWAgEBfwJAIAFFDQAgAEEAOgAAIAAgAWoiAkEBa0EAOgAAIAFBA0kNACAAQQA6AAIgAEEAOgABIAJBA2tBADoAACACQQJrQQA6AAAgAUEHSQ0AIABBADoAAyACQQRrQQA6AAAgAUEJSQ0AIABBACAAa0EDcSICaiIAQQA2AgAgACABIAJrQXxxIgJqIgFBBGtBADYCACACQQlJDQAgAEEANgIIIABBADYCBCABQQhrQQA2AgAgAUEMa0EANgIAIAJBGUkNACAAQQA2AhggAEEANgIUIABBADYCECAAQQA2AgwgAUEQa0EANgIAIAFBFGtBADYCACABQRhrQQA2AgAgAUEca0EANgIAIAIgAEEEcUEYciICayIBQSBJDQAgACACaiEAA0AgAEIANwMYIABCADcDECAAQgA3AwggAEIANwMAIABBIGohACABQSBrIgFBH0sNAAsLC/EdAjZ+BX8gACACMwAAIAIxAAJCEIZCgID8AIOEIgUgASgAFyI6QQV2Qf///wBxrSIDfiABMwAVIAExABdCEIZCgID8AIOEIgQgAigAAiI5QQV2Qf///wBxrSILfnwgAjUAB0IHiEL///8AgyIIIAEoAA8iO0EGdkH///8Aca0iBn58IAEoAAoiPEEYdq0gATEADkIIhoQgATEAD0IQhoRCAYhC////AIMiDCACKAAKIj1BBHZB////AHGtIg1+fCA5QRh2rSACMQAGQgiGhCACMQAHQhCGhEICiEL///8AgyIOIDtBGHatIAExABNCCIaEIAExABRCEIaEQgOIIgl+fCACKAAPIjlBBnZB////AHGtIgcgATUAB0IHiEL///8AgyIPfnwgPUEYdq0gAjEADkIIhoQgAjEAD0IQhoRCAYhC////AIMiCiA8QQR2Qf///wBxrSIQfnwgOUEYdq0gAjEAE0IIhoQgAjEAFEIQhoRCA4giESABKAACIjlBGHatIAExAAZCCIaEIAExAAdCEIaEQgKIQv///wCDIhJ+fCACMwAVIAIxABdCEIZCgID8AIOEIhUgOUEFdkH///8Aca0iFn58IAEzAAAgATEAAkIQhkKAgPwAg4QiFyACKAAXIjlBBXZB////AHGtIhh+fCAEIAV+IAkgC358IAggDH58IA0gEH58IAYgDn58IAcgEn58IAogD358IBEgFn58IBUgF358Ih1CgIBAfSIeQhWIfCITIBNCgIBAfSIgQoCAgH+DfSA5QRh2rSACMQAbQgiGhCACMQAcQhCGhEICiEL///8AgyITIAEoABxBB3atIhl+IDpBGHatIAExABtCCIaEIAExABxCEIaEQgKIQv///wCDIhogAigAHEEHdq0iG358IAMgG34gGCAZfnwgEyAafnwiIUKAgEB9Ih9CFYh8IiIgIkKAgEB9IhxCgICA/////wCDfSIiQpPYKH58ICEgH0KAgID/////AIN9IBUgGX4gGCAafnwgBCAbfnwgAyATfnwgAyAYfiARIBl+fCAVIBp+fCAJIBt+fCAEIBN+fCIjQoCAQH0iFEIViHwiH0KAgEB9IiRCFYh8IiFCmNocfnwgHyAkQoCAgH+DfSIfQuf2J358ICMgFEKAgIB/g30gESAafiAHIBl+fCAEIBh+fCADIBV+fCAGIBt+fCAJIBN+fCAKIBl+IAcgGn58IAMgEX58IAkgGH58IAQgFX58IAwgG358IAYgE358IhRCgIBAfSIkQhWIfCIlQoCAQH0iJkIViHwiI0LTjEN+fCAdIAUgCX4gBiALfnwgCCAQfnwgDSAPfnwgDCAOfnwgByAWfnwgCiASfnwgESAXfnwgBSAGfiALIAx+fCAIIA9+fCANIBJ+fCAOIBB+fCAHIBd+fCAKIBZ+fCIpQoCAQH0iKkIViHwiK0KAgEB9IixCFYh8IB5CgICAf4N9ICFCk9gofnwgH0KY2hx+fCAjQuf2J358Ii1CgIBAfSIuQhWHfCIvQoCAQH0iMEIVhyAFIBp+IAMgC358IAggCX58IAYgDX58IAQgDn58IAcgEH58IAogDH58IA8gEX58IBYgGH58IBIgFX58IBMgF358Ih4gGSAbfiIdIB1CgIBAfSInQoCAgP////8Dg30gHEIViHwiHUKT2Ch+ICBCFYh8ICJCmNocfnx8ICFC5/YnfnwgH0LTjEN+fCAeQoCAQH0iMUKAgIB/g30gI0LRqwh+fCIcfCAlICZCgICAf4N9IBQgJ0IViCIeQoOhVn58ICRCgICAf4N9IAMgB34gDSAZfnwgCiAafnwgBCARfnwgBiAYfnwgCSAVfnwgECAbfnwgDCATfnwgDSAafiAIIBl+fCAEIAd+fCADIAp+fCAJIBF+fCAMIBh+fCAGIBV+fCAPIBt+fCAQIBN+fCIUQoCAQH0iJEIViHwiJUKAgEB9IiZCFYh8IidCgIBAfSIoQhWHfCIgQoOhVn58IBxCgIBAfSIyQoCAgH+DfSIcIBxCgIBAfSIzQoCAgH+DfSAvIDBCgICAf4N9ICBC0asIfnwgJyAoQoCAgH+DfSAdQoOhVn4gHkLRqwh+fCAlfCAmQoCAgH+DfSAUIB5C04xDfnwgHULRqwh+fCAiQoOhVn58ICRCgICAf4N9IAMgDX4gCCAafnwgDiAZfnwgByAJfnwgBCAKfnwgBiARfnwgECAYfnwgDCAVfnwgEiAbfnwgDyATfnwgAyAIfiALIBl+fCAEIA1+fCAOIBp+fCAGIAd+fCAJIAp+fCAMIBF+fCAPIBh+fCAQIBV+fCAWIBt+fCASIBN+fCIkQoCAQH0iJUIViHwiJkKAgEB9Ii9CFYh8IjBCgIBAfSInQhWHfCIUQoCAQH0iKEIVh3wiHEKDoVZ+fCAtIC5CgICAf4N9ICsgLEKAgIB/g30gH0KT2Ch+fCAjQpjaHH58ICkgKkKAgIB/g30gBSAMfiALIBB+fCAIIBJ+fCANIBZ+fCAOIA9+fCAKIBd+fCAFIBB+IAsgD358IAggFn58IA0gF358IA4gEn58IilCgIBAfSIqQhWIfCIrQoCAQH0iLEIViHwgI0KT2Ch+fCItQoCAQH0iLkIVh3wiNEKAgEB9IjVCFYd8ICBC04xDfnwgHELRqwh+fCAUIChCgICAf4N9IhRCg6FWfnwiKEKAgEB9IjZCFYd8IjdCgIBAfSI4QhWHfCA3IDhCgICAf4N9ICggNkKAgIB/g30gNCA1QoCAgH+DfSAgQuf2J358IBxC04xDfnwgFELRqwh+fCAwICdCgICAf4N9IB1C04xDfiAeQuf2J358ICJC0asIfnwgIUKDoVZ+fCAmfCAvQoCAgH+DfSAdQuf2J34gHkKY2hx+fCAiQtOMQ358ICR8ICFC0asIfnwgH0KDoVZ+fCAlQoCAgH+DfSAFIBl+IAsgGn58IAQgCH58IAkgDX58IAMgDn58IAcgDH58IAYgCn58IBAgEX58IBIgGH58IA8gFX58IBcgG358IBMgFn58IDFCFYh8IgZCgIBAfSIMQhWIfCINQoCAQH0iCUIVh3wiBEKAgEB9IgdCFYd8IgNCg6FWfnwgLSAuQoCAgH+DfSAgQpjaHH58IBxC5/YnfnwgFELTjEN+fCADQtGrCH58IAQgB0KAgIB/g30iBEKDoVZ+fCIHQoCAQH0iCkIVh3wiEEKAgEB9IhFCFYd8IBAgEUKAgIB/g30gByAKQoCAgH+DfSArICxCgICAf4N9ICBCk9gofnwgHEKY2hx+fCAUQuf2J358IA0gCUKAgIB/g30gHUKY2hx+IB5Ck9gofnwgIkLn9id+fCAhQtOMQ358IB9C0asIfnwgBnwgI0KDoVZ+fCAMQoCAgH+DfSAyQhWHfCIMQoCAQH0iDUIVh3wiBkKDoVZ+fCADQtOMQ358IARC0asIfnwgKSAqQoCAgH+DfSAFIA9+IAsgEn58IAggF358IA4gFn58IAUgEn4gCyAWfnwgDiAXfnwiDkKAgEB9IglCFYh8IgdCgIBAfSIPQhWIfCAcQpPYKH58IBRCmNocfnwgBkLRqwh+fCADQuf2J358IARC04xDfnwiCkKAgEB9IhBCFYd8IhFCgIBAfSISQhWHfCARIAwgDUKAgIB/g30gM0IVh3wiDEKAgEB9Ig1CFYciCEKDoVZ+fCASQoCAgH+DfSAKIAhC0asIfnwgEEKAgIB/g30gByAPQoCAgH+DfSAUQpPYKH58IAZC04xDfnwgA0KY2hx+fCAEQuf2J358IA4gCyAXfiAFIBZ+fCAFIBd+IgVCgIBAfSILQhWIfCIHQoCAQH0iD0IViHwgCUKAgID///8Hg30gBkLn9id+fCADQpPYKH58IARCmNocfnwiA0KAgEB9Ig5CFYd8IglCgIBAfSIKQhWHfCAJIAhC04xDfnwgCkKAgIB/g30gAyAIQuf2J358IA5CgICAf4N9IAcgD0KAgID///8Hg30gBkKY2hx+fCAEQpPYKH58IAUgC0KAgID///8Bg30gBkKT2Ch+fCIFQoCAQH0iA0IVh3wiBEKAgEB9IgtCFYd8IAQgCEKY2hx+fCALQoCAgH+DfSAFIANCgICAf4N9IAhCk9gofnwiA0IVh3wiCEIVh3wiBkIVh3wiDkIVh3wiCUIVh3wiB0IVh3wiD0IVh3wiCkIVh3wiEEIVh3wiEUIVh3wiEkIVhyAMIA1CgICAf4N9fCILQhWHIgVCk9gofiADQv///wCDfCIEPAAAIAAgBEIIiDwAASAAIAVCmNocfiAIQv///wCDfCAEQhWHfCIDQguIPAAEIAAgA0IDiDwAAyAAIARCEIhCH4MgA0IFhoQ8AAIgACAFQuf2J34gBkL///8Ag3wgA0IVh3wiBEIGiDwABiAAIARCAoYgA0KAgOAAg0ITiIQ8AAUgACAFQtOMQ34gDkL///8Ag3wgBEIVh3wiA0IJiDwACSAAIANCAYg8AAggACADQgeGIARCgID/AINCDoiEPAAHIAAgBULRqwh+IAlC////AIN8IANCFYd8IgRCDIg8AAwgACAEQgSIPAALIAAgBEIEhiADQoCA+ACDQhGIhDwACiAAIAVCg6FWfiAHQv///wCDfCAEQhWHfCIDQgeIPAAOIAAgA0IBhiAEQoCAwACDQhSIhDwADSAAIA9C////AIMgA0IVh3wiBUIKiDwAESAAIAVCAog8ABAgACAFQgaGIANCgID+AINCD4iEPAAPIAAgCkL///8AgyAFQhWHfCIDQg2IPAAUIAAgA0IFiDwAEyAAIBBC////AIMgA0IVh3wiBDwAFSAAIANCA4YgBUKAgPAAg0ISiIQ8ABIgACAEQgiIPAAWIAAgEUL///8AgyAEQhWHfCIFQguIPAAZIAAgBUIDiDwAGCAAIARCEIhCH4MgBUIFhoQ8ABcgACASQv///wCDIAVCFYd8IgNCBog8ABsgACADQgKGIAVCgIDgAINCE4iEPAAaIAAgA0IVhyIEIAtC////AIN8IgVCEYg8AB8gACAFQgmIPAAeIAAgBUIHhiADQoCA/wCDQg6IhDwAHCAAIASnIAunakEBdq08AB0LBABBIAsEAEEQC8AEARN/IABBGHYiBEEBdCIDIABBH3VBG3FzIgggBHMiAsBBB3ZBG3EgAkEBdCIBcyIOIABBEHYiAsBBB3ZBG3EgAkEBdCIJcyIFQQF0Ig8gCcBBB3ZBG3FzIgkgAnMiBnNBAXQgAcBBB3ZBG3EgAEEBdCIBIADAQQd2QRtxcyIHQQF0IgrAQQd2QRtxIAogAcBBB3ZBG3FzIgpBAXRzc3MgBsBBB3ZBG3FzIABBCHYiAcBBB3ZBG3EgAUEBdCIGcyILIAFzIgzAQQd2QRtxIAxBAXQiDHMiECABcyINQQF0cyANwEEHdkEbcXMgAHMgBHMgAnNB/wFxQQh0IAAgB3MiB8BBB3ZBG3EgB0EBdCIHcyINIABzIhEgC0EBdCILIAbAQQd2QRtxcyIGIAFzIhIgAiAFcyIFwEEHdkEbcSAFQQF0IgVzIhNzc0EBdCAFwEEHdkEbcSAIQQF0IgjAQQd2QRtxIAggA8BBB3ZBG3FzIgNBAXRzc3MgEsBBB3ZBG3FzIBHAQQd2QRtxcyAEcyACcyABc0H/AXFyIAvAQQd2QRtxIAfAQQd2QRtxIAMgBHMiA0EBdHNzIAZBAXRzIAPAQQd2QRtxcyANIAIgE3MiA3NBAXRzIAPAQQd2QRtxcyAAcyAEcyABc0H/AXFBEHRyIAAgDMBBB3ZBG3EgD8BBB3ZBG3EgCSAAIApzIgBzQQF0cyAAwEEHdkEbcXNzIAQgDnMiACAQc0EBdHMgAMBBB3ZBG3FzcyACcyABc0EYdHILGQEBf0HYyAIoAgAiAARAIAARFAALEKoBAAvoAQIGfwJ+An8gAkIAUgRAIABB4AFqIQggAEHgAGohBCAAKADgAiEFIABBQGshBgNAIAQgBWohB0GAAiAFayIDrSIJIAJaBEAgAqciAwRAIAcgASAD/AoAAAsgACAAKADgAiADajYA4AJBAAwDCyADBEAgByABIAP8CgAACyAAIAAoAOACIANqNgDgAiAGIAYpAAAiCkKAAXw3AAAgACAAKQBIIApC/35WrXw3AEggACAEEF4gBCAIQYAB/AoAACAAIAAoAOACQYABayIFNgDgAiABIANqIQEgAiAJfSICQgBSDQALC0EACwufBAETfyABKAIoIQIgASgCBCEDIAEoAiwhBCABKAIIIQUgASgCMCEGIAEoAgwhByABKAI0IQggASgCECEJIAEoAjghCiABKAIUIQsgASgCPCEMIAEoAhghDSABQUBrIg4oAgAhDyABKAIcIRAgASgCRCERIAEoAiAhEiABKAJIIRMgASgCACEUIAAgASgCJCABKAJMajYCJCAAIBIgE2o2AiAgACAQIBFqNgIcIAAgDSAPajYCGCAAIAsgDGo2AhQgACAJIApqNgIQIAAgByAIajYCDCAAIAUgBmo2AgggACADIARqNgIEIAAgAiAUajYCACABKAIoIQIgASgCBCEDIAEoAiwhBCABKAIIIQUgASgCMCEGIAEoAgwhByABKAI0IQggASgCECEJIAEoAjghCiABKAIUIQsgASgCPCEMIAEoAhghDSAOKAIAIQ4gASgCHCEPIAEoAkQhECABKAIgIREgASgCSCESIAEoAgAhEyAAIAEoAkwgASgCJGs2AkwgACASIBFrNgJIIAAgECAPazYCRCAAQUBrIA4gDWs2AgAgACAMIAtrNgI8IAAgCiAJazYCOCAAIAggB2s2AjQgACAGIAVrNgIwIAAgBCADazYCLCAAIAIgE2s2AiggACABKQJQNwJQIAAgASkCWDcCWCAAIAEpAmA3AmAgACABKQJoNwJoIAAgASkCcDcCcCAAQfgAaiABQfgAakGgDRAFC+gEAQl/IAAgASgCICIFIAEoAhwiBiABKAIYIgcgASgCFCIIIAEoAhAiCSABKAIMIgogASgCCCIEIAEoAgQiAyABKAIAIgIgASgCJCIBQRNsQYCAgAhqQRl2akEadWpBGXVqQRp1akEZdWpBGnVqQRl1akEadWpBGXVqQRp1IAFqQRl1QRNsIAJqIgI6AAAgACACQRB2OgACIAAgAkEIdjoAASAAIAMgAkEadWoiA0EOdjoABSAAIANBBnY6AAQgACACQRh2QQNxIANBAnRyOgADIAAgBCADQRl1aiICQQ12OgAIIAAgAkEFdjoAByAAIAJBA3QgA0GAgIAOcUEWdnI6AAYgACAKIAJBGnVqIgRBC3Y6AAsgACAEQQN2OgAKIAAgBEEFdCACQYCAgB9xQRV2cjoACSAAIAkgBEEZdWoiAkESdjoADyAAIAJBCnY6AA4gACACQQJ2OgANIAAgCCACQRp1aiIDOgAQIAAgAkEGdCAEQYCA4A9xQRN2cjoADCAAIANBEHY6ABIgACADQQh2OgARIAAgByADQRl1aiICQQ92OgAVIAAgAkEHdjoAFCAAIANBGHZBAXEgAkEBdHI6ABMgACAGIAJBGnVqIgNBDXY6ABggACADQQV2OgAXIAAgA0EDdCACQYCAgBxxQRd2cjoAFiAAIAUgA0EZdWoiAkEMdjoAGyAAIAJBBHY6ABogACACQQR0IANBgICAD3FBFXZyOgAZIAAgASACQRp1aiIBQQp2OgAeIAAgAUECdjoAHSAAIAFBgIDwD3FBEnY6AB8gACABQQZ0IAJBgIDAH3FBFHZyOgAcC/ACAQN/IAAgAigCACABKAIAIgRB/wFxQcCsAmotAAAgASgCDCIDQQh2Qf8BcUHArAJqLQAAQQh0ciABKAIIIgVBEHZB/wFxQcCsAmotAABBEHRyIAEoAgQiAUEYdkHArAJqLQAAQRh0chALczYCACAAIAIoAgQgAUH/AXFBwKwCai0AACAEQQh2Qf8BcUHArAJqLQAAQQh0ciADQRB2Qf8BcUHArAJqLQAAQRB0ciAFQRh2QcCsAmotAABBGHRyEAtzNgIEIAAgAigCCCAFQf8BcUHArAJqLQAAIAFBCHZB/wFxQcCsAmotAABBCHRyIARBEHZB/wFxQcCsAmotAABBEHRyIANBGHZBwKwCai0AAEEYdHIQC3M2AgggACACKAIMIANB/wFxQcCsAmotAAAgBUEIdkH/AXFBwKwCai0AAEEIdHIgAUEQdkH/AXFBwKwCai0AAEEQdHIgBEEYdkHArAJqLQAAQRh0chALczYCDAsIACAAQSAQFgvwCQEefyABKAIoIQMgASgCBCEEIAEoAiwhBSABKAIIIQYgASgCMCEHIAEoAgwhCCABKAI0IQkgASgCECEKIAEoAjghCyABKAIUIQwgASgCPCENIAEoAhghDiABQUBrIg8oAgAhECABKAIcIREgASgCRCESIAEoAiAhEyABKAJIIRQgASgCACEVIAAgASgCJCABKAJMajYCJCAAIBMgFGo2AiAgACARIBJqNgIcIAAgDiAQajYCGCAAIAwgDWo2AhQgACAKIAtqNgIQIAAgCCAJajYCDCAAIAYgB2o2AgggACAEIAVqNgIEIAAgAyAVajYCACABKAIoIQUgASgCBCEDIAEoAiwhBiABKAIIIQcgASgCMCEIIAEoAgwhCSABKAI0IQogASgCECELIAEoAjghDCABKAIUIQ0gASgCPCEOIAEoAhghECAPKAIAIQ8gASgCHCEEIAEoAkQhESABKAIgIRIgASgCSCETIAEoAgAhFCAAIAEoAkwgASgCJGs2AkwgACATIBJrNgJIIAAgESAEazYCRCAAQUBrIgQgDyAQazYCACAAIA4gDWs2AjwgACAMIAtrNgI4IAAgCiAJazYCNCAAIAggB2s2AjAgACAGIANrNgIsIABBKGoiAyAFIBRrNgIAIABB0ABqIAAgAhAFIAMgAyACQShqEAUgAEH4AGogAkH4AGogAUH4AGoQBSAAIAFB0ABqIAJB0ABqEAUgACgCBCEVIAAoAgghFiAAKAIMIRcgACgCECEYIAAoAhQhGSAAKAIYIRogACgCHCEbIAAoAiAhHCAAKAIkIR0gAygCACEBIAAoAlAhAiAAKAIsIQUgACgCVCEGIAAoAjAhByAAKAJYIQggACgCNCEJIAAoAlwhCiAAKAI4IQsgACgCYCEMIAAoAjwhDSAAKAJkIQ4gBCgCACEPIAAoAmghECAAKAJEIREgACgCbCESIAAoAkghEyAAKAJwIRQgACgCACEeIAAgACgCTCIfIAAoAnQiIGo2AkwgACATIBRqNgJIIAAgESASajYCRCAEIA8gEGo2AgAgACANIA5qNgI8IAAgCyAMajYCOCAAIAkgCmo2AjQgACAHIAhqNgIwIAAgBSAGajYCLCADIAEgAmo2AgAgACAgIB9rNgIkIAAgFCATazYCICAAIBIgEWs2AhwgACAQIA9rNgIYIAAgDiANazYCFCAAIAwgC2s2AhAgACAKIAlrNgIMIAAgCCAHazYCCCAAIAYgBWs2AgQgACACIAFrNgIAIAAgHUEBdCIBIAAoApwBIgJrNgKcASAAIBxBAXQiAyAAKAKYASIEazYCmAEgACAbQQF0IgUgACgClAEiBms2ApQBIAAgGkEBdCIHIAAoApABIghrNgKQASAAIBlBAXQiCSAAKAKMASIKazYCjAEgACAYQQF0IgsgACgCiAEiDGs2AogBIAAgF0EBdCINIAAoAoQBIg5rNgKEASAAIBZBAXQiDyAAKAKAASIQazYCgAEgACAVQQF0IhEgACgCfCISazYCfCAAIB5BAXQiEyAAKAJ4IhRrNgJ4IAAgAyAEajYCcCAAIAUgBmo2AmwgACAHIAhqNgJoIAAgCSAKajYCZCAAIAsgDGo2AmAgACANIA5qNgJcIAAgDyAQajYCWCAAIBEgEmo2AlQgACATIBRqNgJQIAAgASACajYCdAuSBgIIfgN/IwBBwAVrIgwkAAJAIAJQDQAgACAAKQNIIgMgAkIDhnwiBDcDSCAAQUBrIgsgCykDACADIARWrXwgAkI9iHw3AwAgAEHQAGohC0KAASADQgOIQv8AgyIEfSIFIAJYBEAgBUIDgyEGQgAhAwJAIARC/wCFQgNaBEAgBUL8AYMhCgNAIAsgAyAEfKdqIAEgA6dqLQAAOgAAIAsgA0IBhCIIIAR8p2ogASAIp2otAAA6AAAgCyADQgKEIgggBHynaiABIAinai0AADoAACALIANCA4QiCCAEfKdqIAEgCKdqLQAAOgAAIANCBHwhAyAJQgR8IgkgClINAAsgBlANAQsDQCALIAMgBHynaiABIAOnai0AADoAACADQgF8IQMgB0IBfCIHIAZSDQALCyAAIAsgDCAMQYAFaiINEHsgASAFp2ohASACIAV9IgJC/wBWBEADQCAAIAEgDCANEHsgAUGAAWohASACQoABfSICQv8AVg0ACwsCQCACUA0AIAJCA4MhBEIAIQdCACEDIAJCBFoEQCACQvwAgyEFQgAhAgNAIAsgA6ciAGogACABai0AADoAACALIABBAXIiDWogASANai0AADoAACALIABBAnIiDWogASANai0AADoAACALIABBA3IiAGogACABai0AADoAACADQgR8IQMgAkIEfCICIAVSDQALIARQDQELA0AgCyADpyIAaiAAIAFqLQAAOgAAIANCAXwhAyAHQgF8IgcgBFINAAsLIAxBwAUQBwwBCyACQgODIQVCACEDIAJCBFoEQCACQnyDIQIDQCALIAMgBHynaiABIAOnai0AADoAACALIANCAYQiBiAEfKdqIAEgBqdqLQAAOgAAIAsgA0IChCIGIAR8p2ogASAGp2otAAA6AAAgCyADQgOEIgYgBHynaiABIAanai0AADoAACADQgR8IQMgCUIEfCIJIAJSDQALIAVQDQELA0AgCyADIAR8p2ogASADp2otAAA6AAAgA0IBfCEDIAdCAXwiByAFUg0ACwsgDEHABWokAEEACwUAQcAAC+cDAQp/A0AgACAJQQN0IgRqIgYgCUEBdEGguwJqLgEAIgggAiAEQQJyIgNqIgcuAQAgASADaiIKLgEAbCIFQYCAhJh/bEEQdUH/ZWwgBWpBEHVsIgVBgICEmH9sQRB1Qf9lbCAFakEQdiIFOwEAIAYgBSACIARqIgYuAQAgASAEaiILLgEAbCIMQYCAhJh/bEEQdUH/ZWwgDGpBEHZqOwEAIAAgA2oiAyAHLgEAIAsuAQBsIgdBgICEmH9sQRB1Qf9lbCAHakEQdiIHOwEAIAMgBi4BACAKLgEAbCIDQYCAhJh/bEEQdUH/ZWwgA2pBEHYgB2o7AQAgACAEQQRyIgNqIgYgCCACIARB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Qg+IhDwADyAAIBFC////AIMgAkIVh3wiAUINiDwAFCAAIAFCBYg8ABMgACAMQv///wCDIAFCFYd8IgM8ABUgACABQgOGIAJCgIDwAINCEoiEPAASIAAgA0IIiDwAFiAAIA1C////AIMgA0IVh3wiAkILiDwAGSAAIAJCA4g8ABggACADQhCIQh+DIAJCBYaEPAAXIAAgD0L///8AgyACQhWHfCIBQgaIPAAbIAAgAUIChiACQoCA4ACDQhOIhDwAGiAAIAFCFYciAyAEQv///wCDfCICQhGIPAAfIAAgAkIJiDwAHiAAIAJCB4YgAUKAgP8Ag0IOiIQ8ABwgACADpyAEp2pBAXatPAAdC30BA38CQAJAIAAiAUEDcUUNACABLQAARQRAQQAPCwNAIAFBAWoiAUEDcUUNASABLQAADQALDAELA0AgASICQQRqIQFBgIKECCACKAIAIgNrIANyQYCBgoR4cUGAgYKEeEYNAAsDQCACIgFBAWohAiABLQAADQALCyABIABrCwQAQRgLBABBCAufAQEFfyACpyEFIAAtAOwBBH8gABAaIABBADYC4AEgAEEAOgDsAUF/BUEACyAFBEAgACgC4AEhAwNAIAAoAuQBIgQgA0YEQCAAEBogAEEANgLgASAAKALkASEEQQAhAwsgACABIAZqIAMgBCADayIDIAUgBmsiBCADIARJGyIEEBggACAAKALgASAEaiIDNgLgASAEIAZqIgYgBUkNAAsLCyMAIAJBgAJPBEBB3ApBhQpB6wBB4wgQAAALIAAgASACEJ8BCw0AIAAgASACEC0aQQAL7AUCCH4DfyMAQaACayIMJAACQCACUA0AIAAgACkDICIDIAJCA4Z8NwMgIABBKGohC0LAACADQgOIQj+DIgR9IgUgAlgEQCAFQgODIQZCACEDAkAgBEI/hUIDWgRAIAVC/ACDIQoDQCALIAMgBHynaiABIAOnai0AADoAACALIANCAYQiCCAEfKdqIAEgCKdqLQAAOgAAIAsgA0IChCIIIAR8p2ogASAIp2otAAA6AAAgCyADQgOEIgggBHynaiABIAinai0AADoAACADQgR8IQMgCUIEfCIJIApSDQALIAZQDQELA0AgCyADIAR8p2ogASADp2otAAA6AAAgA0IBfCEDIAdCAXwiByAGUg0ACwsgACALIAwgDEGAAmoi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AGsiAyQAAkACQCACQcEATwRAIAAQeBogACABIAKtEC0aIAAgAxA4GkEgIQIgAyEBDAELIAENACACDQELIAAQeBogA0K27Nix48aNmzY3A1ggA0K27Nix48aNmzY3A1AgA0K27Nix48aNmzY3A0ggA0K27Nix48aNmzY3A0AgA0K27Nix48aNmzY3AzggA0K27Nix48aNmzY3AzAgA0K27Nix48aNmzY3AyggA0K27Nix48aNmzY3AyACQCACRQ0AIAJBA3EhCSACQQRPBEAgAkH8AHEhBgNAIANBIGoiByAEaiIFIAUtAAAgASAEai0AAHM6AAAgByAEQQFyIgVqIgsgCy0AACABIAVqLQAAczoAACAHIARBAnIiBWoiCyALLQAAIAEgBWotAABzOgAAIAcgBEEDciIFaiIHIActAAAgASAFai0AAHM6AAAgBEEEaiEEIAhBBGoiCCAGRw0ACyAJRQ0BCwNAIANBIGogBGoiCCAILQAAIAEgBGotAABzOgAAIARBAWohBCAKQQFqIgogCUcNAAsLIAAgA0EgakLAABAtGiAAQegAaiIJEHgaIANC3Ljx4sWLl67cADcDWCADQty48eLFi5eu3AA3A1AgA0LcuPHixYuXrtwANwNIIANC3Ljx4sWLl67cADcDQCADQty48eLFi5eu3AA3AzggA0LcuPHixYuXrtwANwMwIANC3Ljx4sWLl67cADcDKCADQty48eLFi5eu3AA3AyACQCACRQ0AIAJBA3EhB0EAIQpBACEEIAJBBE8EQCACQfwAcSECQQAhCANAIANBIGoiACAEaiIGIAYtAAAgASAEai0AAHM6AAAgACAEQQFyIgZqIgUgBS0AACABIAZqLQAAczoAACAAIARBAnIiBmoiBSAFLQAAIAEgBmotAABzOgAAIAAgBEEDciIGaiIAIAAtAAAgASAGai0AAHM6AAAgBEEEaiEEIAhBBGoiCCACRw0ACyAHRQ0BCwNAIANBIGogBGoiACAALQAAIAEgBGotAABzOgAAIARBAWohBCAKQQFqIgogB0cNAAsLIAkgA0EgaiIAQsAAEC0aIABBwAAQByADQSAQByADQeAAaiQAQQAPCxAMAAs7AQF/IwBBQGoiAiQAIAAgAhAeGiAAQdABaiIAIAJCwAAQExogACABEB4aIAJBwAAQByACQUBrJABBAAuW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NgIUIAAgCUEAIAlrcyABcSAJczYCECAAIApBACAKa3MgAXEgCnM2AgwgACALQQAgC2tzIAFxIAtzNgIIIAAgDEEAIAxrcyABcSAMczYCBCAAIANBACADa3MgAXEgA3M2AgAgAEH4AGogACAXEAUgAkHAAmokACAEIA9yQQFrC8oIAQN/IwBBwAFrIgIkACACQZABaiIEIAEQBCACQeAAaiIDIAQQBCADIAMQBCADIAEgAxAFIAQgBCADEAUgAkEwaiIBIAQQBCADIAMgARAFIAEgAxAEIAEgARAEIAEgARAEIAEgARAEIAEgARAEIAMgASADEAUgASADEAQgASABEAQgASABEAQgASABEAQgASABEAQgASABEAQgASABEAQgASABEAQgASABEAQgASABEAQgASABIAMQBSACIAEQBCACIAIQBCACIAIQBCACIAIQBCACIAIQBCACIAIQBCACIAIQBCACIAIQBCACIAIQBCACIAIQBCACIAIQBCACIAIQBCACIAIQBCACIAIQBCACIAIQBCACIAIQBCACIAIQBCACIAIQBCACIAIQBCACIAIQBCABIAIgARAFIAEgARAEIAEgARAEIAEgARAEIAEgARAEIAEgARAEIAEgARAEIAEgARAEIAEgARAEIAEgARAEIAEgARAEIAMgASADEAUgASADEAQgASABEAQgASABEAQgASABEAQgASABEAQgASABEAQgASABEAQgASABEAQgASABEAQgASABEAQgASABEAQgASABEAQgASABEAQgASABEAQgASABEAQgASABEAQgASABEAQgASABEAQgASABEAQgASABEAQgASABEAQgASABEAQgASABEAQgASABEAQgASABEAQgASABEAQgASABEAQgASABEAQgASABEAQgASABEAQgASABEAQgASABEAQgASABEAQgASABEAQgASABEAQgASABEAQgASABEAQgASABEAQgASABEAQgASABEAQgASABEAQgASABEAQgASABEAQgASABEAQgASABEAQgASABEAQgASABEAQgASABEAQgASABEAQgASABEAQgASABIAMQBSACIAEQBEEBIQEDQCACIAIQBCABQQFqIgFB5ABHDQALIAJBMGoiASACIAEQBSABIAEQBCABIAEQBCABIAEQBCABIAEQBCABIAEQBCABIAEQBCABIAEQBCABIAEQBCABIAEQBCABIAEQBCABIAEQBCABIAEQBCABIAEQBCABIAEQBCABIAEQBCABIAEQBCABIAEQBCABIAEQBCABIAEQBCABIAEQBCABIAEQBCABIAEQBCABIAEQBCABIAEQBCABIAEQBCABIAEQBCABIAEQBCABIAEQBCABIAEQBCABIAEQBCABIAEQBCABIAEQBCABIAEQBCABIAEQBCABIAEQBCABIAEQBCABIAEQBCABIAEQBCABIAEQBCABIAEQBCABIAEQBCABIAEQBCABIAEQBCABIAEQBCABIAEQBCABIAEQBCABIAEQBCABIAEQBCABIAEQBCABIAEQBCACQeAAaiIDIAEgAxAFIAMgAxAEIAMgAxAEIAMgAxAEIAMgAxAEIAMgAxAEIAAgAyACQZABahAFIAJBwAFqJAALsQEBAX8jAEEQayICIAA2AgwgAiABNgIIQQAhACACQQA7AQYDQCACIAIvAQYgAigCDCAAai0AACACKAIIIABqLQAAc3I7AQYgAiACLwEGIABBAXIiASACKAIMai0AACACKAIIIAFqLQAAc3I7AQYgAEECaiIAQSBHDQALIAIgAi8BBjsBBiACIAIvAQZBAWs7AQYgAkHQyAIvAQBBAnYgAi8BBkEPdnM7AQYgAi8BBkEBawuVBAEBfyMAQRBrIgIgADYCDCACIAE2AgggAkEAOwEGIAIgAi8BBiACKAIMLQAAIAIoAggtAABzcjsBBiACIAIvAQYgAigCDC0AASACKAIILQABc3I7AQYgAiACLwEGIAIoAgwtAAIgAigCCC0AAnNyOwEGIAIgAi8BBiACKAIMLQADIAIoAggtAANzcjsBBiACIAIvAQYgAigCDC0ABCACKAIILQAEc3I7AQYgAiACLwEGIAIoAgwtAAUgAigCCC0ABXNyOwEGIAIgAi8BBiACKAIMLQAGIAIoAggtAAZzcjsBBiACIAIvAQYgAigCDC0AByACKAIILQAHc3I7AQYgAiACLwEGIAIoAgwtAAggAigCCC0ACHNyOwEGIAIgAi8BBiACKAIMLQAJIAIoAggtAAlzcjsBBiACIAIvAQYgAigCDC0ACiACKAIILQAKc3I7AQYgAiACLwEGIAIoAgwtAAsgAigCCC0AC3NyOwEGIAIgAi8BBiACKAIMLQAMIAIoAggtAAxzcjsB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cSIBBEAgAEEDcQRAA0AgAC0AACICRQ0FIAEgAkYNBSAAQQFqIgBBA3ENAAsLQYCChAggACgCACICayACckGAgYKEeHFBgIGChHhHDQEgAUGBgoQIbCEEA0BBgIKECCACIARzIgFrIAFyQYCBgoR4cUGAgYKEeEcNAiAAKAIEIQIgAEEEaiIBIQAgAkGAgoQIIAJrckGAgYKEeHFBgIGChHhGDQALDAILIAAQJyAAagwDCyAAIQELA0AgASIALQAAIgJFDQEgAEEBaiEBIAIgA0H/AXFHDQALCyAACyIAQQAgAC0AACADQf8BcUYbC2ABAn8gAkUEQEEADwsgAC0AACIDBH8CQANAIAMgAS0AACIERw0BIARFDQEgAkEBayICRQ0BIAFBAWohASAALQABIQMgAEEBaiEAIAMNAAtBACEDCyADBUEACyABLQAAaws5AQF/IwBBIGsiAiQAIAAgAhA4GiAAQegAaiIAIAJCIBAtGiAAIAEQOBogAkEgEAcgAkEgaiQAQQALVwIBfwF+AkBBoL0CKAIAIgGtIACtQgd8Qvj///8fg3wiAkL/////D1gEQCACpyIAPwBBEHRNDQEgABADDQELQcDEAkEwNgIAQX8PC0GgvQIgADYCACABCwQAQQILEQAgACABIAIgA0EIEIIBQQALEQAgACABIAIgA0EMEIIBQQALEQAgACABIAIgA0EUEIIBQQALohECLH8FfiMAQaAGayICJAAgAUEoaiIDKAIAIRYgASgCUCEMIAEoAiwhDSABKAJUIQ4gASgCMCEPIAEoAlghECABKAI0IREgASgCXCESIAEoAjghEyABKAJgIRQgASgCPCEFIAEoAmQhBiABQUBrIhUoAgAhByABKAJoIQggASgCRCEJIAEoAmwhBCABKAJIIQogASgCcCELIAIgASgCTCIXIAEoAnQiGGo2AsQCIAIgCiALajYCwAIgAiAEIAlqNgK8AiACIAcgCGo2ArgCIAIgBSAGajYCtAIgAiATIBRqNgKwAiACIBEgEmo2AqwCIAIgDyAQajYCqAIgAiANIA5qNgKkAiACIAwgFmo2AqACIAIgGCAXazYCJCACIAsgCms2AiAgAiAEIAlrNgIcIAIgCCAHazYCGCACIAYgBWs2AhQgAiAUIBNrNgIQIAIgEiARazYCDCACIBAgD2s2AgggAiAOIA1rNgIEIAIgDCAWazYCACACQaACaiIEIAQgAhAFIAJB8AFqIgYgASADEAUgAkHAAWoiBSAGEAQgBSAEIAUQBSACQgA3ArQDIAJCADcCvAMgAkIANwLEAyACQgA3AswDIAJBADYC1AMgAkEBNgKwAyACQcAEaiIHIAJBsANqIAUQgwEaIAJB0AVqIgUgByAEEAUgAkGgBWoiHyAHIAYQBSACQTBqIhogBSAfEAUgGiAaIAFB+ABqIhYQBSACQZAEaiABQfAMEAUgAkHgA2ogA0HwDBAFIAJB8ARqIAVBkBcQBSACQdACaiIEIBYgGhAFIAJBgANqIhkgBBAPIAItAIADIQQgAiABKQIgIi43A7ABIAIgASkCGCIvNwOoASACIAEpAhAiMDcDoAEgAiABKQIIIjE3A5gBIAIgASkCACIyNwOQASADKAIAIRYgASgCLCEMIAEoAjAhDSABKAI0IQ4gASgCOCEPIAEoAjwhECAVKAIAIREgASgCRCESIAEoAkghEyABKAJMIRQgAigC5AMhCiACKAKUASEFIAIoAuwDIQsgAigCnAEhBiACKAL0AyEVIAIoAqQBIQcgAigC/AMhFyACKAKsASEIIAIoAoQEIRggAigCtAEhCSACKALgAyEbIAIoAugDIRwgAigC8AMhHSACKAL4AyEeIAJBACAEQQFxayIDIC6nIgQgAigCgARzcSAEczYCsAEgAiAeIC+nIgRzIANxIARzNgKoASACIB0gMKciBHMgA3EgBHM2AqABIAIgHCAxpyIEcyADcSAEczYCmAEgAiAbIDKnIgRzIANxIARzNgKQASACIAkgCSAYcyADcXM2ArQBIAIgCCAIIBdzIANxczYCrAEgAiAHIAcgFXMgA3FzNgKkASACIAYgBiALcyADcXM2ApwBIAIgBSAFIApzIANxczYClAEgAigCkAQhFyACKAKUBCEYIAIoApgEIRsgAigCnAQhHCACKAKgBCEdIAIoAqQEIR4gAigCqAQhICACKAKsBCEhIAIoArAEISIgAigCtAQhIyACKAKgBSEFIAIoAvAEISQgAigCpAUhBiACKAL0BCElIAIoAqgFIQcgAigC+AQhJiACKAKsBSEIIAIoAvwEIScgAigCsAUhCSACKAKABSEoIAIoArQFIQQgAigChAUhKSACKAK4BSEKIAIoAogFISogAigCvAUhCyACKAKMBSErIAIoAsAFIRUgAigCkAUhLCACIAIoAsQFIi0gAigClAVzIANxIC1zNgLEBSACIBUgFSAscyADcXM2AsAFIAIgCyALICtzIANxczYCvAUgAiAKIAogKnMgA3FzNgK4BSACIAQgBCApcyADcXM2ArQFIAIgCSAJIChzIANxczYCsAUgAiAIIAggJ3MgA3FzNgKsBSACIAcgByAmcyADcXM2AqgFIAIgBiAGICVzIANxczYCpAUgAiAFIAUgJHMgA3FzNgKgBSACQeAAaiIEIAJBkAFqIBoQBSAZIAQQDyABKAJQIQUgASgCVCEGIAEoAlghByABKAJcIQggASgCYCEJIAEoAmQhBCABKAJoIQogASgCbCELIAEoAnAhFSACIAEoAnRBACACLQCAA0EBcWsiASAUIBQgI3MgA3FzIhRBACAUa3NxIBRzazYCpAMgAiAVIBMgEyAicyADcXMiE0EAIBNrcyABcSATc2s2AqADIAIgCyASIBIgIXMgA3FzIhJBACASa3MgAXEgEnNrNgKcAyACIAogESARICBzIANxcyIRQQAgEWtzIAFxIBFzazYCmAMgAiAEIBAgECAecyADcXMiEEEAIBBrcyABcSAQc2s2ApQDIAIgCSAPIA8gHXMgA3FzIg9BACAPa3MgAXEgD3NrNgKQAyACIAggDiAOIBxzIANxcyIOQQAgDmtzIAFxIA5zazYCjAMgAiAHIA0gDSAbcyADcXMiDUEAIA1rcyABcSANc2s2AogDIAIgBiAMIAwgGHMgA3FzIgxBACAMa3MgAXEgDHNrNgKEAyACIAUgASAWIBYgF3MgA3FzIgFBACABa3NxIAFzazYCgAMgGSAfIBkQBSACQYAGaiAZEA8gAkEAIAItAIAGQQFxayIBIAIoAoADIgNBACADa3NxIANzNgKAAyACIAIoAoQDIgNBACADa3MgAXEgA3M2AoQDIAIgAigCiAMiA0EAIANrcyABcSADczYCiAMgAiACKAKMAyIDQQAgA2tzIAFxIANzNgKMAyACIAIoApADIgNBACADa3MgAXEgA3M2ApADIAIgAigClAMiA0EAIANrcyABcSADczYClAMgAiACKAKYAyIDQQAgA2tzIAFxIANzNgKYAyACIAIoApwDIgNBACADa3MgAXEgA3M2ApwDIAIgAigCoAMiA0EAIANrcyABcSADczYCoAMgAiABIAIoAqQDIgFBACABa3NxIAFzNgKkAyAAIBkQDyACQaAGaiQAC8EFARx/IwBBwAJrIgEkACABQfABaiIDIAAQBCABQcABaiIEIABBKGoQBCABQZABaiICIABB0ABqEAQgASgC8AEhACABKALAASEFIAEoAvQBIQYgASgCxAEhByABKAL4ASEIIAEoAsgBIQkgASgC/AEhCiABKALMASELIAEoAoACIQwgASgC0AEhDSABKAKEAiEOIAEoAtQBIQ8gASgCiAIhECABKALYASERIAEoAowCIRIgASgC3AEhEyABKAKQAiEUIAEoAuABIRUgASABKALkASABKAKUAms2AlQgASAVIBRrNgJQIAEgEyASazYCTCABIBEgEGs2AkggASAPIA5rNgJEIAEgDSAMazYCQCABIAsgCms2AjwgASAJIAhrNgI4IAEgByAGazYCNCABIAUgAGs2AjAgAUEwaiIWIBYgAhAFIAEgAyAEEAUgASABQcAMEAUgAUHgAGogAhAEIAEoAjAhACABKAJgIQUgASgCACEGIAEoAjQhByABKAJkIQggASgCBCEJIAEoAjghCiABKAJoIQsgASgCCCEMIAEoAjwhDSABKAJsIQ4gASgCDCEPIAEoAkAhECABKAJwIREgASgCECESIAEoAkQhEyABKAJ0IRQgASgCFCEVIAEoAkghAiABKAJ4IQMgASgCGCEEIAEoAkwhFyABKAJ8IRggASgCHCEZIAEoAlAhGiABKAKAASEbIAEoAiAhHCABIAEoAlQgASgChAEgASgCJGprNgJUIAEgGiAbIBxqazYCUCABIBcgGCAZams2AkwgASACIAMgBGprNgJIIAEgEyAUIBVqazYCRCABIBAgESASams2AkAgASANIA4gD2prNgI8IAEgCiALIAxqazYCOCABIAcgCCAJams2AjQgASAAIAUgBmprNgIwIAFBoAJqIgAgFhAPIABBIBAbIAFBwAJqJAALpQMCA38BfiMAQeACayIGJAAgBiAEIAVBABA2GgJ/AkACQCAAIAJLIAMgACACa61WcUUEQCAAIAJPDQEgAyACIABrrVgNAQsgA6ciBQRAIAAgAiAF/AoAAAsgBkIANwM4IAZCADcDMCAGQgA3AyggBkIANwMgQiAgAyADQiBaGyEJIANCIFYhBSAAIQIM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dGohB0EAIQQDQCAHIARBA3QiBWogAUGAAWoiCCAFaikDADcDACAHIAVBCHIiCWogCCAJaikDADcDACAHIAVBEHIiCWogCCAJaikDADcDACAHIAVBGHIiBWogBSAIaikDADcDACAEQQRqIgRBgAFHDQALIAFBATYCcCAIQYAIIAFBMGpByAAQnQEgAygCACgCBCADKAIYIAJsQQp0akGACGohB0EAIQQDQCAHIARBA3QiBWogAUGAAWoiCCAFaikDADcDACAHIAVBCHIiCWogCCAJaikDADcDACAHIAVBEHIiCWogCCAJaikDADcDACAHIAVBGHIiBWogBSAIaikDADcDACAEQQRqIgRBgAFHDQALIAJBAWoiAiADKAIcSQ0ACwsgAUGAAWpBgAgQByABQTBqQcgAEAdBACECCyALJAAgAgsiAw0AIAYoAgwEQANAIwBB0ABrIgEkAAJAIAZBBGoiAkUNACACKAIcRQ0AIAFBADoASCABIAw2AkBBACEDA0AgAUEANgJMIAEgAzYCRCABIAEpAkA3AzAgASABKQJINwM4IAIgAUEwahBtIANBAWoiAyACKAIcIgRJDQALIAFBAToASCAERQ0AQQAhAwNAIAFBADYCTCABIAM2AkQgASABKQJANwMgIAEgASkCSDcDKCACIAFBIGoQbSADQQFqIgMgAigCHCIESQ0ACyABQQI6AEggBEUNAEEAIQMDQCABQQA2AkwgASADNgJEIAEgASkCQDcDECABIAEpAkg3AxggAiABQRBqEG0gA0EBaiIDIAIoAhwiBEkNAAsgAUEDOgBIIARFDQBBACEDA0AgAUEANgJMIAEgAzYCRCABIAEpAkA3AwAgASABKQJINwMIIAIgARBtIANBAWoiAyACKAIcSQ0ACwsgAUHQAGokACAMQQFqIgwgBigCDEkNAAsLIAZBBGohAyMAQYAQayIBJAACQCAARQ0AIANFDQAgAUGACGogAygCACgCBCADKAIYIgtBCnRqIgxBgAhrQYAI/AoAACADKAIcIglBAk8EQEEBIQcDQCAMIAcgC2xBCnRqQYAIayECQQAhBQNAIAVBA3QiBCABQYAIaiIIaiIKIAopAwAgAiAEaikDAIU3AwAgCCAEQQhyIgpqIg0gDSkDACACIApqKQMAhTcDACAIIARBEHIiCmoiDSANKQMAIAIgCmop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gBhqIAVBB3RqIgIgAikDOCITIAIpAxgiFnwgFkIBhkL+////H4MgE0L/////D4N+fCIWIAIpA3iFQiCJIhUgAikDWCIYfCAVQv////8PgyAYQgGGQv7///8fg358IhggE4VCKIkiEyAWfCATQv////8PgyAWQgGGQv7///8fg358IhYgFYVCMIkiFSACKQMoIhQgAikDCCIXfCAXQgGGQv7///8fgyAUQv////8Pg358IhcgAikDaIVCIIkiGyACKQNIIhx8IBtC/////w+DIBxCAYZC/v///x+DfnwiHCAUhUIoiSIUIBd8IBRC/////w+DIBdCAYZC/v///x+DfnwiFyAbhUIwiSIbIBx8IBtC/////w+DIBxCAYZC/v///x+DfnwiHCAUhUIBiSIUIAIpAyAiHyACKQMAIhp8IBpCAYZC/v///x+DIB9C/////w+DfnwiGiACKQNghUIgiSIgIAJBQGsiBikDACIjfCAgQv////8PgyAjQgGGQv7///8fg358IiMgH4VCKIkiHyAafCAfQv////8PgyAaQgGGQv7///8fg358Ihp8IBRC/////w+DIBpCAYZC/v///x+DfnwiGYVCIIkiJCACKQMwIiEgAikDECIdfCAdQgGGQv7///8fgyAhQv////8Pg358Ih0gAikDcIVCIIkiIiACKQNQIh58ICJC/////w+DIB5CAYZC/v///x+DfnwiHiAhhUIoiSIhIB18ICFC/////w+DIB1CAYZC/v///x+DfnwiHSAihUIwiSIiIB58ICJC/////w+DIB5CAYZC/v///x+DfnwiHnwgJEL/////D4MgHkIBhkL+////H4N+fCIlIBSFQiiJIhQgGXwgFEL/////D4MgGUIBhkL+////H4N+fCIZNwMAIAIgGSAkhUIwiSIZNwN4IAIgGSAlfCAZQv////8PgyAlQgGGQv7///8fg358Ihk3A1AgAiAUIBmFQgGJNwMoIAIgHiAhhUIBiSIUIBd8IBRC/////w+DIBdCAYZC/v///x+DfnwiFyAaICCFQjCJIhqFQiCJIiAgFSAYfCAVQv////8PgyAYQgGGQv7///8fg358IhV8ICBC/////w+DIBVCAYZC/v///x+DfnwiGCAUhUIoiSIUIBd8IBRC/////w+DIBdCAYZC/v///x+DfnwiGSAghUIwiSIXNwNgIAIgGTcDCCACIBcgGHwgF0L/////D4MgGEIBhkL+////H4N+fCIYNwNYIAIgFCAYhUIBiTcDMCACIBMgFYVCAYkiEyAdfCATQv////8PgyAdQgGGQv7///8fg358IhUgG4VCIIkiGCAaICN8IBpC/////w+DICNCAYZC/v///x+DfnwiFHwgGEL/////D4MgFEIBhkL+////H4N+fCIXIBOFQiiJIhMgFXwgE0L/////D4MgFUIBhkL+////H4N+fCIbIBiFQjCJIhU3A2ggAiAbNwMQIAYgFSAXfCAVQv////8PgyAXQgGGQv7///8fg358IhU3AwAgAiATIBWFQgGJNwM4IAIgFiAUIB+FQgGJIhN8IBZCAYZC/v///x+DIBNC/////w+DfnwiFiAihUIgiSIVIBx8IBVC/////w+DIBxCAYZC/v///x+DfnwiGCAThUIoiSITIBZ8IBNC/////w+DIBZCAYZC/v///x+DfnwiFCAVhUIwiSIWNwNwIAIgFDcDGCACIBYgGHwgFkL/////D4MgGEIBhkL+////H4N+fCIWNwNIIAIgEyAWhUIBiTcDICAFQQFqIgVBCEcNAAsDQCAEQYAYaiADQQR0aiICIAIpA4gDIhMgAikDiAEiFnwgFkIBhkL+////H4MgE0L/////D4N+fCIWIAIpA4gHhUIgiSIVIAIpA4gFIhh8IBVC/////w+DIBhCAYZC/v///x+DfnwiGCAThUIoiSITIBZ8IBNC/////w+DIBZCAYZC/v///x+DfnwiFiAVhUIwiSIVIAIpA4gCIhQgAikDCCIXfCAXQgGGQv7///8fgyAUQv////8Pg358IhcgAikDiAaFQiCJIhsgAikDiAQiHHwgG0L/////D4MgHEIBhkL+////H4N+fCIcIBSFQiiJIhQgF3wgFEL/////D4MgF0IBhkL+////H4N+fCIXIBuFQjCJIhsgHHwgG0L/////D4MgHEIBhkL+////H4N+fCIcIBSFQgGJIhQgAikDgAIiHyACKQMAIhp8IBpCAYZC/v///x+DIB9C/////w+DfnwiGiACKQOABoVCIIkiICACKQOABCIjfCAgQv////8PgyAjQgGGQv7///8fg358IiMgH4VCKIkiHyAafCAfQv////8PgyAaQgGGQv7///8fg358Ihp8IBRC/////w+DIBpCAYZC/v///x+DfnwiGYVCIIkiJCACKQOAAyIhIAIpA4ABIh18IB1CAYZC/v///x+DICFC/////w+DfnwiHSACKQOAB4VCIIkiIiACKQOABSIefCAiQv////8PgyAeQgGGQv7///8fg358Ih4gIYVCKIkiISAdfCAhQv////8PgyAdQgGGQv7///8fg358Ih0gIoVCMIkiIiAefCAiQv////8PgyAeQgGGQv7///8fg358Ih58ICRC/////w+DIB5CAYZC/v///x+DfnwiJSAUhUIoiSIUIBl8IBRC/////w+DIBlCAYZC/v///x+DfnwiGTcDACACIBkgJIVCMIkiGTcDiAcgAiAZICV8IBlC/////w+DICVCAYZC/v///x+DfnwiGTcDgAUgAiAUIBmFQgGJNwOIAiACIB4gIYVCAYkiFCAXfCAUQv////8PgyAXQgGGQv7///8fg358IhcgGiAghUIwiSIahUIgiSIgIBUgGHwgFUL/////D4MgGEIBhkL+////H4N+fCIVfCAgQv////8PgyAVQgGGQv7///8fg358IhggFIVCKIkiFCAXfCAUQv////8PgyAXQgGGQv7///8fg358IhkgIIVCMIkiFzcDgAYgAiAZNwMIIAIgFyAYfCAXQv////8PgyAYQgGGQv7///8fg358Ihg3A4gFIAIgFCAYhUIBiTcDgAMgAiATIBWFQgGJIhMgHXwgE0L/////D4MgHUIBhkL+////H4N+fCIVIBuFQiCJIhggGiAjfCAaQv////8PgyAjQgGGQv7///8fg358IhR8IBhC/////w+DIBRCAYZC/v///x+DfnwiFyAThUIoiSITIBV8IBNC/////w+DIBVCAYZC/v///x+DfnwiGyAYhUIwiSIVNwOIBiACIBs3A4ABIAIgFSAXfCAVQv////8PgyAXQgGGQv7///8fg358IhU3A4AEIAIgEyAVhUIBiTcDiAMgAiAWIBQgH4VCAYkiE3wgFkIBhkL+////H4MgE0L/////D4N+fCIWICKFQiCJIhUgHHwgFUL/////D4MgHEIBhkL+////H4N+fCIYIBOFQiiJIhMgFnwgE0L/////D4MgFkIBhkL+////H4N+fCIUIBWFQjCJIhY3A4AHIAIgFDcDiAEgAiAWIBh8IBZC/////w+DIBhCAYZC/v///x+DfnwiFjcDiAQgAiATIBaFQgGJNwOAAiADQQFqIgNBCEcNAAsgByAEQYAQakGACPwKAABBACEDA0AgByADQQN0IgJqIgUgBSkDACAEQYAYaiIKIAJqKQMAhTcDACAHIAJBCHIiBWoiBiAGKQMAIAUgCmopAwCFNwMAIAcgAkEQciIFaiIGIAYpAwAgBEGAGGogBWopAwCFNwMAIAcgAkEYciICaiIFIAUpAwAgBEGAGGogAmopAwCFNwMAIANBBGoiA0GAAUcNAAsLIA5BAWohAyAJQQFqIQkgCEEBaiIIIAAoAhQiAkkNAAsLIARBgCBqJAAL8xYBCn8DQCAAIApBCXRqIQlBACEBA0AgCSABQQF0aiIDQYACaiADLwEAIgIgAy4BgAIiBEGAgKzYB2xBEHVB/2VsIARBixRsakEQdiIEazsBACADIAIgBGo7AQAgAyADLwECIgIgAy4BggIiBEGAgKzYB2xBEHVB/2VsIARBixRsakEQdiIEazsBggIgAyACIARqOwECIAFBAmoiAUGAAUcNAAtBACEDA0BBgAEhASAJIANBAXRqIgJBgAFqIAIvAQAiBCACLgGAASIIQYCA6MwDbEEQdUH/ZWwgCEGaF2xqQRB2IghrOwEAIAIgBCAIajsBACACIAIvAQIiBCACLgGCASIIQYCA6MwDbEEQdUH/ZWwgCEGaF2xqQRB2IghrOwGCASACIAQgCGo7AQIgA0E+RyADQQJqIQMNAAsDQCAJIAFBAXRqIgNBgAFqIAMvAQAiAiADLgGAASIEQYCA0BhsQRB1Qf9lbCAEQZQObGpBEHYiBGs7AQAgAyACIARqOwEAIAMgAy8BAiICIAMuAYIBIgRBgIDQGGxBEHVB/2VsIARBlA5sakEQdiIEazsBggEgAyACIARqOwECIAFBvgFHIAFBAmohAQ0AC0EAIQMDQEHAACEBIAkgA0EBdGoiAkFAayIEIAIvAQAiCCAELgEAIgRBgIDUpgNsQRB1Qf9lbCAEQdULbGpBEHYiBGs7AQAgAiAEIAhqOwEAIAIgAi8BAiIEIAIuAUIiCEGAgNSmA2xBEHVB/2VsIAhB1QtsakEQdiIIazsBQiACIAQgCGo7AQIgA0EeRyADQQJqIQMNAAsDQCAJIAFBAXRqIgNBQGsiAiADLwEAIgQgAi4BACICQYCAuPx8bEEQdUH/ZWwgAkGOC2xqQRB2IgJrOwEAIAMgAiAEajsBACADIAMvAQIiAiADLgFCIgRBgIC4/HxsQRB1Qf9lbCAEQY4LbGpBEHYiBGs7AUIgAyACIARqOwECIAFB3gBHIAFBAmohAQ0AC0GAASEBA0AgCSABQQF0aiIDQUBrIgIgAy8BACIEIAIuAQAiAkGAgPzwBmxBEHVB/2VsIAJBnwJsakEQdiICazsBACADIAIgBGo7AQAgAyADLwECIgIgAy4BQiIEQYCA/PAGbEEQdUH/ZWwgBEGfAmxqQRB2IgRrOwFCIAMgAiAEajsBAiABQZ4BRyABQQJqIQENAAtBwAEhAQNAIAkgAUEBdGoiA0FAayICIAMvAQAiBCACLgEAIgJBgICo9ntsQRB1Qf9lbCACQcoBbGpBEHYiAms7AQAgAyACIARqOwEAIAMgAy8BAiICIAMuAUIiBEGAgKj2e2xBEHVB/2VsIARBygFsakEQdiIEazsBQiADIAIgBGo7AQIgAUHeAUcgAUECaiEBDQALQQghBEEAIQhBACEGA0BBECEDIAkgBkEBdGoiAUEgaiABLwEAIgcgBEEBdEGgugJqLgEAIgIgAS4BIGwiBUGAgISYf2xBEHVB/2VsIAVqQRB2IgVrOwEAIAEgBSAHajsBACABIAEvAQIiByACIAEuASJsIgVBgICEmH9sQRB1Qf9lbCAFakEQdiIFazsBIiABIAUgB2o7AQIgASABLwEEIgcgAiABLgEkbCIFQYCAhJh/bEEQdUH/ZWwgBWpBEHYiBWs7ASQgASAFIAdqOwEEIAEgAS8BBiIHIAIgAS4BJmwiBUGAgISYf2xBEHVB/2VsIAVqQRB2IgVrOwEmIAEgBSAHajsBBiABIAEvAQgiByACIAEuAShsIgVBgICEmH9sQRB1Qf9lbCAFakEQdiIFazsBKCABIAUgB2o7AQggASABLwEKIgcgAiABLgEqbCIFQYCAhJh/bEEQdUH/ZWwgBWpBEHYiBWs7ASogASAFIAdqOwEKIAEgAS8BDCIHIAIgAS4BLGwiBUGAgISYf2xBEHVB/2VsIAVqQRB2IgVrOwEsIAEgBSAHajsBDCABIAEvAQ4iByACIAEuAS5sIgVBgICEmH9sQRB1Qf9lbCAFakEQdiIFazsBLiABIAUgB2o7AQ4gASABLwEQIgcgAiABLgEwbCIFQYCAhJh/bEEQdUH/ZWwgBWpBEHYiBWs7ATAgASAFIAdqOwEQIAEgAS8BEiIHIAIgAS4BMmwiBUGAgISYf2xBEHVB/2VsIAVqQRB2IgVrOwEyIAEgBSAHajsBEiABIAEvARQiByACIAEuATRsIgVBgICEmH9sQRB1Qf9lbCAFakEQdiIFazsBNCABIAUgB2o7ARQgASABLwEWIgcgAiABLgE2bCIFQYCAhJh/bEEQdUH/ZWwgBWpBEHYiBWs7ATYgASAFIAdqOwEWIAEgAS8BGCIHIAIgAS4BOGwiBUGAgISYf2xBEHVB/2VsIAVqQRB2IgVrOwE4IAEgBSAHajsBGCABIAEvARoiByACIAEuATpsIgVBgICEmH9sQRB1Qf9lbCAFakEQdiIFazsBOiABIAUgB2o7ARogASABLwEcIgcgAiABLgE8bCIFQYCAhJh/bEEQdUH/ZWwgBWpBEHYiBWs7ATwgASAFIAdqOwEcIAEgAS8BHiIHIAIgAS4BPmwiAkGAgISYf2xBEHVB/2VsIAJqQRB2IgJrOwE+IAEgAiAHajsBHiAGQSBqIQYgBEEBaiIEQRBHDQALA0AgCSAIQQF0aiIBQRBqIAEvAQAiBCADQQF0QaC6AmouAQAiAiABLgEQbCIGQYCAhJh/bEEQdUH/ZWwgBmpBEHYiBms7AQAgASAEIAZqOwEAIAEgAS8BAiIEIAIgAS4BEmwiBkGAgISYf2xBEHVB/2VsIAZqQRB2IgZrOwESIAEgBCAGajsBAiABIAEvAQQiBCACIAEuARRsIgZBgICEmH9sQRB1Qf9lbCAGakEQdiIGazsBFCABIAQgBmo7AQQgASABLwEGIgQgAiABLgEWbCIGQYCAhJh/bEEQdUH/ZWwgBmpBEHYiBms7ARYgASAEIAZqOwEGIAEgAS8BCCIEIAIgAS4BGGwiBkGAgISYf2xBEHVB/2VsIAZqQRB2IgZrOwEYIAEgBCAGajsBCCABIAEvAQoiBCACIAEuARpsIgZBgICEmH9sQRB1Qf9lbCAGakEQdiIGazsBGiABIAQgBmo7AQogASABLwEMIgQgAiABLgEcbCIGQYCAhJh/bEEQdUH/ZWwgBmpBEHYiBms7ARwgASAEIAZqOwEMIAEgAS8BDiIEIAIgAS4BHmwiAkGAgISYf2xBEHVB/2VsIAJqQRB2IgJrOwEeIAEgAiAEajsBDiAIQRBqIQhBICEBQQAhBCADQQFqIgNBIEcNAAtBACEIA0AgCSAIQQF0aiIDQQhqIAMvAQAiBiABQQF0QaC6AmouAQAiAiADLgEIbCIHQYCAhJh/bEEQdUH/ZWwgB2pBEHYiB2s7AQAgAyAGIAdqOwEAIAMgAy8BAiIGIAIgAy4BCmwiB0GAgISYf2xBEHVB/2VsIAdqQRB2IgdrOwEKIAMgBiAHajsBAiADIAMvAQQiBiACIAMuAQxsIgdBgICEmH9sQRB1Qf9lbCAHakEQdiIHazsBDCADIAYgB2o7AQQgAyADLwEGIgYgAiADLgEObCICQYCAhJh/bEEQdUH/ZWwgAmpBEHYiAms7AQ4gAyACIAZqOwEGIAhBCGohCEHAACEDIAFBAWoiAUHAAEcNAAsDQCAJIARBAXRqIgFBBGogAS8BACICIANBAXRBoLoCai4BACIIIAEuAQRsIgZBgICEmH9sQRB1Qf9lbCAGakEQdiIGazsBACABIAIgBmo7AQAgASABLwECIgIgCCABLgEGbCIIQYCAhJh/bEEQdUH/ZWwgCGpBEHYiCGs7AQYgASACIAhqOwECIARBBGohBCADQQFqIgNBgAFHDQALIApBAWoiCkEDRw0ACwuTAQEFfyACpyEGIAAtAOQBBH8gABAaIABBADYC4AEgAEEAOgDkAUF/BUEACyAGBEAgACgC4AEhAwNAIANBqAFGBEAgABAaIABBADYC4AFBACEDCyAAIAEgBGogA0GoASADayIDIAYgBGsiBSADIAVJGyIFEBggACAAKALgASAFaiIDNgLgASAEIAVqIgQgBkkNAAsLC70BAQV/IwBBgAJrIgMkACADQQBByAH8CwAgA0EAOgDsASADQcAANgLoASADQoCAgICACTcD4AEgAqciBwRAA0AgAygC5AEiBCAFRgRAIAMQGiADQQA2AuABIAMoAuQBIQRBACEFCyADIAEgBmogBSAEIAVrIgUgByAGayIEIAQgBUsbIgQQGCADIAMoAuABIARqIgU2AuABIAQgBmoiBiAHSQ0ACwsgAyAAEFsaIANBgAIQByADQYACaiQAQQALkwEBBX8gAqchBiAALQDkAQR/IAAQGiAAQQA2AuABIABBADoA5AFBfwVBAAsgBgRAIAAoAuABIQMDQCADQYgBRgRAIAAQGiAAQQA2AuABQQAhAwsgACABIARqIANBiAEgA2siAyAGIARrIgUgAyAFSRsiBRAYIAAgACgC4AEgBWoiAzYC4AEgBCAFaiIEIAZJDQALCwsmACAAQQBByAH8CwAgACABOgDlASAAQQA6AOQBIABBADYC4AFBAAsfACAAQQBByAH8CwAgAEGAPjsB5AEgAEEANgLgAUEAC58BAQV/IwBB8AFrIgQkACAEQQBByAH8CwAgBEGAPjsB5AEgBEEANgLgASADpyIIBEADQCAFQYgBRgRAIAQQGiAEQQA2AuABQQAhBQsgBCACIAZqIAVBiAEgBWsiBSAIIAZrIgcgBSAHSRsiBxAYIAQgBCgC4AEgB2oiBTYC4AEgBiAHaiIGIAhJDQALCyAEIAAgARB2GiAEQfABaiQAQQALBABBHwuBAgEFfyMAQRBrIgUkACAALQDkAUUEQCAFAn8CQAJAAkAgACgC4AEiA0GHAWsOAgABAgsgAC0A5QFBgH9zDAILIAAQGkEAIQMgAEEANgLgAQsgACAAQeUBaiADQQEQGEGAAQs6AA8gACAFQQ9qQYcBQQEQGCAAEBogAEEBOgDkASAAQQA2AuABCyACBEAgACgC4AEhAwNAIANBiAFGBEAgABAaIABBADYC4AFBACEDC0GIASADayIEIAIgBmsiByAEIAdJGyIEBEAgASAGaiAAIANqIAT8CgAACyAAIAAoAuABIARqIgM2AuABIAQgBmoiBiACSQ0ACwsgBUEQaiQAQQAL2RoBF38gAiABKAAAIgRB/4H8B3FBCHggBEEYeEH/gfwHcXI2AgAgAiABKAAEIgRB/4H8B3FBCHggBEEYeEH/gfwHcXI2AgQgAiABKAAIIgRB/4H8B3FBCHggBEEYeEH/gfwHcXI2AgggAiABKAAMIgRB/4H8B3FBCHggBEEYeEH/gfwHcXI2AgwgAiABKAAQIgRB/4H8B3FBCHggBEEYeEH/gfwHcXI2AhAgAiABKAAUIgRB/4H8B3FBCHggBEEYeEH/gfwHcXI2AhQgAiABKAAYIgRB/4H8B3FBCHggBEEYeEH/gfwHcXI2AhggAiABKAAcIgRB/4H8B3FBCHggBEEYeEH/gfwHcXI2AhwgAiABKAAgIgRB/4H8B3FBCHggBEEYeEH/gfwHcXI2AiAgAiABKAAkIgRB/4H8B3FBCHggBEEYeEH/gfwHcXI2AiQgAiABKAAoIgRB/4H8B3FBCHggBEEYeEH/gfwHcXI2AiggAiABKAAsIgRB/4H8B3FBCHggBEEYeEH/gfwHcXI2AiwgAiABKAAwIgRB/4H8B3FBCHggBEEYeEH/gfwHcXI2AjAgAiABKAA0IgRB/4H8B3FBCHggBEEYeEH/gfwHcXI2AjQgAiABKAA4IgRB/4H8B3FBCHggBEEYeEH/gfwHcXI2AjggAiABKAA8IgFB/4H8B3FBCHggAUEYeEH/gfwHcXI2AjwgAyAAKQIYNwIYIAMgACkCEDcCECADIAApAgg3AgggAyAAKQIANwIAA0AgAyADKAIcIAIgEkECdCIEaiIBKAIAIAMoAhAiC0EadyALQRV3cyALQQd3c2ogBEHgtwJqKAIAaiALIAMoAhgiBSADKAIUIgpzcSAFc2pqIgYgAygCDGoiCDYCDCADIAMoAgAiDEEedyAMQRN3cyAMQQp3cyAGaiADKAIIIgkgAygCBCIHciAMcSAHIAlxcmoiBjYCHCADIAkgAiAEQQRyIg1qIg8oAgAgBSAKIAggCiALc3FzaiAIQRp3IAhBFXdzIAhBB3dzamogDUHgtwJqKAIAaiIFaiIJNgIIIAMgBiAHIAxycSAHIAxxciAFaiAGQR53IAZBE3dzIAZBCndzaiIFNgIYIAMgByAKIAIgBEEIciINaigCAGogDUHgtwJqKAIAaiALIAkgCCALc3FzaiAJQRp3IAlBFXdzIAlBB3dzaiINaiIKNgIEIAMgBSAGIAxycSAGIAxxciAFQR53IAVBE3dzIAVBCndzaiANaiIHNgIUIAMgDCALIAIgBEEMciINaigCAGogDUHgtwJqKAIAaiAKIAggCXNxIAhzaiAKQRp3IApBFXdzIApBB3dzaiINaiILNgIAIAMgByAFIAZycSAFIAZxciAHQR53IAdBE3dzIAdBCndzaiANaiIMNgIQIAMgCCACIARBEHIiCGooAgBqIAhB4LcCaigCAGogCyAJIApzcSAJc2ogC0EadyALQRV3cyALQQd3c2oiDSAMIAUgB3JxIAUgB3FyIAxBHncgDEETd3MgDEEKd3NqaiIINgIMIAMgBiANaiINNgIcIAMgAiAEQRRyIgZqKAIAIAlqIAZB4LcCaigCAGogDSAKIAtzcSAKc2ogDUEadyANQRV3cyANQQd3c2oiCSAIIAcgDHJxIAcgDHFyIAhBHncgCEETd3MgCEEKd3NqaiIGNgIIIAMgBSAJaiIJNgIYIAMgAiAEQRhyIgVqKAIAIApqIAVB4LcCaigCAGogCSALIA1zcSALc2ogCUEadyAJQRV3cyAJQQd3c2oiCiAGIAggDHJxIAggDHFyIAZBHncgBkETd3MgBkEKd3NqaiIFNgIEIAMgByAKaiIKNgIUIAMgAiAEQRxyIgdqKAIAIAtqIAdB4LcCaigCAGogCiAJIA1zcSANc2ogCkEadyAKQRV3cyAKQQd3c2oiCyAFIAYgCHJxIAYgCHFyIAVBHncgBUETd3MgBUEKd3NqaiIHNgIAIAMgCyAMaiILNgIQIAMgAiAEQSByIgxqKAIAIA1qIAxB4LcCaigCAGogCyAJIApzcSAJc2ogC0EadyALQRV3cyALQQd3c2oiDSAHIAUgBnJxIAUgBnFyIAdBHncgB0ETd3MgB0EKd3NqaiIMNgIcIAMgCCANaiINNgIMIAMgAiAEQSRyIghqIhAoAgAgCWogCEHgtwJqKAIAaiANIAogC3NxIApzaiANQRp3IA1BFXdzIA1BB3dzaiIJIAwgBSAHcnEgBSAHcXIgDEEedyAMQRN3cyAMQQp3c2pqIgg2AhggAyAGIAlqIgk2AgggAyAKIAIgBEEociIGaiIVKAIAaiAGQeC3AmooAgBqIAkgCyANc3EgC3NqIAlBGncgCUEVd3MgCUEHd3NqIgogCCAHIAxycSAHIAxxciAIQR53IAhBE3dzIAhBCndzamoiBjYCFCADIAUgCmoiCjYCBCADIARBLHIiBUHgtwJqKAIAIAIgBWoiFigCAGogC2ogCiAJIA1zcSANc2ogCkEadyAKQRV3cyAKQQd3c2oiCyAGIAggDHJxIAggDHFyIAZBHncgBkETd3MgBkEKd3NqaiIFNgIQIAMgByALaiIHNgIAIAMgBEEwciILQeC3AmooAgAgAiALaiIXKAIAaiANaiAHIAkgCnNxIAlzaiAHQRp3IAdBFXdzIAdBB3dzaiINIAUgBiAIcnEgBiAIcXIgBUEedyAFQRN3cyAFQQp3c2pqIgs2AgwgAyAMIA1qIgw2AhwgAyAJIARBNHIiCUHgtwJqKAIAIAIgCWoiGCgCAGpqIAwgByAKc3EgCnNqIAxBGncgDEEVd3MgDEEHd3NqIg0gCyAFIAZycSAFIAZxciALQR53IAtBE3dzIAtBCndzamoiCTYCCCADIAggDWoiCDYCGCADIAogBEE4ciIKQeC3AmooAgAgAiAKaiINKAIAamogCCAHIAxzcSAHc2ogCEEadyAIQRV3cyAIQQd3c2oiESAJIAUgC3JxIAUgC3FyIAlBHncgCUETd3MgCUEKd3NqaiIKNgIEIAMgBiARaiIGNgIUIAMgBEE8ciIEQeC3AmooAgAgAiAEaiIZKAIAaiAHaiAGIAggDHNxIAxzaiAGQRp3IAZBFXdzIAZBB3dzaiIEIAogCSALcnEgCSALcXIgCkEedyAKQRN3cyAKQQp3c2pqIgY2AgAgAyAEIAVqNgIQIBJBMEZFBEAgAiASQRBqIhJBAnRqIAEoAgAgECgCACIaIA0oAgAiDUEPdyANQQ13cyANQQp2c2pqIA8oAgAiBkEZdyAGQQ53cyAGQQN2c2oiBDYCACABIAEoAggiByABKAIsIg8gBEEPdyAEQQ13cyAEQQp2c2pqIAEoAgwiCEEZdyAIQQ53cyAIQQN2c2oiBTYCSCABIAYgASgCKCIQaiABKAI8IgZBD3cgBkENd3MgBkEKdnNqIAdBGXcgB0EOd3MgB0EDdnNqIgc2AkQgASABKAIQIgkgASgCNCIRIAVBD3cgBUENd3MgBUEKdnNqaiABKAIUIgpBGXcgCkEOd3MgCkEDdnNqIgw2AlAgASAIIAEoAjAiEyAHQQ93IAdBDXdzIAdBCnZzamogCUEZdyAJQQ53cyAJQQN2c2oiCDYCTCABIAEoAhgiCyAGIAxBD3cgDEENd3MgDEEKdnNqaiABKAIcIg5BGXcgDkEOd3MgDkEDdnNqIgk2AlggASAKIAEoAjgiFCAIQQ93IAhBDXdzIAhBCnZzamogC0EZdyALQQ53cyALQQN2c2oiCjYCVCABIAQgDmogCkEPdyAKQQ13cyAKQQp2c2ogASgCICIOQRl3IA5BDndzIA5BA3ZzaiILNgJcIAEgByAOaiAJQQ93IAlBDXdzIAlBCnZzaiABKAIkIgdBGXcgB0EOd3MgB0EDdnNqIgc2AmAgASAaIBBBGXcgEEEOd3MgEEEDdnNqIAVqIAtBD3cgC0ENd3MgC0EKdnNqIgU2AmQgASAVKAIAIAggD0EZdyAPQQ53cyAPQQN2c2pqIAdBD3cgB0ENd3MgB0EKdnNqIgg2AmggASAWKAIAIAwgE0EZdyATQQ53cyATQQN2c2pqIAVBD3cgBUENd3MgBUEKdnNqIgU2AmwgASAXKAIAIAogEUEZdyARQQ53cyARQQN2c2pqIAhBD3cgCEENd3MgCEEKdnNqIgw2AnAgASAYKAIAIAkgFEEZdyAUQQ53cyAUQQN2c2pqIAVBD3cgBUENd3MgBUEKdnNqIgU2AnQgASANIAZBGXcgBkEOd3MgBkEDdnNqIAtqIAxBD3cgDEENd3MgDEEKdnNqNgJ4IAEgGSgCACAHIARBGXcgBEEOd3MgBEEDdnNqaiAFQQ93IAVBDXdzIAVBCnZzajYCfAwBCwsgACAAKAIAIAZqNgIAIAAgACgCBCADKAIEajYCBCAAIAAoAgggAygCCGo2AgggACAAKAIMIAMoAgxqNgIMIAAgACgCECADKAIQajYCECAAIAAoAhQgAygCFGo2AhQgACAAKAIYIAMoAhhqNgIYIAAgACgCHCADKAIcajYCHAs7ACAAQgA3AyAgAEHAtwIpAwA3AwAgAEHItwIpAwA3AwggAEHQtwIpAwA3AxAgAEHYtwIpAwA3AxhBAAsEAEEDC+cFAgV/An5BfyEGAkAgAUHBAGsiB0FASQ0AIAVBwABLDQACfyMAIgYhCSAGQYAEa0FAcSIGJAACQCACRSADQgBScQ0AIABFDQAgB0H/AXFBvwFNDQAgBEUiB0EAIAUbDQAgBUHBAE8NAAJAIAUEQCAHDQIgBkFAa0EAQaUC/AsAIAZC+cL4m5Gjs/DbADcDOCAGQuv6htq/tfbBHzcDMCAGQp/Y+dnCkdqCm383AyggBkLRhZrv+s+Uh9EANwMgIAZC8e30+KWn/aelfzcDGCAGQqvw0/Sv7ry3PDcDECAGQrvOqqbY0Ouzu383AwggBiABrSAFrUIIhoRCiJL3lf/M+YTqAIU3AwBBgAEhB0GAASAFayIIBEAgBkGAA2ogBWpBACAI/AsACyAFBEAgBkGAA2ogBCAF/AoAAAsgBkHgAGogBkGAA2oiBEGAAfwKAAAgBkGAATYC4AIgBEGAARAHDAELQQAhByAGQUBrQQBBpQL8CwAgBkL5wvibkaOz8NsANwM4IAZC6/qG2r+19sEfNwMwIAZCn9j52cKR2oKbfzcDKCAGQtGFmu/6z5SH0QA3AyAgBkLx7fT4paf9p6V/NwMYIAZCq/DT9K/uvLc8NwMQIAZCu86qptjQ67O7fzcDCCAGIAGtQoiS95X/zPmE6gCFNwMACyADQgBSBEAgBkHgAGohBUGAAiAHayIErSILIANUBEAgBkHgAWohCANAIAQEQCAFIAdqIAIgBPwKAAALIAYgBigC4AIgBGo2AuACIAYgBikDQCIMQoABfDcDQCAGIAYpA0ggDEL/flatfDcDSCAGIAUQXiAFIAhBgAH8CgAAIAYgBigC4AIiCkGAAWsiBzYC4AIgAiAEaiECIAMgC30iA0GAAyAKayIErSILVg0ACwsgA6ciBARAIAUgB2ogAiAE/AoAAAsgBiAGKALgAiAEajYC4AILIAYgACABEJ8BGiAJJABBAAwBCxAMAAshBgsgBguJGAIRfgl/A0AgAiAVQQN0IhdqIAEgF2opAAAiBEI4hiAEQoD+A4NCKIaEIARCgID8B4NCGIYgBEKAgID4D4NCCIaEhCAEQgiIQoCAgPgPgyAEQhiIQoCA/AeDhCAEQiiIQoD+A4MgBEI4iISEhDcDACAVQQFqIhVBEEcNAAsgAyAAKQM4NwM4IAMgACkDMDcDMCADIAApAyg3AyggAyAAKQMgNwMgIAMgACkDGDcDGCADIAApAxA3AxAgAyAAKQMINwMIIAMgACkDADcDAEEAIRcDQCADIAMpAzggAiAXQQN0IhVqIgEpAwAgAykDICIJQjKJIAlCLomFIAlCF4mFfCAVQZCxAmopAwB8IAkgAykDMCIKIAMpAygiCIWDIAqFfHwiBCADKQMYfCILNwMYIAMgAykDACIFQiSJIAVCHomFIAVCGYmFIAR8IAMpAxAiBiADKQMIIgeEIAWDIAYgB4OEfCIENwM4IAMgBiACIBVBCHIiFmoiGykDACAKIAggCyAIIAmFg4V8IAtCMokgC0IuiYUgC0IXiYV8fCAWQZCxAmopAwB8Igp8IgY3AxAgAyAEIAUgB4SDIAUgB4OEIAp8IARCJIkgBEIeiYUgBEIZiYV8Igo3AzAgAyAHIAggAiAVQRByIhZqKQMAfCAWQZCxAmopAwB8IAkgBiAJIAuFg4V8IAZCMokgBkIuiYUgBkIXiYV8Igx8Igg3AwggAyAKIAQgBYSDIAQgBYOEIApCJIkgCkIeiYUgCkIZiYV8IAx8Igc3AyggAyAFIAkgAiAVQRhyIhZqKQMAfCAWQZCxAmopAwB8IAggBiALhYMgC4V8IAhCMokgCEIuiYUgCEIXiYV8Igx8Igk3AwAgAyAHIAQgCoSDIAQgCoOEIAdCJIkgB0IeiYUgB0IZiYV8IAx8IgU3AyAgAyACIBVBIHIiFmopAwAgC3wgFkGQsQJqKQMAfCAJIAYgCIWDIAaFfCAJQjKJIAlCLomFIAlCF4mFfCIMIAUgByAKhIMgByAKg4QgBUIkiSAFQh6JhSAFQhmJhXx8Igs3AxggAyAEIAx8Igw3AzggAyACIBVBKHIiFmopAwAgBnwgFkGQsQJqKQMAfCAMIAggCYWDIAiFfCAMQjKJIAxCLomFIAxCF4mFfCIGIAsgBSAHhIMgBSAHg4QgC0IkiSALQh6JhSALQhmJhXx8IgQ3AxAgAyAGIAp8IgY3AzAgAyACIBVBMHIiFmopAwAgCHwgFkGQsQJqKQMAfCAGIAkgDIWDIAmFfCAGQjKJIAZCLomFIAZCF4mFfCIIIAQgBSALhIMgBSALg4QgBEIkiSAEQh6JhSAEQhmJhXx8Igo3AwggAyAHIAh8Igg3AyggAyACIBVBOHIiFmopAwAgCXwgFkGQsQJqKQMAfCAIIAYgDIWDIAyFfCAIQjKJIAhCLomFIAhCF4mFfCIJIAogBCALhIMgBCALg4QgCkIkiSAKQh6JhSAKQhmJhXx8Igc3AwAgAyAFIAl8Igk3AyAgAyACIBVBwAByIhZqKQMAIAx8IBZBkLECaikDAHwgCSAGIAiFgyAGhXwgCUIyiSAJQi6JhSAJQheJhXwiDCAHIAQgCoSDIAQgCoOEIAdCJIkgB0IeiYUgB0IZiYV8fCIFNwM4IAMgCyAMfCIMNwMYIAMgAiAVQcgAciIWaiIcKQMAIAZ8IBZBkLECaikDAHwgDCAIIAmFgyAIhXwgDEIyiSAMQi6JhSAMQheJhXwiBiAFIAcgCoSDIAcgCoOEIAVCJIkgBUIeiYUgBUIZiYV8fCILNwMwIAMgBCAGfCIGNwMQIAMgCCACIBVB0AByIhZqIh0pAwB8IBZBkLECaikDAHwgBiAJIAyFgyAJhXwgBkIyiSAGQi6JhSAGQheJhXwiCCALIAUgB4SDIAUgB4OEIAtCJIkgC0IeiYUgC0IZiYV8fCIENwMoIAMgCCAKfCIINwMIIAMgFUHYAHIiFkGQsQJqKQMAIAIgFmoiFikDAHwgCXwgCCAGIAyFgyAMhXwgCEIyiSAIQi6JhSAIQheJhXwiCSAEIAUgC4SDIAUgC4OEIARCJIkgBEIeiYUgBEIZiYV8fCIKNwMgIAMgByAJfCIHNwMAIAMgFUHgAHIiGEGQsQJqKQMAIAIgGGoiGCkDAHwgDHwgByAGIAiFgyAGhXwgB0IyiSAHQi6JhSAHQheJhXwiDCAKIAQgC4SDIAQgC4OEIApCJIkgCkIeiYUgCkIZiYV8fCIJNwMYIAMgBSAMfCIFNwM4IAMgFUHoAHIiGUGQsQJqKQMAIAIgGWoiGSkDAHwgBnwgBSAHIAiFgyAIhXwgBUIyiSAFQi6JhSAFQheJhXwiDCAJIAQgCoSDIAQgCoOEIAlCJIkgCUIeiYUgCUIZiYV8fCIGNwMQIAMgCyAMfCILNwMwIAMgFUHwAHIiGkGQsQJqKQMAIAIgGmoiGikDAHwgCHwgCyAFIAeFgyAHhXwgC0IyiSALQi6JhSALQheJhXwiDCAGIAkgCoSDIAkgCoOEIAZCJIkgBkIeiYUgBkIZiYV8fCIINwMIIAMgBCAMfCIENwMoIAMgFUH4AHIiFUGQsQJqKQMAIAIgFWoiFSkDAHwgB3wgBCAFIAuFgyAFhXwgBEIyiSAEQi6JhSAEQheJhXwiBCAIIAYgCYSDIAYgCYOEIAhCJIkgCEIeiYUgCEIZiYV8fCIHNwMAIAMgBCAKfDcDICAXQcAARkUEQCACIBdBEGoiF0EDdGogASkDACAcKQMAIhQgGikDACIOQi2JIA5CA4mFIA5CBoiFfHwgGykDACIKQj+JIApCOImFIApCB4iFfCIENwMAIAEgASkDECIFIAEpA1giDyAEQi2JIARCA4mFIARCBoiFfHwgASkDGCIGQj+JIAZCOImFIAZCB4iFfCIHNwOQASABIAogASkDUCIQfCABKQN4IgpCLYkgCkIDiYUgCkIGiIV8IAVCP4kgBUI4iYUgBUIHiIV8IgU3A4gBIAEgASkDICIIIAEpA2giESAHQi2JIAdCA4mFIAdCBoiFfHwgASkDKCIJQj+JIAlCOImFIAlCB4iFfCILNwOgASABIAYgASkDYCISIAVCLYkgBUIDiYUgBUIGiIV8fCAIQj+JIAhCOImFIAhCB4iFfCIGNwOYASABIAEpAzAiDCAKIAtCLYkgC0IDiYUgC0IGiIV8fCABKQM4Ig1CP4kgDUI4iYUgDUIHiIV8Igg3A7ABIAEgCSABKQNwIhMgBkItiSAGQgOJhSAGQgaIhXx8IAxCP4kgDEI4iYUgDEIHiIV8Igk3A6gBIAEgBCANfCAJQi2JIAlCA4mFIAlCBoiFfCABQUBrKQMAIg1CP4kgDUI4iYUgDUIHiIV8Igw3A7gBIAEgBSANfCAIQi2JIAhCA4mFIAhCBoiFfCABKQNIIgVCP4kgBUI4iYUgBUIHiIV8IgU3A8ABIAEgFCAQQj+JIBBCOImFIBBCB4iFfCAHfCAMQi2JIAxCA4mFIAxCBoiFfCIHNwPIASABIB0pAwAgBiAPQj+JIA9COImFIA9CB4iFfHwgBUItiSAFQgOJhSAFQgaIhXwiBjcD0AEgASAWKQMAIAsgEkI/iSASQjiJhSASQgeIhXx8IAdCLYkgB0IDiYUgB0IGiIV8Igc3A9gBIAEgGCkDACAJIBFCP4kgEUI4iYUgEUIHiIV8fCAGQi2JIAZCA4mFIAZCBoiFfCILNwPgASABIBkpAwAgCCATQj+JIBNCOImFIBNCB4iFfHwgB0ItiSAHQgOJhSAHQgaIhXwiBzcD6AEgASAOIApCP4kgCkI4iYUgCkIHiIV8IAx8IAtCLYkgC0IDiYUgC0IGiIV8NwPwASABIBUpAwAgBSAEQj+JIARCOImFIARCB4iFfHwgB0ItiSAHQgOJhSAHQgaIhXw3A/gBDAELCyAAIAApAwAgB3w3AwAgACAAKQMIIAMpAwh8NwMIIAAgACkDECADKQMQfDcDECAAIAApAxggAykDGHw3AxggACAAKQMgIAMpAyB8NwMgIAAgACkDKCADKQMofDcDKCAAIAApAzAgAykDMHw3AzAgACAAKQM4IAMpAzh8NwM4CycAIAJCgICAgBBaBEAQDAALIAAgASACIANBACAEQeS9AigCABERAAsnACACQoCAgIAQWgRAEAwACyAAIAEgAiADQgAgBEHgvQIoAgARDgALlQkBMX8jAEFAaiEJIAAoAjwhHSAAKAI4IR4gACgCNCESIAAoAjAhEyAAKAIsIR8gACgCKCEgIAAoAiQhISAAKAIgISIgACgCHCEjIAAoAhghJCAAKAIUISUgACgCECEmIAAoAgwhJyAAKAIIISggACgCBCEpIAAoAgAhKgNAAkAgA0I/VgRAIAIhBQwBCyAJQgA3AzggCUIANwMwIAlCADcDKCAJQgA3AyAgCUIANwMYIAlCADcDECAJQgA3AwggCUIANwMAQQAhBANAIAQgCWogASAEai0AADoAACADIARBAWoiBK1WDQALIAkiBSEBIAIhKwtBFCEWICohCCApIQogKCEOICchFCAmIQQgJSECICQhBiAjIQcgIiELICEhDyAgIQwgHSEQIB4hFyASIRggEyENIB8hEQNAIAQgBCAIaiIEIA1zQRB3IgggC2oiC3NBDHciDSAEaiIVIAhzQQh3IgggC2oiCyANc0EHdyIEIAcgByAUaiIHIBBzQRB3IhAgEWoiDXNBDHciESAHaiIHaiIUIAYgBiAOaiIGIBdzQRB3Ig4gDGoiDHNBDHciGSAGaiIGIA5zQQh3IhpzQRB3Ig4gAiACIApqIgIgGHNBEHciCiAPaiIPc0EMdyIbIAJqIgIgCnNBCHciCiAPaiIcaiIPIARzQQx3IgQgFGoiFCAOc0EIdyIXIA9qIg8gBHNBB3chBCALIAogBiAHIBBzQQh3IhAgDWoiBiARc0EHdyIHaiIKc0EQdyILaiINIAdzQQx3IgcgCmoiDiALc0EIdyIYIA1qIgsgB3NBB3chByAGIAggAiAMIBpqIgIgGXNBB3ciBmoiCHNBEHciDGoiESAGc0EMdyIGIAhqIgogDHNBCHciDSARaiIRIAZzQQd3IQYgAiAbIBxzQQd3IgIgFWoiCCAQc0EQdyIMaiIVIAJzQQx3IgIgCGoiCCAMc0EIdyIQIBVqIgwgAnNBB3chAiAWQQJrIhYNAAsgASgABCEWIAEoAAghFSABKAAMIRkgASgAECEaIAEoABQhGyABKAAYIRwgASgAHCEsIAEoACAhLSABKAAkIS4gASgAKCEvIAEoACwhMCABKAAwITEgASgANCEyIAEoADghMyABKAA8ITQgBSABKAAAIAggKmpzNgAAIAUgNCAQIB1qczYAPCAFIDMgFyAeanM2ADggBSAyIBIgGGpzNgA0IAUgMSANIBNqczYAMCAFIDAgESAfanM2ACwgBSAvIAwgIGpzNgAoIAUgLiAPICFqczYAJCAFIC0gCyAianM2ACAgBSAsIAcgI2pzNgAcIAUgHCAGICRqczYAGCAFIBsgAiAlanM2ABQgBSAaIAQgJmpzNgAQIAUgGSAUICdqczYADCAFIBUgDiAoanM2AAggBSAWIAogKWpzNgAEIBIgE0EBaiITRWohEiADQsAAWARAIANCP1gEQCADpyEBQQAhBANAIAQgK2ogBCAFai0AADoAACAEQQFqIgQgAUkNAAsLIAAgEjYCNCAAIBM2AjAFIAFBQGshASAFQUBrIQIgA0JAfCEDDAELCwsIACAAQRAQFgvRBgEKfyMAQaACayICJAAgACgAHCEEIAAoABghBSAAKAAUIQYgACgAECEHIAAoAAQhCCAAKAAIIQkgACgADCEKIAAoAAAhCyACIAEpAng3A5gCIAIgASkCcDcDkAIgAiABKQJgNwPwASACIAEpAmg3A/gBIAIgASkCcDcD4AEgAiABKQJ4NwPoASACQYACaiIDIAJB8AFqIAJB4AFqEAYgASACKQKIAjcCeCABIAIpAoACNwJwIAIgASkCUDcD0AEgAiABKQJYNwPYASACIAEpAmA3A8ABIAIgASkCaDcDyAEgAyACQdABaiACQcABahAGIAEgAikCiAI3AmggASACKQKAAjcCYCACIAFBQGsiACkCADcDsAEgAiABKQJINwO4ASACIAEpAlA3A6ABIAIgASkCWDcDqAEgAyACQbABaiACQaABahAGIAEgAikCiAI3AlggASACKQKAAjcCUCACIAEpAjA3A5ABIAIgASkCODcDmAEgAiAAKQIANwOAASACIAEpAkg3A4gBIAMgAkGQAWogAkGAAWoQBiABIAIpAogCNwJIIAAgAikCgAI3AgAgAiABKQIgNwNwIAIgASkCKDcDeCACIAEpAjA3A2AgAiABKQI4NwNoIAMgAkHwAGogAkHgAGoQBiABIAIpAogCNwI4IAEgAikCgAI3AjAgAiABKQIQNwNQIAIgASkCGDcDWCACIAEpAiA3A0AgAiABKQIoNwNIIAMgAkHQAGogAkFAaxAGIAEgAikCiAI3AiggASACKQKAAjcCICACIAEpAgA3AzAgAiABKQIINwM4IAIgASkCEDcDICACIAEpAhg3AyggAyACQTBqIAJBIGoQBiABIAIpAogCNwIYIAEgAikCgAI3AhAgAiACKQOQAjcDECACIAIpA5gCNwMYIAIgASkCADcDACACIAEpAgg3AwggAyACQRBqIAIQBiABIAIpAogCNwIIIAEgAikCgAI3AgAgASAKIAEoAgxzNgIMIAEgCSABKAIIczYCCCABIAggASgCBHM2AgQgASALIAEoAgBzNgIAIAAgByAAKAIAczYCACABIAYgASgCRHM2AkQgASAFIAEoAkhzNgJIIAEgBCABKAJMczYCTCACQaACaiQAC7UEAQR/IAAoAhAQCyEBIAAoAhQQCyECIAAoAhgQCyEDIAAgACgCHBALNgIcIAAgAzYCGCAAIAI2AhQgACABNgIQIAAoAiAQCyEBIAAoAiQQCyECIAAoAigQCyEDIAAgACgCLBALNgIsIAAgAzYCKCAAIAI2AiQgACABNgIgIAAoAjAQCyEBIAAoAjQQCyECIAAoAjgQCyEDIAAgACgCPBALNgI8IAAgAzYCOCAAIAI2AjQgACABNgIwIABBQGsiASgCABALIQIgACgCRBALIQMgACgCSBALIQQgACAAKAJMEAs2AkwgACAENgJIIAAgAzYCRCABIAI2AgAgACgCUBALIQEgACgCVBALIQIgACgCWBALIQMgACAAKAJcEAs2AlwgACADNgJYIAAgAjYCVCAAIAE2AlAgACgCYBALIQEgACgCZBALIQIgACgCaBALIQMgACAAKAJsEAs2AmwgACADNgJoIAAgAjYCZCAAIAE2AmAgACgCcBALIQEgACgCdBALIQIgACgCeBALIQMgACAAKAJ8EAs2AnwgACADNgJ4IAAgAjYCdCAAIAE2AnAgACgCgAEQCyEBIAAoAoQBEAshAiAAKAKIARALIQMgACAAKAKMARALNgKMASAAIAM2AogBIAAgAjYChAEgACABNgKAASAAKAKQARALIQEgACgClAEQCyECIAAoApgBEAshAyAAIAAoApwBEAs2ApwBIAAgAzYCmAEgACACNgKUASAAIAE2ApABC9wFASJ/An8gA0UEQEHl8MGLBiEQQbLaiMsHIRFB7siBmQMhEkH0yoHZBgwBCyADKAAIIREgAygABCESIAMoAAAhECADKAAMCyEWIBAhAyACKAAAIhohCCACKAAEIhshCSACKAAIIhwhCiACKAAMIh0hCyASIQYgASgAACIeIQwgASgABCIfIQ0gASgACCIgIQ4gASgADCIhIRMgESEBIAIoABAiIiEFIBYhByACKAAcIiMhFCACKAAYIiQhDyACKAAUIiUhAgNAIAYgCGpBB3cgE3MiFSAGakEJdyAPcyIYIAIgA2pBB3cgC3MiCyADakEJdyAOcyIZIAtqQQ13IAJzIiYgCiAFIAdqQQd3cyIKIAdqQQl3IA1zIg0gCmpBDXcgBXMiDiANakESdyAHcyIHIAEgDGpBB3cgFHMiBWpBB3dzIgIgB2pBCXdzIg8gAmpBDXcgBXMiFCAPakESdyAHcyEHIAUgASAFakEJdyAJcyIJakENdyAMcyIMIAlqQRJ3IAFzIgEgFWpBB3cgDnMiBSABakEJdyAZcyIOIAVqQQ13IBVzIhMgDmpBEncgAXMhASAYIBUgGGpBDXcgCHMiCGpBEncgBnMiBiALakEHdyAMcyIMIAZqQQl3IA1zIg0gDGpBDXcgC3MiCyANakESdyAGcyEGIBkgJmpBEncgA3MiAyAKakEHdyAIcyIIIANqQQl3IAlzIgkgCGpBDXcgCnMiCiAJakESdyADcyEDIBdBAmoiFyAESQ0ACyAAIAcgFmo2ADwgACAUICNqNgA4IAAgDyAkajYANCAAIAIgJWo2ADAgACAFICJqNgAsIAAgASARajYAKCAAIBMgIWo2ACQgACAOICBqNgAgIAAgDSAfajYAHCAAIAwgHmo2ABggACAGIBJqNgAUIAAgCyAdajYAECAAIAogHGo2AAwgACAJIBtqNgAIIAAgCCAaajYABCAAIAMgEGo2AAALtwkBFX8jAEHAAmsiAyQAIANB8AFqIgQgAhAEIAQgBCACEAUgACAEEAQgACAAIAIQBSAAIAAgARAFIAAgABCIASAAIAAgBBAFIAAgACABEAUgA0HAAWoiBCAAEAQgBCAEIAIQBSABKAIEIQUgASgCCCENIAEoAgwhDiABKAIQIQ8gASgCFCEQIAEoAhghESABKAIcIRIgASgCICETIAEoAgAhFCADKALAASECIAMoAsQBIQQgAygCyAEhBiADKALMASEHIAMoAtABIQggAygC1AEhCSADKALYASEKIAMoAtwBIQsgAygC4AEhDCADIAMoAuQBIhUgASgCJCIWazYCtAEgAyAMIBNrNgKwASADIAsgEms2AqwBIAMgCiARazYCqAEgAyAJIBBrNgKkASADIAggD2s2AqABIAMgByAOazYCnAEgAyAGIA1rNgKYASADIAQgBWs2ApQBIAMgAiAUazYCkAEgAyAVIBZqNgKEASADIAwgE2o2AoABIAMgCyASajYCfCADIAogEWo2AnggAyAJIBBqNgJ0IAMgCCAPajYCcCADIAcgDmo2AmwgAyAGIA1qNgJoIAMgBCAFajYCZCADIAIgFGo2AmAgA0EwaiIFIAFB8AwQBSADIBUgAygCVGo2AlQgAyAMIAMoAlBqNgJQIAMgCyADKAJMajYCTCADIAogAygCSGo2AkggAyAJIAMoAkRqNgJEIAMgCCADKAJAajYCQCADIAcgAygCPGo2AjwgAyAGIAMoAjhqNgI4IAMgBCADKAI0ajYCNCADIAIgAygCMGo2AjAgAyADQZABahAPIANBIBAbIQ4gAyADQeAAahAPIANBIBAbIQ0gAyAFEA8gA0EgEBshASADIABB8AwQBSAAKAIEIQwgACgCCCELIAAoAgwhCiAAKAIQIQkgACgCFCEIIAAoAhghByAAKAIcIQYgACgCICEEIAAoAgAhBSADKAIAIQ8gAygCBCEQIAMoAgghESADKAIMIRIgAygCECETIAMoAhQhFCADKAIYIRUgAygCHCEWIAMoAiAhFyAAQQAgASANcmsiASAAKAIkIgIgAygCJHNxIAJzIgI2AiQgACAEIAQgF3MgAXFzIgQ2AiAgACAGIAYgFnMgAXFzIgY2AhwgACAHIAcgFXMgAXFzIgc2AhggACAIIAggFHMgAXFzIgg2AhQgACAJIAkgE3MgAXFzIgk2AhAgACAKIAogEnMgAXFzIgo2AgwgACALIAsgEXMgAXFzIgs2AgggACAMIAwgEHMgAXFzIgw2AgQgACAFIAUgD3MgAXFzIgU2AgAgA0GgAmogABAPIABBACADLQCgAkEBcWsiASACQQAgAmtzcSACczYCJCAAIARBACAEa3MgAXEgBHM2AiAgACAGQQAgBmtzIAFxIAZzNgIcIAAgB0EAIAdrcyABcSAHczYCGCAAIAhBACAIa3MgAXEgCHM2AhQgACAJQQAgCWtzIAFxIAlzNgIQIAAgCkEAIAprcyABcSAKczYCDCAAIAtBACALa3MgAXEgC3M2AgggACAMQQAgDGtzIAFxIAxzNgIEIAAgBUEAIAVrcyABcSAFczYCACADQcACaiQAIA0gDnIL3AEAIAAtAB9Bf3NB/wBxIAAtAAEgAC0AAiAALQADIAAtAAQgAC0ABSAALQAGIAAtAAcgAC0ACCAALQAJIAAtAAogAC0ACyAALQAMIAAtAA0gAC0ADiAALQAPIAAtABAgAC0AESAALQASIAAtABMgAC0AFCAALQAVIAAtABYgAC0AFyAALQAYIAAtABkgAC0AGiAALQAbIAAtABwgAC0AHiAALQAdcXFxcXFxcXFxcXFxcXFxcXFxcXFxcXFxcXFxcXFB/wFzckEBa0HsASAALQAAa3FBf3NBCHZBAXELwAsBE38jAEGAEGsiASQAIAFBgAVqIgggABAOIAEgACkCIDcD4AIgASAAKQIYNwPYAiABIAApAhA3A9ACIAEgACkCCDcDyAIgASAAKQIANwPAAiABIAApAig3A+gCIAEgACkCMDcD8AIgASAAKQI4NwP4AiABIABBQGspAgA3A4ADIAEgACkCSDcDiAMgASAAKQJQNwOQAyABIAApAlg3A5gDIAEgACkCYDcDoAMgASAAKQJoNwOoAyABIAApAnA3A7ADIAFB4ANqIgIgAUHAAmoiAxAcIAFBoAFqIgcgAiABQdgEaiIEEAUgAUHIAWogAUGIBGoiBSABQbAEaiIGEAUgAUHwAWogBiAEEAUgAUGYAmogAiAFEAUgAiAHIAgQEiADIAIgBBAFIAFB6AJqIgggBSAGEAUgAUGQA2oiCiAGIAQQBSABQbgDaiILIAIgBRAFIAFBoAZqIgAgAxAOIAIgByAAEBIgAyACIAQQBSAIIAUgBhAFIAogBiAEEAUgCyACIAUQBSABQcAHaiIAIAMQDiACIAcgABASIAMgAiAEEAUgCCAFIAYQBSAKIAYgBBAFIAsgAiAFEAUgAUHgCGoiACADEA4gAiAHIAAQEiADIAIgBBAFIAggBSAGEAUgCiAGIAQQBSALIAIgBRAFIAFBgApqIgAgAxAOIAIgByAAEBIgAyACIAQQBSAIIAUgBhAFIAogBiAEEAUgCyACIAUQBSABQaALaiIAIAMQDiACIAcgABASIAMgAiAEEAUgCCAFIAYQBSAKIAYgBBAFIAsgAiAFEAUgAUHADGoiACADEA4gAiAHIAAQEiADIAIgBBAFIAggBSAGEAUgCiAGIAQQBSALIAIgBRAFIAFB4A1qIAMQDiABQgA3AyAgAUIANwMYIAFCADcDECABQgA3AwggAUIANwMAIAFCADcCLCABQQE2AiggAUIANwI0IAFCADcCPCABQgA3AkQgAUKAgICAEDcCTCABQdQAakEAQcwA/AsAIAFB+ABqIQ8gAUHYD2ohDCABQbAPaiENIAFB0ABqIQMgAUEoaiEHQfwBIQADQCABIAEpAyA3A6gPIAEgASkDGDcDoA8gASABKQMQNwOYDyABIAEpAwg3A5APIAEgASkDADcDiA8gDSAHKQIgNwIgIA0gBykCGDcCGCANIAcpAhA3AhAgDSAHKQIINwIIIA0gBykCADcCACAMIAMpAiA3AiAgDCADKQIYNwIYIAwgAykCEDcCECAMIAMpAgg3AgggDCADKQIANwIAIAAiAkHAhwJqLAAAIQAgAUHgA2oiCSABQYgPahAcAkAgAEEASgRAIAFBwAJqIg4gCSAEEAUgCCAFIAYQBSAKIAYgBBAFIAsgCSAFEAUgCSAOIAFBgAVqIABB/gFxQQF2QaABbGoQEgwBCyAAQQBODQAgAUHAAmoiDiABQeADaiIJIAQQBSAIIAUgBhAFIAogBiAEEAUgCyAJIAUQBSAJIA4gAUGABWpBACAAa0H+AXFBAXZBoAFsahBgCyABIAFB4ANqIgkgBBAFIAcgBSAGEAUgAyAGIAQQBSAPIAkgBRAFIAJBAWshACACDQALIAEoAighACABKAJQIQIgASgCLCEEIAEoAlQhBSABKAIwIQYgASgCWCEIIAEoAjQhCiABKAJcIQsgASgCOCEDIAEoAmAhByABKAI8IQwgASgCZCENIAEoAkAhDyABKAJoIQ4gASgCRCEQIAEoAmwhESABKAJIIRIgASgCcCETIAEgASgCTCABKAJ0azYCpAUgASASIBNrNgKgBSABIBAgEWs2ApwFIAEgDyAOazYCmAUgASAMIA1rNgKUBSABIAMgB2s2ApAFIAEgCiALazYCjAUgASAGIAhrNgKIBSABIAQgBWs2AoQFIAEgACACazYCgAUgCSABEA8gCUEgEBsgCSABQYAFahAPIAlBIBAbIAFBgBBqJABxC4IWAQt/IwBBwB9rIgMkACADQaABaiACEA4gAyACKQIgNwOAHiADIAIpAhg3A/gdIAMgAikCEDcD8B0gAyACKQIINwPoHSADIAIpAgA3A+AdIAMgAikCKDcDiB4gAyACKQIwNwOQHiADIAIpAjg3A5geIAMgAkFAaykCADcDoB4gAyACKQJINwOoHiADIAIpAlA3A7AeIAMgAikCWDcDuB4gAyACKQJgNwPAHiADIAIpAmg3A8geIAMgAikCcDcD0B4gA0HIG2oiBSADQeAdaiIHEBwgA0HoEmoiCSAFIANBwBxqIgQQBSADQZATaiADQfAbaiIIIANBmBxqIgYQBSADQbgTaiAGIAQQBSADQeATaiAFIAgQBSADQcACaiIEIAkQDiADQagaaiIFIAIgBBASIANByBFqIgkgBSADQaAbaiIEEAUgA0HwEWogA0HQGmoiCCADQfgaaiIGEAUgA0GYEmogBiAEEAUgA0HAEmogBSAIEAUgA0HgA2ogCRAOIAMgAykCiBM3A4AeIAMgAykCgBM3A/gdIAMgAykC+BI3A/AdIAMgAykC8BI3A+gdIAMgAykC6BI3A+AdIAMgAykCkBM3A4geIAMgAykCmBM3A5AeIAMgAykCoBM3A5geIAMgAykCqBM3A6AeIAMgAykCsBM3A6geIAMgAykC2BM3A9AeIAMgAykC0BM3A8geIAMgAykCyBM3A8AeIAMgAykCwBM3A7geIAMgAykCuBM3A7AeIANBiBlqIgUgBxAcIANBqBBqIgkgBSADQYAaaiIEEAUgA0HQEGogA0GwGWoiCCADQdgZaiIGEAUgA0H4EGogBiAEEAUgA0GgEWogBSAIEAUgA0GABWoiBCAJEA4gA0HoF2oiBSACIAQQEiADQYgPaiIJIAUgA0HgGGoiBBAFIANBsA9qIANBkBhqIgggA0G4GGoiBhAFIANB2A9qIAYgBBAFIANBgBBqIAUgCBAFIANBoAZqIAkQDiADIAMpAugRNwOAHiADIAMpAuARNwP4HSADIAMpAtgRNwPwHSADIAMpAtARNwPoHSADIAMpAsgRNwPgHSADIAMpAvARNwOIHiADIAMpAvgRNwOQHiADIAMpAoASNwOYHiADIAMpAogSNwOgHiADIAMpApASNwOoHiADIAMpArgSNwPQHiADIAMpArASNwPIHiADIAMpAqgSNwPAHiADIAMpAqASNwO4HiADIAMpApgSNwOwHiADQcgWaiIFIAcQHCADQegNaiIJIAUgA0HAF2oiBBAFIANBkA5qIANB8BZqIgggA0GYF2oiBhAFIANBuA5qIAYgBBAFIANB4A5qIAUgCBAFIANBwAdqIgQgCRAOIANBqBVqIgYgAiAEEBIgA0HIDGoiBSAGIANBoBZqIgIQBSADQfAMaiADQdAVaiIEIANB+BVqIggQBSADQZgNaiAIIAIQBSADQcANaiAGIAQQBSADQeAIaiAFEA4gAyADKQLIEDcDgB4gAyADKQLAEDcD+B0gAyADKQK4EDcD8B0gAyADKQKwEDcD6B0gAyADKQKoEDcD4B0gAyADKQLQEDcDiB4gAyADKQLYEDcDkB4gAyADKQLgEDcDmB4gAyADKQLoEDcDoB4gAyADKQLwEDcDqB4gAyADKQKYETcD0B4gAyADKQKQETcDyB4gAyADKQKIETcDwB4gAyADKQKAETcDuB4gAyADKQL4EDcDsB4gA0GIFGoiBiAHEBwgA0GoC2oiByAGIANBgBVqIgIQBSADQdALaiADQbAUaiIEIANB2BRqIggQBSADQfgLaiAIIAIQBSADQaAMaiAGIAQQBSADQYAKaiAHEA4gAyABLQAAIgJBBHY6AIEfIAMgAkEPcToAgB8gAyABLQABIgJBBHY6AIMfIAMgAkEPcToAgh8gAyABLQACIgJBBHY6AIUfIAMgAkEPcToAhB8gAyABLQADIgJBBHY6AIcfIAMgAkEPcToAhh8gAyABLQAEIgJBBHY6AIkfIAMgAkEPcToAiB8gAyABLQAFIgJBBHY6AIsfIAMgAkEPcToAih8gAyABLQAGIgJBBHY6AI0fIAMgAkEPcToAjB8gAyABLQAHIgJBBHY6AI8fIAMgAkEPcToAjh8gAyABLQAIIgJBBHY6AJEfIAMgAkEPcToAkB8gAyABLQAJIgJBBHY6AJMfIAMgAkEPcToAkh8gAyABLQAKIgJBBHY6AJUfIAMgAkEPcToAlB8gAyABLQALIgJBBHY6AJcfIAMgAkEPcToAlh8gAyABLQAMIgJBBHY6AJkfIAMgAkEPcToAmB8gAyABLQANIgJBBHY6AJsfIAMgAkEPcToAmh8gAyABLQAOIgJBBHY6AJ0fIAMgAkEPcToAnB8gAyABLQAPIgJBBHY6AJ8fIAMgAkEPcToAnh8gAyABLQAQIgJBBHY6AKEfIAMgAkEPcToAoB8gAyABLQARIgJBBHY6AKMfIAMgAkEPcToAoh8gAyABLQASIgJBBHY6AKUfIAMgAkEPcToApB8gAyABLQATIgJBBHY6AKcfIAMgAkEPcToAph8gAyABLQAUIgJBBHY6AKkfIAMgAkEPcToAqB8gAyABLQAVIgJBBHY6AKsfIAMgAkEPcToAqh8gAyABLQAWIgJBBHY6AK0fIAMgAkEPcToArB8gAyABLQAXIgJBBHY6AK8fIAMgAkEPcToArh8gAyABLQAYIgJBBHY6ALEfIAMgAkEPcToAsB8gAyABLQAZIgJBBHY6ALMfIAMgAkEPcToAsh8gAyABLQAaIgJBBHY6ALUfIAMgAkEPcToAtB8gAyABLQAbIgJBBHY6ALcfIAMgAkEPcToAth8gAyABLQAcIgJBBHY6ALkfIAMgAkEPcToAuB8gAyABLQAdIgJBBHY6ALsfIAMgAkEPcToAuh8gAyABLQAeIgJBBHY6AL0fIAMgAkEPcToAvB8gAyABLQAfIgFBBHY6AL8fIAMgAUEPcToAvh9BACEEQQAhAgNAIANBgB9qIAJqIgEgAS0AACAEaiIEIARBCGoiBEHwAXFrOgAAIAEgAS0AASAEwEEEdWoiBCAEQQhqIgRB8AFxazoAASABIAEtAAIgBMBBBHVqIgEgAUEIaiIBQfABcWs6AAIgAcBBBHUhBCACQQNqIgJBP0cNAAsgAyADLQC/HyAEajoAvx8gAEIANwIgIABCADcCGCAAQgA3AhAgAEIANwIIIABCADcCACAAQgA3AiwgAEEoaiIKQQE2AgAgAEIANwI0IABCADcCPCAAQgA3AkQgAEKAgICAEDcCTCAAQdQAakEAQcwA/AsAIABB+ABqIQsgAEHQAGohDCADQbgdaiEIIANBsB5qIQEgA0GIHmohBCADQZAdaiEGIANB2B5qIQJBPyEJA0AgAyADQaABaiINIANBgB9qIAlqLAAAEKwBIANB4B1qIgcgACADEBIgA0HoHGoiBSAHIAIQBSAGIAQgARAFIAggASACEAUgByAFEBwgBSAHIAIQBSAGIAQgARAFIAggASACEAUgByAFEBwgBSAHIAIQBSAGIAQgARAFIAggASACEAUgByAFEBwgBSAHIAIQBSAGIAQgARAFIAggASACEAUgByAFEBwgACAHIAIQBSAKIAQgARAFIAwgASACEAUgCyAHIAQQBSAJQQFrIgkNAAsgAyANIAMsAIAfEKwBIAcgACADEBIgACAHIAIQBSAKIAQgARAFIAwgASACEAUgCyAHIAQQBSADQcAfaiQAC+AJAR5/IAEoAighAyABKAIEIQQgASgCLCEFIAEoAgghBiABKAIwIQcgASgCDCEIIAEoAjQhCSABKAIQIQogASgCOCELIAEoAhQhDCABKAI8IQ0gASgCGCEOIAFBQGsiDygCACEQIAEoAhwhESABKAJEIRIgASgCICETIAEoAkghFCABKAIAIRUgACABKAIkIAEoAkxqNgIkIAAgEyAUajYCICAAIBEgEmo2AhwgACAOIBBqNgIYIAAgDCANajYCFCAAIAogC2o2AhAgACAIIAlqNgIMIAAgBiAHajYCCCAAIAQgBWo2AgQgACADIBVqNgIAIAEoAighBSABKAIEIQMgASgCLCEGIAEoAgghByABKAIwIQggASgCDCEJIAEoAjQhCiABKAIQIQsgASgCOCEMIAEoAhQhDSABKAI8IQ4gASgCGCEQIA8oAgAhDyABKAIcIQQgASgCRCERIAEoAiAhEiABKAJIIRMgASgCACEUIAAgASgCTCABKAIkazYCTCAAIBMgEms2AkggACARIARrNgJEIABBQGsiBCAPIBBrNgIAIAAgDiANazYCPCAAIAwgC2s2AjggACAKIAlrNgI0IAAgCCAHazYCMCAAIAYgA2s2AiwgAEEoaiIDIAUgFGs2AgAgAEHQAGogACACEAUgAyADIAJBKGoQBSAAQfgAaiACQdAAaiABQfgAahAFIAEoAlAhFSABKAJUIRYgASgCWCEXIAEoAlwhGCABKAJgIRkgASgCZCEaIAEoAmghGyABKAJsIRwgASgCcCEdIAEoAnQhHiADKAIAIQEgACgCUCECIAAoAiwhBSAAKAJUIQYgACgCMCEHIAAoAlghCCAAKAI0IQkgACgCXCEKIAAoAjghCyAAKAJgIQwgACgCPCENIAAoAmQhDiAEKAIAIQ8gACgCaCEQIAAoAkQhESAAKAJsIRIgACgCSCETIAAoAnAhFCAAIAAoAkwiHyAAKAJ0IiBqNgJMIAAgEyAUajYCSCAAIBEgEmo2AkQgBCAPIBBqNgIAIAAgDSAOajYCPCAAIAsgDGo2AjggACAJIApqNgI0IAAgByAIajYCMCAAIAUgBmo2AiwgAyABIAJqNgIAIAAgICAfazYCJCAAIBQgE2s2AiAgACASIBFrNgIcIAAgECAPazYCGCAAIA4gDWs2AhQgACAMIAtrNgIQIAAgCiAJazYCDCAAIAggB2s2AgggACAGIAVrNgIEIAAgAiABazYCACAAIB5BAXQiASAAKAKcASICazYCnAEgACAdQQF0IgMgACgCmAEiBGs2ApgBIAAgHEEBdCIFIAAoApQBIgZrNgKUASAAIBtBAXQiByAAKAKQASIIazYCkAEgACAaQQF0IgkgACgCjAEiCms2AowBIAAgGUEBdCILIAAoAogBIgxrNgKIASAAIBhBAXQiDSAAKAKEASIOazYChAEgACAXQQF0Ig8gACgCgAEiEGs2AoABIAAgFkEBdCIRIAAoAnwiEms2AnwgACAVQQF0IhMgACgCeCIUazYCeCAAIAMgBGo2AnAgACAFIAZqNgJsIAAgByAIajYCaCAAIAkgCmo2AmQgACALIAxqNgJgIAAgDSAOajYCXCAAIA8gEGo2AlggACARIBJqNgJUIAAgEyAUajYCUCAAIAEgAmo2AnQLrggBA38jAEGQAWsiAyQAIANB4ABqIgQgARAEIANBMGoiAiAEEAQgAiACEAQgAiABIAIQBSAEIAQgAhAFIAQgBBAEIAQgAiAEEAUgAiAEEAQgAiACEAQgAiACEAQgAiACEAQgAiACEAQgBCACIAQQBSACIAQQBCACIAIQBCACIAIQBCACIAIQBCACIAIQBCACIAIQBCACIAIQBCACIAIQBCACIAIQBCACIAIQBCACIAIgBBAFIAMgAhAEIAMgAxAEIAMgAxAEIAMgAxAEIAMgAxAEIAMgAxAEIAMgAxAEIAMgAxAEIAMgAxAEIAMgAxAEIAMgAxAEIAMgAxAEIAMgAxAEIAMgAxAEIAMgAxAEIAMgAxAEIAMgAxAEIAMgAxAEIAMgAxAEIAMgAxAEIAIgAyACEAUgAiACEAQgAiACEAQgAiACEAQgAiACEAQgAiACEAQgAiACEAQgAiACEAQgAiACEAQgAiACEAQgAiACEAQgBCACIAQQBSACIAQQBCACIAIQBCACIAIQBCACIAIQBCACIAIQBCACIAIQBCACIAIQBCACIAIQBCACIAIQBCACIAIQBCACIAIQBCACIAIQBCACIAIQBCACIAIQBCACIAIQBCACIAIQBCACIAIQBCACIAIQBCACIAIQBCACIAIQBCACIAIQBCACIAIQBCACIAIQBCACIAIQBCACIAIQBCACIAIQBCACIAIQBCACIAIQBCACIAIQBCACIAIQBCACIAIQBCACIAIQBCACIAIQBCACIAIQBCACIAIQBCACIAIQBCACIAIQBCACIAIQBCACIAIQBCACIAIQBCACIAIQBCACIAIQBCACIAIQBCACIAIQBCACIAIQBCACIAIQBCACIAIQBCACIAIQBCACIAIQBCACIAIQBCACIAIgBBAFIAMgAhAEQQEhAgNAIAMgAxAEIAJBAWoiAkHkAEcNAAsgA0EwaiICIAMgAhAFIAIgAhAEIAIgAhAEIAIgAhAEIAIgAhAEIAIgAhAEIAIgAhAEIAIgAhAEIAIgAhAEIAIgAhAEIAIgAhAEIAIgAhAEIAIgAhAEIAIgAhAEIAIgAhAEIAIgAhAEIAIgAhAEIAIgAhAEIAIgAhAEIAIgAhAEIAIgAhAEIAIgAhAEIAIgAhAEIAIgAhAEIAIgAhAEIAIgAhAEIAIgAhAEIAIgAhAEIAIgAhAEIAIgAhAEIAIgAhAEIAIgAhAEIAIgAhAEIAIgAhAEIAIgAhAEIAIgAhAEIAIgAhAEIAIgAhAEIAIgAhAEIAIgAhAEIAIgAhAEIAIgAhAEIAIgAhAEIAIgAhAEIAIgAhAEIAIgAhAEIAIgAhAEIAIgAhAEIAIgAhAEIAIgAhAEIAIgAhAEIANB4ABqIgQgAiAEEAUgBCAEEAQgBCAEEAQgACAEIAEQBSADQZABaiQACxIAIAAgASACrSADrUIghoQQEwuiBAIOfgp/QQBBgICACCAALQBQGyEWIAAoAiQhEiAAKAIgIRMgACgCHCEUIAAoAhghFSAAKAIUIREgACgCECIXrSEPIAAoAgwiGK0hDSAAKAIIIhmtIQsgACgCBCIarSEJIBpBBWytIRAgGUEFbK0hDiAYQQVsrSEMIBdBBWytIQogADUCACEIA0AgASgAA0ECdkH///8fcSAVaq0iAyANfiABKAAAQf///x9xIBFqrSIEIA9+fCABKAAGQQR2Qf///x9xIBRqrSIFIAt+fCABKAAJQQZ2IBNqrSIGIAl+fCASIBZqIAEoAAxBCHZqrSIHIAh+fCADIAt+IAQgDX58IAUgCX58IAYgCH58IAcgCn58IAMgCX4gBCALfnwgBSAIfnwgBiAKfnwgByAMfnwgAyAIfiAEIAl+fCAFIAp+fCAGIAx+fCAHIA5+fCADIAp+IAQgCH58IAUgDH58IAYgDn58IAcgEH58IgNCGohC/////w+DfCIEQhqIQv////8Pg3wiBUIaiEL/////D4N8IgZCGohC/////w+DfCIHQhqIp0EFbCADp0H///8fcWoiEUEadiAEp0H///8fcWohFSAFp0H///8fcSEUIAanQf///x9xIRMgB6dB////H3EhEiARQf///x9xIREgAUEQaiEBIAJCEH0iAkIPVg0ACyAAIBI2AiQgACATNgIgIAAgFDYCHCAAIBU2AhggACARNgIUC5oGACAEQQg2AgAgAgJ/AkAgAgJ/AkBCgIACIAAgAEKAgAJYGyIAIAFBBXatWgRAIAFBgCBPDQFBAQwCCyADQQE2AgBBASAApyAEKAIAQQJ0biIDQQRJDQMaQQIgA0EISQ0DGiADQRBJBEAgAkEDNgIADwsgA0EgSQRAIAJBBDYCAA8LIANBwABJBEAgAkEFNgIADwsgA0GAAUkEQCACQQY2AgAPCyADQYACSQRAIAJBBzYCAA8LIANBgARJBEAgAkEINgIADwsgA0GACEkEQCACQQk2AgAPCyADQYAQSQRAIAJBCjYCAA8LIANBgCBJBEAgAkELNgIADwsgA0GAwABJBEAgAkEMNgIADwsgA0GAgAFJBEAgAkENNgIADwsgA0GAgAJJBEAgAkEONgIADwsgA0GAgARJBEAgAkEPNgIADwsgA0GAgAhJBEAgAkEQNgIADwsgA0GAgBBJBEAgAkERNgIADwsgA0GAgCBJBEAgAkESNgIADwsgA0GAgMAASQRAIAJBEzYCAA8LIANBgICAAUkEQCACQRQ2AgAPCyADQYCAgAJJBEAgAkEVNgIADwsgA0GAgIAESQRAIAJBFjYCAA8LIANBgICACEkEQCACQRc2AgAPCyADQYCAgBBPDQIgAkEYNgIADwtBAiABQYDAAEkNABpBAyABQYCAAUkNABpBBCABQYCAAkkNABpBBSABQYCABEkNABpBBiABQYCACEkNABpBByABQYCAEEkNABpBCCABQYCAIEkNABpBCSABQYCAwABJDQAaQQogAUGAgIABSQ0AGkELIAFBgICAAkkNABpBDCABQYCAgARJDQAaQQ0gAUGAgIAISQ0AGkEOIAFBgICAEEkNABpBDyABQYCAgCBJDQAaQRAgAUGAgIDAAEkNABpBESABQYCAgIABSQ0AGkESIAFBgICAgAJJDQAaQRMgAUGAgICABEkNABpBFEEVIAFBAE4bCyIBNgIAIANC/////wMgAEICiCABrYgiACAAQv////8DWhunIAQoAgBuNgIADwtBGUEaIANBgICAIEkbCzYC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IgUgB3wgBUL/////D4MgB0IBhkL+////H4N+fCIHIASFQjCJIgQgASkDKCIDIAEpAwgiCHwgCEIBhkL+////H4MgA0L/////D4N+fCIIIAEpA2iFQiCJIgsgASkDSCIMfCAMQgGGQv7///8fgyALQv////8Pg358IgwgA4VCKIkiAyAIfCADQv////8PgyAIQgGGQv7///8fg358IgggC4VCMIkiCyAMfCALQv////8PgyAMQgGGQv7///8fg358IgwgA4VCAYkiAyABKQMgIg8gASkDACIKfCAKQgGGQv7///8fgyAPQv////8Pg358IgogASkDYIVCIIkiECABQUBrIhYpAwAiE3wgE0IBhkL+////H4MgEEL/////D4N+fCITIA+FQiiJIg8gCnwgD0L/////D4MgCkIBhkL+////H4N+fCIKfCADQv////8PgyAKQgGGQv7///8fg358IgmFQiCJIhQgASkDMCIRIAEpAxAiDXwgDUIBhkL+////H4MgEUL/////D4N+fCINIAEpA3CFQiCJIhIgASkDUCIOfCAOQgGGQv7///8fgyASQv////8Pg358Ig4gEYVCKIkiESANfCARQv////8PgyANQgGGQv7///8fg358Ig0gEoVCMIkiEiAOfCASQv////8PgyAOQgGGQv7///8fg358Ig58IBRC/////w+DIA5CAYZC/v///x+DfnwiFSADhUIoiSIDIAl8IANC/////w+DIAlCAYZC/v///x+DfnwiCTcDACABIAkgFIVCMIkiCTcDeCABIAkgFXwgCUL/////D4MgFUIBhkL+////H4N+fCIJNwNQIAEgAyAJhUIBiTcDKCABIAQgBnwgBEL/////D4MgBkIBhkL+////H4N+fCIEIA4gEYVCAYkiBiAIfCAGQv////8PgyAIQgGGQv7///8fg358IgMgCiAQhUIwiSIIhUIgiSIKfCAEQgGGQv7///8fgyAKQv////8Pg358IhAgBoVCKIkiBiADfCAGQv////8PgyADQgGGQv7///8fg358IgkgCoVCMIkiAzcDYCABIAk3AwggASADIBB8IANC/////w+DIBBCAYZC/v///x+DfnwiAzcDWCABIAMgBoVCAYk3AzAgASAEIAWFQgGJIgUgDXwgBUL/////D4MgDUIBhkL+////H4N+fCIEIAuFQiCJIgYgCCATfCAIQv////8PgyATQgGGQv7///8fg358IgN8IAZC/////w+DIANCAYZC/v///x+DfnwiCCAFhUIoiSIFIAR8IAVC/////w+DIARCAYZC/v///x+DfnwiCyAGhUIwiSIENwNoIAEgCzcDECAWIAQgCHwgBEL/////D4MgCEIBhkL+////H4N+fCIENwMAIAEgBCAFhUIBiTcDOCABIAcgAyAPhUIBiSIFfCAHQgGGQv7///8fgyAFQv////8Pg358IgcgEoVCIIkiBCAMfCAEQv////8PgyAMQgGGQv7///8fg358IgYgBYVCKIkiBSAHfCAFQv////8PgyAHQgGGQv7///8fg358IgMgBIVCMIkiBzcDcCABIAM3AxggASAGIAd8IAdC/////w+DIAZCAYZC/v///x+DfnwiBzcDSCABIAUgB4VCAYk3AyAgAEEBaiIAQQhHDQALQQAhAANAIBhBgAhqIABBBHRqIgEgASkDiAMiBSABKQOIASIHfCAHQgGGQv7///8fgyAFQv////8Pg358IgcgASkDiAeFQiCJIgQgASkDiAUiBnwgBkIBhkL+////H4MgBEL/////D4N+fCIGIAWFQiiJIgUgB3wgBUL/////D4MgB0IBhkL+////H4N+fCIHIASFQjCJIgQgASkDiAIiAyABKQMIIgh8IAhCAYZC/v///x+DIANC/////w+DfnwiCCABKQOIBoVCIIkiCyABKQOIBCIMfCAMQgGGQv7///8fgyALQv////8Pg358IgwgA4VCKIkiAyAIfCADQv////8PgyAIQgGGQv7///8fg358IgggC4VCMIkiCyAMfCALQv////8PgyAMQgGGQv7///8fg358IgwgA4VCAYkiAyABKQOAAiIPIAEpAwAiCnwgCkIBhkL+////H4MgD0L/////D4N+fCIKIAEpA4AGhUIgiSIQIAEpA4AEIhN8IBNCAYZC/v///x+DIBBC/////w+DfnwiEyAPhUIoiSIPIAp8IA9C/////w+DIApCAYZC/v///x+DfnwiCnwgA0L/////D4MgCkIBhkL+////H4N+fCIJhUIgiSIUIAEpA4ADIhEgASkDgAEiDXwgDUIBhkL+////H4MgEUL/////D4N+fCINIAEpA4AHhUIgiSISIAEpA4AFIg58IA5CAYZC/v///x+DIBJC/////w+DfnwiDiARhUIoiSIRIA18IBFC/////w+DIA1CAYZC/v///x+DfnwiDSAShUIwiSISIA58IBJC/////w+DIA5CAYZC/v///x+DfnwiDnwgFEL/////D4MgDkIBhkL+////H4N+fCIVIAOFQiiJIgMgCXwgA0L/////D4MgCUIBhkL+////H4N+fCIJNwMAIAEgCSAUhUIwiSIJNwOIByABIAkgFXwgCUL/////D4MgFUIBhkL+////H4N+fCIJNwOABSABIAMgCYVCAYk3A4gCIAEgBCAGfCAEQv////8PgyAGQgGGQv7///8fg358IgQgDiARhUIBiSIGIAh8IAZC/////w+DIAhCAYZC/v///x+DfnwiAyAKIBCFQjCJIgiFQiCJIgp8IARCAYZC/v///x+DIApC/////w+DfnwiECAGhUIoiSIGIAN8IAZC/////w+DIANCAYZC/v///x+DfnwiCSAKhUIwiSIDNwOABiABIAk3AwggASADIBB8IANC/////w+DIBBCAYZC/v///x+DfnwiAzcDiAUgASADIAaFQgGJNwOAAyABIAQgBYVCAYkiBSANfCAFQv////8PgyANQgGGQv7///8fg358IgQgC4VCIIkiBiAIIBN8IAhC/////w+DIBNCAYZC/v///x+DfnwiA3wgBkL/////D4MgA0IBhkL+////H4N+fCIIIAWFQiiJIgUgBHwgBUL/////D4MgBEIBhkL+////H4N+fCILIAaFQjCJIgQ3A4gGIAEgCzcDgAEgASAEIAh8IARC/////w+DIAhCAYZC/v///x+DfnwiBDcDgAQgASAEIAWFQgGJNwOIAyABIAcgAyAPhUIBiSIFfCAHQgGGQv7///8fgyAFQv////8Pg358IgcgEoVCIIkiBCAMfCAEQv////8PgyAMQgGGQv7///8fg358IgYgBYVCKIkiBSAHfCAFQv////8PgyAHQgGGQv7///8fg358IgMgBIVCMIkiBzcDgAcgASADNwOIASABIAYgB3wgB0L/////D4MgBkIBhkL+////H4N+fCIHNwOIBCABIAUgB4VCAYk3A4ACIABBAWoiAEEIRw0ACyACIBhBgAj8CgAAQQAhAANAIAIgAEEDdCIBaiIWIBYpAwAgGEGACGoiGSABaikDAIU3AwAgAiABQQhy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AWs2AswDIAIgCkHEhv8CazYCyAMgAiALQeiumARrNgLEAyACIAxBqYAHajYCwAMgAiANQY+UqANqNgK8AyACIA5Bw6KqB2s2ArgDIAIgBUGF5c0GajYCtAMgAiAGQcqOmgVrNgKwAyACQcABaiIZIANBwAwQBSACQQAgAigC5AFrNgLkASACQQAgAigC4AFrNgLgASACQQAgAigC3AFrNgLcASACQQAgAigC2AFrNgLYASACQQAgAigC1AFrNgLUASACQQAgAigC0AFrNgLQASACQQAgAigCzAFrNgLMASACQQAgAigCyAFrNgLIASACQQAgAigCxAFrNgLEASACIAIoAsABQX9zNgLAASAZIBkgAkGwA2oQBSACQYADaiIiIAQgGRCDASEDIAJB0AJqIgQgIiABEAUgAkHABGoiJCAEEA8gAi0AwAQhJSACKAKkAyEaIAIoAvQCIQQgAigCoAMhGyACKALwAiEQIAIoApwDIRwgAigC7AIhESACKAKYAyEdIAIoAugCIRIgAigClAMhHiACKALkAiETIAIoApADIR8gAigC4AIhFCACKAKMAyEgIAIoAtwCIRUgAigCiAMhISACKALYAiEWIAIoAoQDIQ8gAigC1AIhFyACKAKAAyEjIAIoAtACIRggAiAHIANBAWsiAXE2AuQEIAIgASAIcTYC4AQgAiABIAlxNgLcBCACIAEgCnE2AtgEIAIgASALcTYC1AQgAiABIAxxNgLQBCACIAEgDXE2AswEIAIgASAOcTYCyAQgAiABIAVxNgLEBCACIAZBACADa3I2AsAEIAIgIyAjQQAgGEEAICVBAXFrIgMgGEEAIBhrc3Fza3MgAXFzIhg2AoADIAIgDyAPQQAgFyAXQQAgF2tzIANxc2tzIAFxcyIXNgKEAyACICEgIUEAIBYgFkEAIBZrcyADcXNrcyABcXMiFjYCiAMgAiAgICBBACAVIBVBACAVa3MgA3Fza3MgAXFzIhU2AowDIAIgHyAfQQAgFCAUQQAgFGtzIANxc2tzIAFxcyIUNgKQAyACIB4gHkEAIBMgE0EAIBNrcyADcXNrcyABcXMiEzYClAMgAiAdIB1BACASIBJBACASa3MgA3Fza3MgAXFzIhI2ApgDIAIgHCAcQQAgESARQQAgEWtzIANxc2tzIAFxcyIRNgKcAyACIBsgG0EAIBAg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A8gDIAQgBCkDoAQ3A8ADIAQgBCkDmAQ3A7gDIAQgBCkDkAQ3A7ADIAMgAxAEIAMgAxAEIAMgAxAEIAMgAxAEIAMgAxAEIAMgAxAEIAMgAxAEIAMgAxAEIAMgAxAEIAMgAxAEIAMgAxAEIAMgAxAEIAMgAxAEIAMgAxAEIAMgAxAEIAMgAxAEIAMgAxAEIAMgAxAEIAMgAxAEIAMgAxAEIAMgAxAEIAMgAxAEIAMgAxAEIAMgAxAEIAMgAxAEIAMgAxAEIAMgAxAEIAMgAxAEIAMgAxAEIAMgAxAEIAMgAyAEQbADaiIFEAUgBCAEKQOwBDcD0AMgBCAEKQOoBDcDyAMgBCAEKQOgBDcDwAMgBCAEKQOYBDcDuAMgBCAEKQOQBDcDsAMgAyADEAQgAyADEAQgAyADEAQgAyADEAQgAyADEAQgAyADEAQgAyADEAQgAyADEAQgAyADEAQgAyADEAQgAyADEAQgAyADEAQgAyADEAQgAyADEAQgAyADEAQgAyADEAQgAyADEAQgAyADEAQgAyADEAQgAyADEAQgAyADEAQgAyADEAQgAyADEAQgAyADEAQgAyADEAQgAyADEAQgAyADEAQgAyADEAQgAyADEAQgAyADEAQgAyADEAQgAyADEAQgAyADEAQgAyADEAQgAyADEAQgAyADEAQgAyADEAQgAyADEAQgAyADEAQgAyADEAQgAyADEAQgAyADEAQgAyADEAQgAyADEAQgAyADEAQgAyADEAQgAyADEAQgAyADEAQgAyADEAQgAyADEAQgAyADEAQgAyADEAQgAyADEAQgAyADEAQgAyADEAQgAyADEAQgAyADEAQgAyADEAQgAyADEAQgAyADEAQgAyADIAUQBSAEIAQpA7AENwPQAyAEIAQpA6gENwPIAyAEIAQpA6AENwPAAyAEIAQpA5gENwO4AyAEIAQpA5AENwOwAwNAIARBkARqIgMgAxAEIAFBAWoiAUH4AEcNAAsgAyADIARBsANqEAUgAyADEAQgAyADEAQgAyADEAQgAyADEAQgAyADEAQgAyADEAQgAyADEAQgAyADEAQgAyADEAQgAyADEAQgAyADIARB4ANqEAUgAyADEAQgAyADEAQgAyADEAQgAyADIAQQBSADIAMQBCAEQZADaiADEA8gBEEAIAQtAJEDQQFxayIBIAYgB3NxIAdzIgY2ApQFIAQgCCAJcyABcSAJcyIHNgKQBSAEIAogC3MgAXEgC3MiCDYCjAUgBCAMIA1zIAFxIA1zIgk2AogFIAQgDiAQcyABcSAQcyIKNgKEBSAEIBEgEnMgAXEgEnMiCzYCgAUgBCATIBRzIAFxIBRzIgw2AvwEIAQgFSAWcyABcSAWcyINNgL4BCAEIBcgGHMgAXEgGHMiDjYC9AQgBCAZIBpzIAFxIBpzIAFBhtodcWsiAUEBajYC8AQgBCAGNgK0BiAEIAc2ArAGIAQgCDYCrAYgBCAJNgKoBiAEIAo2AqQGIAQgCzYCoAYgBCAMNgKcBiAEIA02ApgGIAQgDjYClAYgBCABQQFrNgKQBiAEIARB8ARqEEUgBEGQB2oiASAEQZAGaiAEEAUgACABEA8gACAALQAfIAJyOgAfIAQgABBEBEAQqgEACyAEIAQpAiA3A7AGIAQgBCkCGDcDqAYgBCAEKQIQNwOgBiAEIAQpAgg3A5gGIAQgBCkCADcDkAYgBCAEKQIoNwO4BiAEIAQpAjA3A8AGIAQgBCkCODcDyAYgBCAEKQJANwPQBiAEIAQpAkg3A9gGIAQgBCkCcDcDgAcgBCAEKQJoNwP4BiAEIAQpAmA3A/AGIAQgBCkCWDcD6AYgBCAEKQJQNwPgBiAEQfAEaiIDIARBkAZqIgUQHCAFIAMgBEHoBWoiARAFIARBuAZqIgcgBEGYBWoiBiAEQcAFaiICEAUgBEHgBmoiCCACIAEQBSADIAUQHCAFIAMgARAFIAcgBiACEAUgCCACIAEQBSADIAUQHCAEIAMgARAFIARBKGoiByAGIAIQBSAEQdAAaiIIIAIgARAFIARB+ABqIAMgBhAFIAMgCBBFIAUgBCADEAUgBEGQB2oiASAHIAMQBSAAIAEQDyAEQcAEaiAFEA8gACAALQAfIAQtAMAEQQd0czoAHyAEQcAHaiQAC18BAX8jAEEwayICJAAgACABKQAYNwAYIAAgASkAEDcAECAAIAEpAAg3AAggACABKQAANwAAIAAgAC0AHyIBQf8AcToAHyACIAAQNSAAIAIgAUGAAXEQpgEgAkEwaiQAC4ABAQh/QSAhAUEBIQIDQCAAIAFBAmsiBGotAAAiBSAEQfAWai0AACIGa0EIdSABQQFrIgFB8BZqLQAAIgcgACABai0AACIIc0EBa0EIdSACcSIBcSAIIAdrQQh1IAJxIANyciEDIAUgBnNBAWtBCHUgAXEhAiAEIgENAAsgA0EARwv4HwI2fgR/IAAgAjMAFSACMQAXQhCGQoCA/ACDhCIFIAEoABxBB3atIgR+IAEoABciOkEYdq0gATEAG0IIhoQgATEAHEIQhoRCAohC////AIMiBiACKAAXIjtBBXZB////AHGtIgd+fCABMwAVIAExABdCEIZCgID8AIOEIhAgAigAHEEHdq0iCH58IDtBGHatIAIxABtCCIaEIAIxABxCEIaEQgKIQv///wCDIgkgOkEFdkH///8Aca0iCn58IAcgCn4gAigADyI6QRh2rSACMQATQgiGhCACMQAUQhCGhEIDiCILIAR+fCAFIAZ+fCABKAAPIjtBGHatIAExABNCCIaEIAExABRCEIaEQgOIIgwgCH58IAkgEH58Ig1CgIBAfSIOQhWIfCIRQoCAQH0iEkIViCAIIAp+IAQgB358IAYgCX58Ig8gD0KAgEB9Ig9CgICA/////wCDfXwiIUKY2hx+IAQgCX4gBiAIfnwgD0IViHwiDyAPQoCAQH0iHkKAgID/////AIN9IiJCk9gofnwgESASQoCAgH+DfSIjQuf2J358IA0gDkKAgIB/g30gBiALfiA6QQZ2Qf///wBxrSINIAR+fCAHIBB+fCAFIAp+fCAIIDtBBnZB////AHGtIg5+fCAJIAx+fCACKAAKIjpBGHatIAIxAA5CCIaEIAIxAA9CEIaEQgGIQv///wCDIhEgBH4gBiANfnwgCiALfnwgByAMfnwgBSAQfnwgASgACiI7QRh2rSABMQAOQgiGhCABMQAPQhCGhEIBiEL///8AgyISIAh+fCAJIA5+fCIfQoCAQH0iHUIViHwiIEKAgEB9IhNCFYh8IiRC04xDfnwgAygAFyI8QQV2Qf///wBxrSACMwAAIAIxAAJCEIZCgID8AIOEIg8gCn4gECACKAACIj1BBXZB////AHGtIhR+fCACNQAHQgeIQv///wCDIhUgDn58IBIgOkEEdkH///8Aca0iFn58ID1BGHatIAIxAAZCCIaEIAIxAAdCEIaEQgKIQv///wCDIhcgDH58IA0gATUAB0IHiEL///8AgyIYfnwgESA7QQR2Qf///wBxrSIZfnwgCyABKAACIgJBGHatIAExAAZCCIaEIAExAAdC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Aq0gA61CIIaEIAQQkwMLFQAgACABIAKtIAOtQiCGhCAEEJUDCxAAIAAgAUG0vQIoAgARAAALEAAgACABQay9AigCABEAAAvhAgECfyMAQZADayIIJAAgCEEANgIEIAhBEGoiCSAGIAdBABAfGiAIIAYpABA3AgggCEHQAGoiB0LAACAIQQRqIAkQQRogCEGQAWoiBiAHQay9AigCABEAABogB0HAABAHIAYgBCAFQbC9AigCABECABogBkGQvQJCACAFfUIPg0GwvQIoAgARAgAaIAYgASACQbC9AigCABECABogBkGQvQJCACACfUIPg0GwvQIoAgARAgAaIAggBTcDSCAGIAhByABqIgRCCEGwvQIoAgARAgAaIAggAjcDSCAGIARCCEGwvQIoAgARAgAaIAYgCEEwaiIEQbS9AigCABEAABogBkGAAhAHIAQgAxBHIQYgBEEQEAcCQCAARQ0AIAYEQCACpyIBBEAgAEEAIAH8CwALQX8hBgwBCyAAIAEgAiAIQQRqIAhBEGoQlgJBACEGCyAIQRBqQSAQByAIQZADaiQAIAYLrAIBA38jAEGAA2siCSQAIAlBADYCBCAJQRBqIgogByAIQQAQHxogCSAHKQAQNwIIIAlBQGsiCELAACAJQQRqIgsgChBBGiAJQYABaiIHIAhBrL0CKAIAEQAAGiAIQcAAEAcgByAFIAZBsL0CKAIAEQIAGiAHQZC9AkIAIAZ9Qg+DQbC9AigCABECABogACADIAQgCyAKEJYCIAcgACAEQbC9AigCABECABogB0GQvQJCACAEfUIPg0GwvQIoAgARAgAaIAkgBjcDOCAHIAlBOGoiAEIIQbC9AigCABECABogCSAENwM4IAcgAEIIQbC9AigCABECABogByABQbS9AigCABEAABogB0GAAhAHIAIEQCACQhA3AwALIAlBEGpBIBAHIAlBgANqJABBAAuBAgEFfyMAQRBrIgUkACAALQDkAUUEQCAFAn8CQAJAAkAgACgC4AEiA0GnAWsOAgABAgsgAC0A5QFBgH9zDAILIAAQJUEAIQMgAEEANgLgAQsgACAAQeUBaiADQQEQGEGAAQs6AA8gACAFQQ9qQacBQQEQGCAAECUgAEEBOgDkASAAQQA2AuABCyACBEAgACgC4AEhAwNAIANBqAFGBEAgABAlIABBADYC4AFBACEDC0GoASADayIEIAIgBmsiByAEIAdJGyIEBEAgASAGaiAAIANqIAT8CgAACyAAIAAoAuABIARqIgM2AuABIAQgBmoiBiACSQ0ACwsgBUEQaiQAQQALSgECfyMAQSBrIgYkAEF/IQcCQCACQhBUDQAgBiAEIAUQSw0AIAAgAUEQaiABIAJCEH0gAyAGEGshByAGQSAQBwsgBkEgaiQAIAcLTwECfyMAQSBrIgYkACACQvD///8PVARAQX8hByAGIAQgBRBLRQRAIABBEGogACABIAIgAyAGEFchByAGQSAQBwsgBkEgaiQAIAcPCxAMAAuZBwEHfyMAQdACayIDJAAgASgABCEEIAEoAAghBSABKAAMIQYgAigCBCEHIAIoAgghCCACKAIMIQkgACACKAIAIAEoAABzNgIAIAAgBiAJczYCDCAAIAUgCHM2AgggACAEIAdzNgIEIAMgACkCADcDsAIgAyAAKQIINwO4AiADIAIpAhA3A6ACIAMgAikCGDcDqAIgA0HAAmoiASADQbACaiADQaACahAGIAAgAykCyAI3AgggACADKQLAAjcCACADIAApAgA3A5ACIAMgACkCCDcDmAIgAyACKQIgNwOAAiADIAIpAig3A4gCIAEgA0GQAmogA0GAAmoQBiAAIAMpAsgCNwIIIAAgAykCwAI3AgAgAyAAKQIANwPwASADIAApAgg3A/gBIAMgAikCMDcD4AEgAyACKQI4NwPoASABIANB8AFqIANB4AFqEAYgACADKQLIAjcCCCAAIAMpAsACNwIAIAMgACkCADcD0AEgAyAAKQIINwPYASADIAJBQGspAgA3A8ABIAMgAikCSDcDyAEgASADQdABaiADQcABahAGIAAgAykCyAI3AgggACADKQLAAjcCACADIAApAgA3A7ABIAMgACkCCDcDuAEgAyACKQJQNwOgASADIAIpAlg3A6gBIAEgA0GwAWogA0GgAWoQBiAAIAMpAsgCNwIIIAAgAykCwAI3AgAgAyAAKQIANwOQASADIAApAgg3A5gBIAMgAikCYDcDgAEgAyACKQJoNwOIASABIANBkAFqIANBgAFqEAYgACADKQLIAjcCCCAAIAMpAsACNwIAIAMgACkCADcDcCADIAApAgg3A3ggAyACKQJwNwNgIAMgAikCeDcDaCABIANB8ABqIANB4ABqEAYgACADKQLIAjcCCCAAIAMpAsACNwIAIAMgACkCADcDUCADIAApAgg3A1ggAyACKQKAATcDQCADIAIpAogBNwNIIAEgA0HQAGogA0FAaxAGIAAgAykCyAI3AgggACADKQLAAjcCACADIAApAgA3AzAgAyAAKQIINwM4IAMgAikCkAE3AyAgAyACKQKYATcDKCABIANBMGogA0EgahAGIAAgAykCyAI3AgggACADKQLAAjcCACADIAApAgA3AxAgAyAAKQIINwMYIAMgAikCoAE3AwAgAyACKQKoATcDCCABIANBEGogAxBCIAAgAykCyAI3AgggACADKQLAAjcCACADQdACaiQAC+gEAQJ/IwBBoAFrIgQkACAAIAEtAAA6AAAgACABLQABOgABIAAgAS0AAjoAAiAAIAEtAAM6AAMgACABLQAEOgAEIAAgAS0ABToABSAAIAEtAAY6AAYgACABLQAHOgAHIAAgAS0ACDoACCAAIAEtAAk6AAkgACABLQAKOgAKIAAgAS0ACzoACyAAIAEtAAw6AAwgACABLQANOgANIAAgAS0ADjoADiAAIAEtAA86AA8gACABLQAQOgAQIAAgAS0AEToAESAAIAEtABI6ABIgACABLQATOgATIAAgAS0AFDoAFCAAIAEtABU6ABUgACABLQAWOgAWIAAgAS0AFzoAFyAAIAEtABg6ABggACABLQAZOgAZIAAgAS0AGjoAGiAAIAEtABs6ABsgACABLQAcOgAcIAAgAS0AHToAHSAAIAEtAB46AB4gAS0AHyEDIAAgAgR/IAAgAC0AAEH4AXE6AAAgA0HAAHIFIAMLQf8AcToAHyAEIAAQMCAAIAQQIkF/IQMgAC0AH0H/AHEgAC0AHiAALQAdIAAtABwgAC0AGyAALQAaIAAtABkgAC0AGCAALQAXIAAtABYgAC0AFSAALQAUIAAtABMgAC0AEiAALQARIAAtABAgAC0ADyAALQAOIAAtAA0gAC0ADCAALQALIAAtAAogAC0ACSAALQAIIAAtAAcgAC0ABiAALQAFIAAtAAQgAC0AAyAALQACIAAtAAEgAC0AAEEBc3JycnJycnJycnJycnJycnJycnJycnJycnJycnJycnJBAWtBgAJxRQRAQX9BACABQSAQGxshAwsgBEGgAWokACADC5AFAQJ/IwBBwAJrIgQkAEF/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IAw3AzggCCAONwMwIAggCzcDKCAIIA03AyAgCELx7fT4paf9p6V/NwMYIAhCq/DT9K/uvLc8NwMQIAhCu86qptjQ67O7fzcDCCAIIAGtQoiS95X/zPmE6gCFNwMACyADQgBSBEAgCEHgAGohBUGAAiAGayIErSILIANUBEAgCEHgAWohBwNAIAQEQCAFIAZqIAIgBPwKAAALIAggCCgC4AIgBGo2AuACIAggCCkDQCIMQoABfDcDQCAIIAgpA0ggDEL/flatfDcDSCAIIAUQXiAFIAdBgAH8CgAAIAggCCgC4AIiCUGAAWsiBjYC4AIgAiAEaiECIAMgC30iA0GAAyAJayIErSILVg0ACwsgA6ciBARAIAUgBmogAiAE/AoAAAsgCCAIKALgAiAEajYC4AILIAggACABEJ8BGiAKJABBAAwBCxAMAAshCAsgCAsKACAAIAEgAhAIC+YDAQJ/IwBBwAFrIgMkACADQgA3A4ABIANCADcDiAEgA0IANwOQASADQgA3A5gBIANCADcDYCADQgA3A2ggA0IANwNwIANCADcDeCADQZC3AikDADcDoAEgA0GYtwIpAwA3A6gBIANBoLcCKQMANwOwASADQai3AikDADcDuAEgAyACKQAANwNAIAMgAikACDcDSCADIAIpABA3A1AgAyACKQAYNwNYIANBgAFqIgIgA0FAayIEEKEBIAIQJiADIAMpA5gBNwMYIAMgAykDkAE3AxAgAyADKQOIATcDCCADIAMpA4ABNwMAIANCADcDeCADQgA3A3AgA0IANwNoIANCADcDYCADIAEpAAA3A0AgAyABKQAINwNIIAMgASkAEDcDUCADIAEpABg3A1ggA0IANwM4IANCADcDMCADQgA3AyggA0IANwMgIAQgAxCeAiADIAMpA3g3A7gBIAMgAykDcDcDsAEgAyADKQNoNwOoASADIAMpA2A3A6ABIAMgAykDWDcDmAEgAyADKQNQNwOQASADIAMpA0g3A4gBIAMgAykDQDcDgAEgAhAmIAAgAykDmAE3ABggACADKQOQATcAECAAIAMpA4gBNwAIIAAgAykDgAE3AAAgAkHAABAHIANBwAFqJAALlwEBAX8jAEFAaiICJAAgAiABKQA4NwM4IAIgASkAMDcDMCACIAEpACg3AyggAiABKQAgNwMgIAIgASkAGDcDGCACIAEpABA3AxAgAiABKQAINwMIIAIgASkAADcDACACECYgACACKQMYNwAYIAAgAikDEDcAECAAIAIpAwg3AAggACACKQMANwAAIAJBwAAQByACQUBrJAALvQIBAX8jAEHAAWsiAyQAIANCADcDYCADQgA3A2ggA0IANwNwIANCADcDeCADIAEpAAA3A0AgAyABKQAINwNIIAMgASkAEDcDUCADIAEpABg3A1ggA0IANwMgIANCADcDKCADQgA3AzAgA0IANwM4IAMgAikAADcDACADIAIpAAg3AwggAyACKQAQNwMQIAMgAikAGDcDGCADQUBrIAMQngIgAyADKQN4NwO4ASADIAMpA3A3A7ABIAMgAykDaDcDqAEgAyADKQNgNwOgASADIAMpA1g3A5gBIAMgAykDUDcDkAEgAyADKQNINwOIASADIAMpA0A3A4ABIANBgAFqIgEQJiAAIAMpA5gBNwAYIAAgAykDkAE3ABAgACADKQOIATcACCAAIAMpA4ABNwAAIAFBwAAQByADQcABaiQAC+UBAQF/IwBBgAFrIgIkACACQgA3A0AgAkIANwNIIAJCADcDUCACQgA3A1ggAkEBOgBAIAJCADcDICACQgA3AyggAkIANwMwIAJCADcDOCACQZC3AikDADcDYCACQZi3AikDADcDaCACQaC3AikDADcDcCACQai3AikDADcDeCACIAEpABg3AxggAiABKQAQNwMQIAIgASkACDcDCCACIAEpAAA3AwAgAkFAayIBIAIQoQEgARAmIAAgAikDWDcAGCAAIAIpA1A3ABAgACACKQNINwAIIAAgAikDQDcAACACQYABaiQAC94BAQF/IwBBgAFrIgIkACACQgA3A0AgAkIANwNIIAJCADcDUCACQgA3A1ggAkIANwMgIAJCADcDKCACQgA3AzAgAkIANwM4IAJBkLcCKQMANwNgIAJBmLcCKQMANwNoIAJBoLcCKQMANwNwIAJBqLcCKQMANwN4IAIgASkAADcDACACIAEpAAg3AwggAiABKQAQNwMQIAIgASkAGDcDGCACQUBrIgEgAhChASABECYgACACKQNYNwAYIAAgAikDUDcAECAAIAIpA0g3AAggACACKQNANwAAIAJBgAFqJAALzwsBC38jAEHgBWsiAiQAIAJBwAVqIgcgASABEAggAkHgAWoiBiABIAcQCCACQaAFaiIEIAEgBhAIIAJBgAVqIgUgBCAEEAggAkGgA2oiCSAHIAUQCCACQcACaiIHIAEgCRAIIAJB4ARqIgMgBSAFEAggAkGgAmoiBSAHIAcQCCACQcAEaiIIIAkgBRAIIAJBwANqIgwgAyAFEAggAkGgBGoiCiAIIAgQCCACQYADaiIIIAMgChAIIAJB4AJqIgsgBiAIEAggAkHAAWoiBiADIAsQCCACQaABaiIDIAQgBhAIIAJB4ABqIAQgAxAIIAJBgARqIgYgCiALEAggAkHgA2oiAyAEIAYQCCACQYACaiIGIAwgAxAIIAJBgAFqIAUgBhAIIAJBQGsiBSAIIAMQCCACQSBqIgMgBCAFEAggAiAJIAMQCCAAIAcgAhAIQQAhBANAIAAgACAAEAggBEEBaiIEQf4ARw0ACyAAIAAgAkHgAmoQCCAAIAAgABAIIAAgACAAEAggACAAIAAQCCAAIAAgABAIIAAgACAAEAggACAAIAAQCCAAIAAgABAIIAAgACAAEAggACAAIAAQCCAAIAAgAkHABWoQCCAAIAAgAhAIIAAgACAAEAggACAAIAAQCCAAIAAgABAIIAAgACAAEAggACAAIAAQCCAAIAAgABAIIAAgACAAEAggACAAIAJBoAFqEAggACAAIAAQCCAAIAAgABAIIAAgACAAEAggACAAIAAQCCAAIAAgABAIIAAgACAAEAggACAAIAAQCCAAIAAgABAIIAAgACAAEAggACAAIAIQCCAAIAAgABAIIAAgACAAEAggACAAIAAQCCAAIAAgABAIIAAgACAAEAggACAAIAAQCCAAIAAgABAIIAAgACAAEAggACAAIAAQCCAAIAAgABAIIAAgACAAEAggACAAIAJBgAJqEAggACAAIAAQCCAAIAAgABAIIAAgACAAEAggACAAIAAQCCAAIAAgABAIIAAgACAAEAggACAAIAAQCCAAIAAgABAIIAAgACACQUBrEAggACAAIAAQCCAAIAAgABAIIAAgACAAEAggACAAIAAQCCAAIAAgABAIIAAgACAAEAggACAAIAAQCCAAIAAgABAIIAAgACAAEAggACAAIAJB4ABqEAggACAAIAAQCCAAIAAgABAIIAAgACAAEAggACAAIAAQCCAAIAAgABAIIAAgACAAEAggACAAIAJBwAJqEAggACAAIAAQCCAAIAAgABAIIAAgACAAEAggACAAIAAQCCAAIAAgABAIIAAgACAAEAggACAAIAAQCCAAIAAgABAIIAAgACAAEAggACAAIAAQCCAAIAAgABAIIAAgACAAEAggACAAIAAQCCAAIAAgABAIIAAgACACQYAEahAIIAAgACAAEAggACAAIAAQCCAAIAAgABAIIAAgACAAEAggACAAIAAQCCAAIAAgABAIIAAgACAAEAggACAAIAAQCCAAIAAgABAIIAAgACAAEAggACAAIAJBwAFqEAggACAAIAAQCCAAIAAgABAIIAAgACAAEAggACAAIAAQCCAAIAAgABAIIAAgACAAEAggACAAIAAQCCAAIAAgABAIIAAgACAAEAggACAAIAJB4ANqEAggACAAIAAQCCAAIAAgABAIIAAgACAAEAggACAAIAAQCCAAIAAgABAIIAAgACAAEAggACAAIAAQCCAAIAAgABAIIAAgACAAEAggACAAIAAQCCAAIAAgAhAIIAAgACAAEAggACAAIAAQCCAAIAAgABAIIAAgACAAEAggACAAIAAQCCAAIAAgABAIIAAgACAAEAggACAAIAAQCCAAIAAgAkGAAWoQCCAAIAAgABAIIAAgACAAEAggACAAIAAQCCAAIAAgABAIIAAgACAAEAggACAAIAAQCCAAIAAgABAIIAAgACAAEAggACAAIAJBIGoQCCACQeAFaiQAQQAgAUEgEBtrCygAA0AgAEEgEBYgACAALQAfQR9xOgAfIAAQqAFFDQAgAEEgEBsNAAsLCgAgACABIAIQOQsaAQF/EDpB3MgCKAIAKAIIIgAEQCAAERQACwsoACACQoCAgIAQWgRAEAwACyAAIAEgAiADQQEgBEHkvQIoAgAREQAaCwQAQQwLqwYBFH8jAEHgAWsiAyQAIAIoAhAhBCACQUBrIgUoAgAhBiACKAJQIQkgAigCICEKIAIoAjAhCyACKAIUIQcgAigCRCEMIAIoAlQhDSABKAAEIQ4gAigCJCEPIAIoAjQhECACKAIYIQggAigCSCERIAIoAlghEiABKAAIIRMgAigCKCEUIAIoAjghFSABKAAAIRYgACACKAIsIAIoAjxxIAIoAhwgAigCTCACKAJcIAEoAAxzc3NzIgE2AAwgACAUIBVxIAggESASIBNzc3NzIgg2AAggACAPIBBxIAcgDCAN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AhQhDSACKAJEIQ4gAigCVCEPIAIoAiQhECACKAI0IREgASgACCEHIAIoAhghEiACKAJIIRMgAigCWCEUIAIoAighFSACKAI4IRYgASgAACEIIAAgASgADCIBIAIoAiwgAigCPHEgAigCHCACKAJcIAIoAkxzc3NzNgAMIAAgByAVIBZxIBIgEyAUc3NzczYACCAAIAYgECARcSANIA4gD3Nzc3M2AAQgACAIIAsgDHEgBSAJIApzc3NzNgAAIAMgAikCWDcD2AEgAyACKQJQNwPQASADIAQpAgA3A7ABIAMgAikCSDcDuAEgAyACKQJQNwOgASADIAIpAlg3A6gBIANBwAFqIgAgA0GwAWogA0GgAWoQBiACIAMpAsgBNwJYIAIgAykCwAE3AlAgAyACKQIwNwOQASADIAIpAjg3A5gBIAMgBCkCADcDgAEgAyACKQJINwOIASAAIANBkAFqIANBgAFqEAYgAiADKQLIATcCSCAEIAMpAsABNwIAIAMgAikCIDcDcCADIAIpAig3A3ggAyACKQIwNwNgIAMgAikCODcDaCAAIANB8ABqIANB4ABqEAYgAiADKQLIATcCOCACIAMpAsABNwIwIAMgAikCEDcDUCADIAIpAhg3A1ggAyACKQIgNwNAIAMgAikCKDcDSCAAIANB0ABqIANBQGsQBiACIAMpAsgBNwIoIAIgAykCwAE3AiAgAyACKQIANwMwIAMgAikCCDcDOCADIAIpAhA3AyAgAyACKQIYNwMoIAAgA0EwaiADQSBqEAYgAiADKQLIATcCGCACIAMpAsABNwIQIAMgAykD0AE3AxAgAyADKQPYATcDGCADIAIpAgA3AwAgAyACKQIINwMIIAAgA0EQaiADEAYgAygCwAEhACADKALEASEEIAMoAsgBIQUgAiABIAMoAswBczYCDCACIAUgB3M2AgggAiAEIAZzNgIEIAIgACAIczYCACADQeABaiQAC6UJAQ1/IwBBoANrIgIkACAAKAAQIQYgACgAFCEHIAAoABghCCAAKAAcIQkgACgABCEEIAAoAAghBSAAKAAMIQogACgAACELIAIgASkCWDcDmAMgAiABKQJQNwOQAyACIAFBQGsiACkCADcD8AIgAiABKQJINwP4AiACIAEpAlA3A+ACIAIgASkCWDcD6AIgAkGAA2oiAyACQfACaiACQeACahAGIAEgAikCiAM3AlggASACKQKAAzcCUCACIAEpAjA3A9ACIAIgASkCODcD2AIgAiAAKQIANwPAAiACIAEpAkg3A8gCIAMgAkHQAmogAkHAAmoQBiABIAIpAogDNwJIIAAgAikCgAM3AgAgAiABKQIgNwOwAiACIAEpAig3A7gCIAIgASkCMDcDoAIgAiABKQI4NwOoAiADIAJBsAJqIAJBoAJqEAYgASACKQKIAzcCOCABIAIpAoADNwIwIAIgASkCEDcDkAIgAiABKQIYNwOYAiACIAEpAiA3A4ACIAIgASkCKDcDiAIgAyACQZACaiACQYACahAGIAEgAikCiAM3AiggASACKQKAAzcCICACIAEpAgA3A/ABIAIgASkCCDcD+AEgAiABKQIQNwPgASACIAEpAhg3A+gBIAMgAkHwAWogAkHgAWoQBiABIAIpAogDNwIYIAEgAikCgAM3AhAgAiACKQOQAzcD0AEgAiACKQOYAzcD2AEgAiABKQIANwPAASACIAEpAgg3A8gBIAMgAkHQAWogAkHAAWoQBiACKAKAAyEMIAIoAoQDIQ0gAigCiAMhDiABIAogAigCjANzNgIMIAEgBSAOczYCCCABIAQgDXM2AgQgASALIAxzNgIAIAIgASkCWDcDmAMgAiABKQJQNwOQAyACIAApAgA3A7ABIAIgASkCSDcDuAEgAiABKQJQNwOgASACIAEpAlg3A6gBIAMgAkGwAWogAkGgAWoQBiABIAIpAogDNwJYIAEgAikCgAM3AlAgAiABKQIwNwOQASACIAEpAjg3A5gBIAIgACkCADcDgAEgAiABKQJINwOIASADIAJBkAFqIAJBgAFqEAYgASACKQKIAzcCSCAAIAIpAoADNwIAIAIgASkCIDcDcCACIAEpAig3A3ggAiABKQIwNwNgIAIgASkCODcDaCADIAJB8ABqIAJB4ABqEAYgASACKQKIAzcCOCABIAIpAoADNwIwIAIgASkCEDcDUCACIAEpAhg3A1ggAiABKQIgNwNAIAIgASkCKDcDSCADIAJB0ABqIAJBQGsQBiABIAIpAogDNwIoIAEgAikCgAM3AiAgAiABKQIANwMwIAIgASkCCDcDOCACIAEpAhA3AyAgAiABKQIYNwMoIAMgAkEwaiACQSBqEAYgASACKQKIAzcCGCABIAIpAoADNwIQIAIgAikDkAM3AxAgAiACKQOYAzcDGCACIAEpAgA3AwAgAiABKQIINwMIIAMgAkEQaiACEAYgAigCgAMhACACKAKEAyEEIAIoAogDIQUgASAJIAIoAowDczYCDCABIAUgCHM2AgggASAEIAdzNgIEIAEgACAGczYCACACQaADaiQAC94UARV/IwBBoAZrIgMkACABKAAEIQggASgACCEJIAEoAAwhCiABKAAQIQsgASgAFCEMIAEoABghDSABKAAcIQ4gACgABCEPIAAoAAghECAAKAAMIREgACgAECESIAAoABQhEyAAKAAYIRQgACgAHCEVIAEoAAAhFiACQUBrIgEgACgAACIAQYCChBBzNgIAIAJClcTcyYWy+rziADcCOCACQoCChJCwoIGEDTcCMCACQqCixJG0rq2UXTcCKCACQtv74KjVzfCXcTcCICACIAAgFnMiFjYCACACIBVB8+qi6X1zNgJcIAIgFEGgosSRBHM2AlggAiATQe2Ev4l/czYCVCACIBJB2/vgqAVzNgJQIAIgEUGQ0+eTBnM2AkwgAiAQQZXE3MkFczYCSCACIA9Bg4qg6ABzNgJEIAIgDiAVcyIONgIcIAIgDSAUcyINNgIYIAIgDCATcyIMNgIUIAIgCyAScyILNgIQIAIgCiARcyIKNgIMIAIgCSAQcyIJNgIIIAIgCCAPcyIXNgIEQQAhCANAIAMgAikCWDcDmAYgAyACKQJQNwOQBiADIAEpAgA3A/AFIAMgASkCCDcD+AUgAyACKQJQNwPgBSADIAIpAlg3A+gFIANBgAZqIgQgA0HwBWogA0HgBWoQBiACIAMpAogGNwJYIAIgAykCgAY3AlAgAyACKQIwNwPQBSADIAIpAjg3A9gFIAMgASkCADcDwAUgAyABKQIINwPIBSAEIANB0AVqIANBwAVqEAYgASADKQKIBjcCCCABIAMpAoAGNwIAIAMgAikCIDcDsAUgAyACKQIoNwO4BSADIAIpAjA3A6AFIAMgAikCODcDqAUgBCADQbAFaiADQaAFahAGIAIgAykCiAY3AjggAiADKQKABjcCMCADIAIpAhA3A5AFIAMgAikCGDcDmAUgAyACKQIgNwOABSADIAIpAig3A4gFIAQgA0GQBWogA0GABWoQBiACIAMpAogGNwIoIAIgAykCgAY3AiAgAyACKQIANwPwBCADIAIpAgg3A/gEIAMgAikCEDcD4AQgAyACKQIYNwPoBCAEIANB8ARqIANB4ARqEAYgAiADKQKIBjcCGCACIAMpAoAGNwIQIAMgAykDkAY3A9AEIAMgAykDmAY3A9gEIAMgAikCADcDwAQgAyACKQIINwPIBCAEIANB0ARqIANBwARqEAYgAygCgAYhBSADKAKEBiEGIAMoAogGIQcgAiADKAKMBiARczYCDCACIAcgEHM2AgggAiAGIA9zNgIEIAIgACAFczYCACADIAIpAlg3A5gGIAMgAikCUDcDkAYgAyABKQIANwOwBCADIAEpAgg3A7gEIAMgAikCWDcDqAQgAyACKQJQNwOgBCAEIANBsARqIANBoARqEAYgAiADKQKIBjcCWCACIAMpAoAGNwJQIAMgAikCMDcDkAQgAyACKQI4NwOYBCADIAEpAgA3A4AEIAMgASkCCDcDiAQgBCADQZAEaiADQYAEahAGIAEgAykCiAY3AgggASADKQKABjcCACADIAIpAiA3A/ADIAMgAikCKDcD+AMgAyACKQIwNwPgAyADIAIpAjg3A+gDIAQgA0HwA2ogA0HgA2oQBiACIAMpAogGNwI4IAIgAykCgAY3AjAgAyACKQIQNwPQAyADIAIpAhg3A9gDIAMgAikCIDcDwAMgAyACKQIoNwPIAyAEIANB0ANqIANBwANqEAYgAiADKQKIBjcCKCACIAMpAoAGNwIgIAMgAikCADcDsAMgAyACKQIINwO4AyADIAIpAhA3A6ADIAMgAikCGDcDqAMgBCADQbADaiADQaADahAGIAIgAykCiAY3AhggAiADKQKABjcCECADIAMpA5AGNwOQAyADIAMpA5gGNwOYAyADIAIpAgA3A4ADIAMgAikCCDcDiAMgBCADQZADaiADQYADahAGIAMoAoAGIQUgAygChAYhBiADKAKIBiEHIAIgAygCjAYgFXM2AgwgAiAHIBRzNgIIIAIgBiATczYCBCACIAUgEnM2AgAgAyACKQJYNwOYBiADIAIpAlA3A5AGIAMgASkCADcD8AIgAyABKQIINwP4AiADIAIpAlg3A+gCIAMgAikCUDcD4AIgBCADQfACaiADQeACahAGIAIgAykCiAY3AlggAiADKQKABjcCUCADIAIpAjA3A9ACIAMgAikCODcD2AIgAyABKQIANwPAAiADIAEpAgg3A8gCIAQgA0HQAmogA0HAAmoQBiABIAMpAogGNwIIIAEgAykCgAY3AgAgAyACKQIgNwOwAiADIAIpAig3A7gCIAMgAikCMDcDoAIgAyACKQI4NwOoAiAEIANBsAJqIANBoAJqEAYgAiADKQKIBjcCOCACIAMpAoAGNwIwIAMgAikCEDcDkAIgAyACKQIYNwOYAiADIAIpAiA3A4ACIAMgAikCKDcDiAIgBCADQZACaiADQYACahAGIAIgAykCiAY3AiggAiADKQKABjcCICADIAIpAgA3A/ABIAMgAikCCDcD+AEgAyACKQIQNwPgASADIAIpAhg3A+gBIAQgA0HwAWogA0HgAWoQBiACIAMpAogGNwIYIAIgAykCgAY3AhAgAyADKQOQBjcD0AEgAyADKQOYBjcD2AEgAyACKQIANwPAASADIAIpAgg3A8gBIAQgA0HQAWogA0HAAWoQBiADKAKABiEFIAMoAoQGIQYgAygCiAYhByACIAMoAowGIApzNgIMIAIgByAJczYCCCACIAYgF3M2AgQgAiAFIBZzNgIAIAMgAikCWDcDmAYgAyACKQJQNwOQBiADIAEpAgA3A7ABIAMgASkCCDcDuAEgAyACKQJYNwOoASADIAIpAlA3A6ABIAQgA0GwAWogA0GgAWoQBiACIAMpAogGNwJYIAIgAykCgAY3AlAgAyACKQIwNwOQASADIAIpAjg3A5gBIAMgASkCADcDgAEgAyABKQIINwOIASAEIANBkAFqIANBgAFqEAYgASADKQKIBjcCCCABIAMpAoAGNwIAIAMgAikCIDcDcCADIAIpAig3A3ggAyACKQIwNwNgIAMgAikCODcDaCAEIANB8ABqIANB4ABqEAYgAiADKQKIBjcCOCACIAMpAoAGNwIwIAMgAikCEDcDUCADIAIpAhg3A1ggAyACKQIgNwNAIAMgAikCKDcDSCAEIANB0ABqIANBQGsQBiACIAMpAogGNwIoIAIgAykCgAY3AiAgAyACKQIANwMwIAMgAikCCDcDOCADIAIpAhA3AyAgAyACKQIYNwMoIAQgA0EwaiADQSBqEAYgAiADKQKIBjcCGCACIAMpAoAGNwIQIAMgAykDkAY3AxAgAyADKQOYBjcDGCADIAIpAgA3AwAgAyACKQIINwMIIAQgA0EQaiADEAYgAygCgAYhBSADKAKEBiEGIAMoAogGIQcgAiADKAKMBiAOczYCDCACIAcgDXM2AgggAiAGIAxzNgIEIAIgBSALczYCACAIQQFqIghBBEcNAAsgA0GgBmokAAsEAEFfC2MBBX8DQCAAIANqIgIgASADai0AACAEIAItAABqaiICOgAAIAAgA0EBciIEaiIGIAEgBGotAAAgBi0AACACQQh2amoiAjoAACACQQh2IQQgA0ECaiEDIAVBAmoiBUEgRw0ACwuRCQEefyMAQaACayIDJAAgAigCECEOIAIoAjAhDyACKAIUIRAgASgABCERIAIoAjQhEiACKAIYIRMgASgACCEUIAIoAjghFSACKAIcIQggASgADCEWIAIoAjwhFyACKAIgIQUgAigCUCEJIAEoABAhGCACKAJwIRkgAigCYCEEIAIoAiQhBiACKAJUIQogASgAFCEaIAIoAnQhGyACKAJkIQwgAigCKCEHIAIoAlghCyABKAAYIRwgAigCeCEdIAIoAmghDSABKAAAIR4gACACKAIsIh8gAigCbCIgIAIoAnxxIAIoAlwgASgAHHNzcyIBNgAcIAAgByANIB1xIAsgHHNzcyILNgAYIAAgBiAMIBtxIAogGnNzcyIKNgAUIAAgBSAEIBlxIAkgGHNzcyIJNgAQIAAgICAXIB9xIAggFnNzcyIINgAMIAAgDSAHIBVxIBMgFHNzcyIHNgAIIAAgDCAGIBJxIBAgEXNzcyIGNgAEIAAgBCAFIA9xIA4gHnNzcyIFNgAAIAMgAikCeDcDmAIgAyACKQJwNwOQAiADIAIpAmA3A/ABIAMgAikCaDcD+AEgAyACKQJwNwPgASADIAIpAng3A+gBIANBgAJqIgQgA0HwAWogA0HgAWoQBiACIAMpAogCNwJ4IAIgAykCgAI3AnAgAyACKQJQNwPQASADIAIpAlg3A9gBIAMgAikCYDcDwAEgAyACKQJoNwPIASAEIANB0AFqIANBwAFqEAYgAiADKQKIAjcCaCACIAMpAoACNwJgIAMgAkFAayIAKQIANwOwASADIAIpAkg3A7gBIAMgAikCUDcDoAEgAyACKQJYNwOoASAEIANBsAFqIANBoAFqEAYgAiADKQKIAjcCWCACIAMpAoACNwJQIAMgAikCMDcDkAEgAyACKQI4NwOYASADIAApAgA3A4ABIAMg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aCAEIANB8ABqIANB4ABqEAYgAiADKQKIAjcCOCACIAMpAoACNwIwIAMgAikCEDcDUCADIAIpAhg3A1ggAyACKQIgNwNAIAMgAikCKDcDSCAEIANB0ABqIANBQGsQBiACIAMpAogCNwIoIAIgAykCgAI3AiAgAyACKQIANwMwIAMgAikCCDcDOCADIAIpAhA3AyAgAyACKQIYNwMoIAQgA0EwaiADQSBqEAYgAiADKQKIAjcCGCACIAMpAoACNwIQIAMgAykDkAI3AxAgAyADKQOYAjcDGCADIAIpAgA3AwAgAyACKQIINwMIIAQgA0EQaiADEAYgAiADKQKIAjcCCCACIAMpAoACNwIAIAIgByACKAIMczYCDCACIAYgAigCCHM2AgggAiAFIAIoAgRzNgIEIAIgECACKAIAczYCACAAIAggACgCAHM2AgAgAiALIAIoAkRzNgJEIAIgDiACKAJIczYCSCACIAEgAigCTHM2AkwgA0GgAmokAAuZDQESfyMAQaAEayICJAAgACgAPCEEIAAoADghBSAAKAA0IQYgACgAMCEHIAAoACAhCCAAKAAkIQkgACgAKCEKIAAoACwhCyAAKAAcIQwgACgAGCENIAAoABQhDiAAKAAQIQ8gACgABCEQIAAoAAghESAAKAAMIRIgACgAACETIAIgASkCeDcDmAQgAiABKQJwNwOQBCACIAEpAmA3A/ADIAIgASkCaDcD+AMgAiABKQJwNwPgAyACIAEpAng3A+gDIAJBgARqIgMgAkHwA2ogAkHgA2oQBiABIAIpAogENwJ4IAEgAikCgAQ3AnAgAiABKQJQNwPQAyACIAEpAlg3A9gDIAIgASkCYDcDwAMgAiABKQJoNwPIAyADIAJB0ANqIAJBwANqEAYgASACKQKIBDcCaCABIAIpAoAENwJgIAIgAUFAayIAKQIANwOwAyACIAEpAkg3A7gDIAIgASkCUDcDoAMgAiABKQJYNwOoAyADIAJBsANqIAJBoANqEAYgASACKQKIBDcCWCABIAIpAoAENwJQIAIgASkCMDcDkAMgAiABKQI4NwOYAyACIAApAgA3A4ADIAIgASkCSDcDiAMgAyACQZADaiACQYADahAGIAEgAikCiAQ3AkggACACKQKABDcCACACIAEpAiA3A/ACIAIgASkCKDcD+AIgAiABKQIwNwPgAiACIAEpAjg3A+gCIAMgAkHwAmogAkHgAmoQBiABIAIpAogENwI4IAEgAikCgAQ3AjAgAiABKQIQNwPQAiACIAEpAhg3A9gCIAIgASkCIDcDwAIgAiABKQIoNwPIAiADIAJB0AJqIAJBwAJqEAYgASACKQKIBDcCKCABIAIpAoAENwIgIAIgASkCADcDsAIgAiABKQIINwO4AiACIAEpAhA3A6ACIAIgASkCGDcDqAIgAyACQbACaiACQaACahAGIAEgAikCiAQ3AhggASACKQKABDcCECACIAIpA5AENwOQAiACIAIpA5gENwOYAiACIAEpAgA3A4ACIAIgASkCCDcDiAIgAyACQZACaiACQYACahAGIAEgAikCiAQ3AgggASACKQKABDcCACABIBIgASgCDHM2AgwgASARIAEoAghzNgIIIAEgECABKAIEczYCBCABIBMgASgCAHM2AgAgACAPIAAoAgBzNgIAIAEgDiABKAJEczYCRCABIA0gASgCSHM2AkggASAMIAEoAkxzNgJMIAIgASkCeDcDmAQgAiABKQJwNwOQBCACIAEpAmA3A/ABIAIgASkCaDcD+AEgAiABKQJwNwPgASACIAEpAng3A+gBIAMgAkHwAWogAkHgAWoQBiABIAIpAogENwJ4IAEgAikCgAQ3AnAgAiABKQJQNwPQASACIAEpAlg3A9gBIAIgASkCYDcDwAEgAiABKQJoNwPIASADIAJB0AFqIAJBwAFqEAYgASACKQKIBDcCaCABIAIpAoAENwJgIAIgACkCADcDsAEgAiABKQJINwO4ASACIAEpAlA3A6ABIAIgASkCWDcDqAEgAyACQbABaiACQaABahAGIAEgAikCiAQ3AlggASACKQKABDcCUCACIAEpAjA3A5ABIAIgASkCODcDmAEgAiAAKQIANwOAASACIAEpAkg3A4gBIAMgAkGQAWogAkGAAWoQBiABIAIpAogENwJIIAAgAikCgAQ3AgAgAiABKQIgNwNwIAIgASkCKDcDeCACIAEpAjA3A2AgAiABKQI4NwNoIAMgAkHwAGogAkHgAGoQBiABIAIpAogENwI4IAEgAikCgAQ3AjAgAiABKQIQNwNQIAIgASkCGDcDWCACIAEpAiA3A0AgAiABKQIoNwNIIAMgAkHQAGogAkFAaxAGIAEgAikCiAQ3AiggASACKQKABDcCICACIAEpAgA3AzAgAiABKQIINwM4IAIgASkCEDcDICACIAEpAhg3AyggAyACQTBqIAJBIGoQBiABIAIpAogENwIYIAEgAikCgAQ3AhAgAiACKQOQBDcDECACIAIpA5gENwMYIAIgASkCADcDACACIAEpAgg3AwggAyACQRBqIAIQBiABIAIpAogENwIIIAEgAikCgAQ3AgAgASALIAEoAgxzNgIMIAEgCiABKAIIczYCCCABIAkgASgCBHM2AgQgASAIIAEoAgBzNgIAIAAgByAAKAIAczYCACABIAYgASgCRHM2AkQgASAFIAEoAkhzNgJIIAEgBCABKAJMczYCTCACQaAEaiQAC5wJAQt/IwBBoAJrIgMkACABKAAEIQogASgACCELIAEoAAwhDCAAKAAEIQYgACgACCEHIAAoAAwhCCABKAAAIQ0gAiAAKAAAIgFBgIKEEHMiADYCcCACIAFB2/vgqAVzNgJgIAIgADYCUCACQUBrIgAgASANcyIFNgIAIAJCoKLEkbSurZRdNwI4IAJC2/vgqNXN8JdxNwIwIAJClcTcyYWy+rziADcCKCACQoCChJCwoIGEDTcCICACQqCixJG0rq2UXTcCGCACQtv74KjVzfCXcTcCECACIAU2AgAgAiAIQZDT55MGcyIFNgJ8IAIgB0GVxNzJBXMiBDYCeCACIAZBg4qg6ABzIgk2AnQgAiAIQfPqoul9czYCbCACIAdBoKLEkQRzNgJoIAIgBkHthL+Jf3M2AmQgAiAFNgJcIAIgBDYCWCACIAk2AlQgAiAIIAxzIgU2AkwgAiAHIAtzIgQ2AkggAiAGIApzIgk2AkQgAiAFNgIMIAIgBDYCCCACIAk2AgRBACEFA0AgAyACKQJ4NwOYAiADIAIpAnA3A5ACIAMgAikCYDcD8AEgAyACKQJoNwP4ASADIAIpAnA3A+ABIAMgAikCeDcD6AEgA0GAAmoiBCADQfABaiADQeABahAGIAIgAykCiAI3AnggAiADKQKAAjcCcCADIAIpAlA3A9ABIAMgAikCWDcD2AEgAyACKQJgNwPAASADIAIpAmg3A8gBIAQgA0HQAWogA0HAAWoQBiACIAMpAogCNwJoIAIgAykCgAI3AmAgAyAAKQIANwOwASADIAApAgg3A7gBIAMgAikCUDcDoAEgAyACKQJYNwOoASAEIANBsAFqIANBoAFqEAYgAiADKQKIAjcCWCACIAMpAoACNwJQIAMgAikCMDcDkAEgAyACKQI4NwOYASADIAApAgA3A4ABIAMgACkCCDcDiAEgBCADQZABaiADQYABahAGIAAgAykCiAI3AgggACADKQKAAjcCACADIAIpAiA3A3AgAyACKQIoNwN4IAMgAikCMDcDYCADIAIpAjg3A2ggBCADQfAAaiADQeAAahAGIAIgAykCiAI3AjggAiADKQKAAjcCMCADIAIpAhA3A1AgAyACKQIYNwNYIAMgAikCIDcDQCADIAIpAig3A0ggBCADQdAAaiADQUBrEAYgAiADKQKIAjcCKCACIAMpAoACNwIgIAMgAikCADcDMCADIAIpAgg3AzggAyACKQIQNwMgIAMgAikCGDcDKCAEIANBMGogA0EgahAGIAIgAykCiAI3AhggAiADKQKAAjcCECADIAMpA5ACNwMQIAMgAykDmAI3AxggAyACKQIANwMAIAMgAikCCDcDCCAEIANBEGogAxAGIAIgAykCiAI3AgggAiADKQKAAjcCACACIAIoAgwgDHM2AgwgAiACKAIIIAtzNgIIIAIgAigCBCAKczYCBCACIAIoAgAgDXM2AgAgACAAKAIAIAFzNgIAIAIgAigCRCAGczYCRCACIAIoAkggB3M2AkggAiACKAJMIAhzNgJMIAVBAWoiBUEKRw0ACyADQaACaiQAC28BBH9BASECA0AgACADaiIBIAIgAS0AAGoiAjoAACABIAEtAAEgAkEIdmoiAjoAASABIAEtAAIgAkEIdmoiAjoAAiABIAEtAAMgAkEIdmoiAToAAyABQQh2IQIgA0EEaiEDIARBBGoiBEEERw0ACwvsBAEFfyMAQfAAayIGJAAgAkIAUgRAIAYgBSkAGDcDGCAGIAUpABA3AxAgBiAFKQAINwMIIAYgBSkAADcDACAGIAMpAAA3A2AgBiAEPABoIAYgBEI4iDwAbyAGIARCMIg8AG4gBiAEQiiIPABtIAYgBEIgiDwAbCAGIARCGIg8AGsgBiAEQhCIPABqIAYgBEIIiDwAaQJAIAJCwABaBEADQEEAIQUgBkEgaiAGQeAAaiAGQQAQVBoDQCAAIAVqIAZBIGoiByAFai0AACABIAVqLQAAczoAACAAIAVBAXIiA2ogAyAHai0AACABIANqLQAAczoAACAFQQJqIgVBwABHDQALIAYgBi0AaEEBaiIDOgBoIAYgBi0AaSADQQh2aiIDOgBpIAYgBi0AaiADQQh2aiIDOgBqIAYgBi0AayADQQh2aiIDOgBrIAYgBi0AbCADQQh2aiIDOgBsIAYgBi0AbSADQQh2aiIDOgBtIAYgBi0AbiADQQh2aiIDOgBuIAYgBi0AbyADQQh2ajoAbyABQUBrIQEgAEFAayEAIAJCQHwiAkI/Vg0ACyACUA0BC0EAIQUgBkEgaiAGQeAAaiAGQQAQVBogAkIBUgRAIAKnIgNBAXEgA0E+cSEJQQAhAwNAIAAgBWogBkEgaiIKIAVqLQAAIAEgBWotAABzOgAAIAAgBUEBciIHaiAHIApqLQAAIAEgB2otAABzOgAAIAVBAmohBSADQQJqIgMgCUcNAAtFDQELIAAgBWogBkEgaiAFai0AACABIAVqLQAAczoAAAsgBkEgakHAABAHIAZBIBAHCyAGQfAAaiQAQQALhAQCB38BfiMAQfAAayIEJAAgAUIAUgRAIAQgAykAGDcDGCAEIAMpABA3AxAgBCADKQAINwMIIAQgAykAADcDACACKQAAIQsgBEIANwNoIAQgCzcDYAJAIAFCwABaBEADQCAAIARB4ABqIARBABBUGiAEIAQtAGhBAWoiAjoAaCAEIAQtAGkgAkEIdmoiAjoAaSAEIAQtAGogAkEIdmoiAjoAaiAEIAQtAGsgAkEIdmoiAjoAayAEIAQtAGwgAkEIdmoiAjoAbCAEIAQtAG0gAkEIdmoiAjoAbSAEIAQtAG4gAkEIdmoiAjoAbiAEIAQtAG8gAkEIdmo6AG8gAEFAayEAIAFCQHwiAUI/Vg0ACyABUA0BC0EAIQIgBEEgaiAEQeAAaiAEQQAQVBogAaciBkEDcSEHQQAhAyABQgRaBEAgBkE8cSEIQQAhBgNAIAAgA2ogBEEgaiIJIgUgA2otAAA6AAAgACADQQFyIgpqIAUgCmotAAA6AAAgACADQQJyIgVqIAUgCWotAAA6AAAgACADQQNyIgVqIARBIGogBWotAAA6AAAgA0EEaiEDIAZBBGoiBiAIRw0ACyAHRQ0BCwNAIAAgA2ogBEEgaiADai0AADoAACADQQFqIQMgAkEBaiICIAdHDQALCyAEQSBqQcAAEAcgBEEgEAcLIARB8ABqJABBAAuGBgEUfyMAQbACayICJAAgACABLQAAOgAAIAAgAS0AAToAASAAIAEtAAI6AAIgACABLQADOgADIAAgAS0ABDoABCAAIAEtAAU6AAUgACABLQAGOgAGIAAgAS0ABzoAByAAIAEtAAg6AAggACABLQAJOgAJIAAgAS0ACjoACiAAIAEtAAs6AAsgACABLQAMOgAMIAAgAS0ADToADSAAIAEtAA46AA4gACABLQAPOgAPIAAgAS0AEDoAECAAIAEtABE6ABEgACABLQASOgASIAAgAS0AEzoAEyAAIAEtABQ6ABQgACABLQAVOgAVIAAgAS0AFjoAFiAAIAEtABc6ABcgACABLQAYOgAYIAAgAS0AGToAGSAAIAEtABo6ABogACABLQAbOgAbIAAgAS0AHDoAHCAAIAEtAB06AB0gACABLQAeOgAeIAEtAB8hASAAIAAtAABB+AFxOgAAIAAgAUE/cUHAAHI6AB8gAkEwaiAAEDAgAigCgAEhASACKAJYIQMgAigChAEhBCACKAJcIQUgAigCiAEhBiACKAJgIQcgAigCjAEhCCACKAJkIQkgAigCkAEhCiACKAJoIQsgAigClAEhDCACKAJsIQ0gAigCmAEhDiACKAJwIQ8gAigCnAEhECACKAJ0IREgAigCoAEhEiACKAJ4IRMgAiACKAJ8IhQgAigCpAEiFWo2AqQCIAIgEiATajYCoAIgAiAQIBFqNgKcAiACIA4gD2o2ApgCIAIgDCANajYClAIgAiAKIAtqNgKQAiACIAggCWo2AowCIAIgBiAHajYCiAIgAiAEIAVqNgKEAiACIAEgA2o2AoACIAIgFSAUazYC9AEgAiASIBNrNgLwASACIBAgEWs2AuwBIAIgDiAPazYC6AEgAiAMIA1rNgLkASACIAogC2s2AuABIAIgCCAJazYC3AEgAiAGIAdrNgLYASACIAQgBWs2AtQBIAIgASADazYC0AEgAkHQAWoiASABEEUgAiACQYACaiABEAUgACACEA8gAkGwAmokAEEAC/QbAj1/DX4jAEHwAmsiAyQAA0AgAiAWai0AACIEIBZB0IoCaiIFLQAAcyAMciEMIAQgBS0AwAFzIAZyIQYgBCAFLQCgAXMgCnIhCiAEIAUtAIABcyAHciEHIAQgBS0AYHMgCHIhCCAEIAVBQGstAABzIAlyIQkgBCAFLQAgcyALciELIBZBAWoiFkEfRw0AC0F/IQUgAi0AH0H/AHEiBCALckH/AXFBAWsgBCAMckH/AXFBAWtyIAQgCXJB/wFxQQFrciAEQdcAcyAIckH/AXFBAWtyIARB/wBzIgQgB3JB/wFxQQFrciAEIApyQf8BcUEBa3IgBCAGckH/AXFBAWtyQYACcUUEQCADIAEpAAAiQDcD0AIgAyABKQAYNwPoAiADIAEpABA3A+ACIAMgASkACDcD2AIgAyBAp0H4AXE6ANACIAMgAy0A7wJBP3FBwAByOgDvAiADQaACaiACEDUgA0IANwL0ASADQQE2AvABIANCADcC/AEgA0IANwKEAiADQgA3AowCIANBADYClAIgA0IANwPAASADQgA3A8gBIANCADcD0AEgA0IANwPYASADQgA3A+ABIAMgAykDoAI3A5ABIAMgAykDqAI3A5gBIAMgAykDsAI3A6ABIAMgAykDuAI3A6gBIAMgAykDwAI3A7ABIANCADcCZCADQQE2AmAgA0IANwJsIANCADcCdCADQgA3AnwgA0EANgKEAUH+ASECQQAhFgNAIAMoApABIQQgAygC8AEhBSADKAJgIQwgAygCwAEhBiADKAKUASEKIAMoAvQBIQcgAygCZCEIIAMoAsQBIQkgAygCmAEhCyADKAL4ASENIAMoAmghFyADKALIASEOIAMoApwBIQ8gAygC/AEhECADKAJsIRQgAygCzAEhESADKAKgASESIAMoAoACIRMgAygCcCEVIAMoAtABIRggAygCpAEhGiADKAKEAiEZIAMoAnQhGyADKALUASEcIAMoAqgBIR0gAygCiAIhHiADKAJ4ITIgAygC2AEhHyADKAKsASEgIAMoAowCISEgAygCfCEiIAMoAtwBISMgAygCsAEhJCADKAKQAiElIAMoAoABISYgAygC4AEhJyADQQAgFiADQdACaiIzIAIiAUEDdmotAAAgAkEHcXZBAXEiFnNrIgIgAygCtAEiKCADKAKUAiIpc3EiKiAocyIoIAMoAoQBIisgAygC5AEiLHMgAnEiLSArcyIrazYCVCADICQgJCAlcyACcSIucyIkICYgJiAncyACcSIvcyImazYCUCADICAgICAhcyACcSIwcyIgICIgIiAjcyACcSIxcyIiazYCTCADICkgKnMiKSAsIC1zIiprNgIkIAMgJSAucyIlICcgL3MiJ2s2AiAgAyAhIDBzIiEgIyAxcyIjazYCHCADIB4gHSAecyACcSIscyIeIB8gHyAycyACcSItcyIfazYCGCADIBkgGSAacyACcSIucyIZIBwgGyAccyACcSIvcyIcazYCFCADIBMgEiATcyACcSIwcyITIBggFSAYcyACcSIxcyIYazYCECADIBAgDyAQcyACcSI0cyIQIBEgESAUcyACcSI1cyIRazYCDCADIA0gCyANcyACcSI2cyINIA4gDiAXcyACcSI3cyIOazYCCCADIAcgByAKcyACcSI4cyI5IAkgCCAJcyACcSI6cyI7azYCBCADIAUgBCAFcyACcSI8cyI9IAYgBiAMcyACcSI+cyI/azYCACADIC0gMnMiAjYCeCADIB0gLHMiHSACazYCSCADIBsgL3MiBTYCdCADIBogLnMiGiAFazYCRCADIBUgMXMiBjYCcCADIBIgMHMiEiAGazYCQCADIBQgNXMiBzYCbCADIA8gNHMiDyAHazYCPCADIBcgN3MiCTYCaCADIAsgNnMiCyAJazYCOCADIAggOnMiCDYCZCADIAogOHMiCiAIazYCNCADIAwgPnMiDDYCYCADIAQgPHMiBCAMazYCMCADICkgKmo2ApQCIAMgJSAnajYCkAIgAyAhICNqNgKMAiADIB4gH2o2AogCIAMgGSAcajYChAIgAyATIBhqNgKAAiADIBAgEWo2AvwBIAMgDSAOajYC+AEgAyA5IDtqNgL0ASADID0gP2o2AvABIAMgKCArajYC5AEgAyAkICZqNgLgASADICAgImo2AtwBIAMgAiAdajYC2AEgAyAFIBpqNgLUASADIAYgEmo2AtABIAMgCSALajYCyAEgAyAIIApqNgLEASADIAQgDGo2AsABIAMgByAPajYCzAEgA0HgAGoiGiADQTBqIgwgA0HwAWoiBRAFIANBwAFqIgQgBCADEAUgDCADEAQgAyAFEAQgAygCwAEhAiADKAJgIQYgAygCxAEhCiADKAJkIQcgAygCyAEhCCADKAJoIQkgAygCzAEhCyADKAJsIQ0gAygC0AEhFyADKAJwIQ4gAygC1AEhDyADKAJ0IRAgAygC2AEhFCADKAJ4IREgAygC3AEhEiADKAJ8IRMgAygC4AEhFSADKAKAASEYIAMgAygC5AEiGSADKAKEASIbajYCtAEgAyAVIBhqNgKwASADIBIgE2o2AqwBIAMgESAUajYCqAEgAyAPIBBqNgKkASADIA4gF2o2AqABIAMgCyANajYCnAEgAyAIIAlqNgKYASADIAcgCmo2ApQBIAMgAiAGajYCkAEgAyAbIBlrNgLkASADIBggFWs2AuABIAMgEyASazYC3AEgAyARIBRrNgLYASADIBAgD2s2AtQBIAMgDiAXazYC0AEgAyANIAtrNgLMASADIAkgCGs2AsgBIAMgByAKazYCxAEgAyAGIAJrNgLAASAFIAMgDBAFIAMoAkghAiADKAIYIQ4gAygCRCEGIAMoAhQhDyADKAJAIQogAygCECEQIAMoAjwhByADKAIMIRQgAygCOCEIIAMoAgghESADKAI0IQkgAygCBCESIAMoAlQhCyADKAIkIRMgAygCMCENIAMoAgAhFSADKAJMIRcgAygCHCEYIAMgAygCICADKAJQIhlrIhs2AiAgAyAYIBdrIhg2AhwgAyAVIA1rIhU2AgAgAyATIAtrIhM2AiQgAyASIAlrIhI2AgQgAyARIAhrIhE2AgggAyAUIAdrIhQ2AgwgAyAQIAprIhA2AhAgAyAPIAZrIg82AhQgAyAOIAJrIg42AhggBCAEEAQgA0GQAWoiHCAcEAQgAyAZIBusQsK2B34gGKxCwrYHfiJAQoCAgAh8IkJCGYd8IkEgQUKAgIAQfCJBQoCAgOAPg32najYCUCADIAIgDqxCwrYHfiAPrELCtgd+IkZCgICACHwiR0IZh3wiQyBDQoCAgBB8IkNCgICA4A+DfadqNgJIIAMgCiAQrELCtgd+IBSsQsK2B34iSEKAgIAIfCJJQhmHfCJEIERCgICAEHwiREKAgIDgD4N9p2o2AkAgAyAIIBGsQsK2B34gEqxCwrYHfiJKQoCAgAh8IktCGYd8IkUgRUKAgIAQfCJFQoCAgOAPg32najYCOCADIAsgE6xCwrYHfiJMIEFCGoh8IExCgICACHwiQUKAgIDwD4N9p2o2AlQgAyAXIENCGoggQHwgQkKAgIDwD4N9p2o2AkwgAyAGIERCGoggRnwgR0KAgIDwD4N9p2o2AkQgAyAHIEVCGoggSHwgSUKAgIDwD4N9p2o2AjwgAyAJIEogS0KAgIDwD4N9IEFCGYdCE34gFaxCwrYHfnwiQEKAgIAQfCJCQhqIfKdqNgI0IAMgDSBAIEJCgICA4A+DfadqNgIwIAFBAWshAiAaIANBoAJqIAQQBSAEIAMgDBAFIAENAAsgAygCkAEhFyADKALwASECIAMoApQBIQ4gAygC9AEhDCADKAKYASEPIAMoAvgBIQYgAygCnAEhECADKAL8ASEKIAMoAqABIRQgAygCgAIhByADKAKkASERIAMoAoQCIQggAygCqAEhEiADKAKIAiEJIAMoAqwBIRMgAygCjAIhCyADKAKwASEVIAMoApACIQ0gA0EAIBZrIgEgAygClAIiFiADKAK0AXNxIBZzNgKUAiADIA0gDSAVcyABcXM2ApACIAMgCyALIBNzIAFxczYCjAIgAyAJIAkgEnMgAXFzNgKIAiADIAggCCARcyABcXM2AoQCIAMgByAHIBRzIAFxczYCgAIgAyAKIAogEHMgAXFzNgL8ASADIAYgBiAPcyABcXM2AvgBIAMgDCAMIA5zIAFxczYC9AEgAyACIAIgF3MgAXFzNgLwASADKALAASECIAMoAmAhDSADKALEASEWIAMoAmQhFyADKALIASEMIAMoAmghDiADKALMASEGIAMoAmwhDyADKALQASEKIAMoAnAhECADKALUASEHIAMoAnQhFCADKALYASEIIAMoAnghESADKALcASEJIAMoAnwhEiADKALgASELIAMoAoABIRMgAyADKALkASIVIAMoAoQBcyABcSAVczYC5AEgAyALIAsgE3MgAXFzNgLgASADIAkgCSAScyABcXM2AtwBIAMgCCAIIBFzIAFxczYC2AEgAyAHIAcgFHMgAXFzNgLUASADIAogCiAQcyABcXM2AtABIAMgBiAGIA9zIAFxczYCzAEgAyAMIAwgDnMgAXFzNgLIASADIBYgFiAXcyABcXM2AsQBIAMgAiACIA1zIAFxczYCwAEgBCAEEEUgBSAFIAQQBSAAIAUQDyAzQSAQB0EAIQULIANB8AJqJAAgBQs4AQF/IwBBIGsiBiQAIAYgBCAFQQAQHxogACABIAKtIAOtQiCGhCAEQRBqQgAgBhBJIAZBIGokAAtAAQF/IwBBIGsiCCQAIAggBCAHQQAQHxogACABIAKtIAOtQiCGhCAEQRBqIAWtIAatQiCGhCAIEEkgCEEgaiQACzQBAX8jAEEgayIFJAAgBSADIARBABAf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KQAQNwPwAiAFIAApAAg3A+gCIAUgACkAADcD4AIgBSAAKQAkNwOAAyAFQeACaiIBIAFCKCAJIAAQfBogACAFKQP4AjcAGCAAIAUpA/ACNwAQIAAgBSkD6AI3AAggACAFKQPgAjcAACAFKQOAAyEKIABBATYAICAAIAo3ACQLIAIEQCACIAs3AwALQQAhDSADRQ0AIAMgBzoAAAsgBUGQA2okACANDAELEAwACwvbBQECfgJ/IAStIAWtQiCGhCEKIAetIAitQiCGhCELIwBBgANrIgQkACACBEAgAkIANwMACyAKQu////8PVARAIARBEGoiCELAACAAQSBqIgcgABBBGiAEQdAAaiIFIAhBrL0CKAIAEQAAGiAIQcAAEAcgBSAGIAtBsL0CKAIAEQIAGiAFQbC3AkIAIAt9Qg+DQbC9AigCABECABogBEIANwMQIARCADcDSCAEQgA3A0AgBEIANwM4IARCADcDMCAEQgA3AyggBEIANwMgIARCADcDGCAEIAk6ABAgCCAIQsAAIAdBASAAEEgaIAUgCELAAEGwvQIoAgARAgAaIAEgBC0AEDoAACABQQFqIgEgAyAKIAdBAiAAEEgaIAUgASAKQbC9AigCABECABogBUGwtwIgCkIPg0GwvQIoAgARAgAaIAQgCzcDCCAFIARBCGoiA0IIQbC9AigCABECABogBCAKQkB9NwMIIAUgA0IIQbC9AigCABECABogBSABIAqnaiIBQbS9AigCABEAABogBUGAAhAHIAAgAC0AJCABLQAAczoAJCAAIAAtACUgAS0AAXM6ACUgACAALQAmIAEtAAJzOgAmIAAgAC0AJyABLQADczoAJyAAIAAtACggAS0ABHM6ACggACAALQApIAEtAAVzOgApIAAgAC0AKiABLQAGczoAKiAAIAAtACsgAS0AB3M6ACsgBxCkAgJAIAlBAnFFBEAgB0EEEBtFDQELIAQgACkAGDcD6AIgBCAAKQAQNwPgAiAEIAApAAg3A9gCIAQgACkAADcD0AIgBCAAKQAkNwPwAiAEQdACaiIBIAFCKCAHIAAQfBogACAEKQPoAjcAGCAAIAQpA+ACNwAQIAAgBCkD2AI3AAggACAEKQPQAjcAACAEKQPwAiELIAdBATYAACAAIAs3ACQLIAIEQCACIApCEXw3AwALIARBgANqJABBAAwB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EQ8AIQELIAELgAEBA34gB60gCK1CIIaEIQxBfyECAkAgBK0gBa1CIIaEIgtCIFQNACALQiB9Ig1C3////w9WDQAgDELf////D1YNACAAIAMgDacgAyALp2pBIGtBICAGIAynIAkgCkHUvQIoAgARDwAhAgsgAQRAIAFCACALQiB9IAIbNwMACyACC2ABAn4gBK0gBa1CIIaEIQwgB60gCK1CIIaEIQ0gAgRAIAJCIDcDAAsgDULg////D1QgDELf////D1hxRQRAEAwACyAAIAFBICADIAynIAYgDacgCiALQdC9AigCABEPAAt2AQJ+An8gBq0gB61CIIaEIQsCQCADrSAErUIghoQiDELg////D1oNACALQuD///8PWg0AIAAgACAMpyIDakEgIAIgAyAFIAunIAkgCkHQvQIoAgARDwAhACABBEAgAUIAIAxCIHwgABs3AwALIAAMAQsQDAALC1kBAn4gB60gCK1CIIaEIQtBfyEBAkAgA60gBK1CIIaEIgxC3////w9WDQAgC0Lf////D1YNACAAIAIgDKcgBUEgIAYgC6cgCSAKQcy9AigCABEPACEBCyABC4ABAQN+IAetIAitQiCGhCEMQX8hAgJAIAStIAWtQiCGhCILQiBUDQAgC0IgfSINQt////8PVg0AIAxC3////w9WDQAgACADIA2nIAMgC6dqQSBrQSAgBiAMpyAJIApBzL0CKAIAEQ8AIQILIAEEQCABQgAgC0IgfSACGzcDAAsgAgtgAQJ+IAStIAWtQiCGhCEMIAetIAitQiCGhCENIAIEQCACQiA3AwALIA1C4P///w9UIAxC3////w9YcUUEQBAMAAsgACABQSAgAyAMpyAGIA2nIAogC0HIvQIoAgARDwALdgECfgJ/IAatIAetQiCGhCELAkAgA60gBK1CIIaEIgxC4P///w9aDQAgC0Lg////D1oNACAAIAAgDKciA2pBICACIAMgBSALpyAJIApByL0CKAIAEQ8AIQAgAQRAIAFCACAMQiB8IAAbNwMACyAADAELEAwACwsFAEHoAAsEAEEaCwUAQYEMCwUAQboKC54GAQV/IwAiBSEJIAVBgARrQUBxIgUkACAAIAEgABsiBgRAQX8hByAFQeAAaiIIIAMgBBAgRQRAIAVBgAFqIgNBAEEAQcAAEC4aIAMgCEIgEA0aIAhBIBAHIAMgBEIgEA0aIAMgAkIgEA0aIAMgBUEgaiICQcAAECsaIANBgAMQByABIAAgARsiACAFLQAgOgAAIAYgBS0AQDoAACAAIAUtACE6AAEgBiAFLQBBOgABIAAgBS0AIjoAAiAGIAUtAEI6AAIgACAFLQAjOgADIAYgBS0AQzoAAyAAIAUtACQ6AAQgBiAFLQBEOgAEIAAgBS0AJToABSAGIAUtAEU6AAUgACAFLQAmOgAGIAYgBS0ARjoABiAAIAUtACc6AAcgBiAFLQBHOgAHIAAgBS0AKDoACCAGIAUtAEg6AAggACAFLQApOgAJIAYgBS0ASToACSAAIAUtACo6AAogBiAFLQBKOgAKIAAgBS0AKzoACyAGIAUtAEs6AAsgACAFLQAsOgAMIAYgBS0ATDoADCAAIAUtAC06AA0gBiAFLQBNOgANIAAgBS0ALjoADiAGIAUtAE46AA4gACAFLQAvOgAPIAYgBS0ATzoADyAAIAUtADA6ABAgBiAFLQBQOgAQIAAgBS0AMToAESAGIAUtAFE6ABEgACAFLQAyOgASIAYgBS0AUjoAEiAAIAUtADM6ABMgBiAFLQBTOgATIAAgBS0ANDoAFCAGIAUtAFQ6ABQgACAFLQA1OgAVIAYgBS0AVToAFSAAIAUtADY6ABYgBiAFLQBWOgAWIAAgBS0ANzoAFyAGIAUtAFc6ABcgACAFLQA4OgAYIAYgBS0AWDoAGCAAIAUtADk6ABkgBiAFLQBZOgAZIAAgBS0AOjoAGiAGIAUtAFo6ABogACAFLQA7OgAbIAYgBS0AWzoAGyAAIAUtADw6ABwgBiAFLQBcOgAcIAAgBS0APToAHSAGIAUtAF06AB0gACAFLQA+OgAeIAYgBS0AXjoAHiAAIAUtAD86AB8gBiAFLQBfOgAfIAJBwAAQB0EAIQcLIAkkACAHDwsQDAALngYBBX8jACIFIQkgBUGABGtBQHEiBSQAIAAgASAAGyIGBEBBfyEHIAVB4ABqIgggAyAEECBFBEAgBUGAAWoiA0EAQQBBwAAQLhogAyAIQiAQDRogCEEgEAcgAyACQiAQDRogAyAEQiAQDRogAyAFQSBqIgJBwAAQKxogA0GAAxAHIAYgBS0AIDoAACABIAAgARsiACAFLQBAOgAAIAYgBS0AIToAASAAIAUtAEE6AAEgBiAFLQAiOgACIAAgBS0AQjoAAiAGIAUtACM6AAMgACAFLQBDOgADIAYgBS0AJDoABCAAIAUtAEQ6AAQgBiAFLQAlOgAFIAAgBS0ARToABSAGIAUtACY6AAYgACAFLQBGOgAGIAYgBS0AJzoAByAAIAUtAEc6AAcgBiAFLQAoOgAIIAAgBS0ASDoACCAGIAUtACk6AAkgACAFLQBJOgAJIAYgBS0AKjoACiAAIAUtAEo6AAogBiAFLQArOgALIAAgBS0ASzoACyAGIAUtACw6AAwgACAFLQBMOgAMIAYgBS0ALToADSAAIAUtAE06AA0gBiAFLQAuOgAOIAAgBS0ATjoADiAGIAUtAC86AA8gACAFLQBPOgAPIAYgBS0AMDoAECAAIAUtAFA6ABAgBiAFLQAxOgARIAAgBS0AUToAESAGIAUtADI6ABIgACAFLQBSOgASIAYgBS0AMzoAEyAAIAUtAFM6ABMgBiAFLQA0OgAUIAAgBS0AVDoAFCAGIAUtADU6ABUgACAFLQBVOgAVIAYgBS0ANjoAFiAAIAUtAFY6ABYgBiAFLQA3OgAXIAAgBS0AVzoAFyAGIAUtADg6ABggACAFLQBYOgAYIAYgBS0AOToAGSAAIAUtAFk6ABkgBiAFLQA6OgAaIAAgBS0AWjoAGiAGIAUtADs6ABsgACAFLQBbOgAbIAYgBS0APDoAHCAAIAUtAFw6ABwgBiAFLQA9OgAdIAAgBS0AXToAHSAGIAUtAD46AB4gACAFLQBeOgAeIAYgBS0APzoAHyAAIAUtAF86AB8gAkHAABAHQQAhBwsgCSQAIAcPCxAMAAsfACABQSAgAkIgQQBBABB6GiAAIAFBvL0CKAIAEQAACwoAIAAgASACECALBQBBqQsLBQBBvAsLCwAgACABIAIQzwELBQBBiAwLBQBB1AsLiAEBAn8jAEGABGsiBCQAIARBIGoiBSADQSAQORogBSABIAIQLxogBSAEQcADaiIBED8aIAQgBCkD2AM3AxggBCAEKQPQAzcDECAEIAQpA8gDNwMIIAQgBCkDwAM3AwAgAUHAABAHIAAgBBBGIQEgBCAAQSAQOyAEQYAEaiQAQX8gASAAIARGG3ILCwAgACABEIwBQQALagEBfyMAQeADayIEJAAgBCADQSAQORogBCABIAIQLxogBCAEQaADaiIBED8aIAAgBCkDuAM3ABggACAEKQOwAzcAECAAIAQpA6gDNwAIIAAgBCkDoAM3AAAgAUHAABAHIARB4ANqJABBAAtMAQF/IwBBQGoiAiQAIAAgAhA/GiABIAIpAxg3ABggASACKQMQNwAQIAEgAikDCDcACCABIAIpAwA3AAAgAkHAABAHIAJBQGskAEEAC/UCAQF/IwBBoAFrIgIkACAAIAEtAAA6AAAgACABLQABOgABIAAgAS0AAjoAAiAAIAEtAAM6AAMgACABLQAEOgAEIAAgAS0ABToABSAAIAEtAAY6AAYgACABLQAHOgAHIAAgAS0ACDoACCAAIAEtAAk6AAkgACABLQAKOgAKIAAgAS0ACzoACyAAIAEtAAw6AAwgACABLQANOgANIAAgAS0ADjoADiAAIAEtAA86AA8gACABLQAQOgAQIAAgAS0AEToAESAAIAEtABI6ABIgACABLQATOgATIAAgAS0AFDoAFCAAIAEtABU6ABUgACABLQAWOgAWIAAgAS0AFzoAFyAAIAEtABg6ABggACABLQAZOgAZIAAgAS0AGjoAGiAAIAEtABs6ABsgACABLQAcOgAcIAAgAS0AHToAHSAAIAEtAB46AB4gACABLQAfQf8AcToAHyACIAAQMCAAIAIQVSAAQSAQGyEAIAJBoAFqJABBf0EAIAAbC4wDAQJ/IwBBwAJrIgMkAEF/IQQgAyACEEpFBEAgACABLQAAOgAAIAAgAS0AAToAASAAIAEtAAI6AAIgACABLQADOgADIAAgAS0ABDoABCAAIAEtAAU6AAUgACABLQAGOgAGIAAgAS0ABzoAByAAIAEtAAg6AAggACABLQAJOgAJIAAgAS0ACjoACiAAIAEtAAs6AAsgACABLQAMOgAMIAAgAS0ADToADSAAIAEtAA46AA4gACABLQAPOgAPIAAgAS0AEDoAECAAIAEtABE6ABEgACABLQASOgASIAAgAS0AEzoAEyAAIAEtABQ6ABQgACABLQAVOgAVIAAgAS0AFjoAFiAAIAEtABc6ABcgACABLQAYOgAYIAAgAS0AGToAGSAAIAEtABo6ABogACABLQAbOgAbIAAgAS0AHDoAHCAAIAEtAB06AB0gACABLQAeOgAeIAAgAS0AH0H/AHE6AB8gA0GgAWoiASAAIAMQhgEgACABEFVBf0EAIABBIBAbGyEECyADQcACaiQAIAQLBQBB3AsLCwAgACABIAIQ/QELCwAgACABIAIQ/gELCQAgACABEIACCwsAIAAgASACEIECCwUAQZ4JCw0AIAAgASACEI0BQQALBQBB9wsL+AUCBn4BfyADKQAAIgRC9crNg9es27fzAIUhBiAEQuHklfPW7Nm87ACFIQcgAykACCIFQu3ekfOWzNy35ACFIQQgBULzytHLp4zZsvQAhSEFIAEgASACpyIDaiADQQdxIgprIAJQGyIDIAFHBEADQCAHIAEpAAAiCCAFhSIHfCIFIAQgBnwiBiAEQg2JhSIEfCIJIARCEYmFIgRCDYkgBCAHQhCJIAWFIgQgBkIgiXwiBnwiB4UiBUIRiSAFIARCFYkgBoUiBiAJQiCJfCIFfCIJhSEEIAZCEIkgBYUiBkIViSAGIAdCIIl8IgaFIQUgCUIgiSEHIAYgCIUhBiABQQhqIgEgA0cNAAsgAyEBCyACQjiGIQICQAJAAkACQAJAAkACQAJAIApBAWsOBwYFBAMCAQAHCyABMQAGQjCGIAKEIQILIAExAAVCKIYgAoQhAgsgATEABEIghiAChCECCyABMQADQhiGIAKEIQILIAExAAJCEIYgAoQhAgsgATEAAUIIhiAChCECCyACIAExAACEIQILIAAgAiAFhSIFQhCJIAUgB3wiB4UiBUIViSAFIAQgBnwiBkIgiXwiBYUiCEIQiSAIIAcgBiAEQg2JhSIEfCIGQiCJfCIHhSIIQhWJIAggBSAGIARCEYmFIgR8IgZCIIl8IgWFIghCEIkgByAEQg2JIAaFIgR8IgZCIIlC/wGFIAh8IgeFIghCFYkgBEIRiSAGhSIEIAIgBYV8IgJCIIkgCHwiBoUiBUIQiSACIARCDYmFIgIgB3wiBEIgiSAFfCIHhSIFQhWJIAJCEYkgBIUiAiAGfCIEQiCJIAV8IgaFIgVCEIkgAkINiSAEhSICIAd8IgRCIIkgBXwiB4UiBUIViSACQhGJIASFIgIgBnwiBEIgiSAFfCIGhSIFQhCJIAJCDYkgBIUiAiAHfCIEQiCJIAV8IgeFQhWJIAJCEYkgBIUiAkINiSACIAZ8hSICQhGJhSACIAd8IgJCIImFIAKFNwAAQQALawIBfwF+IwBBIGsiBSQAIAMpAAAhBiAFQgA3AxggBSAGNwMQIAVCADcDCCAFIAI3AwACfyABQcEAa0FOTQRAQcDEAkEcNgIAQX8MAQsgACABQQBCACAEQSAgBSAFQRBqEIsCCyAFQSBqJAALEgAgACABIAJBhL4CKAIAEQQACxIAIAAgASACQYC+AigCABEEAAsSACAAIAEgAkH8vQIoAgARBAALFAAgACABIAIgA0H4vQIoAgARDQALEgAgACABIAJB9L0CKAIAEQQAC7QBAQF/IAAgASgAAEH///8fcTYCACAAIAEoAANBAnZBg/7/H3E2AgQgACABKAAGQQR2Qf+B/x9xNgIIIAAgASgACUEGdkH//8AfcTYCDCABKAAMIQIgAEIANwIUIABCADcCHCAAQQA2AiQgACACQQh2Qf//P3E2AhAgACABKAAQNgIoIAAgASgAFDYCLCAAIAEoABg2AjAgASgAHCEBIABBADoAUCAAQgA3AzggACABNgI0QQALFAAgACABIAIgA0HwvQIoAgARDQALEgAgACABIAJB7L0CKAIAEQQACxIAIAAgASACQei9AigCABEEAAv/FgIXfwJ+IwBBsAhrIgMkACADQYAHaiACEB0gA0HQBWoiBCACQRBqEB0gAyADKALQByADKAKgBnMiBTYCwAUgAyADKALUByADKAKkBnMiBjYCxAUgAyADKALYByADKAKoBnMiBzYCyAUgAyADKALcByADKAKsBnMiCDYCzAUgBUEIdiAFQRB2ciAFQRh2ciAGQQh2ciAGQRB2ciAGQRh2ciAHQQh2ciAHQRB2ciAHQRh2ciAIQQh2ciAIQRB2ciAIQRh2ciAFciAGciAHciAIckH/AXFFBEAgAyACLQAAQdoAczoAwAUgAyACLQABQdoAczoAwQUgAyACLQACQdoAczoAwgUgAyACLQADQdoAczoAwwUgAyACLQAEQdoAczoAxAUgAyACLQAFQdoAczoAxQUgAyACLQAGQdoAczoAxgUgAyACLQAHQdoAczoAxwUgAyACLQAIQdoAczoAyAUgAyACLQAJQdoAczoAyQUgAyACLQAKQdoAczoAygUgAyACLQALQdoAczoAywUgAyACLQAMQdoAczoAzAUgAyACLQANQdoAczoAzQUgAyACLQAOQdoAczoAzgUgAyACLQAPQdoAczoAzwUgBCADQcAFahAdCyABNQAIIRogASkAACEbIANCADcDuAUgA0IANwOwBQJ/IBsgGkKAgPz/D4WEQgBSBEBBACEFQQAhBkGAgIAIDAELIANB//8DOwG6BUEBIQZB4AAhBUGAgHwLIQIgA0GQCGohFCADQYAIaiEVIANBoAhqIRZBACEHQQAhCANAIAMgAygCjAcgAnM2AqwFIAMgDUH/AXEgE0EYdCIXIA9B/wFxQRB0ciAOQf8BcUEIdHJyIgQgAygCiAdzNgKoBSADIApB/wFxIBJBGHQiGCAMQf8BcUEQdHIgC0H/AXFBCHRyciIJIAMoAoQHczYCpAUgAyARQf8BcSAGQRh0IhkgCEH/AXFBEHRyIAdB/wFxQQh0cnIiECADKAKAB3M2AqAFIAMgAygC3AUgAnM2ApwFIAMgAygC2AUgBHM2ApgFIAMgAygC1AUgCXM2ApQFIAMgAygC0AUgEHM2ApAFIAMgAykDqAU3A/gEIAMgAykDoAU3A/AEIAMgAykCmAc3A+gEIAMgAykCkAc3A+AEIANBgAVqIgQgA0HwBGogA0HgBGoQBiADIAMpAogFNwOoBSADIAMpAoAFNwOgBSADIAMpA5AFNwPQBCADIAMpA5gFNwPYBCADIAMpAuAFNwPABCADIAMpAugFNwPIBCAEIANB0ARqIANBwARqEAYgAyADKQKIBTcDmAUgAyADKQKABTcDkAUgAyADKQOgBTcDsAQgAyADKQOoBTcDuAQgAyADKQKgBzcDoAQgAyADKQKoBzcDqAQgBCADQbAEaiADQaAEahAGIAMgAykCiAU3A6gFIAMgAykCgAU3A6AFIAMgAykDkAU3A5AEIAMgAykDmAU3A5gEIAMgAykC8AU3A4AEIAMgAykC+AU3A4gEIAQgA0GQBGogA0GABGoQBiADIAMpAogFNwOYBSADIAMpAoAFNwOQBSADIAMpA6AFNwPwAyADIAMpA6gFNwP4AyADIAMpArAHNwPgAyADIAMpArgHNwPoAyAEIANB8ANqIANB4ANqEAYgAyADKQKIBTcDqAUgAyADKQKABTcDoAUgAyADKQOQBTcD0AMgAyADKQOYBTcD2AMgAyADKQKABjcDwAMgAyADKQKIBjcDyAMgBCADQdADaiADQcADahAGIAMgAykCiAU3A5gFIAMgAykCgAU3A5AFIAMgAykDoAU3A7ADIAMgAykDqAU3A7gDIAMgAykCwAc3A6ADIAMgAykCyAc3A6gDIAQgA0GwA2ogA0GgA2oQBiADIAMpAogFNwOoBSADIAMpAoAFNwOgBSADIAMpA5AFNwOQAyADIAMpA5gFNwOYAyADIAMpApAGNwOAAyADIAMpApgGNwOIAyAEIANBkANqIANBgANqEAYgAyADKQKIBTcDmAUgAyADKQKABTcDkAUgAyADKQOgBTcD8AIgAyADKQOoBTcD+AIgAyADKQLQBzcD4AIgAyADKQLYBzcD6AIgBCADQfACaiADQeACahAGIAMgAykCiAU3A6gFIAMgAykCgAU3A6AFIAMgAykDkAU3A9ACIAMgAykDmAU3A9gCIAMgAykCoAY3A8ACIAMgAykCqAY3A8gCIAQgA0HQAmogA0HAAmoQBiADIAMpAogFNwOYBSADIAMpAoAFNwOQBSADIAMpA6AFNwOwAiADIAMpA6gFNwO4AiADIAMpAuAHNwOgAiADIAMpAugHNwOoAiAEIANBsAJqIANBoAJqEAYgAyADKQKIBTcDqAUgAyADKQKABTcDoAUgAyADKQOQBTcDkAIgAyADKQOYBTcDmAIgAyADKQKwBjcDgAIgAyADKQK4BjcDiAIgBCADQZACaiADQYACahAGIAMgAykCiAU3A5gFIAMgAykCgAU3A5AFIAMgAykDoAU3A/ABIAMgAykDqAU3A/gBIAMgAykC8Ac3A+ABIAMgAykC+Ac3A+gBIAQgA0HwAWogA0HgAWoQBiADIAMpAogFNwOoBSADIAMpAoAFNwOgBSADIAMpA5AFNwPQASADIAMpA5gFNwPYASADIAMpAsAGNwPAASADIAMpAsgGNwPIASAEIANB0AFqIANBwAFqEAYgAyADKQKIBTcDmAUgAyADKQKABTcDkAUgAyADKQOgBTcDsAEgAyADKQOoBTcDuAEgAyAVKQIANwOgASADIBUpAgg3A6gBIAQgA0GwAWogA0GgAWoQBiADIAMpAogFNwOoBSADIAMpAoAFNwOgBSADIAMpA5AFNwOQASADIAMpA5gFNwOYASADIAMpAtAGNwOAASADIAMpAtgGNwOIASAEIANBkAFqIANBgAFqEAYgAyADKQKIBTcDmAUgAyADKQKABTcDkAUgAyADKQOgBTcDcCADIAMpA6gFNwN4IAMgFCkCADcDYCADIBQpAgg3A2ggBCADQfAAaiADQeAAahAGIAMgAykCiAU3A6gFIAMgAykCgAU3A6AFIAMgAykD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A5AFIAMgAykDoAU3A/ADIAMgAykDqAU3A/gDIAMgAykCsAc3A+ADIAMgAykCuAc3A+gDIAQgA0HwA2ogA0HgA2oQBiADIAMpAogFNwOoBSADIAMpAoAFNwOgBSADIAMpA5AFNwPQAyADIAMpA5gFNwPYAyADIAMpAoAGNwPAAyADIAMpAogGNwPIAyAEIANB0ANqIANBwANqEAYgAyADKQKIBTcDmAUgAyADKQKABTcDkAUgAyADKQOgBTcDsAMgAyADKQOoBTcDuAMgAyADKQLABzcDoAMgAyADKQLIBzcDqAMgBCADQbADaiADQaADahAGIAMgAykCiAU3A6gFIAMgAykCgAU3A6AFIAMgAykDkAU3A5ADIAMgAykDmAU3A5gDIAMgAykCkAY3A4ADIAMgAykCmAY3A4gDIAQgA0GQA2ogA0GAA2oQBiADIAMpAogFNwOYBSADIAMpAoAFNwOQBSADIAMpA6AFNwPwAiADIAMpA6gFNwP4AiADIAMpAtAHNwPgAiADIAMpAtgHNwPoAiAEIANB8AJqIANB4AJqEAYgAyADKQKIBTcDqAUgAyADKQKABTcDoAUgAyADKQOQBTcD0AIgAyADKQOYBTcD2AIgAyADKQKgBjcDwAIgAyADKQKoBjcDyAIgBCADQdACaiADQcACahAGIAMgAykCiAU3A5gFIAMgAykCgAU3A5AFIAMgAykDoAU3A7ACIAMgAykDqAU3A7gCIAMgAykC4Ac3A6ACIAMgAykC6Ac3A6gCIAQgA0GwAmogA0GgAmoQBiADIAMpAogFNwOoBSADIAMpAoAFNwOgBSADIAMpA5AFNwOQAiADIAMpA5gFNwOYAiADIAMpArAGNwOAAiADIAMpArgGNwOIAiAEIANBkAJqIANBgAJqEAYgAyADKQKIBTcDmAUgAyADKQKABTcDkAUgAyADKQOgBTcD8AEgAyADKQOoBTcD+AEgAyADKQLwBzcD4AEgAyADKQL4BzcD6AEgBCADQfABaiADQeABahAGIAMgAykCiAU3A6gFIAMgAykCgAU3A6AFIAMgAykDkAU3A9ABIAMgAykDmAU3A9gBIAMgAykCwAY3A8ABIAMgAykCyAY3A8gBIAQgA0HQAWogA0HAAWoQBiADIAMpAogFNwOYBSADIAMpAoAFNwOQBSADIAMpA6AFNwOwASADIAMpA6gFNwO4ASADIBUpAgA3A6ABIAMgFSkCCDcDqAEgBCADQbABaiADQaABahAGIAMgAykCiAU3A6gFIAMgAykCgAU3A6AFIAMgAykDkAU3A5ABIAMgAykDmAU3A5gBIAMgAykC0AY3A4ABIAMgAykC2AY3A4gBIAQgA0GQAWogA0GAAWoQBiADIAMpAogFNwOYBSADIAMpAoAFNwOQBSADIAMpA6AFNwNwIAMgAykDqAU3A3ggAyAUKQIANwNgIAMgFCkCCDcDaCAEIANB8ABqIANB4ABqEAYgAyADKQKIBTcDqAUgAyADKQKABTcDoAUgAyADKQOQBTcDUCADIAMpA5gFNwNYIAMgAykC4AY3A0AgAyADKQLoBjcDSCAEIANB0ABqIANBQGsQBiADIAMpAogFNwOYBSADIAMpAoAFNwOQBSADIAMpA6AFNwMwIAMgAykDqAU3AzggAyAWKQIANwMgIAMgFikCCDcDKCAEIANBMGogA0EgahBCIAMgAykCiAU3A6gFIAMgAykCgAU3A6AFIAMgAykDkAU3AxAgAyADKQOYBTcDGCADIAMpAvAGNwMAIAMgAykC+AY3AwggBCADQRBqIAMQQiADIAMpAogFNwOYBSADIAMpAoAFNwOQBUEAIAFB/wAgBWsiBEEDdkEPcyIJai0AACAEQQdxIgR2IhMgAygCrAUgAygCnAVzQRh2c0EBcWshGiADQbAFaiAJciIJIBogCS0AACIJc0EBIAR0cSAJczoAACACQQF0IgRBgICAcHFBACATQQFxa0EBcUEYdHIgBCACQQ92IglBAXFyQf8BcSACQQd2IgRB/gFxIAJBF3ZBAXFyQQh0ciAJQf4BcSACQR92ckEQdHJyIQIgBEEBcSASQQF0ciESIA1BB3ZBAXEgEUEBdHIhESAKQQd2QQFxIAZBAXRyIQYgB0EHdkEBcSAQQQF0ciEQIAhBB3ZBAXEgB0EBdHIhByAIQQF0IBlBH3ZyIQggC0EHdkEBcSAKQQF0ciEKIAxBB3ZBAXEgC0EBdHIhCyAMQQF0IBhBH3ZyIQwgDkEHdkEBcSANQQF0ciENIA9BB3ZBAXEgDkEBdHIhDiAPQQF0IBdBH3ZyIQ8gBUEBaiIFQYABRw0ACyAAIAMpA7gFNwAIIAAgAykDsAU3AAAgA0GwCGokAAuGDAIGfwJ+IwBBoAdrIgMkACADQYAEaiACQRBqEB0gA0HQAmoiCCACEB0gAyADKALQBCADKAKgA3MiBDYCwAIgAyADKALUBCADKAKkA3MiBTYCxAIgAyADKALYBCADKAKoA3MiBjYCyAIgAyADKALcBCADKAKsA3MiBzYCzAIgBEEIdiAEQRB2ciAEQRh2ciAFQQh2ciAFQRB2ciAFQRh2ciAGQQh2ciAGQRB2ciAGQRh2ciAHQQh2ciAHQRB2ciAHQRh2ciAEciAFciAGciAHckH/AXFFBEAgAyACLQAAQdoAczoAwAIgAyACLQABQdoAczoAwQIgAyACLQACQdoAczoAwgIgAyACLQADQdoAczoAwwIgAyACLQAEQdoAczoAxAIgAyACLQAFQdoAczoAxQIgAyACLQAGQdoAczoAxgIgAyACLQAHQdoAczoAxwIgAyACLQAIQdoAczoAyAIgAyACLQAJQdoAczoAyQIgAyACLQAKQdoAczoAygIgAyACLQALQdoAczoAywIgAyACLQAMQdoAczoAzAIgAyACLQANQdoAczoAzQIgAyACLQAOQdoAczoAzgIgAyACLQAPQdoAczoAzwIgCCADQcACahAdCyADQeAFaiABIANBgARqENIBIANB8AVqIgIgA0HQAmpBsAH8CgAAIAIQgQEgASgAGCECIAEoABwhBCABKAAQIQUgAyADKALkBSIGIAEoABQgAygClAdzczYC1AUgAyADKALgBSIBIAUgAygCkAdzczYC0AUgAyADKALsBSIFIAQgAygCnAdzczYC3AUgAyADKALoBSIEIAIgAygCmAdzczYC2AUgAyADKQPQBTcDsAIgAyADKQPYBTcDuAIgAyADKQOABzcDoAIgAyADKQOIBzcDqAIgA0HABWoiAiADQbACaiADQaACahAQIAMgAykCyAUiCTcD2AUgAyADKQLABSIKNwPQBSADIAo3A5ACIAMgCTcDmAIgAyADKQPwBjcDgAIgAyADKQP4BjcDiAIgAiADQZACaiADQYACahAQIAMgAykCyAUiCTcD2AUgAyADKQLABSIKNwPQBSADIAo3A/ABIAMgCTcD+AEgAyADKQPgBjcD4AEgAyADKQPoBjcD6AEgAiADQfABaiADQeABahAQIAMgAykCyAUiCTcD2AUgAyADKQLABSIKNwPQBSADIAo3A9ABIAMgCTcD2AEgAyAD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mAQgAyAKNwOYAiADIAs3A5ACIAMgAykCmAQ3A4gCIAMgAykCkAQ3A4ACIAEgA0GQAmogA0GAAmoQECADIAMpAqgEIgo3A7gEIAMgAykCoAQiCzcDsAQgAyADKALEBCADKALUBXM2ApQEIAMgAygCwAQgAygC0AVzNgKQBCADIAMoAswEIAMoAtwFczYCnAQgAyADKALIBCADKALYBXM2ApgEIAMgCjcD+AEgAyALNwPwASADIAMpApgENwPoASADIAMpApAENwPgASABIANB8AFqIANB4AFqEBAgAyADKQKoBCIKNwO4BCADIAMpAqAEIgs3A7AEIAMgAygCxAQgAygCxAVzNgKUBCADIAMoAsAEIAMoAsAFczYCkAQgAyADKALMBCADKALMBXM2ApwEIAMgAygCyAQgAygCyAVzNgKYBCADIAo3A9gBIAMgCzcD0AEgAyADKQKYBDcDyAEgAyADKQKQBDcDwAEgASADQdABaiADQcABahAQIAMgAykCqAQiCjcDuAQgAyADKQKgBCILNwOwBCADIAMoAsQEIAMoArQFczYClAQgAyADKALABCADKAKwBXM2ApAEIAMgAygCzAQgAygCvAVzNgKcBCADIAMoAsgEIAMoArgFczYCmAQgAyAKNwO4ASADIAs3A7ABIAMgAykCmAQ3A6gBIAMgAykCkAQ3A6ABIAEgA0GwAWogA0GgAWoQECADIAMpAqgEIgo3A7gEIAMgAykCoAQiCzcDsAQgAyADKALEBCADKAKkBXM2ApQEIAMgAygCwAQgAygCoAVzNgKQBCADIAMoAswEIAMoAqwFczYCnAQgAyADKALIBCADKAKoBXM2ApgEIAMgCjcDmAEgAyALNwOQASADIAMpApgENwOIASADIAMpApAENwOAASABIANBkAFqIANBgAFqEBAgAyADKQKoBCIKNwO4BCADIAMpAqAEIgs3A7AEIAMgAygCxAQgAygClAVzNgKUBCADIAMoAsAEIAMoApAFczYCkAQgAyADKALMBCADKAKcBXM2ApwEIAMgAygCyAQgAygCmAVzNgKYBCADIAo3A3ggAyALNwNwIAMgAykCmAQ3A2ggAyADKQKQBDcDYCABIANB8ABqIANB4ABqEBAgAyADKQKoBCIKNwO4BCADIAMpAqAEIgs3A7AEIAMgAygCxAQgAygChAVzNgKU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IAEgAvwKAAALIABB4ABqIAZBgAH8CgAAIABBgAE2AOACIAZBgAEQByAGQYABaiQAQQAMAQsQDAALDQELQQAhBwsgBwsSACAAIAEQTxogAEHQARAHQQALCwAgACABIAKtECwLCgAgACABIAIQPgsEAEFuCwQAQRELBABBNAuVAQIBfwF+IwBBMGsiASQAIAEgACkAGDcDGCABIAApABA3AxAgASAAKQAINwMIIAEgACkAADcDACABIAApACQ3AyAgASABQiggAEEgaiAAEHwaIAAgASkDGDcAGCAAIAEpAxA3ABAgACABKQMINwAIIAAgASkDADcAACABKQMgIQIgAEEBNgAgIAAgAjcAJCABQTBqJAALLQEBfiAAIAEgAkEAEB8aIABBATYAICABKQAQIQMgAEIANwAsIAAgAzcAJEEACzMBAX4gAUEYEBYgACABIAJBABAfGiAAQQE2ACAgASkAECEDIABCADcALCAAIAM3ACRBAAsJACAAIAEQjgILCwAgACABIAIQjQILCwAgACABIAIQjwILCQAgACABEJACCwkAIAAgARCRAgsJACAAIAEQkgILBwAgABCTAgsiAQF/IwBBQGoiASQAIAFBwAAQFiAAIAEQpQEgAUFAayQACwsAIAAgARClAUEAC2UBA38jAEGgBmsiAyQAQX8hBAJAIANBgAVqIgUgARBKDQAgA0HgA2oiASACEEoNACADIAEQDiADQaABaiIBIAUgAxBgIANBwAJqIgIgARBhIAAgAhBVQQAhBAsgA0GgBmokACAEC2UBA38jAEGgBmsiAyQAQX8hBAJAIANBgAVqIgUgARBKDQAgA0HgA2oiASACEEoNACADIAEQDiADQaABaiIBIAUgAxASIANBwAJqIgIgARBhIAAgAhBVQQAhBAsgA0GgBmokACAECx0BAX8jAEGgAWsiASQAIAEgABBKIAFBoAFqJABFCyEBAX8jAEEgayIBJAAgAUEgEBYgACABEKcBIAFBIGokAAvvBAEMfyMAQaABayICJAAgAS0AACENA0AgAkGAAWoiBSADaiABIANrIgQtAD86AAAgAkHgAGoiBiADaiAELQAfOgAAIAUgA0EBciIHaiAELQA+OgAAIAYgB2ogBC0AHjoAACADQQJqIgNBIEcNAAsgAiACLQCfAUH/AHE6AJ8BIAIgAi0Af0H/AHE6AH8gAkEwaiIDIAUQNSACIAYQNSACIAIoAlAgAigCIEEmbGoiBCACKAJMIAIoAhxBJmxqIgUgAigCSCACKAIYQSZsaiIGIAIoAkQgAigCFEEmbGoiByACKAJAIAIoAhBBJmxqIgggAigCPCACKAIMQSZsaiIJIAIoAjggAigCCEEmbGoiCiACKAI0IAIoAgRBJmxqIgsgAigCMEHSyAItAABBAnYgAS0AIEEHdnNBE2xqIAIoAgBBJmxqIgwgAigCVCACKAIkQSZsaiIBQRNsQYCAgAhqQRl2akEadWpBGXVqQRp1akEZdWpBGnVqQRl1akEadWpBGXVqQRp1IAFqQRl1QRNsIAxqIgxB////H3E2AjAgAiAMQRp1IAtqIgtB////D3E2AjQgAiALQRl1IApqIgpB////H3E2AjggAiAKQRp1IAlqIglB////D3E2AjwgAiAJQRl1IAhqIghB////H3E2AkAgAiAIQRp1IAdqIgdB////D3E2AkQgAiAHQRl1IAZqIgZB////H3E2AkggAiAGQRp1IAVqIgVB////D3E2AkwgAiAFQRl1IARqIgRB////H3E2AlAgAiAEQRp1IAFqQf///w9xNgJUIAAgAyANQYABcRCmASACQaABaiQAQQALCwAgACABEKcBQQALcwEDfyMAQaAGayIDJABBfyEEAkAgA0GABWoiBSABEEQNACAFEFZFDQAgA0HgA2oiASACEEQNACABEFZFDQAgAyABEA4gA0GgAWoiASAFIAMQYCADQcACaiICIAEQYSAAIAIQIkEAIQQLIANBoAZqJAAgBAtzAQN/IwBBoAZrIgMkAEF/IQQCQCADQYAFaiIFIAEQRA0AIAUQVkUNACADQeADaiIBIAIQRA0AIAEQVkUNACADIAEQDiADQaABaiIBIAUgAxASIANBwAJqIgIgARBhIAAgAhAiQQAhBAsgA0GgBmokACAEC0IBAn8jAEGgAWsiASQAAkAgABCEAUUNACAAEEMNACABIAAQRA0AIAEQVkUNACABEIUBQQBHIQILIAFBoAFqJAAgAgsGAEHA/wALugICBH8BfiMAQfADayIFJAAgBUEBOgAPAn8gAUHA/wBNBEAgAUHAAE8EQCADrSEJQcAAIQYDQCAGIQcgBUHQAGoiBiAEQcAAEDkaIAgEQCAGIAAgCGpBQGpCwAAQLxoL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wAEhCCAKKALEASEHIAooAsgBIQEgCiALKAIsIAsoAjxxIAsoAhwgCygCTCALKAJcIAooAswBc3NzczYCzAEgCiAMIA1xICAgDiABIA9zc3NzNgLIASAKIB4gH3EgGyAcIAcgHXNzc3M2AsQBIAogGSAacSAWIBcgCCAYc3NzczYCwAEgFEUEQCARQQAgEvwLAAsgFUUEQCATIApBwAFqIAX8CgAACyAKKALAASEPIAooAsQBIQ0gCigCyAEhDCAKKALMASEIIAogCykCWDcD6AEgCiALKQJQNwPgASAKIBApAgA3A7ABIAogCykCSDcDuAEgCiALKQJQNwOgASAKIAspAlg3A6gBIApB0AFqIgEgCkGwAWogCkGgAWoQBiALIAopAtgBNwJYIAsgCikC0AE3AlAgCiALKQIwNwOQASAKIAspAjg3A5gBIAogECkCADcDgAEgCiALKQJINwOIASABIApBkAFqIApBgAFqEAYgCyAKKQLYATcCSCAQIAopAtABNwIAIAogCykCIDcDcCAKIAspAig3A3ggCiALKQIwNwNgIAogCykCODcDaCABIApB8ABqIApB4ABqEAYgCyAKKQLYATcCOCALIAopAtABNwIwIAogCykCEDcDUCAKIAspAhg3A1ggCiALKQIgNwNAIAogCykCKDcDSCABIApB0ABqIApBQGsQBiALIAopAtgBNwIoIAsgCikC0AE3AiAgCiALKQIANwMwIAogCykCCDcDOCAKIAspAhA3AyAgCiALKQIYNwMoIAEgCkEwaiAKQSBqEAYgCyAKKQLYATcCGCALIAopAtABNwIQIAogCikD4AE3AxAgCiAKKQPoATcDGCAKIAspAgA3AwAgCiALKQIINwMIIAEgCkEQaiAKEAYgCigC0AEhByAKKALUASEFIAooAtgBIQEgCyAIIAooAtwBczYCDCALIAEgDHM2AgggCyAFIA1zNgIEIAsgByAPczYCACAKQfABaiQACyAJQYADaiAEIAatIAKtIAlBsANqEJkCQX8hBwJAAkACQAJ/AkACQCAEQRBrDhEAAwMDAwMDAwMDAwMDAwMDAQMLIAlBgANqIAMQRwwBCyAJQYADaiADEEYLIgdFDQELIABFDQEgAkUNASAAQQAgAvwLAAwBC0EAIQcLIAlBoARqJAAgBwunDAIFfwJ+IwBBkARrIgkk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QCAEQR9xIgVFDQBBICAFayIIBEAgCUEgaiAFckEAIAj8CwALIAVFIghFBEAgCUEgaiADIAdqIAX8CgAACyAJIAlBIGogCUFAaxChAiAIDQAgACAHaiAJIAX8CgAACyABIAIgBq0gBK0gCUFAaxCgAiQAQQALC4ayAhEAQYAIC7AELi8wMTIzNDU2Nzg5QUJDREVGR0hJSktMTU5PUFFSU1RVVldYWVphYmNkZWZnaGlqa2xtbm9wcXJzdHV2d3h5egBqcwByYW5kb21ieXRlcwBiNjRfcG9zIDw9IGI2NF9sZW4AY3J5cHRvX2dlbmVyaWNoYXNoX2JsYWtlMmJfZmluYWwAYXJnb24yaWQsYXJnb24yaQAkYXJnb24yaQB4d2luZwAkYXJnb24yaWQAcmFuZG9tYnl0ZXMvcmFuZG9tYnl0ZXMuYwBzb2RpdW0vY29kZWNzLmMAY3J5cHRvX2dlbmVyaWNoYXNoL2JsYWtlMmIvcmVmL2JsYWtlMmItcmVmLmMAY3J5cHRvX2dlbmVyaWNoYXNoL2JsYWtlMmIvcmVmL2dlbmVyaWNoYXNoX2JsYWtlMmIuYwB4MjU1MTlibGFrZTJiAGJ1Zl9sZW4gPD0gU0laRV9NQVgAb3V0bGVuIDw9IFVJTlQ4X01BWABTLT5idWZsZW4gPD0gQkxBS0UyQl9CTE9DS0JZVEVTACRhcmdvbjJpJHY9ACRhcmdvbjJpZCR2PQBjdXJ2ZTI1NTE5AGVkMjU1MTkAaG1hY3NoYTUxMjI1NgBjdXJ2ZTI1NTE5eHNhbHNhMjBwb2x5MTMwNQBzb2RpdW1fYmluMmJhc2U2NABzaXBoYXNoMjQAMS4wLjIyAHNoYTUxMgB4c2Fsc2EyMAAkYXJnb24yaSQAJGFyZ29uMmlkJAAkNyQAQcAMC1e2eFn/hXLTAL1uFf8PCmoAKcABAJjoef+8PKD/mXHO/wC34v60DUj/AAAAAAAAAACwoA7+08mG/54YjwB/aTUAYAy9AKfX+/+fTID+amXh/x78BACSDK4AQaANCydZ8bL+CuWm/3vdKv4eFNQAUoADADDR8wB3eUD/MuOc/wBuxQFnG5AAQdANC8AHhTuMAb3xJP/4JcMBYNw3ALdMPv/DQj0AMkykAeGkTP9MPaP/dT4fAFGRQP92QQ4AonPW/waKLgB85vT/CoqPADQawgC49EwAgY8pAb70E/97qnr/YoFEAHnVkwBWZR7/oWebAIxZQ//v5b4BQwu1AMbwif7uRbz/Q5fuABMqbP/lVXEBMkSH/xFqCQAyZwH/UAGoASOYHv8QqLkBOFno/2XS/AAp+kcAzKpP/w4u7/9QTe8AvdZL/xGN+QAmUEz/vlV1AFbkqgCc2NABw8+k/5ZCTP+v4RD/jVBiAUzb8gDGonIALtqYAJsr8f6boGj/M7ulAAIRrwBCVKAB9zoeACNBNf5F7L8ALYb1AaN73QAgbhT/NBelALrWRwDpsGAA8u82ATlZigBTAFT/iKBkAFyOeP5ofL4AtbE+//opVQCYgioBYPz2AJeXP/7vhT4AIDicAC2nvf+OhbMBg1bTALuzlv76qg7/0qNOACU0lwBjTRoA7pzV/9XA0QFJLlQAFEEpATbOTwDJg5L+qm8Y/7EhMv6rJsv/Tvd0ANHdmQCFgLIBOiwZAMknOwG9E/wAMeXSAXW7dQC1s7gBAHLbADBekwD1KTgAfQ3M/vStdwAs3SD+VOoUAPmgxgHsfur/L2Oo/qrimf9ms9gA4o16/3pCmf629YYA4+QZAdY56//YrTj/tefSAHeAnf+BX4j/bn4zAAKpt/8HgmL+RbBe/3QE4wHZ8pH/yq0fAWkBJ/8ur0UA5C86/9fgRf7POEX/EP6L/xfP1P/KFH7/X9Vg/wmwIQDIBc//8SqA/iMhwP/45cQBgRF4APtnl/8HNHD/jDhC/yji9f/ZRiX+rNYJ/0hDhgGSwNb/LCZwAES4S//OWvsAleuNALWqOgB09O8AXJ0CAGatYgDpiWABfzHLAAWblAAXlAn/03oMACKGGv/bzIgAhggp/+BTK/5VGfcAbX8A/qmIMADud9v/563VAM4S/v4Iugf/fgkHAW8qSABvNOz+YD+NAJO/f/7NTsD/DmrtAbvbTACv87v+aVmtAFUZWQGi85QAAnbR/iGeCQCLoy7/XUYoAGwqjv5v/I7/m9+QADPlp/9J/Jv/XnQM/5ig2v+c7iX/s+rP/8UAs/+apI0A4cRoAAojGf7R1PL/Yf3e/rhl5QDeEn8BpIiH/x7PjP6SYfMAgcAa/slUIf9vCk7/k1Gy/wQEGACh7tf/Bo0hADXXDv8ptdD/54udALPL3f//uXEAveKs/3FC1v/KPi3/ZkAI/06uEP6FdUT/AEGwFQsBAQBB0BULsAEm6JWPwrInsEXD9Iny75jw1d+sBdPGMzmxOAKIbVP8BccXanA9TdhPujwLdg0QZw8qIFP6LDnMxk7H/XeSrAN67P///////////////////////////////////////3/t////////////////////////////////////////f+7///////////////////////////////////////9/7dP1XBpjEljWnPei3vneFABBjxcLrPEBEP1AXQCgaj8AOdNX/gzSugBYvHT+QdgBAP/IPQHYQpT/APtcACSy4f8AAAAAAAAAAIU7jAG98ST/+CXDAWDcNwC3TD7/w0I9ADJMpAHhpEz/TD2j/3U+HwBRkUD/dkEOAKJz1v8Gii4AfOb0/wqKjwA0GsIAuPRMAIGPKQG+9BP/e6p6/2KBRAB51ZMAVmUe/6FnmwCMWUP/7+W+AUMLtQDG8In+7kW8/+pxPP8l/zn/RbK2/oDQswB2Gn3+AwfW//EyTf9Vy8X/04f6/xkwZP+71bT+EVhpAFPRngEFc2IABK48/qs3bv/ZtRH/FLyqAJKcZv5X1q7/cnqbAeksqgB/CO8B1uzqAK8F2wAxaj3/BkLQ/wJqbv9R6hP/12vA/0OX7gATKmz/5VVxATJEh/8RagkAMmcB/1ABqAEjmB7/EKi5AThZ6P9l0vwAKfpHAMyqT/8OLu//UE3vAL3WS/8RjfkAJlBM/75VdQBW5KoAnNjQAcPPpP+WQkz/r+EQ/41QYgFM2/IAxqJyAC7amACbK/H+m6Bo/7IJ/P5kbtQADgWnAOnvo/8cl50BZZIK//6eRv5H+eQAWB4yAEQ6oP+/GGgBgUKB/8AyVf8Is4r/JvrJAHNQoACD5nEAfViTAFpExwD9TJ4AHP92AHH6/gBCSy4A5torAOV4ugGURCsAiHzuAbtrxf9UNfb/M3T+/zO7pQACEa8AQlSgAfc6HgAjQTX+Rey/AC2G9QGje90AIG4U/zQXpQC61kcA6bBgAPLvNgE5WYoAUwBU/4igZABcjnj+aHy+ALWxPv/6KVUAmIIqAWD89gCXlz/+74U+ACA4nAAtp73/joWzAYNW0wC7s5b++qoO/0RxFf/eujv/QgfxAUUGSABWnGz+N6dZAG002/4NsBf/xCxq/++VR/+kjH3/n60BADMp5wCRPiEAim9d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/5AnAgH/+rIABRHs/osgLgDMvCb+9XM0/79xSf6/bEX/FkX1ARfLsgCqY6oAQfhvACVsmf9AJUUAAFg+/lmUkP+/ROAB8Sc1ACnL7f+RfsL/3Sr9/xljlwBh/d8BSnMx/wavSP87sMsAfLf5AeTkYwCBDM/+qMDD/8ywEP6Y6qsATSVV/yF4h/+OwuMBH9Y6ANW7ff/oLjz/vnQq/peyE/8zPu3+zOzBAMLoPACsIp3/vRC4/mcDX/+N6ST+KRkL/xXDpgB29S0AQ9WV/58MEv+7pOMBoBkFAAxOwwErxeEAMI4p/sSbPP/fxxIBkYicAPx1qf6R4u4A7xdrAG21vP/mcDH+Sart/+e34/9Q3BQAwmt/AX/NZQAuNMUB0qsk/1gDWv84l40AYLv//ypOyAD+RkYB9H2oAMxEigF810YAZkLI/hE05AB13I/+y/h7ADgSrv+6l6T/M+jQAaDkK//5HRkBRL4/AA0AAAAA/wAAAAD1AAAAAAAA+wAAAAAAAP0AAAAA8wAAAAAHAAAAAAADAAAAAPMAAAAABQAAAAAAAAAACwAAAAAACwAAAADzAAAAAAAA/QAAAAAA/wAAAAADAAAAAPUAAAAAAAAADwAAAAAA/wAAAAD/AAAAAAcAAAAABQBBvIkCCysBAAAAdsFfAGVwAv9Q/KH+8mrG/4UGsgDk33AA3+5V/jPzGgA+K4v+y0EKAEHwiQILVzNN7QCRqlb/NiYz//GAZf8peUr/7E6bAKmXaf6cKUgAwmav/86iZf8AAAAAAAAAABsuewESqP3/06+X/sPbYAA4dr7+/tH1/5lkfv7ogRX/Nbjy/8ek3QBB8IoCCwEBAEGQiwILgSvg63p8O0G4rhZW4/rxn8Rq2gmN65wysf2GYgUWX0m4AF+clbyjUIwksdCxVZyD71sERFzEWByOhtgiTt3QnxFX7P///////////////////////////////////////3/t////////////////////////////////////////f+7///////////////////////////////////////9/AAECBAgQIECAGzYAAAAAAMZjY6X4fHyE7nd3mfZ7e43/8vIN1mtrvd5vb7GRxcVUYDAwUAIBAQPOZ2epVisrfef+/hm119diTaur5ux2dpqPyspFH4KCnYnJyUD6fX2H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"), A4((await (async function(A5, g3, C4) {
+      return (async function(A6, g4) {
+        try {
+          var C5 = await (async function(A7) {
+            return (function(A8) {
+              if (ArrayBuffer.isView(A8)) return A8;
+              if (A8 == o2 && E2) return new Uint8Array(E2);
+              if (I2) return I2(A8);
+              throw "both async and sync fetching of the wasm failed";
+            })(A7);
+          })(A6);
+          return await WebAssembly.instantiate(C5, g4);
+        } catch (A7) {
+          k2(`failed to asynchronously prepare wasm: ${A7}`), J2(A7);
+        }
+      })(g3, C4);
+    })(0, o2, C3)).instance));
+  })(), (function() {
+    function A4() {
+      g2.calledRun = true, M2 || (G2 = true, i2?.(g2), g2.onRuntimeInitialized?.(), (function() {
+        if (g2.postRun) for ("function" == typeof g2.postRun && (g2.postRun = [g2.postRun]); g2.postRun.length; ) K2(g2.postRun.shift());
+        U2(Y2);
+      })());
+    }
+    !(function() {
+      if (g2.preRun) for ("function" == typeof g2.preRun && (g2.preRun = [g2.preRun]); g2.preRun.length; ) s2(g2.preRun.shift());
+      U2(H2);
+    })(), g2.setStatus ? (g2.setStatus("Running..."), setTimeout(() => {
+      setTimeout(() => g2.setStatus(""), 1), A4();
+    }, 1)) : A4();
+  })(), G2 ? g2 : new Promise((A4, I3) => {
+    i2 = A4, D2 = I3;
   });
 }
-var STOP = {
-  stop: 1 /* STOP */,
-  length: 2 /* LENGTH */,
-  toolUse: 3 /* TOOL_USE */,
-  aborted: 4 /* ABORTED */,
-  error: 5 /* ERROR */,
-  deferred: 6 /* DEFERRED */
+var libsodium_sumo_default = A;
+
+// node_modules/.pnpm/libsodium-wrappers-sumo@0.8.4/node_modules/libsodium-wrappers-sumo/dist/modules-sumo-esm/libsodium-wrappers.mjs
+var r;
+var t = {};
+if (void 0 === globalThis.crypto || "function" != typeof globalThis.crypto.getRandomValues) throw new Error("globalThis.crypto.getRandomValues is not available. The ESM build of libsodium requires a secure random source (available in all browsers and Node.js 19+).");
+var a = "function" == typeof (_ = libsodium_sumo_default) ? _ : null != _ && "function" == typeof _.default ? _.default : null;
+var _;
+var n = (function(e) {
+  return null != e && void 0 !== e.ready ? e : null != e && null != e.default && void 0 !== e.default.ready ? e.default : null;
+})(libsodium_sumo_default);
+var s = (null != a ? a({ getRandomValue: function() {
+  var e = new Uint32Array(1);
+  return globalThis.crypto.getRandomValues(e), e[0] >>> 0;
+} }) : null != n ? n.ready.then(function() {
+  return n;
+}) : Promise.reject(new Error("Unsupported libsodium ESM export shape"))).then(function(e) {
+  r = e, t.libsodium = r, (function() {
+    if (r._sodium_init() < 0) throw new Error("libsodium was not correctly initialized.");
+    for (var e2 = ["crypto_aead_aegis128l_decrypt", "crypto_aead_aegis128l_decrypt_detached", "crypto_aead_aegis128l_encrypt", "crypto_aead_aegis128l_encrypt_detached", "crypto_aead_aegis128l_keygen", "crypto_aead_aegis256_decrypt", "crypto_aead_aegis256_decrypt_detached", "crypto_aead_aegis256_encrypt", "crypto_aead_aegis256_encrypt_detached", "crypto_aead_aegis256_keygen", "crypto_aead_chacha20poly1305_decrypt", "crypto_aead_chacha20poly1305_decrypt_detached", "crypto_aead_chacha20poly1305_encrypt", "crypto_aead_chacha20poly1305_encrypt_detached", "crypto_aead_chacha20poly1305_ietf_decrypt", "crypto_aead_chacha20poly1305_ietf_decrypt_detached", "crypto_aead_chacha20poly1305_ietf_encrypt", "crypto_aead_chacha20poly1305_ietf_encrypt_detached", "crypto_aead_chacha20poly1305_ietf_keygen", "crypto_aead_chacha20poly1305_keygen", "crypto_aead_xchacha20poly1305_ietf_decrypt", "crypto_aead_xchacha20poly1305_ietf_decrypt_detached", "crypto_aead_xchacha20poly1305_ietf_encrypt", "crypto_aead_xchacha20poly1305_ietf_encrypt_detached", "crypto_aead_xchacha20poly1305_ietf_keygen", "crypto_auth", "crypto_auth_hmacsha256", "crypto_auth_hmacsha256_final", "crypto_auth_hmacsha256_init", "crypto_auth_hmacsha256_keygen", "crypto_auth_hmacsha256_update", "crypto_auth_hmacsha256_verify", "crypto_auth_hmacsha512", "crypto_auth_hmacsha512256", "crypto_auth_hmacsha512256_final", "crypto_auth_hmacsha512256_init", "crypto_auth_hmacsha512256_keygen", "crypto_auth_hmacsha512256_update", "crypto_auth_hmacsha512256_verify", "crypto_auth_hmacsha512_final", "crypto_auth_hmacsha512_init", "crypto_auth_hmacsha512_keygen", "crypto_auth_hmacsha512_update", "crypto_auth_hmacsha512_verify", "crypto_auth_keygen", "crypto_auth_verify", "crypto_box_beforenm", "crypto_box_curve25519xchacha20poly1305_beforenm", "crypto_box_curve25519xchacha20poly1305_detached", "crypto_box_curve25519xchacha20poly1305_detached_afternm", "crypto_box_curve25519xchacha20poly1305_easy", "crypto_box_curve25519xchacha20poly1305_easy_afternm", "crypto_box_curve25519xchacha20poly1305_keypair", "crypto_box_curve25519xchacha20poly1305_open_detached", "crypto_box_curve25519xchacha20poly1305_open_detached_afternm", "crypto_box_curve25519xchacha20poly1305_open_easy", "crypto_box_curve25519xchacha20poly1305_open_easy_afternm", "crypto_box_curve25519xchacha20poly1305_seal", "crypto_box_curve25519xchacha20poly1305_seal_open", "crypto_box_curve25519xchacha20poly1305_seed_keypair", "crypto_box_detached", "crypto_box_easy", "crypto_box_easy_afternm", "crypto_box_keypair", "crypto_box_open_detached", "crypto_box_open_easy", "crypto_box_open_easy_afternm", "crypto_box_seal", "crypto_box_seal_open", "crypto_box_seed_keypair", "crypto_core_ed25519_add", "crypto_core_ed25519_from_hash", "crypto_core_ed25519_from_uniform", "crypto_core_ed25519_is_valid_point", "crypto_core_ed25519_random", "crypto_core_ed25519_scalar_add", "crypto_core_ed25519_scalar_complement", "crypto_core_ed25519_scalar_invert", "crypto_core_ed25519_scalar_mul", "crypto_core_ed25519_scalar_negate", "crypto_core_ed25519_scalar_random", "crypto_core_ed25519_scalar_reduce", "crypto_core_ed25519_scalar_sub", "crypto_core_ed25519_sub", "crypto_core_hchacha20", "crypto_core_hsalsa20", "crypto_core_ristretto255_add", "crypto_core_ristretto255_from_hash", "crypto_core_ristretto255_is_valid_point", "crypto_core_ristretto255_random", "crypto_core_ristretto255_scalar_add", "crypto_core_ristretto255_scalar_complement", "crypto_core_ristretto255_scalar_invert", "crypto_core_ristretto255_scalar_mul", "crypto_core_ristretto255_scalar_negate", "crypto_core_ristretto255_scalar_random", "crypto_core_ristretto255_scalar_reduce", "crypto_core_ristretto255_scalar_sub", "crypto_core_ristretto255_sub", "crypto_generichash", "crypto_generichash_blake2b_salt_personal", "crypto_generichash_final", "crypto_generichash_init", "crypto_generichash_keygen", "crypto_generichash_update", "crypto_hash", "crypto_hash_sha256", "crypto_hash_sha256_final", "crypto_hash_sha256_init", "crypto_hash_sha256_update", "crypto_hash_sha3256", "crypto_hash_sha3256_final", "crypto_hash_sha3256_init", "crypto_hash_sha3256_update", "crypto_hash_sha3512", "crypto_hash_sha3512_final", "crypto_hash_sha3512_init", "crypto_hash_sha3512_update", "crypto_hash_sha512", "crypto_hash_sha512_final", "crypto_hash_sha512_init", "crypto_hash_sha512_update", "crypto_ipcrypt_decrypt", "crypto_ipcrypt_encrypt", "crypto_ipcrypt_keygen", "crypto_ipcrypt_nd_decrypt", "crypto_ipcrypt_nd_encrypt", "crypto_ipcrypt_nd_keygen", "crypto_ipcrypt_ndx_decrypt", "crypto_ipcrypt_ndx_encrypt", "crypto_ipcrypt_ndx_keygen", "crypto_ipcrypt_pfx_decrypt", "crypto_ipcrypt_pfx_encrypt", "crypto_ipcrypt_pfx_keygen", "crypto_kdf_derive_from_key", "crypto_kdf_keygen", "crypto_kem_dec", "crypto_kem_enc", "crypto_kem_keypair", "crypto_kem_mlkem768_dec", "crypto_kem_mlkem768_enc", "crypto_kem_mlkem768_enc_deterministic", "crypto_kem_mlkem768_keypair", "crypto_kem_mlkem768_seed_keypair", "crypto_kem_primitive", "crypto_kem_seed_keypair", "crypto_kem_xwing_dec", "crypto_kem_xwing_enc", "crypto_kem_xwing_enc_deterministic", "crypto_kem_xwing_keypair", "crypto_kem_xwing_seed_keypair", "crypto_kx_client_session_keys", "crypto_kx_keypair", "crypto_kx_seed_keypair", "crypto_kx_server_session_keys", "crypto_onetimeauth", "crypto_onetimeauth_final", "crypto_onetimeauth_init", "crypto_onetimeauth_keygen", "crypto_onetimeauth_update", "crypto_onetimeauth_verify", "crypto_pwhash", "crypto_pwhash_scryptsalsa208sha256", "crypto_pwhash_scryptsalsa208sha256_ll", "crypto_pwhash_scryptsalsa208sha256_str", "crypto_pwhash_scryptsalsa208sha256_str_verify", "crypto_pwhash_str", "crypto_pwhash_str_needs_rehash", "crypto_pwhash_str_verify", "crypto_scalarmult", "crypto_scalarmult_base", "crypto_scalarmult_ed25519", "crypto_scalarmult_ed25519_base", "crypto_scalarmult_ed25519_base_noclamp", "crypto_scalarmult_ed25519_noclamp", "crypto_scalarmult_ristretto255", "crypto_scalarmult_ristretto255_base", "crypto_secretbox_detached", "crypto_secretbox_easy", "crypto_secretbox_keygen", "crypto_secretbox_open_detached", "crypto_secretbox_open_easy", "crypto_secretstream_xchacha20poly1305_init_pull", "crypto_secretstream_xchacha20poly1305_init_push", "crypto_secretstream_xchacha20poly1305_keygen", "crypto_secretstream_xchacha20poly1305_pull", "crypto_secretstream_xchacha20poly1305_push", "crypto_secretstream_xchacha20poly1305_rekey", "crypto_shorthash", "crypto_shorthash_keygen", "crypto_shorthash_siphashx24", "crypto_sign", "crypto_sign_detached", "crypto_sign_ed25519_pk_to_curve25519", "crypto_sign_ed25519_sk_to_curve25519", "crypto_sign_ed25519_sk_to_pk", "crypto_sign_ed25519_sk_to_seed", "crypto_sign_final_create", "crypto_sign_final_verify", "crypto_sign_init", "crypto_sign_keypair", "crypto_sign_open", "crypto_sign_seed_keypair", "crypto_sign_update", "crypto_sign_verify_detached", "crypto_stream_chacha20", "crypto_stream_chacha20_ietf_xor", "crypto_stream_chacha20_ietf_xor_ic", "crypto_stream_chacha20_keygen", "crypto_stream_chacha20_xor", "crypto_stream_chacha20_xor_ic", "crypto_stream_keygen", "crypto_stream_xchacha20_keygen", "crypto_stream_xchacha20_xor", "crypto_stream_xchacha20_xor_ic", "crypto_xof_shake128", "crypto_xof_shake128_init", "crypto_xof_shake128_init_with_domain", "crypto_xof_shake128_squeeze", "crypto_xof_shake128_update", "crypto_xof_shake256", "crypto_xof_shake256_init", "crypto_xof_shake256_init_with_domain", "crypto_xof_shake256_squeeze", "crypto_xof_shake256_update", "crypto_xof_turboshake128", "crypto_xof_turboshake128_init", "crypto_xof_turboshake128_init_with_domain", "crypto_xof_turboshake128_squeeze", "crypto_xof_turboshake128_update", "crypto_xof_turboshake256", "crypto_xof_turboshake256_init", "crypto_xof_turboshake256_init_with_domain", "crypto_xof_turboshake256_squeeze", "crypto_xof_turboshake256_update", "randombytes_buf", "randombytes_buf_deterministic", "randombytes_close", "randombytes_random", "randombytes_set_implementation", "randombytes_stir", "randombytes_uniform", "sodium_bin2ip", "sodium_ip2bin", "sodium_version_string"], a3 = [C, R, P, X, D, G, F, V, q, H, z, W, j, J, Q, Z, $, ee, re, te2, ae, _e, ne, se, ce, pe, oe, he, ye, ie, le, ue, de, ve, ge, be, fe, me, ke, xe, Ee, Te, Se, we, Ye, Be, Ke, Ae, Ie, Me, Ne, Le, Ue, Oe, Ce, Re, Pe, Xe, De, Ge, Fe, Ve, qe, He, ze, We, je, Je, Qe, Ze, $e, er, rr, tr, ar, _r, nr, sr, cr, pr, or, hr, yr, ir, lr, ur, dr, vr, gr, br, fr, mr, kr, xr, Er, Tr, Sr, wr, Yr, Br, Kr, Ar, Ir, Mr, Nr, Lr, Ur, Or, Cr, Rr, Pr, Xr, Dr, Gr, Fr, Vr, qr, Hr, zr, Wr, jr, Jr, Qr, Zr, $r, et, rt, tt, at, _t, nt, st, ct, pt, ot, ht, yt, it, lt, ut, dt, vt, gt, bt, ft, mt, kt, xt, Et, Tt, St, wt, Yt, Bt, Kt, At, It, Mt, Nt, Lt, Ut, Ot, Ct, Rt, Pt, Xt, Dt, Gt, Ft, Vt, qt, Ht, zt, Wt, jt, Jt, Qt, Zt, $t, ea, ra, ta, aa, _a, na, sa, ca, pa, oa, ha, ya, ia, la, ua, da, va, ga, ba, fa, ma, ka, xa, Ea, Ta, Sa, wa, Ya, Ba, Ka, Aa, Ia, Ma, Na, La, Ua, Oa, Ca, Ra, Pa, Xa, Da, Ga, Fa, Va, qa, Ha, za, Wa, ja, Ja, Qa, Za, $a, e_, r_, t_, a_, __, n_, s_, c_, p_, o_, h_, y_], _3 = 0; _3 < a3.length; _3++) "function" == typeof r["_" + e2[_3]] && (t[e2[_3]] = a3[_3]);
+    var n3 = ["SODIUM_LIBRARY_VERSION_MAJOR", "SODIUM_LIBRARY_VERSION_MINOR", "crypto_aead_aegis128l_ABYTES", "crypto_aead_aegis128l_KEYBYTES", "crypto_aead_aegis128l_MESSAGEBYTES_MAX", "crypto_aead_aegis128l_NPUBBYTES", "crypto_aead_aegis128l_NSECBYTES", "crypto_aead_aegis256_ABYTES", "crypto_aead_aegis256_KEYBYTES", "crypto_aead_aegis256_MESSAGEBYTES_MAX", "crypto_aead_aegis256_NPUBBYTES", "crypto_aead_aegis256_NSECBYTES", "crypto_aead_aes256gcm_ABYTES", "crypto_aead_aes256gcm_KEYBYTES", "crypto_aead_aes256gcm_MESSAGEBYTES_MAX", "crypto_aead_aes256gcm_NPUBBYTES", "crypto_aead_aes256gcm_NSECBYTES", "crypto_aead_chacha20poly1305_ABYTES", "crypto_aead_chacha20poly1305_IETF_ABYTES", "crypto_aead_chacha20poly1305_IETF_KEYBYTES", "crypto_aead_chacha20poly1305_IETF_MESSAGEBYTES_MAX", "crypto_aead_chacha20poly1305_IETF_NPUBBYTES", "crypto_aead_chacha20poly1305_IETF_NSECBYTES", "crypto_aead_chacha20poly1305_KEYBYTES", "crypto_aead_chacha20poly1305_MESSAGEBYTES_MAX", "crypto_aead_chacha20poly1305_NPUBBYTES", "crypto_aead_chacha20poly1305_NSECBYTES", "crypto_aead_chacha20poly1305_ietf_ABYTES", "crypto_aead_chacha20poly1305_ietf_KEYBYTES", "crypto_aead_chacha20poly1305_ietf_MESSAGEBYTES_MAX", "crypto_aead_chacha20poly1305_ietf_NPUBBYTES", "crypto_aead_chacha20poly1305_ietf_NSECBYTES", "crypto_aead_xchacha20poly1305_IETF_ABYTES", "crypto_aead_xchacha20poly1305_IETF_KEYBYTES", "crypto_aead_xchacha20poly1305_IETF_MESSAGEBYTES_MAX", "crypto_aead_xchacha20poly1305_IETF_NPUBBYTES", "crypto_aead_xchacha20poly1305_IETF_NSECBYTES", "crypto_aead_xchacha20poly1305_ietf_ABYTES", "crypto_aead_xchacha20poly1305_ietf_KEYBYTES", "crypto_aead_xchacha20poly1305_ietf_MESSAGEBYTES_MAX", "crypto_aead_xchacha20poly1305_ietf_NPUBBYTES", "crypto_aead_xchacha20poly1305_ietf_NSECBYTES", "crypto_auth_BYTES", "crypto_auth_KEYBYTES", "crypto_auth_hmacsha256_BYTES", "crypto_auth_hmacsha256_KEYBYTES", "crypto_auth_hmacsha512256_BYTES", "crypto_auth_hmacsha512256_KEYBYTES", "crypto_auth_hmacsha512_BYTES", "crypto_auth_hmacsha512_KEYBYTES", "crypto_box_BEFORENMBYTES", "crypto_box_MACBYTES", "crypto_box_MESSAGEBYTES_MAX", "crypto_box_NONCEBYTES", "crypto_box_PUBLICKEYBYTES", "crypto_box_SEALBYTES", "crypto_box_SECRETKEYBYTES", "crypto_box_SEEDBYTES", "crypto_box_curve25519xchacha20poly1305_BEFORENMBYTES", "crypto_box_curve25519xchacha20poly1305_MACBYTES", "crypto_box_curve25519xchacha20poly1305_MESSAGEBYTES_MAX", "crypto_box_curve25519xchacha20poly1305_NONCEBYTES", "crypto_box_curve25519xchacha20poly1305_PUBLICKEYBYTES", "crypto_box_curve25519xchacha20poly1305_SEALBYTES", "crypto_box_curve25519xchacha20poly1305_SECRETKEYBYTES", "crypto_box_curve25519xchacha20poly1305_SEEDBYTES", "crypto_box_curve25519xsalsa20poly1305_BEFORENMBYTES", "crypto_box_curve25519xsalsa20poly1305_MACBYTES", "crypto_box_curve25519xsalsa20poly1305_MESSAGEBYTES_MAX", "crypto_box_curve25519xsalsa20poly1305_NONCEBYTES", "crypto_box_curve25519xsalsa20poly1305_PUBLICKEYBYTES", "crypto_box_curve25519xsalsa20poly1305_SECRETKEYBYTES", "crypto_box_curve25519xsalsa20poly1305_SEEDBYTES", "crypto_core_ed25519_BYTES", "crypto_core_ed25519_HASHBYTES", "crypto_core_ed25519_NONREDUCEDSCALARBYTES", "crypto_core_ed25519_SCALARBYTES", "crypto_core_ed25519_UNIFORMBYTES", "crypto_core_hchacha20_CONSTBYTES", "crypto_core_hchacha20_INPUTBYTES", "crypto_core_hchacha20_KEYBYTES", "crypto_core_hchacha20_OUTPUTBYTES", "crypto_core_hsalsa20_CONSTBYTES", "crypto_core_hsalsa20_INPUTBYTES", "crypto_core_hsalsa20_KEYBYTES", "crypto_core_hsalsa20_OUTPUTBYTES", "crypto_core_ristretto255_BYTES", "crypto_core_ristretto255_HASHBYTES", "crypto_core_ristretto255_NONREDUCEDSCALARBYTES", "crypto_core_ristretto255_SCALARBYTES", "crypto_core_salsa2012_CONSTBYTES", "crypto_core_salsa2012_INPUTBYTES", "crypto_core_salsa2012_KEYBYTES", "crypto_core_salsa2012_OUTPUTBYTES", "crypto_core_salsa208_CONSTBYTES", "crypto_core_salsa208_INPUTBYTES", "crypto_core_salsa208_KEYBYTES", "crypto_core_salsa208_OUTPUTBYTES", "crypto_core_salsa20_CONSTBYTES", "crypto_core_salsa20_INPUTBYTES", "crypto_core_salsa20_KEYBYTES", "crypto_core_salsa20_OUTPUTBYTES", "crypto_generichash_BYTES", "crypto_generichash_BYTES_MAX", "crypto_generichash_BYTES_MIN", "crypto_generichash_KEYBYTES", "crypto_generichash_KEYBYTES_MAX", "crypto_generichash_KEYBYTES_MIN", "crypto_generichash_blake2b_BYTES", "crypto_generichash_blake2b_BYTES_MAX", "crypto_generichash_blake2b_BYTES_MIN", "crypto_generichash_blake2b_KEYBYTES", "crypto_generichash_blake2b_KEYBYTES_MAX", "crypto_generichash_blake2b_KEYBYTES_MIN", "crypto_generichash_blake2b_PERSONALBYTES", "crypto_generichash_blake2b_SALTBYTES", "crypto_hash_BYTES", "crypto_hash_sha256_BYTES", "crypto_hash_sha3256_BYTES", "crypto_hash_sha3512_BYTES", "crypto_hash_sha512_BYTES", "crypto_ipcrypt_BYTES", "crypto_ipcrypt_KEYBYTES", "crypto_ipcrypt_NDX_INPUTBYTES", "crypto_ipcrypt_NDX_KEYBYTES", "crypto_ipcrypt_NDX_OUTPUTBYTES", "crypto_ipcrypt_NDX_TWEAKBYTES", "crypto_ipcrypt_ND_INPUTBYTES", "crypto_ipcrypt_ND_KEYBYTES", "crypto_ipcrypt_ND_OUTPUTBYTES", "crypto_ipcrypt_ND_TWEAKBYTES", "crypto_ipcrypt_PFX_BYTES", "crypto_ipcrypt_PFX_KEYBYTES", "crypto_kdf_BYTES_MAX", "crypto_kdf_BYTES_MIN", "crypto_kdf_CONTEXTBYTES", "crypto_kdf_KEYBYTES", "crypto_kdf_blake2b_BYTES_MAX", "crypto_kdf_blake2b_BYTES_MIN", "crypto_kdf_blake2b_CONTEXTBYTES", "crypto_kdf_blake2b_KEYBYTES", "crypto_kdf_hkdf_sha256_BYTES_MAX", "crypto_kdf_hkdf_sha256_BYTES_MIN", "crypto_kdf_hkdf_sha256_KEYBYTES", "crypto_kdf_hkdf_sha512_BYTES_MAX", "crypto_kdf_hkdf_sha512_BYTES_MIN", "crypto_kdf_hkdf_sha512_KEYBYTES", "crypto_kem_CIPHERTEXTBYTES", "crypto_kem_PUBLICKEYBYTES", "crypto_kem_SECRETKEYBYTES", "crypto_kem_SEEDBYTES", "crypto_kem_SHAREDSECRETBYTES", "crypto_kem_mlkem768_CIPHERTEXTBYTES", "crypto_kem_mlkem768_PUBLICKEYBYTES", "crypto_kem_mlkem768_SECRETKEYBYTES", "crypto_kem_mlkem768_SEEDBYTES", "crypto_kem_mlkem768_SHAREDSECRETBYTES", "crypto_kem_xwing_CIPHERTEXTBYTES", "crypto_kem_xwing_PUBLICKEYBYTES", "crypto_kem_xwing_SECRETKEYBYTES", "crypto_kem_xwing_SEEDBYTES", "crypto_kem_xwing_SHAREDSECRETBYTES", "crypto_kx_PUBLICKEYBYTES", "crypto_kx_SECRETKEYBYTES", "crypto_kx_SEEDBYTES", "crypto_kx_SESSIONKEYBYTES", "crypto_onetimeauth_BYTES", "crypto_onetimeauth_KEYBYTES", "crypto_onetimeauth_poly1305_BYTES", "crypto_onetimeauth_poly1305_KEYBYTES", "crypto_pwhash_ALG_ARGON2I13", "crypto_pwhash_ALG_ARGON2ID13", "crypto_pwhash_ALG_DEFAULT", "crypto_pwhash_BYTES_MAX", "crypto_pwhash_BYTES_MIN", "crypto_pwhash_MEMLIMIT_INTERACTIVE", "crypto_pwhash_MEMLIMIT_MAX", "crypto_pwhash_MEMLIMIT_MIN", "crypto_pwhash_MEMLIMIT_MODERATE", "crypto_pwhash_MEMLIMIT_SENSITIVE", "crypto_pwhash_OPSLIMIT_INTERACTIVE", "crypto_pwhash_OPSLIMIT_MAX", "crypto_pwhash_OPSLIMIT_MIN", "crypto_pwhash_OPSLIMIT_MODERATE", "crypto_pwhash_OPSLIMIT_SENSITIVE", "crypto_pwhash_PASSWD_MAX", "crypto_pwhash_PASSWD_MIN", "crypto_pwhash_SALTBYTES", "crypto_pwhash_STRBYTES", "crypto_pwhash_argon2i_BYTES_MAX", "crypto_pwhash_argon2i_BYTES_MIN", "crypto_pwhash_argon2i_MEMLIMIT_INTERACTIVE", "crypto_pwhash_argon2i_MEMLIMIT_MAX", "crypto_pwhash_argon2i_MEMLIMIT_MIN", "crypto_pwhash_argon2i_MEMLIMIT_MODERATE", "crypto_pwhash_argon2i_MEMLIMIT_SENSITIVE", "crypto_pwhash_argon2i_OPSLIMIT_INTERACTIVE", "crypto_pwhash_argon2i_OPSLIMIT_MAX", "crypto_pwhash_argon2i_OPSLIMIT_MIN", "crypto_pwhash_argon2i_OPSLIMIT_MODERATE", "crypto_pwhash_argon2i_OPSLIMIT_SENSITIVE", "crypto_pwhash_argon2i_PASSWD_MAX", "crypto_pwhash_argon2i_PASSWD_MIN", "crypto_pwhash_argon2i_SALTBYTES", "crypto_pwhash_argon2i_STRBYTES", "crypto_pwhash_argon2id_BYTES_MAX", "crypto_pwhash_argon2id_BYTES_MIN", "crypto_pwhash_argon2id_MEMLIMIT_INTERACTIVE", "crypto_pwhash_argon2id_MEMLIMIT_MAX", "crypto_pwhash_argon2id_MEMLIMIT_MIN", "crypto_pwhash_argon2id_MEMLIMIT_MODERATE", "crypto_pwhash_argon2id_MEMLIMIT_SENSITIVE", "crypto_pwhash_argon2id_OPSLIMIT_INTERACTIVE", "crypto_pwhash_argon2id_OPSLIMIT_MAX", "crypto_pwhash_argon2id_OPSLIMIT_MIN", "crypto_pwhash_argon2id_OPSLIMIT_MODERATE", "crypto_pwhash_argon2id_OPSLIMIT_SENSITIVE", "crypto_pwhash_argon2id_PASSWD_MAX", "crypto_pwhash_argon2id_PASSWD_MIN", "crypto_pwhash_argon2id_SALTBYTES", "crypto_pwhash_argon2id_STRBYTES", "crypto_pwhash_scryptsalsa208sha256_BYTES_MAX", "crypto_pwhash_scryptsalsa208sha256_BYTES_MIN", "crypto_pwhash_scryptsalsa208sha256_MEMLIMIT_INTERACTIVE", "crypto_pwhash_scryptsalsa208sha256_MEMLIMIT_MAX", "crypto_pwhash_scryptsalsa208sha256_MEMLIMIT_MIN", "crypto_pwhash_scryptsalsa208sha256_MEMLIMIT_SENSITIVE", "crypto_pwhash_scryptsalsa208sha256_OPSLIMIT_INTERACTIVE", "crypto_pwhash_scryptsalsa208sha256_OPSLIMIT_MAX", "crypto_pwhash_scryptsalsa208sha256_OPSLIMIT_MIN", "crypto_pwhash_scryptsalsa208sha256_OPSLIMIT_SENSITIVE", "crypto_pwhash_scryptsalsa208sha256_PASSWD_MAX", "crypto_pwhash_scryptsalsa208sha256_PASSWD_MIN", "crypto_pwhash_scryptsalsa208sha256_SALTBYTES", "crypto_pwhash_scryptsalsa208sha256_STRBYTES", "crypto_scalarmult_BYTES", "crypto_scalarmult_SCALARBYTES", "crypto_scalarmult_curve25519_BYTES", "crypto_scalarmult_curve25519_SCALARBYTES", "crypto_scalarmult_ed25519_BYTES", "crypto_scalarmult_ed25519_SCALARBYTES", "crypto_scalarmult_ristretto255_BYTES", "crypto_scalarmult_ristretto255_SCALARBYTES", "crypto_secretbox_KEYBYTES", "crypto_secretbox_MACBYTES", "crypto_secretbox_MESSAGEBYTES_MAX", "crypto_secretbox_NONCEBYTES", "crypto_secretbox_xchacha20poly1305_KEYBYTES", "crypto_secretbox_xchacha20poly1305_MACBYTES", "crypto_secretbox_xchacha20poly1305_MESSAGEBYTES_MAX", "crypto_secretbox_xchacha20poly1305_NONCEBYTES", "crypto_secretbox_xsalsa20poly1305_KEYBYTES", "crypto_secretbox_xsalsa20poly1305_MACBYTES", "crypto_secretbox_xsalsa20poly1305_MESSAGEBYTES_MAX", "crypto_secretbox_xsalsa20poly1305_NONCEBYTES", "crypto_secretstream_xchacha20poly1305_ABYTES", "crypto_secretstream_xchacha20poly1305_HEADERBYTES", "crypto_secretstream_xchacha20poly1305_KEYBYTES", "crypto_secretstream_xchacha20poly1305_MESSAGEBYTES_MAX", "crypto_secretstream_xchacha20poly1305_TAG_FINAL", "crypto_secretstream_xchacha20poly1305_TAG_MESSAGE", "crypto_secretstream_xchacha20poly1305_TAG_PUSH", "crypto_secretstream_xchacha20poly1305_TAG_REKEY", "crypto_shorthash_BYTES", "crypto_shorthash_KEYBYTES", "crypto_shorthash_siphash24_BYTES", "crypto_shorthash_siphash24_KEYBYTES", "crypto_shorthash_siphashx24_BYTES", "crypto_shorthash_siphashx24_KEYBYTES", "crypto_sign_BYTES", "crypto_sign_MESSAGEBYTES_MAX", "crypto_sign_PUBLICKEYBYTES", "crypto_sign_SECRETKEYBYTES", "crypto_sign_SEEDBYTES", "crypto_sign_ed25519_BYTES", "crypto_sign_ed25519_MESSAGEBYTES_MAX", "crypto_sign_ed25519_PUBLICKEYBYTES", "crypto_sign_ed25519_SECRETKEYBYTES", "crypto_sign_ed25519_SEEDBYTES", "crypto_stream_KEYBYTES", "crypto_stream_MESSAGEBYTES_MAX", "crypto_stream_NONCEBYTES", "crypto_stream_chacha20_IETF_KEYBYTES", "crypto_stream_chacha20_IETF_MESSAGEBYTES_MAX", "crypto_stream_chacha20_IETF_NONCEBYTES", "crypto_stream_chacha20_KEYBYTES", "crypto_stream_chacha20_MESSAGEBYTES_MAX", "crypto_stream_chacha20_NONCEBYTES", "crypto_stream_chacha20_ietf_KEYBYTES", "crypto_stream_chacha20_ietf_MESSAGEBYTES_MAX", "crypto_stream_chacha20_ietf_NONCEBYTES", "crypto_stream_salsa2012_KEYBYTES", "crypto_stream_salsa2012_MESSAGEBYTES_MAX", "crypto_stream_salsa2012_NONCEBYTES", "crypto_stream_salsa208_KEYBYTES", "crypto_stream_salsa208_MESSAGEBYTES_MAX", "crypto_stream_salsa208_NONCEBYTES", "crypto_stream_salsa20_KEYBYTES", "crypto_stream_salsa20_MESSAGEBYTES_MAX", "crypto_stream_salsa20_NONCEBYTES", "crypto_stream_xchacha20_KEYBYTES", "crypto_stream_xchacha20_MESSAGEBYTES_MAX", "crypto_stream_xchacha20_NONCEBYTES", "crypto_stream_xsalsa20_KEYBYTES", "crypto_stream_xsalsa20_MESSAGEBYTES_MAX", "crypto_stream_xsalsa20_NONCEBYTES", "crypto_verify_16_BYTES", "crypto_verify_32_BYTES", "crypto_verify_64_BYTES", "crypto_xof_shake128_BLOCKBYTES", "crypto_xof_shake128_STATEBYTES", "crypto_xof_shake256_BLOCKBYTES", "crypto_xof_shake256_STATEBYTES", "crypto_xof_turboshake128_BLOCKBYTES", "crypto_xof_turboshake128_STATEBYTES", "crypto_xof_turboshake256_BLOCKBYTES", "crypto_xof_turboshake256_STATEBYTES"];
+    for (_3 = 0; _3 < n3.length; _3++) "function" == typeof (c3 = r["_" + n3[_3].toLowerCase()]) && (t[n3[_3]] = c3());
+    var s3 = ["SODIUM_VERSION_STRING", "crypto_kem_PRIMITIVE", "crypto_pwhash_STRPREFIX", "crypto_pwhash_argon2i_STRPREFIX", "crypto_pwhash_argon2id_STRPREFIX", "crypto_pwhash_scryptsalsa208sha256_STRPREFIX"];
+    for (_3 = 0; _3 < s3.length; _3++) {
+      var c3;
+      "function" == typeof (c3 = r["_" + s3[_3].toLowerCase()]) && (t[s3[_3]] = r.UTF8ToString(c3()));
+    }
+  })();
+  var a2 = new Uint8Array([98, 97, 108, 108, 115]), _2 = t.randombytes_buf(t.crypto_secretbox_NONCEBYTES), n2 = t.randombytes_buf(t.crypto_secretbox_KEYBYTES), s2 = t.crypto_secretbox_easy(a2, _2, n2), c2 = t.crypto_secretbox_open_easy(s2, _2, n2);
+  if (!t.memcmp(a2, c2)) throw new Error("Initialization self-test failed");
+});
+function c() {
+  return Object.keys(t).sort();
+}
+function p(e) {
+  if (!(e instanceof Uint8Array)) throw new TypeError("Only Uint8Array instances can be incremented");
+  for (var r2 = 256, t2 = 0, a2 = e.length; t2 < a2; t2++) r2 >>= 8, r2 += e[t2], e[t2] = 255 & r2;
+}
+function o(e, r2) {
+  if (!(e instanceof Uint8Array && r2 instanceof Uint8Array)) throw new TypeError("Only Uint8Array instances can be added");
+  var t2 = e.length, a2 = 0, _2 = 0;
+  if (r2.length !== e.length) throw new TypeError("Arguments must have the same length");
+  for (_2 = 0; _2 < t2; _2++) a2 >>= 8, a2 += e[_2] + r2[_2], e[_2] = 255 & a2;
+}
+function h(e) {
+  if (!(e instanceof Uint8Array)) throw new TypeError("Only Uint8Array instances can be checked");
+  for (var r2 = 0, t2 = 0, a2 = e.length; t2 < a2; t2++) r2 |= e[t2];
+  return 0 === r2;
+}
+function y(e) {
+  if (!(e instanceof Uint8Array)) throw new TypeError("Only Uint8Array instances can be wiped");
+  for (var r2 = 0, t2 = e.length; r2 < t2; r2++) e[r2] = 0;
+}
+function i(e, r2) {
+  if (!(e instanceof Uint8Array && r2 instanceof Uint8Array)) throw new TypeError("Only Uint8Array instances can be compared");
+  if (e.length !== r2.length) throw new TypeError("Only instances of identical length can be compared");
+  for (var t2 = 0, a2 = 0, _2 = e.length; a2 < _2; a2++) t2 |= e[a2] ^ r2[a2];
+  return 0 === t2;
+}
+function l(e, r2) {
+  if (!(e instanceof Uint8Array && r2 instanceof Uint8Array)) throw new TypeError("Only Uint8Array instances can be compared");
+  if (e.length !== r2.length) throw new TypeError("Only instances of identical length can be compared");
+  for (var t2 = 0, a2 = 1, _2 = e.length; _2-- > 0; ) t2 |= r2[_2] - e[_2] >> 8 & a2, a2 &= (r2[_2] ^ e[_2]) - 1 >> 8;
+  return t2 + t2 + a2 - 1;
+}
+function u(e, t2) {
+  if (!(e instanceof Uint8Array)) throw new TypeError("buffer must be a Uint8Array");
+  if ((t2 |= 0) <= 0) throw new Error("block size must be > 0");
+  var a2, _2 = [], n2 = A2(4), s2 = 1, c2 = 0, p2 = 0 | e.length, o2 = new B(p2 + t2);
+  _2.push(n2), _2.push(o2.address);
+  for (var h2 = o2.address, y2 = o2.address + p2 + t2; h2 < y2; h2++) r.HEAPU8[h2] = e[c2], c2 += s2 = 1 & ~((65535 & ((p2 -= s2) >>> 48 | p2 >>> 32 | p2 >>> 16 | p2)) - 1 >> 16);
+  return 0 !== r._sodium_pad(n2, o2.address, e.length, t2, o2.length) && N(_2, "internal error"), o2.length = r.getValue(n2, "i32"), a2 = o2.to_Uint8Array(), M(_2), a2;
+}
+function d(e, t2) {
+  if (!(e instanceof Uint8Array)) throw new TypeError("buffer must be a Uint8Array");
+  if ((t2 |= 0) <= 0) throw new Error("block size must be > 0");
+  var a2 = [], _2 = K(e), n2 = A2(4);
+  return a2.push(_2), a2.push(n2), 0 !== r._sodium_unpad(n2, _2, e.length, t2) && N(a2, "unsupported/invalid padding"), e = (e = new Uint8Array(e)).subarray(0, r.getValue(n2, "i32")), M(a2), e;
+}
+function v(e) {
+  if ("function" == typeof TextEncoder) return new TextEncoder().encode(e);
+  e = unescape(encodeURIComponent(e));
+  for (var r2 = new Uint8Array(e.length), t2 = 0, a2 = e.length; t2 < a2; t2++) r2[t2] = e.charCodeAt(t2);
+  return r2;
+}
+function g(e) {
+  if ("function" == typeof TextDecoder) return new TextDecoder("utf-8", { fatal: true }).decode(e);
+  var r2 = 8192, t2 = Math.ceil(e.length / r2);
+  if (t2 <= 1) try {
+    return decodeURIComponent(escape(String.fromCharCode.apply(null, e)));
+  } catch (e2) {
+    throw new TypeError("The encoded data was not valid.");
+  }
+  for (var a2 = "", _2 = 0, n2 = 0; n2 < t2; n2++) {
+    var s2 = Array.prototype.slice.call(e, n2 * r2 + _2, (n2 + 1) * r2 + _2);
+    if (0 !== s2.length) {
+      var c2, p2 = s2.length, o2 = 0;
+      do {
+        var h2 = s2[--p2];
+        h2 >= 240 ? (o2 = 4, c2 = true) : h2 >= 224 ? (o2 = 3, c2 = true) : h2 >= 192 ? (o2 = 2, c2 = true) : h2 < 128 && (o2 = 1, c2 = true);
+      } while (!c2);
+      for (var y2 = o2 - (s2.length - p2), i2 = 0; i2 < y2; i2++) _2--, s2.pop();
+      a2 += g(s2);
+    }
+  }
+  return a2;
+}
+function b(e) {
+  var t2, a2 = [], _2 = new B((e = O(a2, e, "input")).length / 2), n2 = K(e), s2 = A2(4);
+  return a2.push(n2), a2.push(_2.address), a2.push(s2), 0 !== r._sodium_hex2bin(_2.address, _2.length, n2, e.length, 0, 0, s2) && N(a2, "invalid input"), r.getValue(s2, "i32") - n2 !== e.length && N(a2, "incomplete input"), t2 = _2.to_Uint8Array(), M(a2), t2;
+}
+function f(e) {
+  e = O(null, e, "input");
+  for (var r2, t2, a2, _2 = "", n2 = 0; n2 < e.length; n2++) a2 = 87 + (t2 = 15 & e[n2]) + (t2 - 10 >> 8 & -39) << 8 | 87 + (r2 = e[n2] >>> 4) + (r2 - 10 >> 8 & -39), _2 += String.fromCharCode(255 & a2) + String.fromCharCode(a2 >>> 8);
+  return _2;
+}
+var m = { ORIGINAL: 1, ORIGINAL_NO_PADDING: 3, URLSAFE: 5, URLSAFE_NO_PADDING: 7 };
+function k(e) {
+  if (void 0 === e) return m.URLSAFE_NO_PADDING;
+  if (e !== m.ORIGINAL && e !== m.ORIGINAL_NO_PADDING && e !== m.URLSAFE && e !== m.URLSAFE_NO_PADDING) throw new Error("unsupported base64 variant");
+  return e;
+}
+function x(e, t2) {
+  t2 = k(t2);
+  var a2, _2 = [], n2 = new B(3 * (e = O(_2, e, "input")).length / 4), s2 = K(e), c2 = A2(4), p2 = A2(4);
+  return _2.push(s2), _2.push(n2.address), _2.push(c2), _2.push(p2), 0 !== r._sodium_base642bin(n2.address, n2.length, s2, e.length, 0, c2, p2, t2) && N(_2, "invalid input"), r.getValue(p2, "i32") - s2 !== e.length && N(_2, "incomplete input"), n2.length = r.getValue(c2, "i32"), a2 = n2.to_Uint8Array(), M(_2), a2;
+}
+function E(e, t2) {
+  t2 = k(t2);
+  var a2 = [];
+  e = O(a2, e, "input");
+  var _2, n2 = 0 | Math.floor(e.length / 3), s2 = e.length - 3 * n2, c2 = 4 * n2 + (0 !== s2 ? 2 & t2 ? 2 + (s2 >>> 1) : 4 : 0), p2 = new B(c2 + 1), o2 = K(e);
+  return a2.push(o2), a2.push(p2.address), 0 === r._sodium_bin2base64(p2.address, p2.length, o2, e.length, t2) && N(a2, "conversion failed"), p2.length = c2, _2 = g(p2.to_Uint8Array()), M(a2), _2;
+}
+function T() {
+  return ["uint8array", "text", "hex", "base64"];
+}
+function S(e, r2) {
+  var t2 = r2 || "uint8array";
+  if (!w(t2)) throw new Error(t2 + " output format is not available");
+  if (e instanceof B) {
+    if ("uint8array" === t2) return e.to_Uint8Array();
+    if ("text" === t2) return g(e.to_Uint8Array());
+    if ("hex" === t2) return f(e.to_Uint8Array());
+    if ("base64" === t2) return E(e.to_Uint8Array(), m.URLSAFE_NO_PADDING);
+    throw new Error('What is output format "' + t2 + '"?');
+  }
+  if ("object" == typeof e) {
+    for (var a2 = Object.keys(e), _2 = {}, n2 = 0; n2 < a2.length; n2++) _2[a2[n2]] = S(e[a2[n2]], t2);
+    return _2;
+  }
+  if ("string" == typeof e) return e;
+  throw new TypeError("Cannot format output");
+}
+function w(e) {
+  for (var r2 = ["uint8array", "text", "hex", "base64"], t2 = 0; t2 < r2.length; t2++) if (r2[t2] === e) return true;
+  return false;
+}
+function Y(e) {
+  if (e) {
+    if ("string" != typeof e) throw new TypeError("When defined, the output format must be a string");
+    if (!w(e)) throw new Error(e + " is not a supported output format");
+  }
+}
+function B(e) {
+  this.length = e, this.address = A2(e);
+}
+function K(e) {
+  var t2 = A2(e.length);
+  return r.HEAPU8.set(e, t2), t2;
+}
+function A2(e) {
+  var t2 = r._malloc(e);
+  if (0 === t2) throw { message: "_malloc() failed", length: e };
+  return t2;
+}
+function I(e) {
+  r._free(e);
+}
+function M(e) {
+  if (e) for (var r2 = 0; r2 < e.length; r2++) I(e[r2]);
+}
+function N(e, r2) {
+  throw M(e), new Error(r2);
+}
+function L(e, r2) {
+  throw M(e), new TypeError(r2);
+}
+function U(e, r2, t2) {
+  null == r2 && L(e, t2 + " cannot be null or undefined");
+}
+function O(e, r2, t2) {
+  return U(e, r2, t2), r2 instanceof Uint8Array ? r2 : "string" == typeof r2 ? v(r2) : void L(e, "unsupported input type for " + t2);
+}
+function C(e, t2, a2, _2, n2, s2) {
+  var c2 = [];
+  Y(s2);
+  var p2 = null;
+  null != e && (p2 = K(e = O(c2, e, "secret_nonce")), e.length, c2.push(p2)), t2 = O(c2, t2, "ciphertext");
+  var o2, h2 = r._crypto_aead_aegis128l_abytes(), y2 = t2.length;
+  y2 < h2 && L(c2, "ciphertext is too short"), o2 = K(t2), c2.push(o2);
+  var i2 = null, l2 = 0;
+  null != a2 && (i2 = K(a2 = O(c2, a2, "additional_data")), l2 = a2.length, c2.push(i2)), _2 = O(c2, _2, "public_nonce");
+  var u2, d2 = 0 | r._crypto_aead_aegis128l_npubbytes();
+  _2.length !== d2 && L(c2, "invalid public_nonce length"), u2 = K(_2), c2.push(u2), n2 = O(c2, n2, "key");
+  var v2, g2 = 0 | r._crypto_aead_aegis128l_keybytes();
+  n2.length !== g2 && L(c2, "invalid key length"), v2 = K(n2), c2.push(v2);
+  var b2 = new B(y2 - r._crypto_aead_aegis128l_abytes() | 0), f2 = b2.address;
+  if (c2.push(f2), 0 === r._crypto_aead_aegis128l_decrypt(f2, null, p2, o2, y2, 0, i2, l2, 0, u2, v2)) {
+    var m2 = S(b2, s2);
+    return M(c2), m2;
+  }
+  N(c2, "ciphertext cannot be decrypted using that key");
+}
+function R(e, t2, a2, _2, n2, s2, c2) {
+  var p2 = [];
+  Y(c2);
+  var o2 = null;
+  null != e && (o2 = K(e = O(p2, e, "secret_nonce")), e.length, p2.push(o2));
+  var h2 = K(t2 = O(p2, t2, "ciphertext")), y2 = t2.length;
+  p2.push(h2), a2 = O(p2, a2, "mac");
+  var i2, l2 = 0 | r._crypto_aead_aegis128l_abytes();
+  a2.length !== l2 && L(p2, "invalid mac length"), i2 = K(a2), p2.push(i2);
+  var u2 = null, d2 = 0;
+  null != _2 && (u2 = K(_2 = O(p2, _2, "additional_data")), d2 = _2.length, p2.push(u2)), n2 = O(p2, n2, "public_nonce");
+  var v2, g2 = 0 | r._crypto_aead_aegis128l_npubbytes();
+  n2.length !== g2 && L(p2, "invalid public_nonce length"), v2 = K(n2), p2.push(v2), s2 = O(p2, s2, "key");
+  var b2, f2 = 0 | r._crypto_aead_aegis128l_keybytes();
+  s2.length !== f2 && L(p2, "invalid key length"), b2 = K(s2), p2.push(b2);
+  var m2 = new B(0 | y2), k2 = m2.address;
+  if (p2.push(k2), 0 === r._crypto_aead_aegis128l_decrypt_detached(k2, o2, h2, y2, 0, i2, u2, d2, 0, v2, b2)) {
+    var x2 = S(m2, c2);
+    return M(p2), x2;
+  }
+  N(p2, "ciphertext cannot be decrypted using that key");
+}
+function P(e, t2, a2, _2, n2, s2) {
+  var c2 = [];
+  Y(s2);
+  var p2 = K(e = O(c2, e, "message")), o2 = e.length;
+  c2.push(p2);
+  var h2 = null, y2 = 0;
+  null != t2 && (h2 = K(t2 = O(c2, t2, "additional_data")), y2 = t2.length, c2.push(h2));
+  var i2 = null;
+  null != a2 && (i2 = K(a2 = O(c2, a2, "secret_nonce")), a2.length, c2.push(i2)), _2 = O(c2, _2, "public_nonce");
+  var l2, u2 = 0 | r._crypto_aead_aegis128l_npubbytes();
+  _2.length !== u2 && L(c2, "invalid public_nonce length"), l2 = K(_2), c2.push(l2), n2 = O(c2, n2, "key");
+  var d2, v2 = 0 | r._crypto_aead_aegis128l_keybytes();
+  n2.length !== v2 && L(c2, "invalid key length"), d2 = K(n2), c2.push(d2);
+  var g2 = new B(o2 + r._crypto_aead_aegis128l_abytes() | 0), b2 = g2.address;
+  if (c2.push(b2), 0 === r._crypto_aead_aegis128l_encrypt(b2, null, p2, o2, 0, h2, y2, 0, i2, l2, d2)) {
+    var f2 = S(g2, s2);
+    return M(c2), f2;
+  }
+  N(c2, "invalid usage");
+}
+function X(e, t2, a2, _2, n2, s2) {
+  var c2 = [];
+  Y(s2);
+  var p2 = K(e = O(c2, e, "message")), o2 = e.length;
+  c2.push(p2);
+  var h2 = null, y2 = 0;
+  null != t2 && (h2 = K(t2 = O(c2, t2, "additional_data")), y2 = t2.length, c2.push(h2));
+  var i2 = null;
+  null != a2 && (i2 = K(a2 = O(c2, a2, "secret_nonce")), a2.length, c2.push(i2)), _2 = O(c2, _2, "public_nonce");
+  var l2, u2 = 0 | r._crypto_aead_aegis128l_npubbytes();
+  _2.length !== u2 && L(c2, "invalid public_nonce length"), l2 = K(_2), c2.push(l2), n2 = O(c2, n2, "key");
+  var d2, v2 = 0 | r._crypto_aead_aegis128l_keybytes();
+  n2.length !== v2 && L(c2, "invalid key length"), d2 = K(n2), c2.push(d2);
+  var g2 = new B(0 | o2), b2 = g2.address;
+  c2.push(b2);
+  var f2 = new B(0 | r._crypto_aead_aegis128l_abytes()), m2 = f2.address;
+  if (c2.push(m2), 0 === r._crypto_aead_aegis128l_encrypt_detached(b2, m2, null, p2, o2, 0, h2, y2, 0, i2, l2, d2)) {
+    var k2 = S({ ciphertext: g2, mac: f2 }, s2);
+    return M(c2), k2;
+  }
+  N(c2, "invalid usage");
+}
+function D(e) {
+  var t2 = [];
+  Y(e);
+  var a2 = new B(0 | r._crypto_aead_aegis128l_keybytes()), _2 = a2.address;
+  t2.push(_2), r._crypto_aead_aegis128l_keygen(_2);
+  var n2 = S(a2, e);
+  return M(t2), n2;
+}
+function G(e, t2, a2, _2, n2, s2) {
+  var c2 = [];
+  Y(s2);
+  var p2 = null;
+  null != e && (p2 = K(e = O(c2, e, "secret_nonce")), e.length, c2.push(p2)), t2 = O(c2, t2, "ciphertext");
+  var o2, h2 = r._crypto_aead_aegis256_abytes(), y2 = t2.length;
+  y2 < h2 && L(c2, "ciphertext is too short"), o2 = K(t2), c2.push(o2);
+  var i2 = null, l2 = 0;
+  null != a2 && (i2 = K(a2 = O(c2, a2, "additional_data")), l2 = a2.length, c2.push(i2)), _2 = O(c2, _2, "public_nonce");
+  var u2, d2 = 0 | r._crypto_aead_aegis256_npubbytes();
+  _2.length !== d2 && L(c2, "invalid public_nonce length"), u2 = K(_2), c2.push(u2), n2 = O(c2, n2, "key");
+  var v2, g2 = 0 | r._crypto_aead_aegis256_keybytes();
+  n2.length !== g2 && L(c2, "invalid key length"), v2 = K(n2), c2.push(v2);
+  var b2 = new B(y2 - r._crypto_aead_aegis256_abytes() | 0), f2 = b2.address;
+  if (c2.push(f2), 0 === r._crypto_aead_aegis256_decrypt(f2, null, p2, o2, y2, 0, i2, l2, 0, u2, v2)) {
+    var m2 = S(b2, s2);
+    return M(c2), m2;
+  }
+  N(c2, "ciphertext cannot be decrypted using that key");
+}
+function F(e, t2, a2, _2, n2, s2, c2) {
+  var p2 = [];
+  Y(c2);
+  var o2 = null;
+  null != e && (o2 = K(e = O(p2, e, "secret_nonce")), e.length, p2.push(o2));
+  var h2 = K(t2 = O(p2, t2, "ciphertext")), y2 = t2.length;
+  p2.push(h2), a2 = O(p2, a2, "mac");
+  var i2, l2 = 0 | r._crypto_aead_aegis256_abytes();
+  a2.length !== l2 && L(p2, "invalid mac length"), i2 = K(a2), p2.push(i2);
+  var u2 = null, d2 = 0;
+  null != _2 && (u2 = K(_2 = O(p2, _2, "additional_data")), d2 = _2.length, p2.push(u2)), n2 = O(p2, n2, "public_nonce");
+  var v2, g2 = 0 | r._crypto_aead_aegis256_npubbytes();
+  n2.length !== g2 && L(p2, "invalid public_nonce length"), v2 = K(n2), p2.push(v2), s2 = O(p2, s2, "key");
+  var b2, f2 = 0 | r._crypto_aead_aegis256_keybytes();
+  s2.length !== f2 && L(p2, "invalid key length"), b2 = K(s2), p2.push(b2);
+  var m2 = new B(0 | y2), k2 = m2.address;
+  if (p2.push(k2), 0 === r._crypto_aead_aegis256_decrypt_detached(k2, o2, h2, y2, 0, i2, u2, d2, 0, v2, b2)) {
+    var x2 = S(m2, c2);
+    return M(p2), x2;
+  }
+  N(p2, "ciphertext cannot be decrypted using that key");
+}
+function V(e, t2, a2, _2, n2, s2) {
+  var c2 = [];
+  Y(s2);
+  var p2 = K(e = O(c2, e, "message")), o2 = e.length;
+  c2.push(p2);
+  var h2 = null, y2 = 0;
+  null != t2 && (h2 = K(t2 = O(c2, t2, "additional_data")), y2 = t2.length, c2.push(h2));
+  var i2 = null;
+  null != a2 && (i2 = K(a2 = O(c2, a2, "secret_nonce")), a2.length, c2.push(i2)), _2 = O(c2, _2, "public_nonce");
+  var l2, u2 = 0 | r._crypto_aead_aegis256_npubbytes();
+  _2.length !== u2 && L(c2, "invalid public_nonce length"), l2 = K(_2), c2.push(l2), n2 = O(c2, n2, "key");
+  var d2, v2 = 0 | r._crypto_aead_aegis256_keybytes();
+  n2.length !== v2 && L(c2, "invalid key length"), d2 = K(n2), c2.push(d2);
+  var g2 = new B(o2 + r._crypto_aead_aegis256_abytes() | 0), b2 = g2.address;
+  if (c2.push(b2), 0 === r._crypto_aead_aegis256_encrypt(b2, null, p2, o2, 0, h2, y2, 0, i2, l2, d2)) {
+    var f2 = S(g2, s2);
+    return M(c2), f2;
+  }
+  N(c2, "invalid usage");
+}
+function q(e, t2, a2, _2, n2, s2) {
+  var c2 = [];
+  Y(s2);
+  var p2 = K(e = O(c2, e, "message")), o2 = e.length;
+  c2.push(p2);
+  var h2 = null, y2 = 0;
+  null != t2 && (h2 = K(t2 = O(c2, t2, "additional_data")), y2 = t2.length, c2.push(h2));
+  var i2 = null;
+  null != a2 && (i2 = K(a2 = O(c2, a2, "secret_nonce")), a2.length, c2.push(i2)), _2 = O(c2, _2, "public_nonce");
+  var l2, u2 = 0 | r._crypto_aead_aegis256_npubbytes();
+  _2.length !== u2 && L(c2, "invalid public_nonce length"), l2 = K(_2), c2.push(l2), n2 = O(c2, n2, "key");
+  var d2, v2 = 0 | r._crypto_aead_aegis256_keybytes();
+  n2.length !== v2 && L(c2, "invalid key length"), d2 = K(n2), c2.push(d2);
+  var g2 = new B(0 | o2), b2 = g2.address;
+  c2.push(b2);
+  var f2 = new B(0 | r._crypto_aead_aegis256_abytes()), m2 = f2.address;
+  if (c2.push(m2), 0 === r._crypto_aead_aegis256_encrypt_detached(b2, m2, null, p2, o2, 0, h2, y2, 0, i2, l2, d2)) {
+    var k2 = S({ ciphertext: g2, mac: f2 }, s2);
+    return M(c2), k2;
+  }
+  N(c2, "invalid usage");
+}
+function H(e) {
+  var t2 = [];
+  Y(e);
+  var a2 = new B(0 | r._crypto_aead_aegis256_keybytes()), _2 = a2.address;
+  t2.push(_2), r._crypto_aead_aegis256_keygen(_2);
+  var n2 = S(a2, e);
+  return M(t2), n2;
+}
+function z(e, t2, a2, _2, n2, s2) {
+  var c2 = [];
+  Y(s2);
+  var p2 = null;
+  null != e && (p2 = K(e = O(c2, e, "secret_nonce")), e.length, c2.push(p2)), t2 = O(c2, t2, "ciphertext");
+  var o2, h2 = r._crypto_aead_chacha20poly1305_abytes(), y2 = t2.length;
+  y2 < h2 && L(c2, "ciphertext is too short"), o2 = K(t2), c2.push(o2);
+  var i2 = null, l2 = 0;
+  null != a2 && (i2 = K(a2 = O(c2, a2, "additional_data")), l2 = a2.length, c2.push(i2)), _2 = O(c2, _2, "public_nonce");
+  var u2, d2 = 0 | r._crypto_aead_chacha20poly1305_npubbytes();
+  _2.length !== d2 && L(c2, "invalid public_nonce length"), u2 = K(_2), c2.push(u2), n2 = O(c2, n2, "key");
+  var v2, g2 = 0 | r._crypto_aead_chacha20poly1305_keybytes();
+  n2.length !== g2 && L(c2, "invalid key length"), v2 = K(n2), c2.push(v2);
+  var b2 = new B(y2 - r._crypto_aead_chacha20poly1305_abytes() | 0), f2 = b2.address;
+  if (c2.push(f2), 0 === r._crypto_aead_chacha20poly1305_decrypt(f2, null, p2, o2, y2, 0, i2, l2, 0, u2, v2)) {
+    var m2 = S(b2, s2);
+    return M(c2), m2;
+  }
+  N(c2, "ciphertext cannot be decrypted using that key");
+}
+function W(e, t2, a2, _2, n2, s2, c2) {
+  var p2 = [];
+  Y(c2);
+  var o2 = null;
+  null != e && (o2 = K(e = O(p2, e, "secret_nonce")), e.length, p2.push(o2));
+  var h2 = K(t2 = O(p2, t2, "ciphertext")), y2 = t2.length;
+  p2.push(h2), a2 = O(p2, a2, "mac");
+  var i2, l2 = 0 | r._crypto_box_macbytes();
+  a2.length !== l2 && L(p2, "invalid mac length"), i2 = K(a2), p2.push(i2);
+  var u2 = null, d2 = 0;
+  null != _2 && (u2 = K(_2 = O(p2, _2, "additional_data")), d2 = _2.length, p2.push(u2)), n2 = O(p2, n2, "public_nonce");
+  var v2, g2 = 0 | r._crypto_aead_chacha20poly1305_npubbytes();
+  n2.length !== g2 && L(p2, "invalid public_nonce length"), v2 = K(n2), p2.push(v2), s2 = O(p2, s2, "key");
+  var b2, f2 = 0 | r._crypto_aead_chacha20poly1305_keybytes();
+  s2.length !== f2 && L(p2, "invalid key length"), b2 = K(s2), p2.push(b2);
+  var m2 = new B(0 | y2), k2 = m2.address;
+  if (p2.push(k2), 0 === r._crypto_aead_chacha20poly1305_decrypt_detached(k2, o2, h2, y2, 0, i2, u2, d2, 0, v2, b2)) {
+    var x2 = S(m2, c2);
+    return M(p2), x2;
+  }
+  N(p2, "ciphertext cannot be decrypted using that key");
+}
+function j(e, t2, a2, _2, n2, s2) {
+  var c2 = [];
+  Y(s2);
+  var p2 = K(e = O(c2, e, "message")), o2 = e.length;
+  c2.push(p2);
+  var h2 = null, y2 = 0;
+  null != t2 && (h2 = K(t2 = O(c2, t2, "additional_data")), y2 = t2.length, c2.push(h2));
+  var i2 = null;
+  null != a2 && (i2 = K(a2 = O(c2, a2, "secret_nonce")), a2.length, c2.push(i2)), _2 = O(c2, _2, "public_nonce");
+  var l2, u2 = 0 | r._crypto_aead_chacha20poly1305_npubbytes();
+  _2.length !== u2 && L(c2, "invalid public_nonce length"), l2 = K(_2), c2.push(l2), n2 = O(c2, n2, "key");
+  var d2, v2 = 0 | r._crypto_aead_chacha20poly1305_keybytes();
+  n2.length !== v2 && L(c2, "invalid key length"), d2 = K(n2), c2.push(d2);
+  var g2 = new B(o2 + r._crypto_aead_chacha20poly1305_abytes() | 0), b2 = g2.address;
+  if (c2.push(b2), 0 === r._crypto_aead_chacha20poly1305_encrypt(b2, null, p2, o2, 0, h2, y2, 0, i2, l2, d2)) {
+    var f2 = S(g2, s2);
+    return M(c2), f2;
+  }
+  N(c2, "invalid usage");
+}
+function J(e, t2, a2, _2, n2, s2) {
+  var c2 = [];
+  Y(s2);
+  var p2 = K(e = O(c2, e, "message")), o2 = e.length;
+  c2.push(p2);
+  var h2 = null, y2 = 0;
+  null != t2 && (h2 = K(t2 = O(c2, t2, "additional_data")), y2 = t2.length, c2.push(h2));
+  var i2 = null;
+  null != a2 && (i2 = K(a2 = O(c2, a2, "secret_nonce")), a2.length, c2.push(i2)), _2 = O(c2, _2, "public_nonce");
+  var l2, u2 = 0 | r._crypto_aead_chacha20poly1305_npubbytes();
+  _2.length !== u2 && L(c2, "invalid public_nonce length"), l2 = K(_2), c2.push(l2), n2 = O(c2, n2, "key");
+  var d2, v2 = 0 | r._crypto_aead_chacha20poly1305_keybytes();
+  n2.length !== v2 && L(c2, "invalid key length"), d2 = K(n2), c2.push(d2);
+  var g2 = new B(0 | o2), b2 = g2.address;
+  c2.push(b2);
+  var f2 = new B(0 | r._crypto_aead_chacha20poly1305_abytes()), m2 = f2.address;
+  if (c2.push(m2), 0 === r._crypto_aead_chacha20poly1305_encrypt_detached(b2, m2, null, p2, o2, 0, h2, y2, 0, i2, l2, d2)) {
+    var k2 = S({ ciphertext: g2, mac: f2 }, s2);
+    return M(c2), k2;
+  }
+  N(c2, "invalid usage");
+}
+function Q(e, t2, a2, _2, n2, s2) {
+  var c2 = [];
+  Y(s2);
+  var p2 = null;
+  null != e && (p2 = K(e = O(c2, e, "secret_nonce")), e.length, c2.push(p2)), t2 = O(c2, t2, "ciphertext");
+  var o2, h2 = r._crypto_aead_chacha20poly1305_ietf_abytes(), y2 = t2.length;
+  y2 < h2 && L(c2, "ciphertext is too short"), o2 = K(t2), c2.push(o2);
+  var i2 = null, l2 = 0;
+  null != a2 && (i2 = K(a2 = O(c2, a2, "additional_data")), l2 = a2.length, c2.push(i2)), _2 = O(c2, _2, "public_nonce");
+  var u2, d2 = 0 | r._crypto_aead_chacha20poly1305_ietf_npubbytes();
+  _2.length !== d2 && L(c2, "invalid public_nonce length"), u2 = K(_2), c2.push(u2), n2 = O(c2, n2, "key");
+  var v2, g2 = 0 | r._crypto_aead_chacha20poly1305_ietf_keybytes();
+  n2.length !== g2 && L(c2, "invalid key length"), v2 = K(n2), c2.push(v2);
+  var b2 = new B(y2 - r._crypto_aead_chacha20poly1305_ietf_abytes() | 0), f2 = b2.address;
+  if (c2.push(f2), 0 === r._crypto_aead_chacha20poly1305_ietf_decrypt(f2, null, p2, o2, y2, 0, i2, l2, 0, u2, v2)) {
+    var m2 = S(b2, s2);
+    return M(c2), m2;
+  }
+  N(c2, "ciphertext cannot be decrypted using that key");
+}
+function Z(e, t2, a2, _2, n2, s2, c2) {
+  var p2 = [];
+  Y(c2);
+  var o2 = null;
+  null != e && (o2 = K(e = O(p2, e, "secret_nonce")), e.length, p2.push(o2));
+  var h2 = K(t2 = O(p2, t2, "ciphertext")), y2 = t2.length;
+  p2.push(h2), a2 = O(p2, a2, "mac");
+  var i2, l2 = 0 | r._crypto_box_macbytes();
+  a2.length !== l2 && L(p2, "invalid mac length"), i2 = K(a2), p2.push(i2);
+  var u2 = null, d2 = 0;
+  null != _2 && (u2 = K(_2 = O(p2, _2, "additional_data")), d2 = _2.length, p2.push(u2)), n2 = O(p2, n2, "public_nonce");
+  var v2, g2 = 0 | r._crypto_aead_chacha20poly1305_ietf_npubbytes();
+  n2.length !== g2 && L(p2, "invalid public_nonce length"), v2 = K(n2), p2.push(v2), s2 = O(p2, s2, "key");
+  var b2, f2 = 0 | r._crypto_aead_chacha20poly1305_ietf_keybytes();
+  s2.length !== f2 && L(p2, "invalid key length"), b2 = K(s2), p2.push(b2);
+  var m2 = new B(0 | y2), k2 = m2.address;
+  if (p2.push(k2), 0 === r._crypto_aead_chacha20poly1305_ietf_decrypt_detached(k2, o2, h2, y2, 0, i2, u2, d2, 0, v2, b2)) {
+    var x2 = S(m2, c2);
+    return M(p2), x2;
+  }
+  N(p2, "ciphertext cannot be decrypted using that key");
+}
+function $(e, t2, a2, _2, n2, s2) {
+  var c2 = [];
+  Y(s2);
+  var p2 = K(e = O(c2, e, "message")), o2 = e.length;
+  c2.push(p2);
+  var h2 = null, y2 = 0;
+  null != t2 && (h2 = K(t2 = O(c2, t2, "additional_data")), y2 = t2.length, c2.push(h2));
+  var i2 = null;
+  null != a2 && (i2 = K(a2 = O(c2, a2, "secret_nonce")), a2.length, c2.push(i2)), _2 = O(c2, _2, "public_nonce");
+  var l2, u2 = 0 | r._crypto_aead_chacha20poly1305_ietf_npubbytes();
+  _2.length !== u2 && L(c2, "invalid public_nonce length"), l2 = K(_2), c2.push(l2), n2 = O(c2, n2, "key");
+  var d2, v2 = 0 | r._crypto_aead_chacha20poly1305_ietf_keybytes();
+  n2.length !== v2 && L(c2, "invalid key length"), d2 = K(n2), c2.push(d2);
+  var g2 = new B(o2 + r._crypto_aead_chacha20poly1305_ietf_abytes() | 0), b2 = g2.address;
+  if (c2.push(b2), 0 === r._crypto_aead_chacha20poly1305_ietf_encrypt(b2, null, p2, o2, 0, h2, y2, 0, i2, l2, d2)) {
+    var f2 = S(g2, s2);
+    return M(c2), f2;
+  }
+  N(c2, "invalid usage");
+}
+function ee(e, t2, a2, _2, n2, s2) {
+  var c2 = [];
+  Y(s2);
+  var p2 = K(e = O(c2, e, "message")), o2 = e.length;
+  c2.push(p2);
+  var h2 = null, y2 = 0;
+  null != t2 && (h2 = K(t2 = O(c2, t2, "additional_data")), y2 = t2.length, c2.push(h2));
+  var i2 = null;
+  null != a2 && (i2 = K(a2 = O(c2, a2, "secret_nonce")), a2.length, c2.push(i2)), _2 = O(c2, _2, "public_nonce");
+  var l2, u2 = 0 | r._crypto_aead_chacha20poly1305_ietf_npubbytes();
+  _2.length !== u2 && L(c2, "invalid public_nonce length"), l2 = K(_2), c2.push(l2), n2 = O(c2, n2, "key");
+  var d2, v2 = 0 | r._crypto_aead_chacha20poly1305_ietf_keybytes();
+  n2.length !== v2 && L(c2, "invalid key length"), d2 = K(n2), c2.push(d2);
+  var g2 = new B(0 | o2), b2 = g2.address;
+  c2.push(b2);
+  var f2 = new B(0 | r._crypto_aead_chacha20poly1305_ietf_abytes()), m2 = f2.address;
+  if (c2.push(m2), 0 === r._crypto_aead_chacha20poly1305_ietf_encrypt_detached(b2, m2, null, p2, o2, 0, h2, y2, 0, i2, l2, d2)) {
+    var k2 = S({ ciphertext: g2, mac: f2 }, s2);
+    return M(c2), k2;
+  }
+  N(c2, "invalid usage");
+}
+function re(e) {
+  var t2 = [];
+  Y(e);
+  var a2 = new B(0 | r._crypto_aead_chacha20poly1305_ietf_keybytes()), _2 = a2.address;
+  t2.push(_2), r._crypto_aead_chacha20poly1305_ietf_keygen(_2);
+  var n2 = S(a2, e);
+  return M(t2), n2;
+}
+function te2(e) {
+  var t2 = [];
+  Y(e);
+  var a2 = new B(0 | r._crypto_aead_chacha20poly1305_keybytes()), _2 = a2.address;
+  t2.push(_2), r._crypto_aead_chacha20poly1305_keygen(_2);
+  var n2 = S(a2, e);
+  return M(t2), n2;
+}
+function ae(e, t2, a2, _2, n2, s2) {
+  var c2 = [];
+  Y(s2);
+  var p2 = null;
+  null != e && (p2 = K(e = O(c2, e, "secret_nonce")), e.length, c2.push(p2)), t2 = O(c2, t2, "ciphertext");
+  var o2, h2 = r._crypto_aead_xchacha20poly1305_ietf_abytes(), y2 = t2.length;
+  y2 < h2 && L(c2, "ciphertext is too short"), o2 = K(t2), c2.push(o2);
+  var i2 = null, l2 = 0;
+  null != a2 && (i2 = K(a2 = O(c2, a2, "additional_data")), l2 = a2.length, c2.push(i2)), _2 = O(c2, _2, "public_nonce");
+  var u2, d2 = 0 | r._crypto_aead_xchacha20poly1305_ietf_npubbytes();
+  _2.length !== d2 && L(c2, "invalid public_nonce length"), u2 = K(_2), c2.push(u2), n2 = O(c2, n2, "key");
+  var v2, g2 = 0 | r._crypto_aead_xchacha20poly1305_ietf_keybytes();
+  n2.length !== g2 && L(c2, "invalid key length"), v2 = K(n2), c2.push(v2);
+  var b2 = new B(y2 - r._crypto_aead_xchacha20poly1305_ietf_abytes() | 0), f2 = b2.address;
+  if (c2.push(f2), 0 === r._crypto_aead_xchacha20poly1305_ietf_decrypt(f2, null, p2, o2, y2, 0, i2, l2, 0, u2, v2)) {
+    var m2 = S(b2, s2);
+    return M(c2), m2;
+  }
+  N(c2, "ciphertext cannot be decrypted using that key");
+}
+function _e(e, t2, a2, _2, n2, s2, c2) {
+  var p2 = [];
+  Y(c2);
+  var o2 = null;
+  null != e && (o2 = K(e = O(p2, e, "secret_nonce")), e.length, p2.push(o2));
+  var h2 = K(t2 = O(p2, t2, "ciphertext")), y2 = t2.length;
+  p2.push(h2), a2 = O(p2, a2, "mac");
+  var i2, l2 = 0 | r._crypto_box_macbytes();
+  a2.length !== l2 && L(p2, "invalid mac length"), i2 = K(a2), p2.push(i2);
+  var u2 = null, d2 = 0;
+  null != _2 && (u2 = K(_2 = O(p2, _2, "additional_data")), d2 = _2.length, p2.push(u2)), n2 = O(p2, n2, "public_nonce");
+  var v2, g2 = 0 | r._crypto_aead_xchacha20poly1305_ietf_npubbytes();
+  n2.length !== g2 && L(p2, "invalid public_nonce length"), v2 = K(n2), p2.push(v2), s2 = O(p2, s2, "key");
+  var b2, f2 = 0 | r._crypto_aead_xchacha20poly1305_ietf_keybytes();
+  s2.length !== f2 && L(p2, "invalid key length"), b2 = K(s2), p2.push(b2);
+  var m2 = new B(0 | y2), k2 = m2.address;
+  if (p2.push(k2), 0 === r._crypto_aead_xchacha20poly1305_ietf_decrypt_detached(k2, o2, h2, y2, 0, i2, u2, d2, 0, v2, b2)) {
+    var x2 = S(m2, c2);
+    return M(p2), x2;
+  }
+  N(p2, "ciphertext cannot be decrypted using that key");
+}
+function ne(e, t2, a2, _2, n2, s2) {
+  var c2 = [];
+  Y(s2);
+  var p2 = K(e = O(c2, e, "message")), o2 = e.length;
+  c2.push(p2);
+  var h2 = null, y2 = 0;
+  null != t2 && (h2 = K(t2 = O(c2, t2, "additional_data")), y2 = t2.length, c2.push(h2));
+  var i2 = null;
+  null != a2 && (i2 = K(a2 = O(c2, a2, "secret_nonce")), a2.length, c2.push(i2)), _2 = O(c2, _2, "public_nonce");
+  var l2, u2 = 0 | r._crypto_aead_xchacha20poly1305_ietf_npubbytes();
+  _2.length !== u2 && L(c2, "invalid public_nonce length"), l2 = K(_2), c2.push(l2), n2 = O(c2, n2, "key");
+  var d2, v2 = 0 | r._crypto_aead_xchacha20poly1305_ietf_keybytes();
+  n2.length !== v2 && L(c2, "invalid key length"), d2 = K(n2), c2.push(d2);
+  var g2 = new B(o2 + r._crypto_aead_xchacha20poly1305_ietf_abytes() | 0), b2 = g2.address;
+  if (c2.push(b2), 0 === r._crypto_aead_xchacha20poly1305_ietf_encrypt(b2, null, p2, o2, 0, h2, y2, 0, i2, l2, d2)) {
+    var f2 = S(g2, s2);
+    return M(c2), f2;
+  }
+  N(c2, "invalid usage");
+}
+function se(e, t2, a2, _2, n2, s2) {
+  var c2 = [];
+  Y(s2);
+  var p2 = K(e = O(c2, e, "message")), o2 = e.length;
+  c2.push(p2);
+  var h2 = null, y2 = 0;
+  null != t2 && (h2 = K(t2 = O(c2, t2, "additional_data")), y2 = t2.length, c2.push(h2));
+  var i2 = null;
+  null != a2 && (i2 = K(a2 = O(c2, a2, "secret_nonce")), a2.length, c2.push(i2)), _2 = O(c2, _2, "public_nonce");
+  var l2, u2 = 0 | r._crypto_aead_xchacha20poly1305_ietf_npubbytes();
+  _2.length !== u2 && L(c2, "invalid public_nonce length"), l2 = K(_2), c2.push(l2), n2 = O(c2, n2, "key");
+  var d2, v2 = 0 | r._crypto_aead_xchacha20poly1305_ietf_keybytes();
+  n2.length !== v2 && L(c2, "invalid key length"), d2 = K(n2), c2.push(d2);
+  var g2 = new B(0 | o2), b2 = g2.address;
+  c2.push(b2);
+  var f2 = new B(0 | r._crypto_aead_xchacha20poly1305_ietf_abytes()), m2 = f2.address;
+  if (c2.push(m2), 0 === r._crypto_aead_xchacha20poly1305_ietf_encrypt_detached(b2, m2, null, p2, o2, 0, h2, y2, 0, i2, l2, d2)) {
+    var k2 = S({ ciphertext: g2, mac: f2 }, s2);
+    return M(c2), k2;
+  }
+  N(c2, "invalid usage");
+}
+function ce(e) {
+  var t2 = [];
+  Y(e);
+  var a2 = new B(0 | r._crypto_aead_xchacha20poly1305_ietf_keybytes()), _2 = a2.address;
+  t2.push(_2), r._crypto_aead_xchacha20poly1305_ietf_keygen(_2);
+  var n2 = S(a2, e);
+  return M(t2), n2;
+}
+function pe(e, t2, a2) {
+  var _2 = [];
+  Y(a2);
+  var n2 = K(e = O(_2, e, "message")), s2 = e.length;
+  _2.push(n2), t2 = O(_2, t2, "key");
+  var c2, p2 = 0 | r._crypto_auth_keybytes();
+  t2.length !== p2 && L(_2, "invalid key length"), c2 = K(t2), _2.push(c2);
+  var o2 = new B(0 | r._crypto_auth_bytes()), h2 = o2.address;
+  if (_2.push(h2), !(0 | r._crypto_auth(h2, n2, s2, 0, c2))) {
+    var y2 = S(o2, a2);
+    return M(_2), y2;
+  }
+  N(_2, "invalid usage");
+}
+function oe(e, t2, a2) {
+  var _2 = [];
+  Y(a2);
+  var n2 = K(e = O(_2, e, "message")), s2 = e.length;
+  _2.push(n2), t2 = O(_2, t2, "key");
+  var c2, p2 = 0 | r._crypto_auth_hmacsha256_keybytes();
+  t2.length !== p2 && L(_2, "invalid key length"), c2 = K(t2), _2.push(c2);
+  var o2 = new B(0 | r._crypto_auth_hmacsha256_bytes()), h2 = o2.address;
+  if (_2.push(h2), !(0 | r._crypto_auth_hmacsha256(h2, n2, s2, 0, c2))) {
+    var y2 = S(o2, a2);
+    return M(_2), y2;
+  }
+  N(_2, "invalid usage");
+}
+function he(e, t2) {
+  var a2 = [];
+  Y(t2), U(a2, e, "state_address");
+  var _2 = new B(0 | r._crypto_auth_hmacsha256_bytes()), n2 = _2.address;
+  if (a2.push(n2), !(0 | r._crypto_auth_hmacsha256_final(e, n2))) {
+    var s2 = (r._free(e), S(_2, t2));
+    return M(a2), s2;
+  }
+  N(a2, "invalid usage");
+}
+function ye(e, t2) {
+  var a2 = [];
+  Y(t2);
+  var _2 = null, n2 = 0;
+  null != e && (_2 = K(e = O(a2, e, "key")), n2 = e.length, a2.push(_2));
+  var s2 = new B(208).address;
+  if (!(0 | r._crypto_auth_hmacsha256_init(s2, _2, n2))) {
+    var c2 = s2;
+    return M(a2), c2;
+  }
+  N(a2, "invalid usage");
+}
+function ie(e) {
+  var t2 = [];
+  Y(e);
+  var a2 = new B(0 | r._crypto_auth_hmacsha256_keybytes()), _2 = a2.address;
+  t2.push(_2), r._crypto_auth_hmacsha256_keygen(_2);
+  var n2 = S(a2, e);
+  return M(t2), n2;
+}
+function le(e, t2, a2) {
+  var _2 = [];
+  Y(a2), U(_2, e, "state_address");
+  var n2 = K(t2 = O(_2, t2, "message_chunk")), s2 = t2.length;
+  _2.push(n2), 0 | r._crypto_auth_hmacsha256_update(e, n2, s2) && N(_2, "invalid usage"), M(_2);
+}
+function ue(e, t2, a2) {
+  var _2 = [];
+  e = O(_2, e, "tag");
+  var n2, s2 = 0 | r._crypto_auth_hmacsha256_bytes();
+  e.length !== s2 && L(_2, "invalid tag length"), n2 = K(e), _2.push(n2);
+  var c2 = K(t2 = O(_2, t2, "message")), p2 = t2.length;
+  _2.push(c2), a2 = O(_2, a2, "key");
+  var o2, h2 = 0 | r._crypto_auth_hmacsha256_keybytes();
+  a2.length !== h2 && L(_2, "invalid key length"), o2 = K(a2), _2.push(o2);
+  var y2 = !(0 | r._crypto_auth_hmacsha256_verify(n2, c2, p2, 0, o2));
+  return M(_2), y2;
+}
+function de(e, t2, a2) {
+  var _2 = [];
+  Y(a2);
+  var n2 = K(e = O(_2, e, "message")), s2 = e.length;
+  _2.push(n2), t2 = O(_2, t2, "key");
+  var c2, p2 = 0 | r._crypto_auth_hmacsha512_keybytes();
+  t2.length !== p2 && L(_2, "invalid key length"), c2 = K(t2), _2.push(c2);
+  var o2 = new B(0 | r._crypto_auth_hmacsha512_bytes()), h2 = o2.address;
+  if (_2.push(h2), !(0 | r._crypto_auth_hmacsha512(h2, n2, s2, 0, c2))) {
+    var y2 = S(o2, a2);
+    return M(_2), y2;
+  }
+  N(_2, "invalid usage");
+}
+function ve(e, t2, a2) {
+  var _2 = [];
+  Y(a2);
+  var n2 = K(e = O(_2, e, "message")), s2 = e.length;
+  _2.push(n2), t2 = O(_2, t2, "key");
+  var c2, p2 = 0 | r._crypto_auth_hmacsha512256_keybytes();
+  t2.length !== p2 && L(_2, "invalid key length"), c2 = K(t2), _2.push(c2);
+  var o2 = new B(0 | r._crypto_auth_hmacsha512256_bytes()), h2 = o2.address;
+  if (_2.push(h2), !(0 | r._crypto_auth_hmacsha512256(h2, n2, s2, 0, c2))) {
+    var y2 = S(o2, a2);
+    return M(_2), y2;
+  }
+  N(_2, "invalid usage");
+}
+function ge(e, t2) {
+  var a2 = [];
+  Y(t2), U(a2, e, "state_address");
+  var _2 = new B(0 | r._crypto_auth_hmacsha512256_bytes()), n2 = _2.address;
+  if (a2.push(n2), !(0 | r._crypto_auth_hmacsha512256_final(e, n2))) {
+    var s2 = (r._free(e), S(_2, t2));
+    return M(a2), s2;
+  }
+  N(a2, "invalid usage");
+}
+function be(e, t2) {
+  var a2 = [];
+  Y(t2);
+  var _2 = null, n2 = 0;
+  null != e && (_2 = K(e = O(a2, e, "key")), n2 = e.length, a2.push(_2));
+  var s2 = new B(416).address;
+  if (!(0 | r._crypto_auth_hmacsha512256_init(s2, _2, n2))) {
+    var c2 = s2;
+    return M(a2), c2;
+  }
+  N(a2, "invalid usage");
+}
+function fe(e) {
+  var t2 = [];
+  Y(e);
+  var a2 = new B(0 | r._crypto_auth_hmacsha512256_keybytes()), _2 = a2.address;
+  t2.push(_2), r._crypto_auth_hmacsha512256_keygen(_2);
+  var n2 = S(a2, e);
+  return M(t2), n2;
+}
+function me(e, t2, a2) {
+  var _2 = [];
+  Y(a2), U(_2, e, "state_address");
+  var n2 = K(t2 = O(_2, t2, "message_chunk")), s2 = t2.length;
+  _2.push(n2), 0 | r._crypto_auth_hmacsha512256_update(e, n2, s2) && N(_2, "invalid usage"), M(_2);
+}
+function ke(e, t2, a2) {
+  var _2 = [];
+  e = O(_2, e, "tag");
+  var n2, s2 = 0 | r._crypto_auth_hmacsha512256_bytes();
+  e.length !== s2 && L(_2, "invalid tag length"), n2 = K(e), _2.push(n2);
+  var c2 = K(t2 = O(_2, t2, "message")), p2 = t2.length;
+  _2.push(c2), a2 = O(_2, a2, "key");
+  var o2, h2 = 0 | r._crypto_auth_hmacsha512256_keybytes();
+  a2.length !== h2 && L(_2, "invalid key length"), o2 = K(a2), _2.push(o2);
+  var y2 = !(0 | r._crypto_auth_hmacsha512256_verify(n2, c2, p2, 0, o2));
+  return M(_2), y2;
+}
+function xe(e, t2) {
+  var a2 = [];
+  Y(t2), U(a2, e, "state_address");
+  var _2 = new B(0 | r._crypto_auth_hmacsha512_bytes()), n2 = _2.address;
+  if (a2.push(n2), !(0 | r._crypto_auth_hmacsha512_final(e, n2))) {
+    var s2 = (r._free(e), S(_2, t2));
+    return M(a2), s2;
+  }
+  N(a2, "invalid usage");
+}
+function Ee(e, t2) {
+  var a2 = [];
+  Y(t2);
+  var _2 = null, n2 = 0;
+  null != e && (_2 = K(e = O(a2, e, "key")), n2 = e.length, a2.push(_2));
+  var s2 = new B(416).address;
+  if (!(0 | r._crypto_auth_hmacsha512_init(s2, _2, n2))) {
+    var c2 = s2;
+    return M(a2), c2;
+  }
+  N(a2, "invalid usage");
+}
+function Te(e) {
+  var t2 = [];
+  Y(e);
+  var a2 = new B(0 | r._crypto_auth_hmacsha512_keybytes()), _2 = a2.address;
+  t2.push(_2), r._crypto_auth_hmacsha512_keygen(_2);
+  var n2 = S(a2, e);
+  return M(t2), n2;
+}
+function Se(e, t2, a2) {
+  var _2 = [];
+  Y(a2), U(_2, e, "state_address");
+  var n2 = K(t2 = O(_2, t2, "message_chunk")), s2 = t2.length;
+  _2.push(n2), 0 | r._crypto_auth_hmacsha512_update(e, n2, s2) && N(_2, "invalid usage"), M(_2);
+}
+function we(e, t2, a2) {
+  var _2 = [];
+  e = O(_2, e, "tag");
+  var n2, s2 = 0 | r._crypto_auth_hmacsha512_bytes();
+  e.length !== s2 && L(_2, "invalid tag length"), n2 = K(e), _2.push(n2);
+  var c2 = K(t2 = O(_2, t2, "message")), p2 = t2.length;
+  _2.push(c2), a2 = O(_2, a2, "key");
+  var o2, h2 = 0 | r._crypto_auth_hmacsha512_keybytes();
+  a2.length !== h2 && L(_2, "invalid key length"), o2 = K(a2), _2.push(o2);
+  var y2 = !(0 | r._crypto_auth_hmacsha512_verify(n2, c2, p2, 0, o2));
+  return M(_2), y2;
+}
+function Ye(e) {
+  var t2 = [];
+  Y(e);
+  var a2 = new B(0 | r._crypto_auth_keybytes()), _2 = a2.address;
+  t2.push(_2), r._crypto_auth_keygen(_2);
+  var n2 = S(a2, e);
+  return M(t2), n2;
+}
+function Be(e, t2, a2) {
+  var _2 = [];
+  e = O(_2, e, "tag");
+  var n2, s2 = 0 | r._crypto_auth_bytes();
+  e.length !== s2 && L(_2, "invalid tag length"), n2 = K(e), _2.push(n2);
+  var c2 = K(t2 = O(_2, t2, "message")), p2 = t2.length;
+  _2.push(c2), a2 = O(_2, a2, "key");
+  var o2, h2 = 0 | r._crypto_auth_keybytes();
+  a2.length !== h2 && L(_2, "invalid key length"), o2 = K(a2), _2.push(o2);
+  var y2 = !(0 | r._crypto_auth_verify(n2, c2, p2, 0, o2));
+  return M(_2), y2;
+}
+function Ke(e, t2, a2) {
+  var _2 = [];
+  Y(a2), e = O(_2, e, "publicKey");
+  var n2, s2 = 0 | r._crypto_box_publickeybytes();
+  e.length !== s2 && L(_2, "invalid publicKey length"), n2 = K(e), _2.push(n2), t2 = O(_2, t2, "privateKey");
+  var c2, p2 = 0 | r._crypto_box_secretkeybytes();
+  t2.length !== p2 && L(_2, "invalid privateKey length"), c2 = K(t2), _2.push(c2);
+  var o2 = new B(0 | r._crypto_box_beforenmbytes()), h2 = o2.address;
+  if (_2.push(h2), !(0 | r._crypto_box_beforenm(h2, n2, c2))) {
+    var y2 = S(o2, a2);
+    return M(_2), y2;
+  }
+  N(_2, "invalid usage");
+}
+function Ae(e, t2, a2) {
+  var _2 = [];
+  Y(a2), e = O(_2, e, "publicKey");
+  var n2, s2 = 0 | r._crypto_box_curve25519xchacha20poly1305_publickeybytes();
+  e.length !== s2 && L(_2, "invalid publicKey length"), n2 = K(e), _2.push(n2), t2 = O(_2, t2, "privateKey");
+  var c2, p2 = 0 | r._crypto_box_curve25519xchacha20poly1305_secretkeybytes();
+  t2.length !== p2 && L(_2, "invalid privateKey length"), c2 = K(t2), _2.push(c2);
+  var o2 = new B(0 | r._crypto_box_curve25519xchacha20poly1305_beforenmbytes()), h2 = o2.address;
+  if (_2.push(h2), !(0 | r._crypto_box_curve25519xchacha20poly1305_beforenm(h2, n2, c2))) {
+    var y2 = S(o2, a2);
+    return M(_2), y2;
+  }
+  N(_2, "invalid usage");
+}
+function Ie(e, t2, a2, _2, n2) {
+  var s2 = [];
+  Y(n2);
+  var c2 = K(e = O(s2, e, "message")), p2 = e.length;
+  s2.push(c2), t2 = O(s2, t2, "nonce");
+  var o2, h2 = 0 | r._crypto_box_curve25519xchacha20poly1305_noncebytes();
+  t2.length !== h2 && L(s2, "invalid nonce length"), o2 = K(t2), s2.push(o2), a2 = O(s2, a2, "publicKey");
+  var y2, i2 = 0 | r._crypto_box_curve25519xchacha20poly1305_publickeybytes();
+  a2.length !== i2 && L(s2, "invalid publicKey length"), y2 = K(a2), s2.push(y2), _2 = O(s2, _2, "privateKey");
+  var l2, u2 = 0 | r._crypto_box_curve25519xchacha20poly1305_secretkeybytes();
+  _2.length !== u2 && L(s2, "invalid privateKey length"), l2 = K(_2), s2.push(l2);
+  var d2 = new B(0 | p2), v2 = d2.address;
+  s2.push(v2);
+  var g2 = new B(0 | r._crypto_box_curve25519xchacha20poly1305_macbytes()), b2 = g2.address;
+  if (s2.push(b2), !(0 | r._crypto_box_curve25519xchacha20poly1305_detached(v2, b2, c2, p2, 0, o2, y2, l2))) {
+    var f2 = S({ ciphertext: d2, mac: g2 }, n2);
+    return M(s2), f2;
+  }
+  N(s2, "invalid usage");
+}
+function Me(e, t2, a2, _2) {
+  var n2 = [];
+  Y(_2);
+  var s2 = K(e = O(n2, e, "message")), c2 = e.length;
+  n2.push(s2), t2 = O(n2, t2, "nonce");
+  var p2, o2 = 0 | r._crypto_box_curve25519xchacha20poly1305_noncebytes();
+  t2.length !== o2 && L(n2, "invalid nonce length"), p2 = K(t2), n2.push(p2), a2 = O(n2, a2, "sharedKey");
+  var h2, y2 = 0 | r._crypto_box_curve25519xchacha20poly1305_beforenmbytes();
+  a2.length !== y2 && L(n2, "invalid sharedKey length"), h2 = K(a2), n2.push(h2);
+  var i2 = new B(0 | c2), l2 = i2.address;
+  n2.push(l2);
+  var u2 = new B(0 | r._crypto_box_curve25519xchacha20poly1305_macbytes()), d2 = u2.address;
+  if (n2.push(d2), !(0 | r._crypto_box_curve25519xchacha20poly1305_detached_afternm(l2, d2, s2, c2, 0, p2, h2))) {
+    var v2 = S({ ciphertext: i2, mac: u2 }, _2);
+    return M(n2), v2;
+  }
+  N(n2, "invalid usage");
+}
+function Ne(e, t2, a2, _2, n2) {
+  var s2 = [];
+  Y(n2);
+  var c2 = K(e = O(s2, e, "message")), p2 = e.length;
+  s2.push(c2), t2 = O(s2, t2, "nonce");
+  var o2, h2 = 0 | r._crypto_box_curve25519xchacha20poly1305_noncebytes();
+  t2.length !== h2 && L(s2, "invalid nonce length"), o2 = K(t2), s2.push(o2), a2 = O(s2, a2, "publicKey");
+  var y2, i2 = 0 | r._crypto_box_curve25519xchacha20poly1305_publickeybytes();
+  a2.length !== i2 && L(s2, "invalid publicKey length"), y2 = K(a2), s2.push(y2), _2 = O(s2, _2, "privateKey");
+  var l2, u2 = 0 | r._crypto_box_curve25519xchacha20poly1305_secretkeybytes();
+  _2.length !== u2 && L(s2, "invalid privateKey length"), l2 = K(_2), s2.push(l2);
+  var d2 = new B(p2 + r._crypto_box_curve25519xchacha20poly1305_macbytes() | 0), v2 = d2.address;
+  if (s2.push(v2), !(0 | r._crypto_box_curve25519xchacha20poly1305_easy(v2, c2, p2, 0, o2, y2, l2))) {
+    var g2 = S(d2, n2);
+    return M(s2), g2;
+  }
+  N(s2, "invalid usage");
+}
+function Le(e, t2, a2, _2) {
+  var n2 = [];
+  Y(_2);
+  var s2 = K(e = O(n2, e, "message")), c2 = e.length;
+  n2.push(s2), t2 = O(n2, t2, "nonce");
+  var p2, o2 = 0 | r._crypto_box_curve25519xchacha20poly1305_noncebytes();
+  t2.length !== o2 && L(n2, "invalid nonce length"), p2 = K(t2), n2.push(p2), a2 = O(n2, a2, "sharedKey");
+  var h2, y2 = 0 | r._crypto_box_curve25519xchacha20poly1305_beforenmbytes();
+  a2.length !== y2 && L(n2, "invalid sharedKey length"), h2 = K(a2), n2.push(h2);
+  var i2 = new B(c2 + r._crypto_box_curve25519xchacha20poly1305_macbytes() | 0), l2 = i2.address;
+  if (n2.push(l2), !(0 | r._crypto_box_curve25519xchacha20poly1305_easy_afternm(l2, s2, c2, 0, p2, h2))) {
+    var u2 = S(i2, _2);
+    return M(n2), u2;
+  }
+  N(n2, "invalid usage");
+}
+function Ue(e) {
+  var t2 = [];
+  Y(e);
+  var a2 = new B(0 | r._crypto_box_curve25519xchacha20poly1305_publickeybytes()), _2 = a2.address;
+  t2.push(_2);
+  var n2 = new B(0 | r._crypto_box_curve25519xchacha20poly1305_secretkeybytes()), s2 = n2.address;
+  t2.push(s2), r._crypto_box_curve25519xchacha20poly1305_keypair(_2, s2);
+  var c2 = S({ publicKey: a2, privateKey: n2, keyType: "curve25519" }, e);
+  return M(t2), c2;
+}
+function Oe(e, t2, a2, _2, n2, s2) {
+  var c2 = [];
+  Y(s2);
+  var p2 = K(e = O(c2, e, "ciphertext")), o2 = e.length;
+  c2.push(p2), t2 = O(c2, t2, "mac");
+  var h2, y2 = 0 | r._crypto_box_curve25519xchacha20poly1305_macbytes();
+  t2.length !== y2 && L(c2, "invalid mac length"), h2 = K(t2), c2.push(h2), a2 = O(c2, a2, "nonce");
+  var i2, l2 = 0 | r._crypto_box_curve25519xchacha20poly1305_noncebytes();
+  a2.length !== l2 && L(c2, "invalid nonce length"), i2 = K(a2), c2.push(i2), _2 = O(c2, _2, "publicKey");
+  var u2, d2 = 0 | r._crypto_box_curve25519xchacha20poly1305_publickeybytes();
+  _2.length !== d2 && L(c2, "invalid publicKey length"), u2 = K(_2), c2.push(u2), n2 = O(c2, n2, "privateKey");
+  var v2, g2 = 0 | r._crypto_box_curve25519xchacha20poly1305_secretkeybytes();
+  n2.length !== g2 && L(c2, "invalid privateKey length"), v2 = K(n2), c2.push(v2);
+  var b2 = new B(0 | o2), f2 = b2.address;
+  if (c2.push(f2), !(0 | r._crypto_box_curve25519xchacha20poly1305_open_detached(f2, p2, h2, o2, 0, i2, u2, v2))) {
+    var m2 = S(b2, s2);
+    return M(c2), m2;
+  }
+  N(c2, "incorrect key pair for the given ciphertext");
+}
+function Ce(e, t2, a2, _2, n2) {
+  var s2 = [];
+  Y(n2);
+  var c2 = K(e = O(s2, e, "ciphertext")), p2 = e.length;
+  s2.push(c2), t2 = O(s2, t2, "mac");
+  var o2, h2 = 0 | r._crypto_box_curve25519xchacha20poly1305_macbytes();
+  t2.length !== h2 && L(s2, "invalid mac length"), o2 = K(t2), s2.push(o2), a2 = O(s2, a2, "nonce");
+  var y2, i2 = 0 | r._crypto_box_curve25519xchacha20poly1305_noncebytes();
+  a2.length !== i2 && L(s2, "invalid nonce length"), y2 = K(a2), s2.push(y2), _2 = O(s2, _2, "sharedKey");
+  var l2, u2 = 0 | r._crypto_box_curve25519xchacha20poly1305_beforenmbytes();
+  _2.length !== u2 && L(s2, "invalid sharedKey length"), l2 = K(_2), s2.push(l2);
+  var d2 = new B(0 | p2), v2 = d2.address;
+  if (s2.push(v2), !(0 | r._crypto_box_curve25519xchacha20poly1305_open_detached_afternm(v2, c2, o2, p2, 0, y2, l2))) {
+    var g2 = S(d2, n2);
+    return M(s2), g2;
+  }
+  N(s2, "incorrect secret key for the given ciphertext");
+}
+function Re(e, t2, a2, _2, n2) {
+  var s2 = [];
+  Y(n2), e = O(s2, e, "ciphertext");
+  var c2, p2 = r._crypto_box_curve25519xchacha20poly1305_macbytes(), o2 = e.length;
+  o2 < p2 && L(s2, "ciphertext is too short"), c2 = K(e), s2.push(c2), t2 = O(s2, t2, "nonce");
+  var h2, y2 = 0 | r._crypto_box_curve25519xchacha20poly1305_noncebytes();
+  t2.length !== y2 && L(s2, "invalid nonce length"), h2 = K(t2), s2.push(h2), a2 = O(s2, a2, "publicKey");
+  var i2, l2 = 0 | r._crypto_box_curve25519xchacha20poly1305_publickeybytes();
+  a2.length !== l2 && L(s2, "invalid publicKey length"), i2 = K(a2), s2.push(i2), _2 = O(s2, _2, "privateKey");
+  var u2, d2 = 0 | r._crypto_box_curve25519xchacha20poly1305_secretkeybytes();
+  _2.length !== d2 && L(s2, "invalid privateKey length"), u2 = K(_2), s2.push(u2);
+  var v2 = new B(o2 - r._crypto_box_curve25519xchacha20poly1305_macbytes() | 0), g2 = v2.address;
+  if (s2.push(g2), !(0 | r._crypto_box_curve25519xchacha20poly1305_open_easy(g2, c2, o2, 0, h2, i2, u2))) {
+    var b2 = S(v2, n2);
+    return M(s2), b2;
+  }
+  N(s2, "incorrect key pair for the given ciphertext");
+}
+function Pe(e, t2, a2, _2) {
+  var n2 = [];
+  Y(_2);
+  var s2 = K(e = O(n2, e, "ciphertext")), c2 = e.length;
+  n2.push(s2), t2 = O(n2, t2, "nonce");
+  var p2, o2 = 0 | r._crypto_box_curve25519xchacha20poly1305_noncebytes();
+  t2.length !== o2 && L(n2, "invalid nonce length"), p2 = K(t2), n2.push(p2), a2 = O(n2, a2, "sharedKey");
+  var h2, y2 = 0 | r._crypto_box_curve25519xchacha20poly1305_beforenmbytes();
+  a2.length !== y2 && L(n2, "invalid sharedKey length"), h2 = K(a2), n2.push(h2);
+  var i2 = new B(c2 - r._crypto_box_curve25519xchacha20poly1305_macbytes() | 0), l2 = i2.address;
+  if (n2.push(l2), !(0 | r._crypto_box_curve25519xchacha20poly1305_open_easy_afternm(l2, s2, c2, 0, p2, h2))) {
+    var u2 = S(i2, _2);
+    return M(n2), u2;
+  }
+  N(n2, "incorrect secret key for the given ciphertext");
+}
+function Xe(e, t2, a2) {
+  var _2 = [];
+  Y(a2);
+  var n2 = K(e = O(_2, e, "message")), s2 = e.length;
+  _2.push(n2), t2 = O(_2, t2, "publicKey");
+  var c2, p2 = 0 | r._crypto_box_curve25519xchacha20poly1305_publickeybytes();
+  t2.length !== p2 && L(_2, "invalid publicKey length"), c2 = K(t2), _2.push(c2);
+  var o2 = new B(s2 + r._crypto_box_curve25519xchacha20poly1305_sealbytes() | 0), h2 = o2.address;
+  _2.push(h2), r._crypto_box_curve25519xchacha20poly1305_seal(h2, n2, s2, 0, c2);
+  var y2 = S(o2, a2);
+  return M(_2), y2;
+}
+function De(e, t2, a2, _2) {
+  var n2 = [];
+  Y(_2), e = O(n2, e, "ciphertext");
+  var s2, c2 = r._crypto_box_curve25519xchacha20poly1305_sealbytes(), p2 = e.length;
+  p2 < c2 && L(n2, "ciphertext is too short"), s2 = K(e), n2.push(s2), t2 = O(n2, t2, "publicKey");
+  var o2, h2 = 0 | r._crypto_box_curve25519xchacha20poly1305_publickeybytes();
+  t2.length !== h2 && L(n2, "invalid publicKey length"), o2 = K(t2), n2.push(o2), a2 = O(n2, a2, "secretKey");
+  var y2, i2 = 0 | r._crypto_box_curve25519xchacha20poly1305_secretkeybytes();
+  a2.length !== i2 && L(n2, "invalid secretKey length"), y2 = K(a2), n2.push(y2);
+  var l2 = new B(p2 - r._crypto_box_curve25519xchacha20poly1305_sealbytes() | 0), u2 = l2.address;
+  n2.push(u2), r._crypto_box_curve25519xchacha20poly1305_seal_open(u2, s2, p2, 0, o2, y2);
+  var d2 = S(l2, _2);
+  return M(n2), d2;
+}
+function Ge(e, t2) {
+  var a2 = [];
+  Y(t2), e = O(a2, e, "seed");
+  var _2, n2 = 0 | r._crypto_box_curve25519xchacha20poly1305_seedbytes();
+  e.length !== n2 && L(a2, "invalid seed length"), _2 = K(e), a2.push(_2);
+  var s2 = new B(0 | r._crypto_box_curve25519xchacha20poly1305_publickeybytes()), c2 = s2.address;
+  a2.push(c2);
+  var p2 = new B(0 | r._crypto_box_curve25519xchacha20poly1305_secretkeybytes()), o2 = p2.address;
+  if (a2.push(o2), !(0 | r._crypto_box_curve25519xchacha20poly1305_seed_keypair(c2, o2, _2))) {
+    var h2 = { publicKey: S(s2, t2), privateKey: S(p2, t2), keyType: "x25519" };
+    return M(a2), h2;
+  }
+  N(a2, "invalid usage");
+}
+function Fe(e, t2, a2, _2, n2) {
+  var s2 = [];
+  Y(n2);
+  var c2 = K(e = O(s2, e, "message")), p2 = e.length;
+  s2.push(c2), t2 = O(s2, t2, "nonce");
+  var o2, h2 = 0 | r._crypto_box_noncebytes();
+  t2.length !== h2 && L(s2, "invalid nonce length"), o2 = K(t2), s2.push(o2), a2 = O(s2, a2, "publicKey");
+  var y2, i2 = 0 | r._crypto_box_publickeybytes();
+  a2.length !== i2 && L(s2, "invalid publicKey length"), y2 = K(a2), s2.push(y2), _2 = O(s2, _2, "privateKey");
+  var l2, u2 = 0 | r._crypto_box_secretkeybytes();
+  _2.length !== u2 && L(s2, "invalid privateKey length"), l2 = K(_2), s2.push(l2);
+  var d2 = new B(0 | p2), v2 = d2.address;
+  s2.push(v2);
+  var g2 = new B(0 | r._crypto_box_macbytes()), b2 = g2.address;
+  if (s2.push(b2), !(0 | r._crypto_box_detached(v2, b2, c2, p2, 0, o2, y2, l2))) {
+    var f2 = S({ ciphertext: d2, mac: g2 }, n2);
+    return M(s2), f2;
+  }
+  N(s2, "invalid usage");
+}
+function Ve(e, t2, a2, _2, n2) {
+  var s2 = [];
+  Y(n2);
+  var c2 = K(e = O(s2, e, "message")), p2 = e.length;
+  s2.push(c2), t2 = O(s2, t2, "nonce");
+  var o2, h2 = 0 | r._crypto_box_noncebytes();
+  t2.length !== h2 && L(s2, "invalid nonce length"), o2 = K(t2), s2.push(o2), a2 = O(s2, a2, "publicKey");
+  var y2, i2 = 0 | r._crypto_box_publickeybytes();
+  a2.length !== i2 && L(s2, "invalid publicKey length"), y2 = K(a2), s2.push(y2), _2 = O(s2, _2, "privateKey");
+  var l2, u2 = 0 | r._crypto_box_secretkeybytes();
+  _2.length !== u2 && L(s2, "invalid privateKey length"), l2 = K(_2), s2.push(l2);
+  var d2 = new B(p2 + r._crypto_box_macbytes() | 0), v2 = d2.address;
+  if (s2.push(v2), !(0 | r._crypto_box_easy(v2, c2, p2, 0, o2, y2, l2))) {
+    var g2 = S(d2, n2);
+    return M(s2), g2;
+  }
+  N(s2, "invalid usage");
+}
+function qe(e, t2, a2, _2) {
+  var n2 = [];
+  Y(_2);
+  var s2 = K(e = O(n2, e, "message")), c2 = e.length;
+  n2.push(s2), t2 = O(n2, t2, "nonce");
+  var p2, o2 = 0 | r._crypto_box_noncebytes();
+  t2.length !== o2 && L(n2, "invalid nonce length"), p2 = K(t2), n2.push(p2), a2 = O(n2, a2, "sharedKey");
+  var h2, y2 = 0 | r._crypto_box_beforenmbytes();
+  a2.length !== y2 && L(n2, "invalid sharedKey length"), h2 = K(a2), n2.push(h2);
+  var i2 = new B(c2 + r._crypto_box_macbytes() | 0), l2 = i2.address;
+  if (n2.push(l2), !(0 | r._crypto_box_easy_afternm(l2, s2, c2, 0, p2, h2))) {
+    var u2 = S(i2, _2);
+    return M(n2), u2;
+  }
+  N(n2, "invalid usage");
+}
+function He(e) {
+  var t2 = [];
+  Y(e);
+  var a2 = new B(0 | r._crypto_box_publickeybytes()), _2 = a2.address;
+  t2.push(_2);
+  var n2 = new B(0 | r._crypto_box_secretkeybytes()), s2 = n2.address;
+  if (t2.push(s2), !(0 | r._crypto_box_keypair(_2, s2))) {
+    var c2 = { publicKey: S(a2, e), privateKey: S(n2, e), keyType: "x25519" };
+    return M(t2), c2;
+  }
+  N(t2, "internal error");
+}
+function ze(e, t2, a2, _2, n2, s2) {
+  var c2 = [];
+  Y(s2);
+  var p2 = K(e = O(c2, e, "ciphertext")), o2 = e.length;
+  c2.push(p2), t2 = O(c2, t2, "mac");
+  var h2, y2 = 0 | r._crypto_box_macbytes();
+  t2.length !== y2 && L(c2, "invalid mac length"), h2 = K(t2), c2.push(h2), a2 = O(c2, a2, "nonce");
+  var i2, l2 = 0 | r._crypto_box_noncebytes();
+  a2.length !== l2 && L(c2, "invalid nonce length"), i2 = K(a2), c2.push(i2), _2 = O(c2, _2, "publicKey");
+  var u2, d2 = 0 | r._crypto_box_publickeybytes();
+  _2.length !== d2 && L(c2, "invalid publicKey length"), u2 = K(_2), c2.push(u2), n2 = O(c2, n2, "privateKey");
+  var v2, g2 = 0 | r._crypto_box_secretkeybytes();
+  n2.length !== g2 && L(c2, "invalid privateKey length"), v2 = K(n2), c2.push(v2);
+  var b2 = new B(0 | o2), f2 = b2.address;
+  if (c2.push(f2), !(0 | r._crypto_box_open_detached(f2, p2, h2, o2, 0, i2, u2, v2))) {
+    var m2 = S(b2, s2);
+    return M(c2), m2;
+  }
+  N(c2, "incorrect key pair for the given ciphertext");
+}
+function We(e, t2, a2, _2, n2) {
+  var s2 = [];
+  Y(n2), e = O(s2, e, "ciphertext");
+  var c2, p2 = r._crypto_box_macbytes(), o2 = e.length;
+  o2 < p2 && L(s2, "ciphertext is too short"), c2 = K(e), s2.push(c2), t2 = O(s2, t2, "nonce");
+  var h2, y2 = 0 | r._crypto_box_noncebytes();
+  t2.length !== y2 && L(s2, "invalid nonce length"), h2 = K(t2), s2.push(h2), a2 = O(s2, a2, "publicKey");
+  var i2, l2 = 0 | r._crypto_box_publickeybytes();
+  a2.length !== l2 && L(s2, "invalid publicKey length"), i2 = K(a2), s2.push(i2), _2 = O(s2, _2, "privateKey");
+  var u2, d2 = 0 | r._crypto_box_secretkeybytes();
+  _2.length !== d2 && L(s2, "invalid privateKey length"), u2 = K(_2), s2.push(u2);
+  var v2 = new B(o2 - r._crypto_box_macbytes() | 0), g2 = v2.address;
+  if (s2.push(g2), !(0 | r._crypto_box_open_easy(g2, c2, o2, 0, h2, i2, u2))) {
+    var b2 = S(v2, n2);
+    return M(s2), b2;
+  }
+  N(s2, "incorrect key pair for the given ciphertext");
+}
+function je(e, t2, a2, _2) {
+  var n2 = [];
+  Y(_2);
+  var s2 = K(e = O(n2, e, "ciphertext")), c2 = e.length;
+  n2.push(s2), t2 = O(n2, t2, "nonce");
+  var p2, o2 = 0 | r._crypto_box_noncebytes();
+  t2.length !== o2 && L(n2, "invalid nonce length"), p2 = K(t2), n2.push(p2), a2 = O(n2, a2, "sharedKey");
+  var h2, y2 = 0 | r._crypto_box_beforenmbytes();
+  a2.length !== y2 && L(n2, "invalid sharedKey length"), h2 = K(a2), n2.push(h2);
+  var i2 = new B(c2 - r._crypto_box_macbytes() | 0), l2 = i2.address;
+  if (n2.push(l2), !(0 | r._crypto_box_open_easy_afternm(l2, s2, c2, 0, p2, h2))) {
+    var u2 = S(i2, _2);
+    return M(n2), u2;
+  }
+  N(n2, "incorrect secret key for the given ciphertext");
+}
+function Je(e, t2, a2) {
+  var _2 = [];
+  Y(a2);
+  var n2 = K(e = O(_2, e, "message")), s2 = e.length;
+  _2.push(n2), t2 = O(_2, t2, "publicKey");
+  var c2, p2 = 0 | r._crypto_box_publickeybytes();
+  t2.length !== p2 && L(_2, "invalid publicKey length"), c2 = K(t2), _2.push(c2);
+  var o2 = new B(s2 + r._crypto_box_sealbytes() | 0), h2 = o2.address;
+  if (_2.push(h2), !(0 | r._crypto_box_seal(h2, n2, s2, 0, c2))) {
+    var y2 = S(o2, a2);
+    return M(_2), y2;
+  }
+  N(_2, "invalid usage");
+}
+function Qe(e, t2, a2, _2) {
+  var n2 = [];
+  Y(_2), e = O(n2, e, "ciphertext");
+  var s2, c2 = r._crypto_box_sealbytes(), p2 = e.length;
+  p2 < c2 && L(n2, "ciphertext is too short"), s2 = K(e), n2.push(s2), t2 = O(n2, t2, "publicKey");
+  var o2, h2 = 0 | r._crypto_box_publickeybytes();
+  t2.length !== h2 && L(n2, "invalid publicKey length"), o2 = K(t2), n2.push(o2), a2 = O(n2, a2, "privateKey");
+  var y2, i2 = 0 | r._crypto_box_secretkeybytes();
+  a2.length !== i2 && L(n2, "invalid privateKey length"), y2 = K(a2), n2.push(y2);
+  var l2 = new B(p2 - r._crypto_box_sealbytes() | 0), u2 = l2.address;
+  if (n2.push(u2), !(0 | r._crypto_box_seal_open(u2, s2, p2, 0, o2, y2))) {
+    var d2 = S(l2, _2);
+    return M(n2), d2;
+  }
+  N(n2, "incorrect key pair for the given ciphertext");
+}
+function Ze(e, t2) {
+  var a2 = [];
+  Y(t2), e = O(a2, e, "seed");
+  var _2, n2 = 0 | r._crypto_box_seedbytes();
+  e.length !== n2 && L(a2, "invalid seed length"), _2 = K(e), a2.push(_2);
+  var s2 = new B(0 | r._crypto_box_publickeybytes()), c2 = s2.address;
+  a2.push(c2);
+  var p2 = new B(0 | r._crypto_box_secretkeybytes()), o2 = p2.address;
+  if (a2.push(o2), !(0 | r._crypto_box_seed_keypair(c2, o2, _2))) {
+    var h2 = { publicKey: S(s2, t2), privateKey: S(p2, t2), keyType: "x25519" };
+    return M(a2), h2;
+  }
+  N(a2, "invalid usage");
+}
+function $e(e, t2, a2) {
+  var _2 = [];
+  Y(a2), e = O(_2, e, "p");
+  var n2, s2 = 0 | r._crypto_core_ed25519_bytes();
+  e.length !== s2 && L(_2, "invalid p length"), n2 = K(e), _2.push(n2), t2 = O(_2, t2, "q");
+  var c2, p2 = 0 | r._crypto_core_ed25519_bytes();
+  t2.length !== p2 && L(_2, "invalid q length"), c2 = K(t2), _2.push(c2);
+  var o2 = new B(0 | r._crypto_core_ed25519_bytes()), h2 = o2.address;
+  if (_2.push(h2), !(0 | r._crypto_core_ed25519_add(h2, n2, c2))) {
+    var y2 = S(o2, a2);
+    return M(_2), y2;
+  }
+  N(_2, "input is an invalid element");
+}
+function er(e, t2) {
+  var a2 = [];
+  Y(t2);
+  var _2 = K(e = O(a2, e, "r"));
+  e.length, a2.push(_2);
+  var n2 = new B(0 | r._crypto_core_ed25519_bytes()), s2 = n2.address;
+  if (a2.push(s2), !(0 | r._crypto_core_ed25519_from_hash(s2, _2))) {
+    var c2 = S(n2, t2);
+    return M(a2), c2;
+  }
+  N(a2, "invalid usage");
+}
+function rr(e, t2) {
+  var a2 = [];
+  Y(t2);
+  var _2 = K(e = O(a2, e, "r"));
+  e.length, a2.push(_2);
+  var n2 = new B(0 | r._crypto_core_ed25519_bytes()), s2 = n2.address;
+  if (a2.push(s2), !(0 | r._crypto_core_ed25519_from_uniform(s2, _2))) {
+    var c2 = S(n2, t2);
+    return M(a2), c2;
+  }
+  N(a2, "invalid usage");
+}
+function tr(e, t2) {
+  var a2 = [];
+  Y(t2), e = O(a2, e, "repr");
+  var _2, n2 = 0 | r._crypto_core_ed25519_bytes();
+  e.length !== n2 && L(a2, "invalid repr length"), _2 = K(e), a2.push(_2);
+  var s2 = 1 == (0 | r._crypto_core_ed25519_is_valid_point(_2));
+  return M(a2), s2;
+}
+function ar(e) {
+  var t2 = [];
+  Y(e);
+  var a2 = new B(0 | r._crypto_core_ed25519_bytes()), _2 = a2.address;
+  t2.push(_2), r._crypto_core_ed25519_random(_2);
+  var n2 = S(a2, e);
+  return M(t2), n2;
+}
+function _r(e, t2, a2) {
+  var _2 = [];
+  Y(a2), e = O(_2, e, "x");
+  var n2, s2 = 0 | r._crypto_core_ed25519_scalarbytes();
+  e.length !== s2 && L(_2, "invalid x length"), n2 = K(e), _2.push(n2), t2 = O(_2, t2, "y");
+  var c2, p2 = 0 | r._crypto_core_ed25519_scalarbytes();
+  t2.length !== p2 && L(_2, "invalid y length"), c2 = K(t2), _2.push(c2);
+  var o2 = new B(0 | r._crypto_core_ed25519_scalarbytes()), h2 = o2.address;
+  _2.push(h2), r._crypto_core_ed25519_scalar_add(h2, n2, c2);
+  var y2 = S(o2, a2);
+  return M(_2), y2;
+}
+function nr(e, t2) {
+  var a2 = [];
+  Y(t2), e = O(a2, e, "s");
+  var _2, n2 = 0 | r._crypto_core_ed25519_scalarbytes();
+  e.length !== n2 && L(a2, "invalid s length"), _2 = K(e), a2.push(_2);
+  var s2 = new B(0 | r._crypto_core_ed25519_scalarbytes()), c2 = s2.address;
+  a2.push(c2), r._crypto_core_ed25519_scalar_complement(c2, _2);
+  var p2 = S(s2, t2);
+  return M(a2), p2;
+}
+function sr(e, t2) {
+  var a2 = [];
+  Y(t2), e = O(a2, e, "s");
+  var _2, n2 = 0 | r._crypto_core_ed25519_scalarbytes();
+  e.length !== n2 && L(a2, "invalid s length"), _2 = K(e), a2.push(_2);
+  var s2 = new B(0 | r._crypto_core_ed25519_scalarbytes()), c2 = s2.address;
+  if (a2.push(c2), !(0 | r._crypto_core_ed25519_scalar_invert(c2, _2))) {
+    var p2 = S(s2, t2);
+    return M(a2), p2;
+  }
+  N(a2, "invalid reciprocate");
+}
+function cr(e, t2, a2) {
+  var _2 = [];
+  Y(a2), e = O(_2, e, "x");
+  var n2, s2 = 0 | r._crypto_core_ed25519_scalarbytes();
+  e.length !== s2 && L(_2, "invalid x length"), n2 = K(e), _2.push(n2), t2 = O(_2, t2, "y");
+  var c2, p2 = 0 | r._crypto_core_ed25519_scalarbytes();
+  t2.length !== p2 && L(_2, "invalid y length"), c2 = K(t2), _2.push(c2);
+  var o2 = new B(0 | r._crypto_core_ed25519_scalarbytes()), h2 = o2.address;
+  _2.push(h2), r._crypto_core_ed25519_scalar_mul(h2, n2, c2);
+  var y2 = S(o2, a2);
+  return M(_2), y2;
+}
+function pr(e, t2) {
+  var a2 = [];
+  Y(t2), e = O(a2, e, "s");
+  var _2, n2 = 0 | r._crypto_core_ed25519_scalarbytes();
+  e.length !== n2 && L(a2, "invalid s length"), _2 = K(e), a2.push(_2);
+  var s2 = new B(0 | r._crypto_core_ed25519_scalarbytes()), c2 = s2.address;
+  a2.push(c2), r._crypto_core_ed25519_scalar_negate(c2, _2);
+  var p2 = S(s2, t2);
+  return M(a2), p2;
+}
+function or(e) {
+  var t2 = [];
+  Y(e);
+  var a2 = new B(0 | r._crypto_core_ed25519_scalarbytes()), _2 = a2.address;
+  t2.push(_2), r._crypto_core_ed25519_scalar_random(_2);
+  var n2 = S(a2, e);
+  return M(t2), n2;
+}
+function hr(e, t2) {
+  var a2 = [];
+  Y(t2), e = O(a2, e, "sample");
+  var _2, n2 = 0 | r._crypto_core_ed25519_nonreducedscalarbytes();
+  e.length !== n2 && L(a2, "invalid sample length"), _2 = K(e), a2.push(_2);
+  var s2 = new B(0 | r._crypto_core_ed25519_scalarbytes()), c2 = s2.address;
+  a2.push(c2), r._crypto_core_ed25519_scalar_reduce(c2, _2);
+  var p2 = S(s2, t2);
+  return M(a2), p2;
+}
+function yr(e, t2, a2) {
+  var _2 = [];
+  Y(a2), e = O(_2, e, "x");
+  var n2, s2 = 0 | r._crypto_core_ed25519_scalarbytes();
+  e.length !== s2 && L(_2, "invalid x length"), n2 = K(e), _2.push(n2), t2 = O(_2, t2, "y");
+  var c2, p2 = 0 | r._crypto_core_ed25519_scalarbytes();
+  t2.length !== p2 && L(_2, "invalid y length"), c2 = K(t2), _2.push(c2);
+  var o2 = new B(0 | r._crypto_core_ed25519_scalarbytes()), h2 = o2.address;
+  _2.push(h2), r._crypto_core_ed25519_scalar_sub(h2, n2, c2);
+  var y2 = S(o2, a2);
+  return M(_2), y2;
+}
+function ir(e, t2, a2) {
+  var _2 = [];
+  Y(a2), e = O(_2, e, "p");
+  var n2, s2 = 0 | r._crypto_core_ed25519_bytes();
+  e.length !== s2 && L(_2, "invalid p length"), n2 = K(e), _2.push(n2), t2 = O(_2, t2, "q");
+  var c2, p2 = 0 | r._crypto_core_ed25519_bytes();
+  t2.length !== p2 && L(_2, "invalid q length"), c2 = K(t2), _2.push(c2);
+  var o2 = new B(0 | r._crypto_core_ed25519_bytes()), h2 = o2.address;
+  if (_2.push(h2), !(0 | r._crypto_core_ed25519_sub(h2, n2, c2))) {
+    var y2 = S(o2, a2);
+    return M(_2), y2;
+  }
+  N(_2, "input is an invalid element");
+}
+function lr(e, t2, a2, _2) {
+  var n2 = [];
+  Y(_2), e = O(n2, e, "input");
+  var s2, c2 = 0 | r._crypto_core_hchacha20_inputbytes();
+  e.length !== c2 && L(n2, "invalid input length"), s2 = K(e), n2.push(s2), t2 = O(n2, t2, "privateKey");
+  var p2, o2 = 0 | r._crypto_core_hchacha20_keybytes();
+  t2.length !== o2 && L(n2, "invalid privateKey length"), p2 = K(t2), n2.push(p2);
+  var h2 = null;
+  null != a2 && (h2 = K(a2 = O(n2, a2, "constant")), a2.length, n2.push(h2));
+  var y2 = new B(0 | r._crypto_core_hchacha20_outputbytes()), i2 = y2.address;
+  if (n2.push(i2), !(0 | r._crypto_core_hchacha20(i2, s2, p2, h2))) {
+    var l2 = S(y2, _2);
+    return M(n2), l2;
+  }
+  N(n2, "invalid usage");
+}
+function ur(e, t2, a2, _2) {
+  var n2 = [];
+  Y(_2), e = O(n2, e, "input");
+  var s2, c2 = 0 | r._crypto_core_hsalsa20_inputbytes();
+  e.length !== c2 && L(n2, "invalid input length"), s2 = K(e), n2.push(s2), t2 = O(n2, t2, "privateKey");
+  var p2, o2 = 0 | r._crypto_core_hsalsa20_keybytes();
+  t2.length !== o2 && L(n2, "invalid privateKey length"), p2 = K(t2), n2.push(p2);
+  var h2 = null;
+  null != a2 && (h2 = K(a2 = O(n2, a2, "constant")), a2.length, n2.push(h2));
+  var y2 = new B(0 | r._crypto_core_hsalsa20_outputbytes()), i2 = y2.address;
+  if (n2.push(i2), !(0 | r._crypto_core_hsalsa20(i2, s2, p2, h2))) {
+    var l2 = S(y2, _2);
+    return M(n2), l2;
+  }
+  N(n2, "invalid usage");
+}
+function dr(e, t2, a2) {
+  var _2 = [];
+  Y(a2), e = O(_2, e, "p");
+  var n2, s2 = 0 | r._crypto_core_ristretto255_bytes();
+  e.length !== s2 && L(_2, "invalid p length"), n2 = K(e), _2.push(n2), t2 = O(_2, t2, "q");
+  var c2, p2 = 0 | r._crypto_core_ristretto255_bytes();
+  t2.length !== p2 && L(_2, "invalid q length"), c2 = K(t2), _2.push(c2);
+  var o2 = new B(0 | r._crypto_core_ristretto255_bytes()), h2 = o2.address;
+  if (_2.push(h2), !(0 | r._crypto_core_ristretto255_add(h2, n2, c2))) {
+    var y2 = S(o2, a2);
+    return M(_2), y2;
+  }
+  N(_2, "input is an invalid element");
+}
+function vr(e, t2) {
+  var a2 = [];
+  Y(t2);
+  var _2 = K(e = O(a2, e, "r"));
+  e.length, a2.push(_2);
+  var n2 = new B(0 | r._crypto_core_ristretto255_bytes()), s2 = n2.address;
+  if (a2.push(s2), !(0 | r._crypto_core_ristretto255_from_hash(s2, _2))) {
+    var c2 = S(n2, t2);
+    return M(a2), c2;
+  }
+  N(a2, "invalid usage");
+}
+function gr(e, t2) {
+  var a2 = [];
+  Y(t2), e = O(a2, e, "repr");
+  var _2, n2 = 0 | r._crypto_core_ristretto255_bytes();
+  e.length !== n2 && L(a2, "invalid repr length"), _2 = K(e), a2.push(_2);
+  var s2 = 1 == (0 | r._crypto_core_ristretto255_is_valid_point(_2));
+  return M(a2), s2;
+}
+function br(e) {
+  var t2 = [];
+  Y(e);
+  var a2 = new B(0 | r._crypto_core_ristretto255_bytes()), _2 = a2.address;
+  t2.push(_2), r._crypto_core_ristretto255_random(_2);
+  var n2 = S(a2, e);
+  return M(t2), n2;
+}
+function fr(e, t2, a2) {
+  var _2 = [];
+  Y(a2), e = O(_2, e, "x");
+  var n2, s2 = 0 | r._crypto_core_ristretto255_scalarbytes();
+  e.length !== s2 && L(_2, "invalid x length"), n2 = K(e), _2.push(n2), t2 = O(_2, t2, "y");
+  var c2, p2 = 0 | r._crypto_core_ristretto255_scalarbytes();
+  t2.length !== p2 && L(_2, "invalid y length"), c2 = K(t2), _2.push(c2);
+  var o2 = new B(0 | r._crypto_core_ristretto255_scalarbytes()), h2 = o2.address;
+  _2.push(h2), r._crypto_core_ristretto255_scalar_add(h2, n2, c2);
+  var y2 = S(o2, a2);
+  return M(_2), y2;
+}
+function mr(e, t2) {
+  var a2 = [];
+  Y(t2), e = O(a2, e, "s");
+  var _2, n2 = 0 | r._crypto_core_ristretto255_scalarbytes();
+  e.length !== n2 && L(a2, "invalid s length"), _2 = K(e), a2.push(_2);
+  var s2 = new B(0 | r._crypto_core_ristretto255_scalarbytes()), c2 = s2.address;
+  a2.push(c2), r._crypto_core_ristretto255_scalar_complement(c2, _2);
+  var p2 = S(s2, t2);
+  return M(a2), p2;
+}
+function kr(e, t2) {
+  var a2 = [];
+  Y(t2), e = O(a2, e, "s");
+  var _2, n2 = 0 | r._crypto_core_ristretto255_scalarbytes();
+  e.length !== n2 && L(a2, "invalid s length"), _2 = K(e), a2.push(_2);
+  var s2 = new B(0 | r._crypto_core_ristretto255_scalarbytes()), c2 = s2.address;
+  if (a2.push(c2), !(0 | r._crypto_core_ristretto255_scalar_invert(c2, _2))) {
+    var p2 = S(s2, t2);
+    return M(a2), p2;
+  }
+  N(a2, "invalid reciprocate");
+}
+function xr(e, t2, a2) {
+  var _2 = [];
+  Y(a2), e = O(_2, e, "x");
+  var n2, s2 = 0 | r._crypto_core_ristretto255_scalarbytes();
+  e.length !== s2 && L(_2, "invalid x length"), n2 = K(e), _2.push(n2), t2 = O(_2, t2, "y");
+  var c2, p2 = 0 | r._crypto_core_ristretto255_scalarbytes();
+  t2.length !== p2 && L(_2, "invalid y length"), c2 = K(t2), _2.push(c2);
+  var o2 = new B(0 | r._crypto_core_ristretto255_scalarbytes()), h2 = o2.address;
+  _2.push(h2), r._crypto_core_ristretto255_scalar_mul(h2, n2, c2);
+  var y2 = S(o2, a2);
+  return M(_2), y2;
+}
+function Er(e, t2) {
+  var a2 = [];
+  Y(t2), e = O(a2, e, "s");
+  var _2, n2 = 0 | r._crypto_core_ristretto255_scalarbytes();
+  e.length !== n2 && L(a2, "invalid s length"), _2 = K(e), a2.push(_2);
+  var s2 = new B(0 | r._crypto_core_ristretto255_scalarbytes()), c2 = s2.address;
+  a2.push(c2), r._crypto_core_ristretto255_scalar_negate(c2, _2);
+  var p2 = S(s2, t2);
+  return M(a2), p2;
+}
+function Tr(e) {
+  var t2 = [];
+  Y(e);
+  var a2 = new B(0 | r._crypto_core_ristretto255_scalarbytes()), _2 = a2.address;
+  t2.push(_2), r._crypto_core_ristretto255_scalar_random(_2);
+  var n2 = S(a2, e);
+  return M(t2), n2;
+}
+function Sr(e, t2) {
+  var a2 = [];
+  Y(t2), e = O(a2, e, "sample");
+  var _2, n2 = 0 | r._crypto_core_ristretto255_nonreducedscalarbytes();
+  e.length !== n2 && L(a2, "invalid sample length"), _2 = K(e), a2.push(_2);
+  var s2 = new B(0 | r._crypto_core_ristretto255_scalarbytes()), c2 = s2.address;
+  a2.push(c2), r._crypto_core_ristretto255_scalar_reduce(c2, _2);
+  var p2 = S(s2, t2);
+  return M(a2), p2;
+}
+function wr(e, t2, a2) {
+  var _2 = [];
+  Y(a2), e = O(_2, e, "x");
+  var n2, s2 = 0 | r._crypto_core_ristretto255_scalarbytes();
+  e.length !== s2 && L(_2, "invalid x length"), n2 = K(e), _2.push(n2), t2 = O(_2, t2, "y");
+  var c2, p2 = 0 | r._crypto_core_ristretto255_scalarbytes();
+  t2.length !== p2 && L(_2, "invalid y length"), c2 = K(t2), _2.push(c2);
+  var o2 = new B(0 | r._crypto_core_ristretto255_scalarbytes()), h2 = o2.address;
+  _2.push(h2), r._crypto_core_ristretto255_scalar_sub(h2, n2, c2);
+  var y2 = S(o2, a2);
+  return M(_2), y2;
+}
+function Yr(e, t2, a2) {
+  var _2 = [];
+  Y(a2), e = O(_2, e, "p");
+  var n2, s2 = 0 | r._crypto_core_ristretto255_bytes();
+  e.length !== s2 && L(_2, "invalid p length"), n2 = K(e), _2.push(n2), t2 = O(_2, t2, "q");
+  var c2, p2 = 0 | r._crypto_core_ristretto255_bytes();
+  t2.length !== p2 && L(_2, "invalid q length"), c2 = K(t2), _2.push(c2);
+  var o2 = new B(0 | r._crypto_core_ristretto255_bytes()), h2 = o2.address;
+  if (_2.push(h2), !(0 | r._crypto_core_ristretto255_sub(h2, n2, c2))) {
+    var y2 = S(o2, a2);
+    return M(_2), y2;
+  }
+  N(_2, "input is an invalid element");
+}
+function Br(e, t2, a2, _2) {
+  var n2 = [];
+  Y(_2), U(n2, e, "hash_length"), ("number" != typeof e || (0 | e) !== e || e < 0) && L(n2, "hash_length must be an unsigned integer");
+  var s2 = K(t2 = O(n2, t2, "message")), c2 = t2.length;
+  n2.push(s2);
+  var p2 = null, o2 = 0;
+  null != a2 && (p2 = K(a2 = O(n2, a2, "key")), o2 = a2.length, n2.push(p2));
+  var h2 = new B(e |= 0), y2 = h2.address;
+  if (n2.push(y2), !(0 | r._crypto_generichash(y2, e, s2, c2, 0, p2, o2))) {
+    var i2 = S(h2, _2);
+    return M(n2), i2;
+  }
+  N(n2, "invalid usage");
+}
+function Kr(e, t2, a2, _2, n2) {
+  var s2 = [];
+  Y(n2), U(s2, e, "subkey_len"), ("number" != typeof e || (0 | e) !== e || e < 0) && L(s2, "subkey_len must be an unsigned integer");
+  var c2 = null, p2 = 0;
+  null != t2 && (c2 = K(t2 = O(s2, t2, "key")), p2 = t2.length, s2.push(c2));
+  var o2 = null, h2 = 0;
+  null != a2 && (a2 = O(s2, a2, "id"), h2 = 0 | r._crypto_generichash_blake2b_saltbytes(), a2.length !== h2 && L(s2, "invalid id length"), o2 = K(a2), s2.push(o2));
+  var y2 = null, i2 = 0;
+  null != _2 && (_2 = O(s2, _2, "ctx"), i2 = 0 | r._crypto_generichash_blake2b_personalbytes(), _2.length !== i2 && L(s2, "invalid ctx length"), y2 = K(_2), s2.push(y2));
+  var l2 = new B(0 | e), u2 = l2.address;
+  if (s2.push(u2), !(0 | r._crypto_generichash_blake2b_salt_personal(u2, e, null, 0, 0, c2, p2, o2, y2))) {
+    var d2 = S(l2, n2);
+    return M(s2), d2;
+  }
+  N(s2, "invalid usage");
+}
+function Ar(e, t2, a2) {
+  var _2 = [];
+  Y(a2), U(_2, e, "state_address"), U(_2, t2, "hash_length"), ("number" != typeof t2 || (0 | t2) !== t2 || t2 < 0) && L(_2, "hash_length must be an unsigned integer");
+  var n2 = new B(t2 |= 0), s2 = n2.address;
+  if (_2.push(s2), !(0 | r._crypto_generichash_final(e, s2, t2))) {
+    var c2 = (r._free(e), S(n2, a2));
+    return M(_2), c2;
+  }
+  N(_2, "invalid usage");
+}
+function Ir(e, t2, a2) {
+  var _2 = [];
+  Y(a2);
+  var n2 = null, s2 = 0;
+  null != e && (n2 = K(e = O(_2, e, "key")), s2 = e.length, _2.push(n2)), U(_2, t2, "hash_length"), ("number" != typeof t2 || (0 | t2) !== t2 || t2 < 0) && L(_2, "hash_length must be an unsigned integer");
+  var c2 = new B(357).address;
+  if (!(0 | r._crypto_generichash_init(c2, n2, s2, t2))) {
+    var p2 = c2;
+    return M(_2), p2;
+  }
+  N(_2, "invalid usage");
+}
+function Mr(e) {
+  var t2 = [];
+  Y(e);
+  var a2 = new B(0 | r._crypto_generichash_keybytes()), _2 = a2.address;
+  t2.push(_2), r._crypto_generichash_keygen(_2);
+  var n2 = S(a2, e);
+  return M(t2), n2;
+}
+function Nr(e, t2, a2) {
+  var _2 = [];
+  Y(a2), U(_2, e, "state_address");
+  var n2 = K(t2 = O(_2, t2, "message_chunk")), s2 = t2.length;
+  _2.push(n2), 0 | r._crypto_generichash_update(e, n2, s2) && N(_2, "invalid usage"), M(_2);
+}
+function Lr(e, t2) {
+  var a2 = [];
+  Y(t2);
+  var _2 = K(e = O(a2, e, "message")), n2 = e.length;
+  a2.push(_2);
+  var s2 = new B(0 | r._crypto_hash_bytes()), c2 = s2.address;
+  if (a2.push(c2), !(0 | r._crypto_hash(c2, _2, n2, 0))) {
+    var p2 = S(s2, t2);
+    return M(a2), p2;
+  }
+  N(a2, "invalid usage");
+}
+function Ur(e, t2) {
+  var a2 = [];
+  Y(t2);
+  var _2 = K(e = O(a2, e, "message")), n2 = e.length;
+  a2.push(_2);
+  var s2 = new B(0 | r._crypto_hash_sha256_bytes()), c2 = s2.address;
+  if (a2.push(c2), !(0 | r._crypto_hash_sha256(c2, _2, n2, 0))) {
+    var p2 = S(s2, t2);
+    return M(a2), p2;
+  }
+  N(a2, "invalid usage");
+}
+function Or(e, t2) {
+  var a2 = [];
+  Y(t2), U(a2, e, "state_address");
+  var _2 = new B(0 | r._crypto_hash_sha256_bytes()), n2 = _2.address;
+  if (a2.push(n2), !(0 | r._crypto_hash_sha256_final(e, n2))) {
+    var s2 = (r._free(e), S(_2, t2));
+    return M(a2), s2;
+  }
+  N(a2, "invalid usage");
+}
+function Cr(e) {
+  var t2 = [];
+  Y(e);
+  var a2 = new B(104).address;
+  if (!(0 | r._crypto_hash_sha256_init(a2))) {
+    var _2 = a2;
+    return M(t2), _2;
+  }
+  N(t2, "invalid usage");
+}
+function Rr(e, t2, a2) {
+  var _2 = [];
+  Y(a2), U(_2, e, "state_address");
+  var n2 = K(t2 = O(_2, t2, "message_chunk")), s2 = t2.length;
+  _2.push(n2), 0 | r._crypto_hash_sha256_update(e, n2, s2) && N(_2, "invalid usage"), M(_2);
+}
+function Pr(e, t2) {
+  var a2 = [];
+  Y(t2);
+  var _2 = K(e = O(a2, e, "message")), n2 = e.length;
+  a2.push(_2);
+  var s2 = new B(0 | r._crypto_hash_sha3256_bytes()), c2 = s2.address;
+  if (a2.push(c2), !(0 | r._crypto_hash_sha3256(c2, _2, n2))) {
+    var p2 = S(s2, t2);
+    return M(a2), p2;
+  }
+  N(a2, "invalid usage");
+}
+function Xr(e, t2) {
+  var a2 = [];
+  Y(t2), U(a2, e, "state_address");
+  var _2 = new B(0 | r._crypto_hash_sha3256_bytes()), n2 = _2.address;
+  if (a2.push(n2), !(0 | r._crypto_hash_sha3256_final(e, n2))) {
+    var s2 = (r._free(e), S(_2, t2));
+    return M(a2), s2;
+  }
+  N(a2, "invalid usage");
+}
+function Dr(e) {
+  var t2 = [];
+  Y(e);
+  var a2 = new B(256).address;
+  if (!(0 | r._crypto_hash_sha3256_init(a2))) {
+    var _2 = a2;
+    return M(t2), _2;
+  }
+  N(t2, "invalid usage");
+}
+function Gr(e, t2, a2) {
+  var _2 = [];
+  Y(a2), U(_2, e, "state_address");
+  var n2 = K(t2 = O(_2, t2, "message_chunk")), s2 = t2.length;
+  _2.push(n2), 0 | r._crypto_hash_sha3256_update(e, n2, s2) && N(_2, "invalid usage"), M(_2);
+}
+function Fr(e, t2) {
+  var a2 = [];
+  Y(t2);
+  var _2 = K(e = O(a2, e, "message")), n2 = e.length;
+  a2.push(_2);
+  var s2 = new B(0 | r._crypto_hash_sha3512_bytes()), c2 = s2.address;
+  if (a2.push(c2), !(0 | r._crypto_hash_sha3512(c2, _2, n2))) {
+    var p2 = S(s2, t2);
+    return M(a2), p2;
+  }
+  N(a2, "invalid usage");
+}
+function Vr(e, t2) {
+  var a2 = [];
+  Y(t2), U(a2, e, "state_address");
+  var _2 = new B(0 | r._crypto_hash_sha3512_bytes()), n2 = _2.address;
+  if (a2.push(n2), !(0 | r._crypto_hash_sha3512_final(e, n2))) {
+    var s2 = (r._free(e), S(_2, t2));
+    return M(a2), s2;
+  }
+  N(a2, "invalid usage");
+}
+function qr(e) {
+  var t2 = [];
+  Y(e);
+  var a2 = new B(256).address;
+  if (!(0 | r._crypto_hash_sha3512_init(a2))) {
+    var _2 = a2;
+    return M(t2), _2;
+  }
+  N(t2, "invalid usage");
+}
+function Hr(e, t2, a2) {
+  var _2 = [];
+  Y(a2), U(_2, e, "state_address");
+  var n2 = K(t2 = O(_2, t2, "message_chunk")), s2 = t2.length;
+  _2.push(n2), 0 | r._crypto_hash_sha3512_update(e, n2, s2) && N(_2, "invalid usage"), M(_2);
+}
+function zr(e, t2) {
+  var a2 = [];
+  Y(t2);
+  var _2 = K(e = O(a2, e, "message")), n2 = e.length;
+  a2.push(_2);
+  var s2 = new B(0 | r._crypto_hash_sha512_bytes()), c2 = s2.address;
+  if (a2.push(c2), !(0 | r._crypto_hash_sha512(c2, _2, n2, 0))) {
+    var p2 = S(s2, t2);
+    return M(a2), p2;
+  }
+  N(a2, "invalid usage");
+}
+function Wr(e, t2) {
+  var a2 = [];
+  Y(t2), U(a2, e, "state_address");
+  var _2 = new B(0 | r._crypto_hash_sha512_bytes()), n2 = _2.address;
+  if (a2.push(n2), !(0 | r._crypto_hash_sha512_final(e, n2))) {
+    var s2 = (r._free(e), S(_2, t2));
+    return M(a2), s2;
+  }
+  N(a2, "invalid usage");
+}
+function jr(e) {
+  var t2 = [];
+  Y(e);
+  var a2 = new B(208).address;
+  if (!(0 | r._crypto_hash_sha512_init(a2))) {
+    var _2 = a2;
+    return M(t2), _2;
+  }
+  N(t2, "invalid usage");
+}
+function Jr(e, t2, a2) {
+  var _2 = [];
+  Y(a2), U(_2, e, "state_address");
+  var n2 = K(t2 = O(_2, t2, "message_chunk")), s2 = t2.length;
+  _2.push(n2), 0 | r._crypto_hash_sha512_update(e, n2, s2) && N(_2, "invalid usage"), M(_2);
+}
+function Qr(e, t2, a2) {
+  var _2 = [];
+  Y(a2), e = O(_2, e, "input");
+  var n2, s2 = 0 | r._crypto_ipcrypt_bytes();
+  e.length !== s2 && L(_2, "invalid input length"), n2 = K(e), _2.push(n2), t2 = O(_2, t2, "key");
+  var c2, p2 = 0 | r._crypto_ipcrypt_keybytes();
+  t2.length !== p2 && L(_2, "invalid key length"), c2 = K(t2), _2.push(c2);
+  var o2 = new B(0 | r._crypto_ipcrypt_bytes()), h2 = o2.address;
+  _2.push(h2), r._crypto_ipcrypt_decrypt(h2, n2, c2);
+  var y2 = S(o2, a2);
+  return M(_2), y2;
+}
+function Zr(e, t2, a2) {
+  var _2 = [];
+  Y(a2), e = O(_2, e, "input");
+  var n2, s2 = 0 | r._crypto_ipcrypt_bytes();
+  e.length !== s2 && L(_2, "invalid input length"), n2 = K(e), _2.push(n2), t2 = O(_2, t2, "key");
+  var c2, p2 = 0 | r._crypto_ipcrypt_keybytes();
+  t2.length !== p2 && L(_2, "invalid key length"), c2 = K(t2), _2.push(c2);
+  var o2 = new B(0 | r._crypto_ipcrypt_bytes()), h2 = o2.address;
+  _2.push(h2), r._crypto_ipcrypt_encrypt(h2, n2, c2);
+  var y2 = S(o2, a2);
+  return M(_2), y2;
+}
+function $r(e) {
+  var t2 = [];
+  Y(e);
+  var a2 = new B(0 | r._crypto_ipcrypt_keybytes()), _2 = a2.address;
+  t2.push(_2), r._crypto_ipcrypt_keygen(_2);
+  var n2 = S(a2, e);
+  return M(t2), n2;
+}
+function et(e, t2, a2) {
+  var _2 = [];
+  Y(a2), e = O(_2, e, "input");
+  var n2, s2 = 0 | r._crypto_ipcrypt_nd_outputbytes();
+  e.length !== s2 && L(_2, "invalid input length"), n2 = K(e), _2.push(n2), t2 = O(_2, t2, "key");
+  var c2, p2 = 0 | r._crypto_ipcrypt_nd_keybytes();
+  t2.length !== p2 && L(_2, "invalid key length"), c2 = K(t2), _2.push(c2);
+  var o2 = new B(0 | r._crypto_ipcrypt_nd_inputbytes()), h2 = o2.address;
+  _2.push(h2), r._crypto_ipcrypt_nd_decrypt(h2, n2, c2);
+  var y2 = S(o2, a2);
+  return M(_2), y2;
+}
+function rt(e, t2, a2, _2) {
+  var n2 = [];
+  Y(_2), e = O(n2, e, "input");
+  var s2, c2 = 0 | r._crypto_ipcrypt_nd_inputbytes();
+  e.length !== c2 && L(n2, "invalid input length"), s2 = K(e), n2.push(s2), t2 = O(n2, t2, "tweak");
+  var p2, o2 = 0 | r._crypto_ipcrypt_nd_tweakbytes();
+  t2.length !== o2 && L(n2, "invalid tweak length"), p2 = K(t2), n2.push(p2), a2 = O(n2, a2, "key");
+  var h2, y2 = 0 | r._crypto_ipcrypt_nd_keybytes();
+  a2.length !== y2 && L(n2, "invalid key length"), h2 = K(a2), n2.push(h2);
+  var i2 = new B(0 | r._crypto_ipcrypt_nd_outputbytes()), l2 = i2.address;
+  n2.push(l2), r._crypto_ipcrypt_nd_encrypt(l2, s2, p2, h2);
+  var u2 = S(i2, _2);
+  return M(n2), u2;
+}
+function tt(e) {
+  var t2 = [];
+  Y(e);
+  var a2 = new B(0 | r._crypto_ipcrypt_nd_keybytes()), _2 = a2.address;
+  t2.push(_2), r._crypto_ipcrypt_nd_keygen(_2);
+  var n2 = S(a2, e);
+  return M(t2), n2;
+}
+function at(e, t2, a2) {
+  var _2 = [];
+  Y(a2), e = O(_2, e, "input");
+  var n2, s2 = 0 | r._crypto_ipcrypt_ndx_outputbytes();
+  e.length !== s2 && L(_2, "invalid input length"), n2 = K(e), _2.push(n2), t2 = O(_2, t2, "key");
+  var c2, p2 = 0 | r._crypto_ipcrypt_ndx_keybytes();
+  t2.length !== p2 && L(_2, "invalid key length"), c2 = K(t2), _2.push(c2);
+  var o2 = new B(0 | r._crypto_ipcrypt_ndx_inputbytes()), h2 = o2.address;
+  _2.push(h2), r._crypto_ipcrypt_ndx_decrypt(h2, n2, c2);
+  var y2 = S(o2, a2);
+  return M(_2), y2;
+}
+function _t(e, t2, a2, _2) {
+  var n2 = [];
+  Y(_2), e = O(n2, e, "input");
+  var s2, c2 = 0 | r._crypto_ipcrypt_ndx_inputbytes();
+  e.length !== c2 && L(n2, "invalid input length"), s2 = K(e), n2.push(s2), t2 = O(n2, t2, "tweak");
+  var p2, o2 = 0 | r._crypto_ipcrypt_ndx_tweakbytes();
+  t2.length !== o2 && L(n2, "invalid tweak length"), p2 = K(t2), n2.push(p2), a2 = O(n2, a2, "key");
+  var h2, y2 = 0 | r._crypto_ipcrypt_ndx_keybytes();
+  a2.length !== y2 && L(n2, "invalid key length"), h2 = K(a2), n2.push(h2);
+  var i2 = new B(0 | r._crypto_ipcrypt_ndx_outputbytes()), l2 = i2.address;
+  n2.push(l2), r._crypto_ipcrypt_ndx_encrypt(l2, s2, p2, h2);
+  var u2 = S(i2, _2);
+  return M(n2), u2;
+}
+function nt(e) {
+  var t2 = [];
+  Y(e);
+  var a2 = new B(0 | r._crypto_ipcrypt_ndx_keybytes()), _2 = a2.address;
+  t2.push(_2), r._crypto_ipcrypt_ndx_keygen(_2);
+  var n2 = S(a2, e);
+  return M(t2), n2;
+}
+function st(e, t2, a2) {
+  var _2 = [];
+  Y(a2), e = O(_2, e, "input");
+  var n2, s2 = 0 | r._crypto_ipcrypt_pfx_bytes();
+  e.length !== s2 && L(_2, "invalid input length"), n2 = K(e), _2.push(n2), t2 = O(_2, t2, "key");
+  var c2, p2 = 0 | r._crypto_ipcrypt_pfx_keybytes();
+  t2.length !== p2 && L(_2, "invalid key length"), c2 = K(t2), _2.push(c2);
+  var o2 = new B(0 | r._crypto_ipcrypt_pfx_bytes()), h2 = o2.address;
+  _2.push(h2), r._crypto_ipcrypt_pfx_decrypt(h2, n2, c2);
+  var y2 = S(o2, a2);
+  return M(_2), y2;
+}
+function ct(e, t2, a2) {
+  var _2 = [];
+  Y(a2), e = O(_2, e, "input");
+  var n2, s2 = 0 | r._crypto_ipcrypt_pfx_bytes();
+  e.length !== s2 && L(_2, "invalid input length"), n2 = K(e), _2.push(n2), t2 = O(_2, t2, "key");
+  var c2, p2 = 0 | r._crypto_ipcrypt_pfx_keybytes();
+  t2.length !== p2 && L(_2, "invalid key length"), c2 = K(t2), _2.push(c2);
+  var o2 = new B(0 | r._crypto_ipcrypt_pfx_bytes()), h2 = o2.address;
+  _2.push(h2), r._crypto_ipcrypt_pfx_encrypt(h2, n2, c2);
+  var y2 = S(o2, a2);
+  return M(_2), y2;
+}
+function pt(e) {
+  var t2 = [];
+  Y(e);
+  var a2 = new B(0 | r._crypto_ipcrypt_pfx_keybytes()), _2 = a2.address;
+  t2.push(_2), r._crypto_ipcrypt_pfx_keygen(_2);
+  var n2 = S(a2, e);
+  return M(t2), n2;
+}
+function ot(e, t2, a2, _2, n2) {
+  var s2 = [];
+  Y(n2), U(s2, e, "subkey_len"), ("number" != typeof e || (0 | e) !== e || e < 0) && L(s2, "subkey_len must be an unsigned integer"), U(s2, t2, "subkey_id");
+  var c2, p2 = 0;
+  if ("bigint" == typeof t2 && t2 >= BigInt(0)) {
+    const e2 = t2 >> BigInt(32);
+    e2 > BigInt(4294967295) && L(s2, "subkey_id cannot be more than 64 bits"), p2 = Number(e2), c2 = Number(t2 & BigInt(4294967295));
+  } else "number" == typeof t2 && (0 | t2) === t2 && t2 >= 0 ? c2 = t2 : L(s2, "subkey_id must be an unsigned integer or bigint");
+  "string" != typeof a2 && L(s2, "ctx must be a string"), (a2 = v(a2 + "\0")).length - 1 !== r._crypto_kdf_contextbytes() && L(s2, "invalid ctx length");
+  var o2 = K(a2);
+  a2.length, s2.push(o2), _2 = O(s2, _2, "key");
+  var h2, y2 = 0 | r._crypto_kdf_keybytes();
+  _2.length !== y2 && L(s2, "invalid key length"), h2 = K(_2), s2.push(h2);
+  var i2 = new B(0 | e), l2 = i2.address;
+  s2.push(l2), r._crypto_kdf_derive_from_key(l2, e, c2, p2, o2, h2);
+  var u2 = S(i2, n2);
+  return M(s2), u2;
+}
+function ht(e) {
+  var t2 = [];
+  Y(e);
+  var a2 = new B(0 | r._crypto_kdf_keybytes()), _2 = a2.address;
+  t2.push(_2), r._crypto_kdf_keygen(_2);
+  var n2 = S(a2, e);
+  return M(t2), n2;
+}
+function yt(e, t2, a2) {
+  var _2 = [];
+  Y(a2), e = O(_2, e, "ciphertext");
+  var n2, s2 = 0 | r._crypto_kem_ciphertextbytes();
+  e.length !== s2 && L(_2, "invalid ciphertext length"), n2 = K(e), _2.push(n2), t2 = O(_2, t2, "privateKey");
+  var c2, p2 = 0 | r._crypto_kem_secretkeybytes();
+  t2.length !== p2 && L(_2, "invalid privateKey length"), c2 = K(t2), _2.push(c2);
+  var o2 = new B(0 | r._crypto_kem_sharedsecretbytes()), h2 = o2.address;
+  if (_2.push(h2), !(0 | r._crypto_kem_dec(h2, n2, c2))) {
+    var y2 = S(o2, a2);
+    return M(_2), y2;
+  }
+  N(_2, "invalid usage");
+}
+function it(e, t2) {
+  var a2 = [];
+  Y(t2), e = O(a2, e, "publicKey");
+  var _2, n2 = 0 | r._crypto_kem_publickeybytes();
+  e.length !== n2 && L(a2, "invalid publicKey length"), _2 = K(e), a2.push(_2);
+  var s2 = new B(0 | r._crypto_kem_ciphertextbytes()), c2 = s2.address;
+  a2.push(c2);
+  var p2 = new B(0 | r._crypto_kem_sharedsecretbytes()), o2 = p2.address;
+  if (a2.push(o2), !(0 | r._crypto_kem_enc(c2, o2, _2))) {
+    var h2 = S({ ciphertext: s2, sharedSecret: p2 }, t2);
+    return M(a2), h2;
+  }
+  N(a2, "invalid usage");
+}
+function lt(e) {
+  var t2 = [];
+  Y(e);
+  var a2 = new B(0 | r._crypto_kem_publickeybytes()), _2 = a2.address;
+  t2.push(_2);
+  var n2 = new B(0 | r._crypto_kem_secretkeybytes()), s2 = n2.address;
+  if (t2.push(s2), !(0 | r._crypto_kem_keypair(_2, s2))) {
+    var c2 = { publicKey: S(a2, e), privateKey: S(n2, e), keyType: "xwing" };
+    return M(t2), c2;
+  }
+  N(t2, "internal error");
+}
+function ut(e, t2, a2) {
+  var _2 = [];
+  Y(a2), e = O(_2, e, "ciphertext");
+  var n2, s2 = 0 | r._crypto_kem_mlkem768_ciphertextbytes();
+  e.length !== s2 && L(_2, "invalid ciphertext length"), n2 = K(e), _2.push(n2), t2 = O(_2, t2, "privateKey");
+  var c2, p2 = 0 | r._crypto_kem_mlkem768_secretkeybytes();
+  t2.length !== p2 && L(_2, "invalid privateKey length"), c2 = K(t2), _2.push(c2);
+  var o2 = new B(0 | r._crypto_kem_mlkem768_sharedsecretbytes()), h2 = o2.address;
+  if (_2.push(h2), !(0 | r._crypto_kem_mlkem768_dec(h2, n2, c2))) {
+    var y2 = S(o2, a2);
+    return M(_2), y2;
+  }
+  N(_2, "invalid usage");
+}
+function dt(e, t2) {
+  var a2 = [];
+  Y(t2), e = O(a2, e, "publicKey");
+  var _2, n2 = 0 | r._crypto_kem_mlkem768_publickeybytes();
+  e.length !== n2 && L(a2, "invalid publicKey length"), _2 = K(e), a2.push(_2);
+  var s2 = new B(0 | r._crypto_kem_mlkem768_ciphertextbytes()), c2 = s2.address;
+  a2.push(c2);
+  var p2 = new B(0 | r._crypto_kem_mlkem768_sharedsecretbytes()), o2 = p2.address;
+  if (a2.push(o2), !(0 | r._crypto_kem_mlkem768_enc(c2, o2, _2))) {
+    var h2 = S({ ciphertext: s2, sharedSecret: p2 }, t2);
+    return M(a2), h2;
+  }
+  N(a2, "invalid usage");
+}
+function vt(e, t2, a2) {
+  var _2 = [];
+  Y(a2), e = O(_2, e, "publicKey");
+  var n2, s2, c2 = 0 | r._crypto_kem_mlkem768_publickeybytes();
+  e.length !== c2 && L(_2, "invalid publicKey length"), n2 = K(e), _2.push(n2), 32 !== (t2 = O(_2, t2, "seed")).length && L(_2, "invalid seed length"), s2 = K(t2), _2.push(s2);
+  var p2 = new B(0 | r._crypto_kem_mlkem768_ciphertextbytes()), o2 = p2.address;
+  _2.push(o2);
+  var h2 = new B(0 | r._crypto_kem_mlkem768_sharedsecretbytes()), y2 = h2.address;
+  if (_2.push(y2), !(0 | r._crypto_kem_mlkem768_enc_deterministic(o2, y2, n2, s2))) {
+    var i2 = S({ ciphertext: p2, sharedSecret: h2 }, a2);
+    return M(_2), i2;
+  }
+  N(_2, "invalid usage");
+}
+function gt(e) {
+  var t2 = [];
+  Y(e);
+  var a2 = new B(0 | r._crypto_kem_mlkem768_publickeybytes()), _2 = a2.address;
+  t2.push(_2);
+  var n2 = new B(0 | r._crypto_kem_mlkem768_secretkeybytes()), s2 = n2.address;
+  if (t2.push(s2), !(0 | r._crypto_kem_mlkem768_keypair(_2, s2))) {
+    var c2 = { publicKey: S(a2, e), privateKey: S(n2, e), keyType: "ml-kem-768" };
+    return M(t2), c2;
+  }
+  N(t2, "internal error");
+}
+function bt(e, t2) {
+  var a2 = [];
+  Y(t2), e = O(a2, e, "seed");
+  var _2, n2 = 0 | r._crypto_kem_mlkem768_seedbytes();
+  e.length !== n2 && L(a2, "invalid seed length"), _2 = K(e), a2.push(_2);
+  var s2 = new B(0 | r._crypto_kem_mlkem768_publickeybytes()), c2 = s2.address;
+  a2.push(c2);
+  var p2 = new B(0 | r._crypto_kem_mlkem768_secretkeybytes()), o2 = p2.address;
+  if (a2.push(o2), !(0 | r._crypto_kem_mlkem768_seed_keypair(c2, o2, _2))) {
+    var h2 = { publicKey: S(s2, t2), privateKey: S(p2, t2), keyType: "ml-kem-768" };
+    return M(a2), h2;
+  }
+  N(a2, "invalid usage");
+}
+function ft() {
+  var e = r._crypto_kem_primitive(), t2 = r.UTF8ToString(e);
+  return M([]), t2;
+}
+function mt(e, t2) {
+  var a2 = [];
+  Y(t2), e = O(a2, e, "seed");
+  var _2, n2 = 0 | r._crypto_kem_seedbytes();
+  e.length !== n2 && L(a2, "invalid seed length"), _2 = K(e), a2.push(_2);
+  var s2 = new B(0 | r._crypto_kem_publickeybytes()), c2 = s2.address;
+  a2.push(c2);
+  var p2 = new B(0 | r._crypto_kem_secretkeybytes()), o2 = p2.address;
+  if (a2.push(o2), !(0 | r._crypto_kem_seed_keypair(c2, o2, _2))) {
+    var h2 = { publicKey: S(s2, t2), privateKey: S(p2, t2), keyType: "xwing" };
+    return M(a2), h2;
+  }
+  N(a2, "invalid usage");
+}
+function kt(e, t2, a2) {
+  var _2 = [];
+  Y(a2), e = O(_2, e, "ciphertext");
+  var n2, s2 = 0 | r._crypto_kem_xwing_ciphertextbytes();
+  e.length !== s2 && L(_2, "invalid ciphertext length"), n2 = K(e), _2.push(n2), t2 = O(_2, t2, "privateKey");
+  var c2, p2 = 0 | r._crypto_kem_xwing_secretkeybytes();
+  t2.length !== p2 && L(_2, "invalid privateKey length"), c2 = K(t2), _2.push(c2);
+  var o2 = new B(0 | r._crypto_kem_xwing_sharedsecretbytes()), h2 = o2.address;
+  if (_2.push(h2), !(0 | r._crypto_kem_xwing_dec(h2, n2, c2))) {
+    var y2 = S(o2, a2);
+    return M(_2), y2;
+  }
+  N(_2, "invalid usage");
+}
+function xt(e, t2) {
+  var a2 = [];
+  Y(t2), e = O(a2, e, "publicKey");
+  var _2, n2 = 0 | r._crypto_kem_xwing_publickeybytes();
+  e.length !== n2 && L(a2, "invalid publicKey length"), _2 = K(e), a2.push(_2);
+  var s2 = new B(0 | r._crypto_kem_xwing_ciphertextbytes()), c2 = s2.address;
+  a2.push(c2);
+  var p2 = new B(0 | r._crypto_kem_xwing_sharedsecretbytes()), o2 = p2.address;
+  if (a2.push(o2), !(0 | r._crypto_kem_xwing_enc(c2, o2, _2))) {
+    var h2 = S({ ciphertext: s2, sharedSecret: p2 }, t2);
+    return M(a2), h2;
+  }
+  N(a2, "invalid usage");
+}
+function Et(e, t2, a2) {
+  var _2 = [];
+  Y(a2), e = O(_2, e, "publicKey");
+  var n2, s2, c2 = 0 | r._crypto_kem_xwing_publickeybytes();
+  e.length !== c2 && L(_2, "invalid publicKey length"), n2 = K(e), _2.push(n2), 64 !== (t2 = O(_2, t2, "seed")).length && L(_2, "invalid seed length"), s2 = K(t2), _2.push(s2);
+  var p2 = new B(0 | r._crypto_kem_xwing_ciphertextbytes()), o2 = p2.address;
+  _2.push(o2);
+  var h2 = new B(0 | r._crypto_kem_xwing_sharedsecretbytes()), y2 = h2.address;
+  if (_2.push(y2), !(0 | r._crypto_kem_xwing_enc_deterministic(o2, y2, n2, s2))) {
+    var i2 = S({ ciphertext: p2, sharedSecret: h2 }, a2);
+    return M(_2), i2;
+  }
+  N(_2, "invalid usage");
+}
+function Tt(e) {
+  var t2 = [];
+  Y(e);
+  var a2 = new B(0 | r._crypto_kem_xwing_publickeybytes()), _2 = a2.address;
+  t2.push(_2);
+  var n2 = new B(0 | r._crypto_kem_xwing_secretkeybytes()), s2 = n2.address;
+  if (t2.push(s2), !(0 | r._crypto_kem_xwing_keypair(_2, s2))) {
+    var c2 = { publicKey: S(a2, e), privateKey: S(n2, e), keyType: "xwing" };
+    return M(t2), c2;
+  }
+  N(t2, "internal error");
+}
+function St(e, t2) {
+  var a2 = [];
+  Y(t2), e = O(a2, e, "seed");
+  var _2, n2 = 0 | r._crypto_kem_xwing_seedbytes();
+  e.length !== n2 && L(a2, "invalid seed length"), _2 = K(e), a2.push(_2);
+  var s2 = new B(0 | r._crypto_kem_xwing_publickeybytes()), c2 = s2.address;
+  a2.push(c2);
+  var p2 = new B(0 | r._crypto_kem_xwing_secretkeybytes()), o2 = p2.address;
+  if (a2.push(o2), !(0 | r._crypto_kem_xwing_seed_keypair(c2, o2, _2))) {
+    var h2 = { publicKey: S(s2, t2), privateKey: S(p2, t2), keyType: "xwing" };
+    return M(a2), h2;
+  }
+  N(a2, "invalid usage");
+}
+function wt(e, t2, a2, _2) {
+  var n2 = [];
+  Y(_2), e = O(n2, e, "clientPublicKey");
+  var s2, c2 = 0 | r._crypto_kx_publickeybytes();
+  e.length !== c2 && L(n2, "invalid clientPublicKey length"), s2 = K(e), n2.push(s2), t2 = O(n2, t2, "clientSecretKey");
+  var p2, o2 = 0 | r._crypto_kx_secretkeybytes();
+  t2.length !== o2 && L(n2, "invalid clientSecretKey length"), p2 = K(t2), n2.push(p2), a2 = O(n2, a2, "serverPublicKey");
+  var h2, y2 = 0 | r._crypto_kx_publickeybytes();
+  a2.length !== y2 && L(n2, "invalid serverPublicKey length"), h2 = K(a2), n2.push(h2);
+  var i2 = new B(0 | r._crypto_kx_sessionkeybytes()), l2 = i2.address;
+  n2.push(l2);
+  var u2 = new B(0 | r._crypto_kx_sessionkeybytes()), d2 = u2.address;
+  if (n2.push(d2), !(0 | r._crypto_kx_client_session_keys(l2, d2, s2, p2, h2))) {
+    var v2 = S({ sharedRx: i2, sharedTx: u2 }, _2);
+    return M(n2), v2;
+  }
+  N(n2, "invalid usage");
+}
+function Yt(e) {
+  var t2 = [];
+  Y(e);
+  var a2 = new B(0 | r._crypto_kx_publickeybytes()), _2 = a2.address;
+  t2.push(_2);
+  var n2 = new B(0 | r._crypto_kx_secretkeybytes()), s2 = n2.address;
+  if (t2.push(s2), !(0 | r._crypto_kx_keypair(_2, s2))) {
+    var c2 = { publicKey: S(a2, e), privateKey: S(n2, e), keyType: "x25519" };
+    return M(t2), c2;
+  }
+  N(t2, "internal error");
+}
+function Bt(e, t2) {
+  var a2 = [];
+  Y(t2), e = O(a2, e, "seed");
+  var _2, n2 = 0 | r._crypto_kx_seedbytes();
+  e.length !== n2 && L(a2, "invalid seed length"), _2 = K(e), a2.push(_2);
+  var s2 = new B(0 | r._crypto_kx_publickeybytes()), c2 = s2.address;
+  a2.push(c2);
+  var p2 = new B(0 | r._crypto_kx_secretkeybytes()), o2 = p2.address;
+  if (a2.push(o2), !(0 | r._crypto_kx_seed_keypair(c2, o2, _2))) {
+    var h2 = { publicKey: S(s2, t2), privateKey: S(p2, t2), keyType: "x25519" };
+    return M(a2), h2;
+  }
+  N(a2, "internal error");
+}
+function Kt(e, t2, a2, _2) {
+  var n2 = [];
+  Y(_2), e = O(n2, e, "serverPublicKey");
+  var s2, c2 = 0 | r._crypto_kx_publickeybytes();
+  e.length !== c2 && L(n2, "invalid serverPublicKey length"), s2 = K(e), n2.push(s2), t2 = O(n2, t2, "serverSecretKey");
+  var p2, o2 = 0 | r._crypto_kx_secretkeybytes();
+  t2.length !== o2 && L(n2, "invalid serverSecretKey length"), p2 = K(t2), n2.push(p2), a2 = O(n2, a2, "clientPublicKey");
+  var h2, y2 = 0 | r._crypto_kx_publickeybytes();
+  a2.length !== y2 && L(n2, "invalid clientPublicKey length"), h2 = K(a2), n2.push(h2);
+  var i2 = new B(0 | r._crypto_kx_sessionkeybytes()), l2 = i2.address;
+  n2.push(l2);
+  var u2 = new B(0 | r._crypto_kx_sessionkeybytes()), d2 = u2.address;
+  if (n2.push(d2), !(0 | r._crypto_kx_server_session_keys(l2, d2, s2, p2, h2))) {
+    var v2 = S({ sharedRx: i2, sharedTx: u2 }, _2);
+    return M(n2), v2;
+  }
+  N(n2, "invalid usage");
+}
+function At(e, t2, a2) {
+  var _2 = [];
+  Y(a2);
+  var n2 = K(e = O(_2, e, "message")), s2 = e.length;
+  _2.push(n2), t2 = O(_2, t2, "key");
+  var c2, p2 = 0 | r._crypto_onetimeauth_keybytes();
+  t2.length !== p2 && L(_2, "invalid key length"), c2 = K(t2), _2.push(c2);
+  var o2 = new B(0 | r._crypto_onetimeauth_bytes()), h2 = o2.address;
+  if (_2.push(h2), !(0 | r._crypto_onetimeauth(h2, n2, s2, 0, c2))) {
+    var y2 = S(o2, a2);
+    return M(_2), y2;
+  }
+  N(_2, "invalid usage");
+}
+function It(e, t2) {
+  var a2 = [];
+  Y(t2), U(a2, e, "state_address");
+  var _2 = new B(0 | r._crypto_onetimeauth_bytes()), n2 = _2.address;
+  if (a2.push(n2), !(0 | r._crypto_onetimeauth_final(e, n2))) {
+    var s2 = (r._free(e), S(_2, t2));
+    return M(a2), s2;
+  }
+  N(a2, "invalid usage");
+}
+function Mt(e, t2) {
+  var a2 = [];
+  Y(t2);
+  var _2 = null;
+  null != e && (_2 = K(e = O(a2, e, "key")), e.length, a2.push(_2));
+  var n2 = new B(144).address;
+  if (!(0 | r._crypto_onetimeauth_init(n2, _2))) {
+    var s2 = n2;
+    return M(a2), s2;
+  }
+  N(a2, "invalid usage");
+}
+function Nt(e) {
+  var t2 = [];
+  Y(e);
+  var a2 = new B(0 | r._crypto_onetimeauth_keybytes()), _2 = a2.address;
+  t2.push(_2), r._crypto_onetimeauth_keygen(_2);
+  var n2 = S(a2, e);
+  return M(t2), n2;
+}
+function Lt(e, t2, a2) {
+  var _2 = [];
+  Y(a2), U(_2, e, "state_address");
+  var n2 = K(t2 = O(_2, t2, "message_chunk")), s2 = t2.length;
+  _2.push(n2), 0 | r._crypto_onetimeauth_update(e, n2, s2) && N(_2, "invalid usage"), M(_2);
+}
+function Ut(e, t2, a2) {
+  var _2 = [];
+  e = O(_2, e, "hash");
+  var n2, s2 = 0 | r._crypto_onetimeauth_bytes();
+  e.length !== s2 && L(_2, "invalid hash length"), n2 = K(e), _2.push(n2);
+  var c2 = K(t2 = O(_2, t2, "message")), p2 = t2.length;
+  _2.push(c2), a2 = O(_2, a2, "key");
+  var o2, h2 = 0 | r._crypto_onetimeauth_keybytes();
+  a2.length !== h2 && L(_2, "invalid key length"), o2 = K(a2), _2.push(o2);
+  var y2 = !(0 | r._crypto_onetimeauth_verify(n2, c2, p2, 0, o2));
+  return M(_2), y2;
+}
+function Ot(e, t2, a2, _2, n2, s2, c2) {
+  var p2 = [];
+  Y(c2), U(p2, e, "keyLength"), ("number" != typeof e || (0 | e) !== e || e < 0) && L(p2, "keyLength must be an unsigned integer");
+  var o2 = K(t2 = O(p2, t2, "password")), h2 = t2.length;
+  p2.push(o2), a2 = O(p2, a2, "salt");
+  var y2, i2 = 0 | r._crypto_pwhash_saltbytes();
+  a2.length !== i2 && L(p2, "invalid salt length"), y2 = K(a2), p2.push(y2), U(p2, _2, "opsLimit"), ("number" != typeof _2 || (0 | _2) !== _2 || _2 < 0) && L(p2, "opsLimit must be an unsigned integer"), U(p2, n2, "memLimit"), ("number" != typeof n2 || (0 | n2) !== n2 || n2 < 0) && L(p2, "memLimit must be an unsigned integer"), U(p2, s2, "algorithm"), ("number" != typeof s2 || (0 | s2) !== s2 || s2 < 0) && L(p2, "algorithm must be an unsigned integer");
+  var l2 = new B(0 | e), u2 = l2.address;
+  if (p2.push(u2), !(0 | r._crypto_pwhash(u2, e, 0, o2, h2, 0, y2, _2, 0, n2, s2))) {
+    var d2 = S(l2, c2);
+    return M(p2), d2;
+  }
+  N(p2, "invalid usage");
+}
+function Ct(e, t2, a2, _2, n2, s2) {
+  var c2 = [];
+  Y(s2), U(c2, e, "keyLength"), ("number" != typeof e || (0 | e) !== e || e < 0) && L(c2, "keyLength must be an unsigned integer");
+  var p2 = K(t2 = O(c2, t2, "password")), o2 = t2.length;
+  c2.push(p2), a2 = O(c2, a2, "salt");
+  var h2, y2 = 0 | r._crypto_pwhash_scryptsalsa208sha256_saltbytes();
+  a2.length !== y2 && L(c2, "invalid salt length"), h2 = K(a2), c2.push(h2), U(c2, _2, "opsLimit"), ("number" != typeof _2 || (0 | _2) !== _2 || _2 < 0) && L(c2, "opsLimit must be an unsigned integer"), U(c2, n2, "memLimit"), ("number" != typeof n2 || (0 | n2) !== n2 || n2 < 0) && L(c2, "memLimit must be an unsigned integer");
+  var i2 = new B(0 | e), l2 = i2.address;
+  if (c2.push(l2), !(0 | r._crypto_pwhash_scryptsalsa208sha256(l2, e, 0, p2, o2, 0, h2, _2, 0, n2))) {
+    var u2 = S(i2, s2);
+    return M(c2), u2;
+  }
+  N(c2, "invalid usage");
+}
+function Rt(e, t2, a2, _2, n2, s2, c2) {
+  var p2 = [];
+  Y(c2);
+  var o2 = K(e = O(p2, e, "password")), h2 = e.length;
+  p2.push(o2);
+  var y2 = K(t2 = O(p2, t2, "salt")), i2 = t2.length;
+  p2.push(y2), U(p2, a2, "opsLimit"), ("number" != typeof a2 || (0 | a2) !== a2 || a2 < 0) && L(p2, "opsLimit must be an unsigned integer"), U(p2, _2, "r"), ("number" != typeof _2 || (0 | _2) !== _2 || _2 < 0) && L(p2, "r must be an unsigned integer"), U(p2, n2, "p"), ("number" != typeof n2 || (0 | n2) !== n2 || n2 < 0) && L(p2, "p must be an unsigned integer"), U(p2, s2, "keyLength"), ("number" != typeof s2 || (0 | s2) !== s2 || s2 < 0) && L(p2, "keyLength must be an unsigned integer");
+  var l2 = new B(0 | s2), u2 = l2.address;
+  if (p2.push(u2), !(0 | r._crypto_pwhash_scryptsalsa208sha256_ll(o2, h2, y2, i2, a2, 0, _2, n2, u2, s2))) {
+    var d2 = S(l2, c2);
+    return M(p2), d2;
+  }
+  N(p2, "invalid usage");
+}
+function Pt(e, t2, a2, _2) {
+  var n2 = [];
+  Y(_2);
+  var s2 = K(e = O(n2, e, "password")), c2 = e.length;
+  n2.push(s2), U(n2, t2, "opsLimit"), ("number" != typeof t2 || (0 | t2) !== t2 || t2 < 0) && L(n2, "opsLimit must be an unsigned integer"), U(n2, a2, "memLimit"), ("number" != typeof a2 || (0 | a2) !== a2 || a2 < 0) && L(n2, "memLimit must be an unsigned integer");
+  var p2 = new B(0 | r._crypto_pwhash_scryptsalsa208sha256_strbytes()).address;
+  if (n2.push(p2), !(0 | r._crypto_pwhash_scryptsalsa208sha256_str(p2, s2, c2, 0, t2, 0, a2))) {
+    var o2 = r.UTF8ToString(p2);
+    return M(n2), o2;
+  }
+  N(n2, "invalid usage");
+}
+function Xt(e, t2, a2) {
+  var _2 = [];
+  Y(a2), "string" != typeof e && L(_2, "hashed_password must be a string");
+  var n2 = K(e = v(e + "\0"));
+  e.length, _2.push(n2);
+  var s2 = K(t2 = O(_2, t2, "password")), c2 = t2.length;
+  _2.push(s2);
+  var p2 = !(0 | r._crypto_pwhash_scryptsalsa208sha256_str_verify(n2, s2, c2, 0));
+  return M(_2), p2;
+}
+function Dt(e, t2, a2, _2) {
+  var n2 = [];
+  Y(_2);
+  var s2 = K(e = O(n2, e, "password")), c2 = e.length;
+  n2.push(s2), U(n2, t2, "opsLimit"), ("number" != typeof t2 || (0 | t2) !== t2 || t2 < 0) && L(n2, "opsLimit must be an unsigned integer"), U(n2, a2, "memLimit"), ("number" != typeof a2 || (0 | a2) !== a2 || a2 < 0) && L(n2, "memLimit must be an unsigned integer");
+  var p2 = new B(0 | r._crypto_pwhash_strbytes()).address;
+  if (n2.push(p2), !(0 | r._crypto_pwhash_str(p2, s2, c2, 0, t2, 0, a2))) {
+    var o2 = r.UTF8ToString(p2);
+    return M(n2), o2;
+  }
+  N(n2, "invalid usage");
+}
+function Gt(e, t2, a2, _2) {
+  var n2 = [];
+  Y(_2), "string" != typeof e && L(n2, "hashed_password must be a string");
+  var s2 = K(e = v(e + "\0"));
+  e.length, n2.push(s2), U(n2, t2, "opsLimit"), ("number" != typeof t2 || (0 | t2) !== t2 || t2 < 0) && L(n2, "opsLimit must be an unsigned integer"), U(n2, a2, "memLimit"), ("number" != typeof a2 || (0 | a2) !== a2 || a2 < 0) && L(n2, "memLimit must be an unsigned integer");
+  var c2 = !!(0 | r._crypto_pwhash_str_needs_rehash(s2, t2, 0, a2));
+  return M(n2), c2;
+}
+function Ft(e, t2, a2) {
+  var _2 = [];
+  Y(a2), "string" != typeof e && L(_2, "hashed_password must be a string");
+  var n2 = K(e = v(e + "\0"));
+  e.length, _2.push(n2);
+  var s2 = K(t2 = O(_2, t2, "password")), c2 = t2.length;
+  _2.push(s2);
+  var p2 = !(0 | r._crypto_pwhash_str_verify(n2, s2, c2, 0));
+  return M(_2), p2;
+}
+function Vt(e, t2, a2) {
+  var _2 = [];
+  Y(a2), e = O(_2, e, "privateKey");
+  var n2, s2 = 0 | r._crypto_scalarmult_scalarbytes();
+  e.length !== s2 && L(_2, "invalid privateKey length"), n2 = K(e), _2.push(n2), t2 = O(_2, t2, "publicKey");
+  var c2, p2 = 0 | r._crypto_scalarmult_bytes();
+  t2.length !== p2 && L(_2, "invalid publicKey length"), c2 = K(t2), _2.push(c2);
+  var o2 = new B(0 | r._crypto_scalarmult_bytes()), h2 = o2.address;
+  if (_2.push(h2), !(0 | r._crypto_scalarmult(h2, n2, c2))) {
+    var y2 = S(o2, a2);
+    return M(_2), y2;
+  }
+  N(_2, "weak public key");
+}
+function qt(e, t2) {
+  var a2 = [];
+  Y(t2), e = O(a2, e, "privateKey");
+  var _2, n2 = 0 | r._crypto_scalarmult_scalarbytes();
+  e.length !== n2 && L(a2, "invalid privateKey length"), _2 = K(e), a2.push(_2);
+  var s2 = new B(0 | r._crypto_scalarmult_bytes()), c2 = s2.address;
+  if (a2.push(c2), !(0 | r._crypto_scalarmult_base(c2, _2))) {
+    var p2 = S(s2, t2);
+    return M(a2), p2;
+  }
+  N(a2, "unknown error");
+}
+function Ht(e, t2, a2) {
+  var _2 = [];
+  Y(a2), e = O(_2, e, "n");
+  var n2, s2 = 0 | r._crypto_scalarmult_ed25519_scalarbytes();
+  e.length !== s2 && L(_2, "invalid n length"), n2 = K(e), _2.push(n2), t2 = O(_2, t2, "p");
+  var c2, p2 = 0 | r._crypto_scalarmult_ed25519_bytes();
+  t2.length !== p2 && L(_2, "invalid p length"), c2 = K(t2), _2.push(c2);
+  var o2 = new B(0 | r._crypto_scalarmult_ed25519_bytes()), h2 = o2.address;
+  if (_2.push(h2), !(0 | r._crypto_scalarmult_ed25519(h2, n2, c2))) {
+    var y2 = S(o2, a2);
+    return M(_2), y2;
+  }
+  N(_2, "invalid point or scalar is 0");
+}
+function zt(e, t2) {
+  var a2 = [];
+  Y(t2), e = O(a2, e, "scalar");
+  var _2, n2 = 0 | r._crypto_scalarmult_ed25519_scalarbytes();
+  e.length !== n2 && L(a2, "invalid scalar length"), _2 = K(e), a2.push(_2);
+  var s2 = new B(0 | r._crypto_scalarmult_ed25519_bytes()), c2 = s2.address;
+  if (a2.push(c2), !(0 | r._crypto_scalarmult_ed25519_base(c2, _2))) {
+    var p2 = S(s2, t2);
+    return M(a2), p2;
+  }
+  N(a2, "scalar is 0");
+}
+function Wt(e, t2) {
+  var a2 = [];
+  Y(t2), e = O(a2, e, "scalar");
+  var _2, n2 = 0 | r._crypto_scalarmult_ed25519_scalarbytes();
+  e.length !== n2 && L(a2, "invalid scalar length"), _2 = K(e), a2.push(_2);
+  var s2 = new B(0 | r._crypto_scalarmult_ed25519_bytes()), c2 = s2.address;
+  if (a2.push(c2), !(0 | r._crypto_scalarmult_ed25519_base_noclamp(c2, _2))) {
+    var p2 = S(s2, t2);
+    return M(a2), p2;
+  }
+  N(a2, "scalar is 0");
+}
+function jt(e, t2, a2) {
+  var _2 = [];
+  Y(a2), e = O(_2, e, "n");
+  var n2, s2 = 0 | r._crypto_scalarmult_ed25519_scalarbytes();
+  e.length !== s2 && L(_2, "invalid n length"), n2 = K(e), _2.push(n2), t2 = O(_2, t2, "p");
+  var c2, p2 = 0 | r._crypto_scalarmult_ed25519_bytes();
+  t2.length !== p2 && L(_2, "invalid p length"), c2 = K(t2), _2.push(c2);
+  var o2 = new B(0 | r._crypto_scalarmult_ed25519_bytes()), h2 = o2.address;
+  if (_2.push(h2), !(0 | r._crypto_scalarmult_ed25519_noclamp(h2, n2, c2))) {
+    var y2 = S(o2, a2);
+    return M(_2), y2;
+  }
+  N(_2, "invalid point or scalar is 0");
+}
+function Jt(e, t2, a2) {
+  var _2 = [];
+  Y(a2), e = O(_2, e, "scalar");
+  var n2, s2 = 0 | r._crypto_scalarmult_ristretto255_scalarbytes();
+  e.length !== s2 && L(_2, "invalid scalar length"), n2 = K(e), _2.push(n2), t2 = O(_2, t2, "element");
+  var c2, p2 = 0 | r._crypto_scalarmult_ristretto255_bytes();
+  t2.length !== p2 && L(_2, "invalid element length"), c2 = K(t2), _2.push(c2);
+  var o2 = new B(0 | r._crypto_scalarmult_ristretto255_bytes()), h2 = o2.address;
+  if (_2.push(h2), !(0 | r._crypto_scalarmult_ristretto255(h2, n2, c2))) {
+    var y2 = S(o2, a2);
+    return M(_2), y2;
+  }
+  N(_2, "result is identity element");
+}
+function Qt(e, t2) {
+  var a2 = [];
+  Y(t2), e = O(a2, e, "scalar");
+  var _2, n2 = 0 | r._crypto_core_ristretto255_scalarbytes();
+  e.length !== n2 && L(a2, "invalid scalar length"), _2 = K(e), a2.push(_2);
+  var s2 = new B(0 | r._crypto_core_ristretto255_bytes()), c2 = s2.address;
+  if (a2.push(c2), !(0 | r._crypto_scalarmult_ristretto255_base(c2, _2))) {
+    var p2 = S(s2, t2);
+    return M(a2), p2;
+  }
+  N(a2, "scalar is 0");
+}
+function Zt(e, t2, a2, _2) {
+  var n2 = [];
+  Y(_2);
+  var s2 = K(e = O(n2, e, "message")), c2 = e.length;
+  n2.push(s2), t2 = O(n2, t2, "nonce");
+  var p2, o2 = 0 | r._crypto_secretbox_noncebytes();
+  t2.length !== o2 && L(n2, "invalid nonce length"), p2 = K(t2), n2.push(p2), a2 = O(n2, a2, "key");
+  var h2, y2 = 0 | r._crypto_secretbox_keybytes();
+  a2.length !== y2 && L(n2, "invalid key length"), h2 = K(a2), n2.push(h2);
+  var i2 = new B(0 | c2), l2 = i2.address;
+  n2.push(l2);
+  var u2 = new B(0 | r._crypto_secretbox_macbytes()), d2 = u2.address;
+  if (n2.push(d2), !(0 | r._crypto_secretbox_detached(l2, d2, s2, c2, 0, p2, h2))) {
+    var v2 = S({ mac: u2, cipher: i2 }, _2);
+    return M(n2), v2;
+  }
+  N(n2, "invalid usage");
+}
+function $t(e, t2, a2, _2) {
+  var n2 = [];
+  Y(_2);
+  var s2 = K(e = O(n2, e, "message")), c2 = e.length;
+  n2.push(s2), t2 = O(n2, t2, "nonce");
+  var p2, o2 = 0 | r._crypto_secretbox_noncebytes();
+  t2.length !== o2 && L(n2, "invalid nonce length"), p2 = K(t2), n2.push(p2), a2 = O(n2, a2, "key");
+  var h2, y2 = 0 | r._crypto_secretbox_keybytes();
+  a2.length !== y2 && L(n2, "invalid key length"), h2 = K(a2), n2.push(h2);
+  var i2 = new B(c2 + r._crypto_secretbox_macbytes() | 0), l2 = i2.address;
+  if (n2.push(l2), !(0 | r._crypto_secretbox_easy(l2, s2, c2, 0, p2, h2))) {
+    var u2 = S(i2, _2);
+    return M(n2), u2;
+  }
+  N(n2, "invalid usage");
+}
+function ea(e) {
+  var t2 = [];
+  Y(e);
+  var a2 = new B(0 | r._crypto_secretbox_keybytes()), _2 = a2.address;
+  t2.push(_2), r._crypto_secretbox_keygen(_2);
+  var n2 = S(a2, e);
+  return M(t2), n2;
+}
+function ra(e, t2, a2, _2, n2) {
+  var s2 = [];
+  Y(n2);
+  var c2 = K(e = O(s2, e, "ciphertext")), p2 = e.length;
+  s2.push(c2), t2 = O(s2, t2, "mac");
+  var o2, h2 = 0 | r._crypto_secretbox_macbytes();
+  t2.length !== h2 && L(s2, "invalid mac length"), o2 = K(t2), s2.push(o2), a2 = O(s2, a2, "nonce");
+  var y2, i2 = 0 | r._crypto_secretbox_noncebytes();
+  a2.length !== i2 && L(s2, "invalid nonce length"), y2 = K(a2), s2.push(y2), _2 = O(s2, _2, "key");
+  var l2, u2 = 0 | r._crypto_secretbox_keybytes();
+  _2.length !== u2 && L(s2, "invalid key length"), l2 = K(_2), s2.push(l2);
+  var d2 = new B(0 | p2), v2 = d2.address;
+  if (s2.push(v2), !(0 | r._crypto_secretbox_open_detached(v2, c2, o2, p2, 0, y2, l2))) {
+    var g2 = S(d2, n2);
+    return M(s2), g2;
+  }
+  N(s2, "wrong secret key for the given ciphertext");
+}
+function ta(e, t2, a2, _2) {
+  var n2 = [];
+  Y(_2), e = O(n2, e, "ciphertext");
+  var s2, c2 = r._crypto_secretbox_macbytes(), p2 = e.length;
+  p2 < c2 && L(n2, "ciphertext is too short"), s2 = K(e), n2.push(s2), t2 = O(n2, t2, "nonce");
+  var o2, h2 = 0 | r._crypto_secretbox_noncebytes();
+  t2.length !== h2 && L(n2, "invalid nonce length"), o2 = K(t2), n2.push(o2), a2 = O(n2, a2, "key");
+  var y2, i2 = 0 | r._crypto_secretbox_keybytes();
+  a2.length !== i2 && L(n2, "invalid key length"), y2 = K(a2), n2.push(y2);
+  var l2 = new B(p2 - r._crypto_secretbox_macbytes() | 0), u2 = l2.address;
+  if (n2.push(u2), !(0 | r._crypto_secretbox_open_easy(u2, s2, p2, 0, o2, y2))) {
+    var d2 = S(l2, _2);
+    return M(n2), d2;
+  }
+  N(n2, "wrong secret key for the given ciphertext");
+}
+function aa(e, t2, a2) {
+  var _2 = [];
+  Y(a2), e = O(_2, e, "header");
+  var n2, s2 = 0 | r._crypto_secretstream_xchacha20poly1305_headerbytes();
+  e.length !== s2 && L(_2, "invalid header length"), n2 = K(e), _2.push(n2), t2 = O(_2, t2, "key");
+  var c2, p2 = 0 | r._crypto_secretstream_xchacha20poly1305_keybytes();
+  t2.length !== p2 && L(_2, "invalid key length"), c2 = K(t2), _2.push(c2);
+  var o2 = new B(52).address;
+  if (!(0 | r._crypto_secretstream_xchacha20poly1305_init_pull(o2, n2, c2))) {
+    var h2 = o2;
+    return M(_2), h2;
+  }
+  N(_2, "invalid usage");
+}
+function _a(e, t2) {
+  var a2 = [];
+  Y(t2), e = O(a2, e, "key");
+  var _2, n2 = 0 | r._crypto_secretstream_xchacha20poly1305_keybytes();
+  e.length !== n2 && L(a2, "invalid key length"), _2 = K(e), a2.push(_2);
+  var s2 = new B(52).address, c2 = new B(0 | r._crypto_secretstream_xchacha20poly1305_headerbytes()), p2 = c2.address;
+  if (a2.push(p2), !(0 | r._crypto_secretstream_xchacha20poly1305_init_push(s2, p2, _2))) {
+    var o2 = { state: s2, header: S(c2, t2) };
+    return M(a2), o2;
+  }
+  N(a2, "invalid usage");
+}
+function na(e) {
+  var t2 = [];
+  Y(e);
+  var a2 = new B(0 | r._crypto_secretstream_xchacha20poly1305_keybytes()), _2 = a2.address;
+  t2.push(_2), r._crypto_secretstream_xchacha20poly1305_keygen(_2);
+  var n2 = S(a2, e);
+  return M(t2), n2;
+}
+function sa(e, t2, a2, _2) {
+  var n2 = [];
+  Y(_2), U(n2, e, "state_address"), t2 = O(n2, t2, "cipher");
+  var s2, c2 = r._crypto_secretstream_xchacha20poly1305_abytes(), p2 = t2.length;
+  p2 < c2 && L(n2, "cipher is too short"), s2 = K(t2), n2.push(s2);
+  var o2 = null, h2 = 0;
+  null != a2 && (o2 = K(a2 = O(n2, a2, "ad")), h2 = a2.length, n2.push(o2));
+  var y2 = new B(p2 - r._crypto_secretstream_xchacha20poly1305_abytes() | 0), i2 = y2.address;
+  n2.push(i2);
+  var l2, u2 = (l2 = A2(1), n2.push(l2), (u2 = 0 === r._crypto_secretstream_xchacha20poly1305_pull(e, i2, 0, l2, s2, p2, 0, o2, h2) && { tag: r.HEAPU8[l2], message: y2 }) && { message: S(u2.message, _2), tag: u2.tag });
+  return M(n2), u2;
+}
+function ca(e, t2, a2, _2, n2) {
+  var s2 = [];
+  Y(n2), U(s2, e, "state_address");
+  var c2 = K(t2 = O(s2, t2, "message_chunk")), p2 = t2.length;
+  s2.push(c2);
+  var o2 = null, h2 = 0;
+  null != a2 && (o2 = K(a2 = O(s2, a2, "ad")), h2 = a2.length, s2.push(o2)), U(s2, _2, "tag"), ("number" != typeof _2 || (0 | _2) !== _2 || _2 < 0) && L(s2, "tag must be an unsigned integer");
+  var y2 = new B(p2 + r._crypto_secretstream_xchacha20poly1305_abytes() | 0), i2 = y2.address;
+  if (s2.push(i2), !(0 | r._crypto_secretstream_xchacha20poly1305_push(e, i2, 0, c2, p2, 0, o2, h2, 0, _2))) {
+    var l2 = S(y2, n2);
+    return M(s2), l2;
+  }
+  N(s2, "invalid usage");
+}
+function pa(e, t2) {
+  var a2 = [];
+  return Y(t2), U(a2, e, "state_address"), r._crypto_secretstream_xchacha20poly1305_rekey(e), M(a2), true;
+}
+function oa(e, t2, a2) {
+  var _2 = [];
+  Y(a2);
+  var n2 = K(e = O(_2, e, "message")), s2 = e.length;
+  _2.push(n2), t2 = O(_2, t2, "key");
+  var c2, p2 = 0 | r._crypto_shorthash_keybytes();
+  t2.length !== p2 && L(_2, "invalid key length"), c2 = K(t2), _2.push(c2);
+  var o2 = new B(0 | r._crypto_shorthash_bytes()), h2 = o2.address;
+  if (_2.push(h2), !(0 | r._crypto_shorthash(h2, n2, s2, 0, c2))) {
+    var y2 = S(o2, a2);
+    return M(_2), y2;
+  }
+  N(_2, "invalid usage");
+}
+function ha(e) {
+  var t2 = [];
+  Y(e);
+  var a2 = new B(0 | r._crypto_shorthash_keybytes()), _2 = a2.address;
+  t2.push(_2), r._crypto_shorthash_keygen(_2);
+  var n2 = S(a2, e);
+  return M(t2), n2;
+}
+function ya(e, t2, a2) {
+  var _2 = [];
+  Y(a2);
+  var n2 = K(e = O(_2, e, "message")), s2 = e.length;
+  _2.push(n2), t2 = O(_2, t2, "key");
+  var c2, p2 = 0 | r._crypto_shorthash_siphashx24_keybytes();
+  t2.length !== p2 && L(_2, "invalid key length"), c2 = K(t2), _2.push(c2);
+  var o2 = new B(0 | r._crypto_shorthash_siphashx24_bytes()), h2 = o2.address;
+  if (_2.push(h2), !(0 | r._crypto_shorthash_siphashx24(h2, n2, s2, 0, c2))) {
+    var y2 = S(o2, a2);
+    return M(_2), y2;
+  }
+  N(_2, "invalid usage");
+}
+function ia(e, t2, a2) {
+  var _2 = [];
+  Y(a2);
+  var n2 = K(e = O(_2, e, "message")), s2 = e.length;
+  _2.push(n2), t2 = O(_2, t2, "privateKey");
+  var c2, p2 = 0 | r._crypto_sign_secretkeybytes();
+  t2.length !== p2 && L(_2, "invalid privateKey length"), c2 = K(t2), _2.push(c2);
+  var o2 = new B(e.length + r._crypto_sign_bytes() | 0), h2 = o2.address;
+  if (_2.push(h2), !(0 | r._crypto_sign(h2, null, n2, s2, 0, c2))) {
+    var y2 = S(o2, a2);
+    return M(_2), y2;
+  }
+  N(_2, "invalid usage");
+}
+function la(e, t2, a2) {
+  var _2 = [];
+  Y(a2);
+  var n2 = K(e = O(_2, e, "message")), s2 = e.length;
+  _2.push(n2), t2 = O(_2, t2, "privateKey");
+  var c2, p2 = 0 | r._crypto_sign_secretkeybytes();
+  t2.length !== p2 && L(_2, "invalid privateKey length"), c2 = K(t2), _2.push(c2);
+  var o2 = new B(0 | r._crypto_sign_bytes()), h2 = o2.address;
+  if (_2.push(h2), !(0 | r._crypto_sign_detached(h2, null, n2, s2, 0, c2))) {
+    var y2 = S(o2, a2);
+    return M(_2), y2;
+  }
+  N(_2, "invalid usage");
+}
+function ua(e, t2) {
+  var a2 = [];
+  Y(t2), e = O(a2, e, "edPk");
+  var _2, n2 = 0 | r._crypto_sign_publickeybytes();
+  e.length !== n2 && L(a2, "invalid edPk length"), _2 = K(e), a2.push(_2);
+  var s2 = new B(0 | r._crypto_scalarmult_scalarbytes()), c2 = s2.address;
+  if (a2.push(c2), !(0 | r._crypto_sign_ed25519_pk_to_curve25519(c2, _2))) {
+    var p2 = S(s2, t2);
+    return M(a2), p2;
+  }
+  N(a2, "invalid key");
+}
+function da(e, t2) {
+  var a2 = [];
+  Y(t2), e = O(a2, e, "edSk");
+  var _2, n2 = 0 | r._crypto_sign_secretkeybytes();
+  e.length !== n2 && L(a2, "invalid edSk length"), _2 = K(e), a2.push(_2);
+  var s2 = new B(0 | r._crypto_scalarmult_scalarbytes()), c2 = s2.address;
+  if (a2.push(c2), !(0 | r._crypto_sign_ed25519_sk_to_curve25519(c2, _2))) {
+    var p2 = S(s2, t2);
+    return M(a2), p2;
+  }
+  N(a2, "invalid key");
+}
+function va(e, t2) {
+  var a2 = [];
+  Y(t2), e = O(a2, e, "privateKey");
+  var _2, n2 = 0 | r._crypto_sign_secretkeybytes();
+  e.length !== n2 && L(a2, "invalid privateKey length"), _2 = K(e), a2.push(_2);
+  var s2 = new B(0 | r._crypto_sign_publickeybytes()), c2 = s2.address;
+  if (a2.push(c2), !(0 | r._crypto_sign_ed25519_sk_to_pk(c2, _2))) {
+    var p2 = S(s2, t2);
+    return M(a2), p2;
+  }
+  N(a2, "invalid key");
+}
+function ga(e, t2) {
+  var a2 = [];
+  Y(t2), e = O(a2, e, "privateKey");
+  var _2, n2 = 0 | r._crypto_sign_secretkeybytes();
+  e.length !== n2 && L(a2, "invalid privateKey length"), _2 = K(e), a2.push(_2);
+  var s2 = new B(0 | r._crypto_sign_seedbytes()), c2 = s2.address;
+  if (a2.push(c2), !(0 | r._crypto_sign_ed25519_sk_to_seed(c2, _2))) {
+    var p2 = S(s2, t2);
+    return M(a2), p2;
+  }
+  N(a2, "invalid key");
+}
+function ba(e, t2, a2) {
+  var _2 = [];
+  Y(a2), U(_2, e, "state_address"), t2 = O(_2, t2, "privateKey");
+  var n2, s2 = 0 | r._crypto_sign_secretkeybytes();
+  t2.length !== s2 && L(_2, "invalid privateKey length"), n2 = K(t2), _2.push(n2);
+  var c2 = new B(0 | r._crypto_sign_bytes()), p2 = c2.address;
+  if (_2.push(p2), !(0 | r._crypto_sign_final_create(e, p2, null, n2))) {
+    var o2 = (r._free(e), S(c2, a2));
+    return M(_2), o2;
+  }
+  N(_2, "invalid usage");
+}
+function fa(e, t2, a2, _2) {
+  var n2 = [];
+  Y(_2), U(n2, e, "state_address"), t2 = O(n2, t2, "signature");
+  var s2, c2 = 0 | r._crypto_sign_bytes();
+  t2.length !== c2 && L(n2, "invalid signature length"), s2 = K(t2), n2.push(s2), a2 = O(n2, a2, "publicKey");
+  var p2, o2 = 0 | r._crypto_sign_publickeybytes();
+  a2.length !== o2 && L(n2, "invalid publicKey length"), p2 = K(a2), n2.push(p2);
+  var h2 = !(0 | r._crypto_sign_final_verify(e, s2, p2));
+  return M(n2), h2;
+}
+function ma(e) {
+  var t2 = [];
+  Y(e);
+  var a2 = new B(208).address;
+  if (!(0 | r._crypto_sign_init(a2))) {
+    var _2 = a2;
+    return M(t2), _2;
+  }
+  N(t2, "internal error");
+}
+function ka(e) {
+  var t2 = [];
+  Y(e);
+  var a2 = new B(0 | r._crypto_sign_publickeybytes()), _2 = a2.address;
+  t2.push(_2);
+  var n2 = new B(0 | r._crypto_sign_secretkeybytes()), s2 = n2.address;
+  if (t2.push(s2), !(0 | r._crypto_sign_keypair(_2, s2))) {
+    var c2 = { publicKey: S(a2, e), privateKey: S(n2, e), keyType: "ed25519" };
+    return M(t2), c2;
+  }
+  N(t2, "internal error");
+}
+function xa(e, t2, a2) {
+  var _2 = [];
+  Y(a2), e = O(_2, e, "signedMessage");
+  var n2, s2 = r._crypto_sign_bytes(), c2 = e.length;
+  c2 < s2 && L(_2, "signedMessage is too short"), n2 = K(e), _2.push(n2), t2 = O(_2, t2, "publicKey");
+  var p2, o2 = 0 | r._crypto_sign_publickeybytes();
+  t2.length !== o2 && L(_2, "invalid publicKey length"), p2 = K(t2), _2.push(p2);
+  var h2 = new B(c2 - r._crypto_sign_bytes() | 0), y2 = h2.address;
+  if (_2.push(y2), !(0 | r._crypto_sign_open(y2, null, n2, c2, 0, p2))) {
+    var i2 = S(h2, a2);
+    return M(_2), i2;
+  }
+  N(_2, "incorrect signature for the given public key");
+}
+function Ea(e, t2) {
+  var a2 = [];
+  Y(t2), e = O(a2, e, "seed");
+  var _2, n2 = 0 | r._crypto_sign_seedbytes();
+  e.length !== n2 && L(a2, "invalid seed length"), _2 = K(e), a2.push(_2);
+  var s2 = new B(0 | r._crypto_sign_publickeybytes()), c2 = s2.address;
+  a2.push(c2);
+  var p2 = new B(0 | r._crypto_sign_secretkeybytes()), o2 = p2.address;
+  if (a2.push(o2), !(0 | r._crypto_sign_seed_keypair(c2, o2, _2))) {
+    var h2 = { publicKey: S(s2, t2), privateKey: S(p2, t2), keyType: "ed25519" };
+    return M(a2), h2;
+  }
+  N(a2, "invalid usage");
+}
+function Ta(e, t2, a2) {
+  var _2 = [];
+  Y(a2), U(_2, e, "state_address");
+  var n2 = K(t2 = O(_2, t2, "message_chunk")), s2 = t2.length;
+  _2.push(n2), 0 | r._crypto_sign_update(e, n2, s2, 0) && N(_2, "invalid usage"), M(_2);
+}
+function Sa(e, t2, a2) {
+  var _2 = [];
+  e = O(_2, e, "signature");
+  var n2, s2 = 0 | r._crypto_sign_bytes();
+  e.length !== s2 && L(_2, "invalid signature length"), n2 = K(e), _2.push(n2);
+  var c2 = K(t2 = O(_2, t2, "message")), p2 = t2.length;
+  _2.push(c2), a2 = O(_2, a2, "publicKey");
+  var o2, h2 = 0 | r._crypto_sign_publickeybytes();
+  a2.length !== h2 && L(_2, "invalid publicKey length"), o2 = K(a2), _2.push(o2);
+  var y2 = !(0 | r._crypto_sign_verify_detached(n2, c2, p2, 0, o2));
+  return M(_2), y2;
+}
+function wa(e, t2, a2, _2) {
+  var n2 = [];
+  Y(_2), U(n2, e, "outLength"), ("number" != typeof e || (0 | e) !== e || e < 0) && L(n2, "outLength must be an unsigned integer"), t2 = O(n2, t2, "key");
+  var s2, c2 = 0 | r._crypto_stream_chacha20_keybytes();
+  t2.length !== c2 && L(n2, "invalid key length"), s2 = K(t2), n2.push(s2), a2 = O(n2, a2, "nonce");
+  var p2, o2 = 0 | r._crypto_stream_chacha20_noncebytes();
+  a2.length !== o2 && L(n2, "invalid nonce length"), p2 = K(a2), n2.push(p2);
+  var h2 = new B(0 | e), y2 = h2.address;
+  n2.push(y2), r._crypto_stream_chacha20(y2, e, 0, p2, s2);
+  var i2 = S(h2, _2);
+  return M(n2), i2;
+}
+function Ya(e, t2, a2, _2) {
+  var n2 = [];
+  Y(_2);
+  var s2 = K(e = O(n2, e, "input_message")), c2 = e.length;
+  n2.push(s2), t2 = O(n2, t2, "nonce");
+  var p2, o2 = 0 | r._crypto_stream_chacha20_ietf_noncebytes();
+  t2.length !== o2 && L(n2, "invalid nonce length"), p2 = K(t2), n2.push(p2), a2 = O(n2, a2, "key");
+  var h2, y2 = 0 | r._crypto_stream_chacha20_ietf_keybytes();
+  a2.length !== y2 && L(n2, "invalid key length"), h2 = K(a2), n2.push(h2);
+  var i2 = new B(0 | c2), l2 = i2.address;
+  if (n2.push(l2), 0 === r._crypto_stream_chacha20_ietf_xor(l2, s2, c2, 0, p2, h2)) {
+    var u2 = S(i2, _2);
+    return M(n2), u2;
+  }
+  N(n2, "invalid usage");
+}
+function Ba(e, t2, a2, _2, n2) {
+  var s2 = [];
+  Y(n2);
+  var c2 = K(e = O(s2, e, "input_message")), p2 = e.length;
+  s2.push(c2), t2 = O(s2, t2, "nonce");
+  var o2, h2 = 0 | r._crypto_stream_chacha20_ietf_noncebytes();
+  t2.length !== h2 && L(s2, "invalid nonce length"), o2 = K(t2), s2.push(o2), U(s2, a2, "nonce_increment"), ("number" != typeof a2 || (0 | a2) !== a2 || a2 < 0) && L(s2, "nonce_increment must be an unsigned integer"), _2 = O(s2, _2, "key");
+  var y2, i2 = 0 | r._crypto_stream_chacha20_ietf_keybytes();
+  _2.length !== i2 && L(s2, "invalid key length"), y2 = K(_2), s2.push(y2);
+  var l2 = new B(0 | p2), u2 = l2.address;
+  if (s2.push(u2), 0 === r._crypto_stream_chacha20_ietf_xor_ic(u2, c2, p2, 0, o2, a2, y2)) {
+    var d2 = S(l2, n2);
+    return M(s2), d2;
+  }
+  N(s2, "invalid usage");
+}
+function Ka(e) {
+  var t2 = [];
+  Y(e);
+  var a2 = new B(0 | r._crypto_stream_chacha20_keybytes()), _2 = a2.address;
+  t2.push(_2), r._crypto_stream_chacha20_keygen(_2);
+  var n2 = S(a2, e);
+  return M(t2), n2;
+}
+function Aa(e, t2, a2, _2) {
+  var n2 = [];
+  Y(_2);
+  var s2 = K(e = O(n2, e, "input_message")), c2 = e.length;
+  n2.push(s2), t2 = O(n2, t2, "nonce");
+  var p2, o2 = 0 | r._crypto_stream_chacha20_noncebytes();
+  t2.length !== o2 && L(n2, "invalid nonce length"), p2 = K(t2), n2.push(p2), a2 = O(n2, a2, "key");
+  var h2, y2 = 0 | r._crypto_stream_chacha20_keybytes();
+  a2.length !== y2 && L(n2, "invalid key length"), h2 = K(a2), n2.push(h2);
+  var i2 = new B(0 | c2), l2 = i2.address;
+  if (n2.push(l2), 0 === r._crypto_stream_chacha20_xor(l2, s2, c2, 0, p2, h2)) {
+    var u2 = S(i2, _2);
+    return M(n2), u2;
+  }
+  N(n2, "invalid usage");
+}
+function Ia(e, t2, a2, _2, n2) {
+  var s2 = [];
+  Y(n2);
+  var c2 = K(e = O(s2, e, "input_message")), p2 = e.length;
+  s2.push(c2), t2 = O(s2, t2, "nonce");
+  var o2, h2 = 0 | r._crypto_stream_chacha20_noncebytes();
+  t2.length !== h2 && L(s2, "invalid nonce length"), o2 = K(t2), s2.push(o2), U(s2, a2, "nonce_increment"), ("number" != typeof a2 || (0 | a2) !== a2 || a2 < 0) && L(s2, "nonce_increment must be an unsigned integer"), _2 = O(s2, _2, "key");
+  var y2, i2 = 0 | r._crypto_stream_chacha20_keybytes();
+  _2.length !== i2 && L(s2, "invalid key length"), y2 = K(_2), s2.push(y2);
+  var l2 = new B(0 | p2), u2 = l2.address;
+  if (s2.push(u2), 0 === r._crypto_stream_chacha20_xor_ic(u2, c2, p2, 0, o2, a2, 0, y2)) {
+    var d2 = S(l2, n2);
+    return M(s2), d2;
+  }
+  N(s2, "invalid usage");
+}
+function Ma(e) {
+  var t2 = [];
+  Y(e);
+  var a2 = new B(0 | r._crypto_stream_keybytes()), _2 = a2.address;
+  t2.push(_2), r._crypto_stream_keygen(_2);
+  var n2 = S(a2, e);
+  return M(t2), n2;
+}
+function Na(e) {
+  var t2 = [];
+  Y(e);
+  var a2 = new B(0 | r._crypto_stream_xchacha20_keybytes()), _2 = a2.address;
+  t2.push(_2), r._crypto_stream_xchacha20_keygen(_2);
+  var n2 = S(a2, e);
+  return M(t2), n2;
+}
+function La(e, t2, a2, _2) {
+  var n2 = [];
+  Y(_2);
+  var s2 = K(e = O(n2, e, "input_message")), c2 = e.length;
+  n2.push(s2), t2 = O(n2, t2, "nonce");
+  var p2, o2 = 0 | r._crypto_stream_xchacha20_noncebytes();
+  t2.length !== o2 && L(n2, "invalid nonce length"), p2 = K(t2), n2.push(p2), a2 = O(n2, a2, "key");
+  var h2, y2 = 0 | r._crypto_stream_xchacha20_keybytes();
+  a2.length !== y2 && L(n2, "invalid key length"), h2 = K(a2), n2.push(h2);
+  var i2 = new B(0 | c2), l2 = i2.address;
+  if (n2.push(l2), 0 === r._crypto_stream_xchacha20_xor(l2, s2, c2, 0, p2, h2)) {
+    var u2 = S(i2, _2);
+    return M(n2), u2;
+  }
+  N(n2, "invalid usage");
+}
+function Ua(e, t2, a2, _2, n2) {
+  var s2 = [];
+  Y(n2);
+  var c2 = K(e = O(s2, e, "input_message")), p2 = e.length;
+  s2.push(c2), t2 = O(s2, t2, "nonce");
+  var o2, h2 = 0 | r._crypto_stream_xchacha20_noncebytes();
+  t2.length !== h2 && L(s2, "invalid nonce length"), o2 = K(t2), s2.push(o2), U(s2, a2, "nonce_increment"), ("number" != typeof a2 || (0 | a2) !== a2 || a2 < 0) && L(s2, "nonce_increment must be an unsigned integer"), _2 = O(s2, _2, "key");
+  var y2, i2 = 0 | r._crypto_stream_xchacha20_keybytes();
+  _2.length !== i2 && L(s2, "invalid key length"), y2 = K(_2), s2.push(y2);
+  var l2 = new B(0 | p2), u2 = l2.address;
+  if (s2.push(u2), 0 === r._crypto_stream_xchacha20_xor_ic(u2, c2, p2, 0, o2, a2, 0, y2)) {
+    var d2 = S(l2, n2);
+    return M(s2), d2;
+  }
+  N(s2, "invalid usage");
+}
+function Oa(e, t2, a2) {
+  var _2 = [];
+  Y(a2), U(_2, e, "out_length"), ("number" != typeof e || (0 | e) !== e || e < 0) && L(_2, "out_length must be an unsigned integer");
+  var n2 = K(t2 = O(_2, t2, "message")), s2 = t2.length;
+  _2.push(n2);
+  var c2 = new B(e |= 0), p2 = c2.address;
+  if (_2.push(p2), !(0 | r._crypto_xof_shake128(p2, e, n2, s2, 0))) {
+    var o2 = S(c2, a2);
+    return M(_2), o2;
+  }
+  N(_2, "invalid usage");
+}
+function Ca(e) {
+  var t2 = [];
+  Y(e);
+  var a2 = new B(256).address;
+  if (!(0 | r._crypto_xof_shake128_init(a2))) {
+    var _2 = a2;
+    return M(t2), _2;
+  }
+  N(t2, "invalid usage");
+}
+function Ra(e, t2) {
+  var a2 = [];
+  Y(t2), U(a2, e, "domain"), ("number" != typeof e || (0 | e) !== e || e < 0) && L(a2, "domain must be an unsigned integer");
+  var _2 = new B(256).address;
+  if (!(0 | r._crypto_xof_shake128_init_with_domain(_2, e))) {
+    var n2 = _2;
+    return M(a2), n2;
+  }
+  N(a2, "invalid usage");
+}
+function Pa(e, t2, a2) {
+  var _2 = [];
+  Y(a2), U(_2, e, "state_address"), U(_2, t2, "out_length"), ("number" != typeof t2 || (0 | t2) !== t2 || t2 < 0) && L(_2, "out_length must be an unsigned integer");
+  var n2 = new B(t2 |= 0), s2 = n2.address;
+  if (_2.push(s2), !(0 | r._crypto_xof_shake128_squeeze(e, s2, t2))) {
+    var c2 = S(n2, a2);
+    return M(_2), c2;
+  }
+  N(_2, "invalid usage");
+}
+function Xa(e, t2, a2) {
+  var _2 = [];
+  Y(a2), U(_2, e, "state_address");
+  var n2 = K(t2 = O(_2, t2, "message_chunk")), s2 = t2.length;
+  _2.push(n2), 0 | r._crypto_xof_shake128_update(e, n2, s2, 0) && N(_2, "invalid usage"), M(_2);
+}
+function Da(e, t2, a2) {
+  var _2 = [];
+  Y(a2), U(_2, e, "out_length"), ("number" != typeof e || (0 | e) !== e || e < 0) && L(_2, "out_length must be an unsigned integer");
+  var n2 = K(t2 = O(_2, t2, "message")), s2 = t2.length;
+  _2.push(n2);
+  var c2 = new B(e |= 0), p2 = c2.address;
+  if (_2.push(p2), !(0 | r._crypto_xof_shake256(p2, e, n2, s2, 0))) {
+    var o2 = S(c2, a2);
+    return M(_2), o2;
+  }
+  N(_2, "invalid usage");
+}
+function Ga(e) {
+  var t2 = [];
+  Y(e);
+  var a2 = new B(256).address;
+  if (!(0 | r._crypto_xof_shake256_init(a2))) {
+    var _2 = a2;
+    return M(t2), _2;
+  }
+  N(t2, "invalid usage");
+}
+function Fa(e, t2) {
+  var a2 = [];
+  Y(t2), U(a2, e, "domain"), ("number" != typeof e || (0 | e) !== e || e < 0) && L(a2, "domain must be an unsigned integer");
+  var _2 = new B(256).address;
+  if (!(0 | r._crypto_xof_shake256_init_with_domain(_2, e))) {
+    var n2 = _2;
+    return M(a2), n2;
+  }
+  N(a2, "invalid usage");
+}
+function Va(e, t2, a2) {
+  var _2 = [];
+  Y(a2), U(_2, e, "state_address"), U(_2, t2, "out_length"), ("number" != typeof t2 || (0 | t2) !== t2 || t2 < 0) && L(_2, "out_length must be an unsigned integer");
+  var n2 = new B(t2 |= 0), s2 = n2.address;
+  if (_2.push(s2), !(0 | r._crypto_xof_shake256_squeeze(e, s2, t2))) {
+    var c2 = S(n2, a2);
+    return M(_2), c2;
+  }
+  N(_2, "invalid usage");
+}
+function qa(e, t2, a2) {
+  var _2 = [];
+  Y(a2), U(_2, e, "state_address");
+  var n2 = K(t2 = O(_2, t2, "message_chunk")), s2 = t2.length;
+  _2.push(n2), 0 | r._crypto_xof_shake256_update(e, n2, s2, 0) && N(_2, "invalid usage"), M(_2);
+}
+function Ha(e, t2, a2) {
+  var _2 = [];
+  Y(a2), U(_2, e, "out_length"), ("number" != typeof e || (0 | e) !== e || e < 0) && L(_2, "out_length must be an unsigned integer");
+  var n2 = K(t2 = O(_2, t2, "message")), s2 = t2.length;
+  _2.push(n2);
+  var c2 = new B(e |= 0), p2 = c2.address;
+  if (_2.push(p2), !(0 | r._crypto_xof_turboshake128(p2, e, n2, s2, 0))) {
+    var o2 = S(c2, a2);
+    return M(_2), o2;
+  }
+  N(_2, "invalid usage");
+}
+function za(e) {
+  var t2 = [];
+  Y(e);
+  var a2 = new B(256).address;
+  if (!(0 | r._crypto_xof_turboshake128_init(a2))) {
+    var _2 = a2;
+    return M(t2), _2;
+  }
+  N(t2, "invalid usage");
+}
+function Wa(e, t2) {
+  var a2 = [];
+  Y(t2), U(a2, e, "domain"), ("number" != typeof e || (0 | e) !== e || e < 0) && L(a2, "domain must be an unsigned integer");
+  var _2 = new B(256).address;
+  if (!(0 | r._crypto_xof_turboshake128_init_with_domain(_2, e))) {
+    var n2 = _2;
+    return M(a2), n2;
+  }
+  N(a2, "invalid usage");
+}
+function ja(e, t2, a2) {
+  var _2 = [];
+  Y(a2), U(_2, e, "state_address"), U(_2, t2, "out_length"), ("number" != typeof t2 || (0 | t2) !== t2 || t2 < 0) && L(_2, "out_length must be an unsigned integer");
+  var n2 = new B(t2 |= 0), s2 = n2.address;
+  if (_2.push(s2), !(0 | r._crypto_xof_turboshake128_squeeze(e, s2, t2))) {
+    var c2 = S(n2, a2);
+    return M(_2), c2;
+  }
+  N(_2, "invalid usage");
+}
+function Ja(e, t2, a2) {
+  var _2 = [];
+  Y(a2), U(_2, e, "state_address");
+  var n2 = K(t2 = O(_2, t2, "message_chunk")), s2 = t2.length;
+  _2.push(n2), 0 | r._crypto_xof_turboshake128_update(e, n2, s2, 0) && N(_2, "invalid usage"), M(_2);
+}
+function Qa(e, t2, a2) {
+  var _2 = [];
+  Y(a2), U(_2, e, "out_length"), ("number" != typeof e || (0 | e) !== e || e < 0) && L(_2, "out_length must be an unsigned integer");
+  var n2 = K(t2 = O(_2, t2, "message")), s2 = t2.length;
+  _2.push(n2);
+  var c2 = new B(e |= 0), p2 = c2.address;
+  if (_2.push(p2), !(0 | r._crypto_xof_turboshake256(p2, e, n2, s2, 0))) {
+    var o2 = S(c2, a2);
+    return M(_2), o2;
+  }
+  N(_2, "invalid usage");
+}
+function Za(e) {
+  var t2 = [];
+  Y(e);
+  var a2 = new B(256).address;
+  if (!(0 | r._crypto_xof_turboshake256_init(a2))) {
+    var _2 = a2;
+    return M(t2), _2;
+  }
+  N(t2, "invalid usage");
+}
+function $a(e, t2) {
+  var a2 = [];
+  Y(t2), U(a2, e, "domain"), ("number" != typeof e || (0 | e) !== e || e < 0) && L(a2, "domain must be an unsigned integer");
+  var _2 = new B(256).address;
+  if (!(0 | r._crypto_xof_turboshake256_init_with_domain(_2, e))) {
+    var n2 = _2;
+    return M(a2), n2;
+  }
+  N(a2, "invalid usage");
+}
+function e_(e, t2, a2) {
+  var _2 = [];
+  Y(a2), U(_2, e, "state_address"), U(_2, t2, "out_length"), ("number" != typeof t2 || (0 | t2) !== t2 || t2 < 0) && L(_2, "out_length must be an unsigned integer");
+  var n2 = new B(t2 |= 0), s2 = n2.address;
+  if (_2.push(s2), !(0 | r._crypto_xof_turboshake256_squeeze(e, s2, t2))) {
+    var c2 = S(n2, a2);
+    return M(_2), c2;
+  }
+  N(_2, "invalid usage");
+}
+function r_(e, t2, a2) {
+  var _2 = [];
+  Y(a2), U(_2, e, "state_address");
+  var n2 = K(t2 = O(_2, t2, "message_chunk")), s2 = t2.length;
+  _2.push(n2), 0 | r._crypto_xof_turboshake256_update(e, n2, s2, 0) && N(_2, "invalid usage"), M(_2);
+}
+function t_(e, t2) {
+  var a2 = [];
+  Y(t2), U(a2, e, "length"), ("number" != typeof e || (0 | e) !== e || e < 0) && L(a2, "length must be an unsigned integer");
+  var _2 = new B(0 | e), n2 = _2.address;
+  a2.push(n2), r._randombytes_buf(n2, e);
+  var s2 = S(_2, t2);
+  return M(a2), s2;
+}
+function a_(e, t2, a2) {
+  var _2 = [];
+  Y(a2), U(_2, e, "length"), ("number" != typeof e || (0 | e) !== e || e < 0) && L(_2, "length must be an unsigned integer"), t2 = O(_2, t2, "seed");
+  var n2, s2 = 0 | r._randombytes_seedbytes();
+  t2.length !== s2 && L(_2, "invalid seed length"), n2 = K(t2), _2.push(n2);
+  var c2 = new B(0 | e), p2 = c2.address;
+  _2.push(p2), r._randombytes_buf_deterministic(p2, e, n2);
+  var o2 = S(c2, a2);
+  return M(_2), o2;
+}
+function __(e) {
+  Y(e), r._randombytes_close();
+}
+function n_(e) {
+  Y(e);
+  var t2 = r._randombytes_random() >>> 0;
+  return M([]), t2;
+}
+function s_(e, t2) {
+  var a2 = [];
+  Y(t2);
+  for (var _2 = r._malloc(24), n2 = 0; n2 < 6; n2++) r.setValue(_2 + 4 * n2, r.Runtime.addFunction(e[["implementation_name", "random", "stir", "uniform", "buf", "close"][n2]]), "i32");
+  0 | r._randombytes_set_implementation(_2) && N(a2, "unsupported implementation"), M(a2);
+}
+function c_(e) {
+  Y(e), r._randombytes_stir();
+}
+function p_(e, t2) {
+  var a2 = [];
+  Y(t2), U(a2, e, "upper_bound"), ("number" != typeof e || (0 | e) !== e || e < 0) && L(a2, "upper_bound must be an unsigned integer");
+  var _2 = r._randombytes_uniform(e) >>> 0;
+  return M(a2), _2;
+}
+function o_(e) {
+  var t2, a2 = [];
+  16 !== (e = O(a2, e, "bin")).length && L(a2, "invalid bin length"), t2 = K(e), a2.push(t2);
+  var _2 = new B(46).address;
+  if (a2.push(_2), 0 !== r._sodium_bin2ip(_2, 46, t2)) {
+    var n2 = r.UTF8ToString(_2);
+    return M(a2), n2;
+  }
+  N(a2, "conversion failed");
+}
+function h_(e, t2) {
+  var a2 = [];
+  Y(t2), "string" != typeof e && L(a2, "ip must be a string");
+  var _2 = K(e = v(e + "\0")), n2 = e.length - 1;
+  a2.push(_2);
+  var s2 = new B(16), c2 = s2.address;
+  if (a2.push(c2), !(0 | r._sodium_ip2bin(c2, _2, n2))) {
+    var p2 = S(s2, t2);
+    return M(a2), p2;
+  }
+  N(a2, "invalid IP address");
+}
+function y_() {
+  var e = r._sodium_version_string(), t2 = r.UTF8ToString(e);
+  return M([]), t2;
+}
+B.prototype.to_Uint8Array = function() {
+  var e = new Uint8Array(this.length);
+  return e.set(r.HEAPU8.subarray(this.address, this.address + this.length)), e;
+}, t.add = o, t.base64_variants = m, t.compare = l, t.from_base64 = x, t.from_hex = b, t.from_string = v, t.increment = p, t.is_zero = h, t.memcmp = i, t.memzero = y, t.output_formats = T, t.pad = u, t.unpad = d, t.ready = s, t.symbols = c, t.to_base64 = E, t.to_hex = f, t.to_string = g;
+var libsodium_wrappers_default = t;
+
+// e2e/bytes.ts
+function isBytes(x2) {
+  return ArrayBuffer.isView(x2) && Object.prototype.toString.call(x2) === "[object Uint8Array]";
+}
+function equal(a2, b2) {
+  if (a2.length !== b2.length) return false;
+  let d2 = 0;
+  for (let i2 = 0; i2 < a2.length; i2++) d2 |= a2[i2] ^ b2[i2];
+  return d2 === 0;
+}
+var hex2 = (b2) => Array.from(b2, (x2) => x2.toString(16).padStart(2, "0")).join("");
+function concat(...parts) {
+  const out = new Uint8Array(parts.reduce((n2, p2) => n2 + p2.length, 0));
+  let at2 = 0;
+  for (const p2 of parts) {
+    out.set(p2, at2);
+    at2 += p2.length;
+  }
+  return out;
+}
+var decoder = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true });
+function utf8Text(b2) {
+  try {
+    return decoder.decode(b2);
+  } catch {
+    return void 0;
+  }
+}
+function utf8Cut(text, cap) {
+  const b2 = new TextEncoder().encode(text);
+  if (b2.length <= cap) return b2;
+  let end = cap;
+  while (end > 0 && (b2[end] & 192) === 128) end--;
+  return b2.slice(0, end);
+}
+
+// e2e/list.ts
+var LIST_CONTEXT = "pirc-e2e-v2 list";
+var SIGNATURE_BYTES = 64;
+var LIST_MAX_BYTES = 16384;
+var MAX_CLIENTS = 10;
+var MAX_COMPUTERS = 50;
+var ROLE_COMPUTER = 1;
+var ROLE_CLIENT = 2;
+var COUNTER_LIMIT = 1n << 63n;
+var KEY_BYTES = 32;
+var ACCOUNT_ID_BYTES = 32;
+var isAccountId = (x2) => isBytes(x2) && x2.length === ACCOUNT_ID_BYTES;
+function isDeviceKeys(x2) {
+  if (typeof x2 !== "object" || x2 === null) return false;
+  const d2 = x2;
+  return Number.isInteger(d2.role) && isBytes(d2.signingKey) && isBytes(d2.channelKey) && isBytes(d2.boxKey) && isBytes(d2.readOnlyKey) && isBytes(d2.notificationKey);
+}
+function unsupported(reason, counter, hash) {
+  return { result: "unsupported", reason, counter, hash };
+}
+function checkList(sodium, input) {
+  const { mode, self: self2 } = input;
+  if (mode !== "first" && mode !== "later") throw new TypeError(`checkList: mode ${String(mode)}`);
+  if (mode === "first" && self2) throw new TypeError("checkList: self is checked in later mode only");
+  if (mode === "later" ? !isAccountId(input.accountId) : input.accountId !== void 0 && !isAccountId(input.accountId)) {
+    throw new TypeError("checkList: the account ID is 32 bytes, and later mode needs it");
+  }
+  if (self2 !== void 0 && !isDeviceKeys(self2)) throw new TypeError("checkList: self is a role and five byte arrays");
+  if (typeof input.highest !== "bigint" || input.highest < 0n) throw new TypeError("checkList: highest must be a bigint, 0n or more");
+  if (input.bytes.length < SIGNATURE_BYTES || input.bytes.length > LIST_MAX_BYTES) return { result: "refused", reason: "size" };
+  const bytes = new Uint8Array(input.bytes);
+  const signature = bytes.subarray(0, SIGNATURE_BYTES);
+  const body = bytes.subarray(SIGNATURE_BYTES);
+  const signedId = mode === "first" ? new Uint8Array(0) : input.accountId;
+  let verified = false;
+  try {
+    verified = sodium.crypto_sign_verify_detached(signature, framed(LIST_CONTEXT, signedId, body), input.phoneKey);
+  } catch {
+    verified = false;
+  }
+  if (!verified) return { result: "refused", reason: "signature" };
+  let list;
+  try {
+    list = fromBinary(ListBodySchema, body);
+  } catch {
+    return { result: "refused", reason: "parse" };
+  }
+  const counter = list.counter;
+  const hash = sodium.crypto_hash_sha256(body);
+  if (counter >= COUNTER_LIMIT) return { result: "refused", reason: "range" };
+  if (mode === "first") {
+    const expected = input.accountId;
+    if (counter !== 1n || list.accountId.length !== 0 || list.previousHash.length !== 0 || expected && !equal(hash, expected)) {
+      return { result: "refused", reason: "mode" };
+    }
+  } else if (counter < 2n || !equal(list.accountId, input.accountId) || list.previousHash.length !== KEY_BYTES) {
+    return { result: "refused", reason: "mode" };
+  }
+  if (counter <= input.highest) return { result: "old", counter, hash };
+  if ((list.$unknown?.length ?? 0) > 0 || list.devices.some((d2) => (d2.$unknown?.length ?? 0) > 0)) {
+    return unsupported("unknown-field", counter, hash);
+  }
+  if (list.devices.some((d2) => d2.role !== ROLE_COMPUTER && d2.role !== ROLE_CLIENT)) return unsupported("role", counter, hash);
+  if (list.devices.some((d2) => d2.signingKey.length !== KEY_BYTES || d2.channelKey.length !== KEY_BYTES || d2.boxKey.length !== KEY_BYTES)) {
+    return unsupported("key", counter, hash);
+  }
+  for (const d2 of list.devices) {
+    const r2 = d2.readOnlyKey.length;
+    const n2 = d2.notificationKey.length;
+    const both = r2 === KEY_BYTES && n2 === KEY_BYTES;
+    const neither = r2 === 0 && n2 === 0;
+    if (!(both || neither) || both && d2.role !== ROLE_CLIENT) return unsupported("phone-keys", counter, hash);
+  }
+  const seen = /* @__PURE__ */ new Set();
+  for (const d2 of list.devices) {
+    for (const k2 of [d2.signingKey, d2.channelKey, d2.boxKey, d2.readOnlyKey, d2.notificationKey]) {
+      if (k2.length === 0) continue;
+      const h2 = hex2(k2);
+      if (seen.has(h2)) return unsupported("duplicate-key", counter, hash);
+      seen.add(h2);
+    }
+  }
+  const clients = list.devices.filter((d2) => d2.role === ROLE_CLIENT).length;
+  const computers = list.devices.length - clients;
+  if (list.devices.length === 0 || clients > MAX_CLIENTS || computers > MAX_COMPUTERS || mode === "first" && list.devices.length !== 1) {
+    return unsupported("count", counter, hash);
+  }
+  const phone = list.devices.find((d2) => equal(d2.signingKey, input.phoneKey));
+  if (!phone || phone.role !== ROLE_CLIENT || phone.readOnlyKey.length !== KEY_BYTES) return unsupported("phone", counter, hash);
+  if (self2 && !list.devices.some((d2) => sameDevice(d2, self2))) return { result: "refused", reason: "self" };
+  return { result: "accepted", list, counter, hash };
+}
+function sameDevice(d2, self2) {
+  return d2.role === self2.role && equal(d2.signingKey, self2.signingKey) && equal(d2.channelKey, self2.channelKey) && equal(d2.boxKey, self2.boxKey) && equal(d2.readOnlyKey, self2.readOnlyKey) && equal(d2.notificationKey, self2.notificationKey);
+}
+
+// e2e/join.ts
+var JOIN_CONTEXT = "pirc-e2e-v2 join";
+var JOIN_VERSION = 1n;
+var JOIN_TEXT_PREFIX = "PIRC1";
+var LOOKUP_CHARS = 8;
+var SECRET_BYTES = 32;
+var JOIN_TEXT_CHARS = JOIN_TEXT_PREFIX.length + LOOKUP_CHARS + 52;
+var ALPHABET = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
+var KEY_BYTES2 = 32;
+var utf82 = new TextEncoder();
+function base32(b2) {
+  let out = "";
+  let acc = 0;
+  let bits = 0;
+  for (const x2 of b2) {
+    acc = acc << 8 | x2;
+    bits += 8;
+    while (bits >= 5) {
+      bits -= 5;
+      out += ALPHABET[acc >> bits & 31];
+    }
+    acc &= (1 << bits) - 1;
+  }
+  if (bits > 0) out += ALPHABET[acc << 5 - bits & 31];
+  return out;
+}
+function fromBase32(s2, n2) {
+  if (s2.length !== Math.ceil(n2 * 8 / 5)) return void 0;
+  const out = new Uint8Array(n2);
+  let acc = 0;
+  let bits = 0;
+  let at2 = 0;
+  for (const c2 of s2) {
+    const v2 = ALPHABET.indexOf(c2);
+    if (v2 < 0) return void 0;
+    acc = acc << 5 | v2;
+    bits += 5;
+    if (bits >= 8) {
+      bits -= 8;
+      out[at2++] = acc >> bits & 255;
+    }
+    acc &= (1 << bits) - 1;
+  }
+  return acc === 0 ? out : void 0;
+}
+function newLookup(random) {
+  return base32(random(5));
+}
+function joinText(lookup, secret) {
+  if (fromBase32(lookup, 5) === void 0) throw new TypeError("join: the lookup is 8 Crockford base32 characters");
+  if (!isBytes(secret) || secret.length !== SECRET_BYTES) throw new TypeError("join: the secret is 32 bytes");
+  return JOIN_TEXT_PREFIX + lookup + base32(secret);
+}
+function joinPrologue(lookup) {
+  return framed(JOIN_CONTEXT, framedNumber(JOIN_VERSION), utf82.encode(lookup));
+}
+function offerSigned(d2, handshakeHash) {
+  return framed(JOIN_CONTEXT, framedNumber(BigInt(d2.role)), d2.signingKey, d2.channelKey, d2.boxKey, d2.readOnlyKey, d2.notificationKey, handshakeHash);
+}
+function makeOffer(d2, handshakeHash, sign3) {
+  return toBinary(JoinOfferSchema, create(JoinOfferSchema, { device: create(DeviceSchema, d2), signature: sign3(offerSigned(d2, handshakeHash)) }));
+}
+var key = (b2) => b2.length === KEY_BYTES2;
+function checkOffer(sodium, input) {
+  const refused = (reason) => ({ result: "refused", reason });
+  let offer;
+  try {
+    offer = isBytes(input.offer) ? fromBinary(JoinOfferSchema, input.offer) : input.offer;
+  } catch {
+    return refused("parse");
+  }
+  const d2 = offer.device;
+  if (!d2 || !isDeviceKeys(d2)) return refused("parse");
+  if (d2.role !== input.role || d2.role !== ROLE_CLIENT && d2.role !== ROLE_COMPUTER) return refused("role");
+  const phoneKeys = d2.role === ROLE_CLIENT && d2.readOnlyKey.length > 0;
+  if (!key(d2.signingKey) || !key(d2.channelKey) || !key(d2.boxKey)) return refused("key");
+  if (phoneKeys ? !key(d2.readOnlyKey) || !key(d2.notificationKey) : d2.readOnlyKey.length > 0 || d2.notificationKey.length > 0) return refused("key");
+  if (!equal(d2.channelKey, input.remoteStatic)) return refused("channel-key");
+  if (offer.signature.length !== 64) return refused("signature");
+  let ok = false;
+  try {
+    ok = sodium.crypto_sign_verify_detached(offer.signature, offerSigned(d2, input.handshakeHash), d2.signingKey);
+  } catch {
+    ok = false;
+  }
+  if (!ok) return refused("signature");
+  const device = { role: d2.role, signingKey: d2.signingKey, channelKey: d2.channelKey, boxKey: d2.boxKey, readOnlyKey: d2.readOnlyKey, notificationKey: d2.notificationKey };
+  return { result: "accepted", device };
+}
+
+// e2e/sealed.ts
+var ANNOUNCEMENT_CONTEXT = "pirc-e2e-v2 announcement";
+var NOTICE_CONTEXT = "pirc-e2e-v2 notice";
+var SEALED_MAX_BYTES = 65536;
+var SESSION_ID_MAX_BYTES = 128;
+var FUTURE_MS = 86400000n;
+var NONCE_BYTES = 24;
+var MAC_BYTES = 16;
+var KEY_BYTES3 = 32;
+var ORDERING_LIMIT = 1n << 63n;
+var CAPS = Object.freeze({
+  announcement: Object.freeze({ sessionName: 200, folder: 1024, model: 200, computerName: 200, notice: 4096 }),
+  notice: Object.freeze({ sessionName: 200, computerName: 200, notice: 4096 })
+});
+var SCHEMAS = { announcement: AnnouncementSchema, notice: NoticeSchema2 };
+var CONTEXTS = { announcement: ANNOUNCEMENT_CONTEXT, notice: NOTICE_CONTEXT };
+function isListView(x2) {
+  if (typeof x2 !== "object" || x2 === null) return false;
+  const l2 = x2;
+  return typeof l2.counter === "bigint" && Array.isArray(l2.devices) && l2.devices.every(isDeviceKeys);
+}
+function goodSessionId(id) {
+  return id.length >= 1 && id.length <= SESSION_ID_MAX_BYTES && utf8Text(id) !== void 0;
+}
+function isKind(x2) {
+  return x2 === "announcement" || x2 === "notice";
+}
+function prefix(kind, slot) {
+  return concat(framed(CONTEXTS[kind], slot.accountId, slot.computerKey, slot.sessionId), Uint8Array.of(8));
+}
+function sealWithNonces(sodium, input, nonceFor) {
+  const { list, boxSecretKey, slot, ordering, body } = input;
+  if (!isListView(list)) throw new TypeError("seal: list is a counter and devices");
+  if (!isBytes(boxSecretKey) || boxSecretKey.length !== KEY_BYTES3) throw new TypeError("seal: the box secret key is 32 bytes");
+  if (typeof slot !== "object" || slot === null || !isKind(slot.kind) || !isBytes(slot.accountId) || !isBytes(slot.computerKey) || !isBytes(slot.sessionId)) {
+    throw new TypeError("seal: slot is an account ID, a computer key, a session ID and a kind");
+  }
+  if (!goodSessionId(slot.sessionId)) throw new TypeError("seal: the session ID is 1 to 128 bytes of UTF-8");
+  if (typeof ordering !== "bigint" || ordering < 0n || ordering >= ORDERING_LIMIT) throw new TypeError("seal: ordering is a bigint from 0 to 2^63-1");
+  const caps = CAPS[slot.kind];
+  const fields = body;
+  if (typeof body !== "object" || body === null || Object.keys(caps).some((k2) => typeof fields[k2] !== "string")) {
+    throw new TypeError(`seal: the body is an ${slot.kind}'s text`);
+  }
+  const computer = list.devices.find((d2) => d2.role === ROLE_COMPUTER && equal(d2.signingKey, slot.computerKey));
+  if (!computer) return { copies: [], skipped: [] };
+  if (!equal(sodium.crypto_scalarmult_base(boxSecretKey), computer.boxKey)) throw new TypeError("seal: the box secret key is not this computer's");
+  const cut2 = {};
+  for (const [k2, cap] of Object.entries(caps)) cut2[k2] = utf8Cut(fields[k2], cap);
+  const encoded = slot.kind === "announcement" ? toBinary(AnnouncementSchema, create(AnnouncementSchema, cut2)) : toBinary(NoticeSchema2, create(NoticeSchema2, cut2));
+  const plaintext = concat(prefix(slot.kind, slot), framedNumber(ordering), encoded);
+  const recipients = slot.kind === "announcement" ? list.devices.filter((d2) => d2.role === ROLE_CLIENT).map((d2) => ({ d: d2, key: d2.boxKey })) : list.devices.filter((d2) => d2.role === ROLE_CLIENT && d2.notificationKey.length === KEY_BYTES3).map((d2) => ({ d: d2, key: d2.notificationKey }));
+  const out = { copies: [], skipped: [] };
+  recipients.forEach(({ d: d2, key: key4 }, i2) => {
+    const nonce = nonceFor(i2);
+    if (!isBytes(nonce) || nonce.length !== NONCE_BYTES) throw new TypeError("seal: a nonce is 24 bytes");
+    try {
+      const box = sodium.crypto_box_easy(plaintext, nonce, key4, boxSecretKey);
+      out.copies.push({ signingKey: d2.signingKey.slice(), recipientKey: key4.slice(), sealed: concat(nonce, box) });
+    } catch {
+      out.skipped.push(key4.slice());
+    }
+  });
+  return out;
+}
+function seal(sodium, input) {
+  return sealWithNonces(sodium, input, () => sodium.randombytes_buf(NONCE_BYTES));
+}
+function isOpenInput(x2) {
+  const s2 = x2?.slot;
+  return isBytes(x2?.sealed) && typeof s2 === "object" && s2 !== null && isBytes(s2.accountId) && isBytes(s2.computerKey) && isBytes(s2.sessionId) && isBytes(x2.recipientSecretKey) && isListView(x2.list) && (x2.highest === null || typeof x2.highest === "bigint" && x2.highest >= 0n) && typeof x2.now === "bigint";
+}
+function openSealed(sodium, kind, input) {
+  if (!isKind(kind) || !isOpenInput(input)) throw new TypeError("open: the inputs are bytes, a slot, a list, the highest seen (or null) and now");
+  const refused = (reason) => ({ result: "refused", reason });
+  const { sealed, slot } = input;
+  if (!goodSessionId(slot.sessionId)) return refused("slot");
+  if (sealed.length > SEALED_MAX_BYTES || sealed.length < NONCE_BYTES + MAC_BYTES) return refused("size");
+  const computer = input.list.devices.find((d2) => d2.role === ROLE_COMPUTER && equal(d2.signingKey, slot.computerKey));
+  if (!computer) return refused("computer-not-listed");
+  let plaintext;
+  try {
+    plaintext = sodium.crypto_box_open_easy(sealed.subarray(NONCE_BYTES), sealed.subarray(0, NONCE_BYTES), computer.boxKey, input.recipientSecretKey);
+  } catch {
+    return refused("box");
+  }
+  const start = prefix(kind, slot);
+  if (plaintext.length < start.length + 8 || !equal(plaintext.subarray(0, start.length), start)) return refused("prefix");
+  const ordering = new DataView(plaintext.buffer, plaintext.byteOffset + start.length, 8).getBigUint64(0);
+  if (ordering >= ORDERING_LIMIT) return refused("range");
+  if (input.highest !== null && ordering <= input.highest) return refused("ordering");
+  if (ordering > input.now + FUTURE_MS) return refused("future");
+  let fields;
+  try {
+    fields = fromBinary(SCHEMAS[kind], plaintext.subarray(start.length + 8));
+  } catch {
+    return refused("parse");
+  }
+  const body = {};
+  for (const [k2, cap] of Object.entries(CAPS[kind])) {
+    const b2 = fields[k2];
+    const text = b2.length <= cap ? utf8Text(b2) : void 0;
+    if (text === void 0) return refused("text");
+    body[k2] = text;
+  }
+  return { result: "accepted", ordering, body };
+}
+function openAnnouncement(sodium, input) {
+  return openSealed(sodium, "announcement", input);
+}
+
+// e2e/names.ts
+var NAMES_CONTEXT = "pirc-e2e-v2 names";
+var NAMES_MAX_BYTES = 32768;
+var NAME_MAX_BYTES = 200;
+var SIGNATURE_BYTES2 = 64;
+var ORDERING_LIMIT2 = 1n << 63n;
+function isNamesInput(x2) {
+  const l2 = x2?.list;
+  return isBytes(x2?.sealed) && isBytes(x2.accountId) && typeof l2 === "object" && l2 !== null && typeof l2.counter === "bigint" && Array.isArray(l2.devices) && l2.devices.every(isDeviceKeys) && isBytes(x2.phoneKey) && isBytes(x2.recipientSecretKey) && (x2.highest === null || typeof x2.highest === "bigint" && x2.highest >= 0n) && typeof x2.now === "bigint";
+}
+function openNames(sodium, input) {
+  if (!isNamesInput(input)) throw new TypeError("openNames: the inputs are bytes, a list, keys, the highest seen (or null) and now");
+  const refused = (reason) => ({ result: "refused", reason });
+  const { sealed, list } = input;
+  if (sealed.length > NAMES_MAX_BYTES) return refused("size");
+  const phone = list.devices.find((d2) => equal(d2.signingKey, input.phoneKey));
+  if (!phone) return refused("box");
+  let plaintext;
+  try {
+    plaintext = sodium.crypto_box_open_easy(sealed.subarray(NONCE_BYTES), sealed.subarray(0, NONCE_BYTES), phone.boxKey, input.recipientSecretKey);
+  } catch {
+    return refused("box");
+  }
+  if (plaintext.length < SIGNATURE_BYTES2) return refused("signature");
+  const body = plaintext.subarray(SIGNATURE_BYTES2);
+  let verified = false;
+  try {
+    verified = sodium.crypto_sign_verify_detached(plaintext.subarray(0, SIGNATURE_BYTES2), framed(NAMES_CONTEXT, input.accountId, body), input.phoneKey);
+  } catch {
+    verified = false;
+  }
+  if (!verified) return refused("signature");
+  let names;
+  try {
+    names = fromBinary(NamesSchema, body);
+  } catch {
+    return refused("parse");
+  }
+  if (names.ordering >= ORDERING_LIMIT2) return refused("range");
+  if (input.highest !== null && names.ordering <= input.highest) return refused("ordering");
+  if (names.ordering > input.now + FUTURE_MS) return refused("future");
+  if (names.listCounter > list.counter) return { result: "later" };
+  const seen = /* @__PURE__ */ new Set();
+  const all = [];
+  for (const n2 of names.names) {
+    const text = n2.name.length <= NAME_MAX_BYTES ? utf8Text(n2.name) : void 0;
+    if (text === void 0) return refused("text");
+    all.push({ signingKey: n2.signingKey.slice(), name: text });
+  }
+  for (const n2 of all) {
+    const k2 = hex2(n2.signingKey);
+    if (seen.has(k2)) return refused("duplicate-key");
+    seen.add(k2);
+  }
+  const listed = (n2) => list.devices.some((d2) => equal(d2.signingKey, n2.signingKey));
+  return { result: "accepted", ordering: names.ordering, listCounter: names.listCounter, names: all.filter(listed), dropped: all.filter((n2) => !listed(n2)) };
+}
+
+// e2e/index.ts
+var loaded;
+function load() {
+  loaded ??= libsodium_wrappers_default.ready.then(
+    () => ({
+      checkList: (input) => checkList(libsodium_wrappers_default, input),
+      seal: (input) => seal(libsodium_wrappers_default, input),
+      openAnnouncement: (input) => openAnnouncement(libsodium_wrappers_default, input),
+      openNames: (input) => openNames(libsodium_wrappers_default, input),
+      checkOffer: (input) => checkOffer(libsodium_wrappers_default, input)
+    }),
+    (e) => {
+      loaded = void 0;
+      throw e;
+    }
+  );
+  return loaded;
+}
+
+// e2e/noise-core.ts
+var MAX_MESSAGE = 65535;
+var TAG_BYTES = 16;
+var MAX_PLAINTEXT = MAX_MESSAGE - TAG_BYTES;
+var KEY_BYTES4 = 32;
+var HASH_BYTES = 64;
+var NONCE_CAP = (1n << 63n) - 1n;
+var EMPTY = new Uint8Array(0);
+var DEAD = Object.freeze({ ok: false, reason: "dead" });
+var IK = Object.freeze({
+  name: "Noise_IK_25519_ChaChaPoly_SHA512",
+  responderKnown: true,
+  psk: false,
+  messages: Object.freeze([Object.freeze(["e", "es", "s", "ss"]), Object.freeze(["e", "ee", "se"])])
+});
+var XXPSK3 = Object.freeze({
+  name: "Noise_XXpsk3_25519_ChaChaPoly_SHA512",
+  responderKnown: false,
+  psk: true,
+  messages: Object.freeze([Object.freeze(["e"]), Object.freeze(["e", "ee", "s", "es"]), Object.freeze(["s", "se", "psk"])])
+});
+var failure = (reason) => ({ ok: false, reason });
+function isZero(b2) {
+  let d2 = 0;
+  for (const x2 of b2) d2 |= x2;
+  return d2 === 0;
+}
+function nonceBytes(n2) {
+  const out = new Uint8Array(12);
+  new DataView(out.buffer).setBigUint64(4, n2, true);
+  return out;
+}
+var CipherState = class {
+  constructor(sodium) {
+    this.sodium = sodium;
+  }
+  sodium;
+  k = null;
+  n = 0n;
+  setKey(k2) {
+    this.wipe();
+    this.k = k2;
+    this.n = 0n;
+  }
+  /** The key and the nonce for this use; throws at the cap. */
+  use() {
+    if (this.n >= NONCE_CAP) throw new RangeError("noise: the counter is at its cap");
+    return [this.k, nonceBytes(this.n)];
+  }
+  encrypt(ad, plaintext) {
+    const [k2, nonce] = this.use();
+    const out = this.sodium.crypto_aead_chacha20poly1305_ietf_encrypt(plaintext, ad, null, nonce, k2);
+    this.n++;
+    return out;
+  }
+  /** The plaintext, or null when the tag does not verify. */
+  decrypt(ad, ciphertext) {
+    const [k2, nonce] = this.use();
+    let out;
+    try {
+      out = this.sodium.crypto_aead_chacha20poly1305_ietf_decrypt(null, ciphertext, ad, nonce, k2);
+    } catch {
+      return null;
+    }
+    this.n++;
+    return out;
+  }
+  wipe() {
+    if (this.k) this.sodium.memzero(this.k);
+  }
 };
-function count(n) {
-  return Number.isFinite(n) && n > 0 ? BigInt(Math.round(n)) : 0n;
+var SymmetricState = class {
+  constructor(sodium, protocolName) {
+    this.sodium = sodium;
+    const name = new TextEncoder().encode(protocolName);
+    this.h = new Uint8Array(HASH_BYTES);
+    this.h.set(name);
+    this.ck = this.h.slice();
+    this.cipher = new CipherState(sodium);
+  }
+  sodium;
+  ck;
+  h;
+  cipher;
+  hmac(key4, ...data) {
+    const state = this.sodium.crypto_auth_hmacsha512_init(key4);
+    for (const d2 of data) this.sodium.crypto_auth_hmacsha512_update(state, d2);
+    return this.sodium.crypto_auth_hmacsha512_final(state);
+  }
+  /** HKDF as the specification's, with two or three outputs. */
+  hkdf(ikm, outputs) {
+    const temp = this.hmac(this.ck, ikm);
+    const out = [this.hmac(temp, Uint8Array.of(1))];
+    out.push(this.hmac(temp, out[0], Uint8Array.of(2)));
+    if (outputs === 3) out.push(this.hmac(temp, out[1], Uint8Array.of(3)));
+    this.sodium.memzero(temp);
+    return out;
+  }
+  takeCk(next) {
+    this.sodium.memzero(this.ck);
+    this.ck = next;
+  }
+  /** The first 32 bytes of a 64-byte output, the output zeroed. */
+  cut(full) {
+    const k2 = full.slice(0, KEY_BYTES4);
+    this.sodium.memzero(full);
+    return k2;
+  }
+  mixHash(data) {
+    const both = new Uint8Array(HASH_BYTES + data.length);
+    both.set(this.h);
+    both.set(data, HASH_BYTES);
+    this.h = this.sodium.crypto_hash_sha512(both);
+  }
+  mixKey(ikm) {
+    const [ck, tempK] = this.hkdf(ikm, 2);
+    this.takeCk(ck);
+    this.cipher.setKey(this.cut(tempK));
+  }
+  mixKeyAndHash(ikm) {
+    const [ck, tempH, tempK] = this.hkdf(ikm, 3);
+    this.takeCk(ck);
+    this.mixHash(tempH);
+    this.sodium.memzero(tempH);
+    this.cipher.setKey(this.cut(tempK));
+  }
+  encryptAndHash(plaintext) {
+    const c2 = this.cipher.encrypt(this.h, plaintext);
+    this.mixHash(c2);
+    return c2;
+  }
+  /** The plaintext, or null; a failure kills the handshake, so h after one is never used. */
+  decryptAndHash(ciphertext) {
+    const p2 = this.cipher.decrypt(this.h, ciphertext);
+    this.mixHash(ciphertext);
+    return p2;
+  }
+  /** The two cipher keys: the initiator's sending key first. */
+  split() {
+    const [a2, b2] = this.hkdf(EMPTY, 2);
+    return [this.cut(a2), this.cut(b2)];
+  }
+  wipe() {
+    this.sodium.memzero(this.ck);
+    this.cipher.wipe();
+  }
+};
+var Transport = class {
+  dead = false;
+  sendCipher;
+  receiveCipher;
+  confirmed_;
+  gated;
+  remote;
+  hash;
+  /**
+   * confirmed: whether the other side has already shown it holds its keys.
+   * gated: whether sending waits for that (an IK responder's).
+   */
+  constructor(sodium, sendKey, receiveKey, remoteStatic, handshakeHash, confirmed, gated) {
+    this.sendCipher = new CipherState(sodium);
+    this.sendCipher.setKey(sendKey);
+    this.receiveCipher = new CipherState(sodium);
+    this.receiveCipher.setKey(receiveKey);
+    this.remote = remoteStatic;
+    this.hash = handshakeHash;
+    this.confirmed_ = confirmed;
+    this.gated = gated;
+  }
+  /** The other side's static key; null once the transport is dead. */
+  get remoteStatic() {
+    return this.dead ? null : this.remote.slice();
+  }
+  get handshakeHash() {
+    return this.hash.slice();
+  }
+  /**
+   * Whether the other side has shown it holds its keys: at an IK responder
+   * (the initiator's static key) and an XXpsk3 initiator (the PSK) only once
+   * a message from the other side has decrypted; at once otherwise.
+   */
+  get confirmed() {
+    return this.confirmed_;
+  }
+  mistake(what) {
+    this.die();
+    throw new TypeError(`noise: ${what}`);
+  }
+  send(plaintext) {
+    if (this.dead) return DEAD;
+    if (!isBytes(plaintext)) this.mistake("plaintext is not bytes");
+    if (this.gated && !this.confirmed_) this.mistake("sending before the initiator's first message");
+    if (plaintext.length > MAX_PLAINTEXT) this.mistake(`plaintext of ${plaintext.length} bytes, over ${MAX_PLAINTEXT}`);
+    try {
+      return { ok: true, message: this.sendCipher.encrypt(EMPTY, new Uint8Array(plaintext)) };
+    } catch (e) {
+      this.die();
+      throw e;
+    }
+  }
+  receive(message) {
+    if (this.dead) return DEAD;
+    if (!isBytes(message)) this.mistake("message is not bytes");
+    if (message.length < TAG_BYTES || message.length > MAX_MESSAGE) {
+      this.die();
+      return failure("length");
+    }
+    let plaintext;
+    try {
+      plaintext = this.receiveCipher.decrypt(EMPTY, new Uint8Array(message));
+    } catch (e) {
+      this.die();
+      throw e;
+    }
+    if (plaintext === null) {
+      this.die();
+      return failure("decrypt");
+    }
+    this.confirmed_ = true;
+    return { ok: true, plaintext };
+  }
+  /** Zeroes both keys; every later call gives dead. */
+  close() {
+    this.die();
+  }
+  die() {
+    this.dead = true;
+    this.sendCipher.wipe();
+    this.receiveCipher.wipe();
+  }
+};
+function checkKey(k2, what) {
+  if (!isBytes(k2) || k2.length !== KEY_BYTES4) throw new TypeError(`noise: ${what} is not ${KEY_BYTES4} bytes`);
+  return new Uint8Array(k2);
 }
-function stopReason(r) {
-  return r && STOP[r] || 0 /* UNSPECIFIED */;
-}
-function textOf(content) {
-  if (content === void 0) return "";
-  if (typeof content === "string") return content;
-  return content.filter((c) => c.type === "text").map((c) => c.text ?? "").join("");
-}
-function imagesOf(content) {
-  if (content === void 0 || typeof content === "string") return [];
-  return content.filter((c) => c.type === "image" && c.data).map((c) => create(ImageSchema, { mimeType: c.mimeType ?? "", data: new Uint8Array(Buffer.from(c.data, "base64")) }));
-}
-function messageItems(m, c, extra = {}) {
-  const base = { entryId: c.entryId, turnId: c.turnId, at: c.at };
-  switch (m.role) {
-    case "user":
-      return [create(ConversationItemSchema, {
-        ...base,
-        body: { case: "userMessage", value: { text: clip(textOf(m.content)), images: imagesOf(m.content), requestId: extra.requestId ?? "" } }
-      })];
-    case "assistant": {
-      const content = [];
-      const calls = [];
-      for (const b of m.content) {
-        if (b.type === "text") {
-          content.push(create(ContentBlockSchema, { body: { case: "text", value: clip(b.text) } }));
-        } else if (b.type === "thinking") {
-          if (b.thinking) content.push(create(ContentBlockSchema, { body: { case: "thinking", value: clip(b.thinking) } }));
-        } else if (b.type === "toolCall") {
-          calls.push(create(ConversationItemSchema, {
-            ...base,
-            body: { case: "toolCall", value: { toolCallId: b.id, toolName: b.name, argumentsJson: clip(JSON.stringify(b.arguments ?? {})) } }
-          }));
-        }
+var Handshake = class {
+  dead = false;
+  pending = false;
+  index = 0;
+  symmetric;
+  pattern;
+  initiator;
+  sodium;
+  staticKey;
+  staticPublic;
+  payloads;
+  psk;
+  /** The ephemeral secret key, until the handshake ends. */
+  eSecret = null;
+  re = null;
+  rs;
+  constructor(sodium, init) {
+    const { pattern } = init;
+    this.sodium = sodium;
+    this.pattern = pattern;
+    this.initiator = init.initiator;
+    this.payloads = init.payloads;
+    const sk = init.staticKey;
+    if (typeof sk !== "object" || sk === null || typeof sk.dh !== "function") throw new TypeError("noise: staticKey has no dh()");
+    this.staticKey = sk;
+    this.staticPublic = checkKey(sk.publicKey, "the static public key");
+    if (!isBytes(init.prologue)) throw new TypeError("noise: prologue is not bytes");
+    const knowsRemote = pattern.responderKnown && this.initiator;
+    if (knowsRemote) this.rs = checkKey(init.remoteStatic, "the responder's static key");
+    else if (init.remoteStatic !== void 0) throw new TypeError("noise: a remote static key this side cannot know");
+    else this.rs = null;
+    if (pattern.psk) this.psk = checkKey(init.psk, "the PSK");
+    else if (init.psk !== void 0) throw new TypeError("noise: a PSK for a pattern without one");
+    else this.psk = null;
+    if (init.ephemeral !== void 0) this.eSecret = checkKey(init.ephemeral, "the ephemeral secret key");
+    this.symmetric = new SymmetricState(sodium, pattern.name);
+    this.symmetric.mixHash(init.prologue);
+    if (pattern.responderKnown) this.symmetric.mixHash(this.initiator ? this.rs : this.staticPublic);
+  }
+  /**
+   * The other side's static key once a message has carried it (at an IK
+   * responder, not yet confirmed); null while unknown and once dead.
+   */
+  get remoteStatic() {
+    return this.rs && !this.dead ? this.rs.slice() : null;
+  }
+  writeMessage(payload = EMPTY) {
+    return this.call(true, () => this.write(payload));
+  }
+  readMessage(message) {
+    return this.call(false, () => this.read(message));
+  }
+  async call(writing, body) {
+    if (this.dead) return DEAD;
+    if (this.pending) this.mistake("a call while another is pending");
+    if (this.index >= this.pattern.messages.length) this.mistake("the handshake is over");
+    const mine = this.index % 2 === 0 === this.initiator;
+    if (mine !== writing) this.mistake(writing ? "writing out of turn" : "reading out of turn");
+    this.pending = true;
+    try {
+      const r2 = await body();
+      if (this.dead) {
+        if (r2.ok) r2.transport?.close();
+        return DEAD;
       }
-      const u = m.usage;
-      const item = create(ConversationItemSchema, {
-        ...base,
-        body: {
-          case: "assistantMessage",
-          value: {
-            messageId: extra.messageId ?? c.entryId,
-            content,
-            usage: u && {
-              inputTokens: count(u.input),
-              outputTokens: count(u.output),
-              cacheReadTokens: count(u.cacheRead),
-              cacheWriteTokens: count(u.cacheWrite),
-              cost: u.cost?.total ?? 0
-            },
-            stopReason: stopReason(m.stopReason),
-            model: { provider: m.provider, id: m.model },
-            errorMessage: m.stopReason === "error" ? clip(m.errorMessage ?? "", 4096) : ""
+      if (!r2.ok) this.die();
+      return r2;
+    } catch (e) {
+      this.die();
+      throw e;
+    } finally {
+      this.pending = false;
+    }
+  }
+  mistake(what) {
+    this.die();
+    throw new TypeError(`noise: ${what}`);
+  }
+  /**
+   * A message's length without its payload: 32 bytes for e, 48 for s (its
+   * tag: a key is always mixed in before it), and the payload's tag.
+   */
+  fixedLength(tokens) {
+    let n2 = TAG_BYTES;
+    for (const t2 of tokens) n2 += t2 === "e" ? KEY_BYTES4 : t2 === "s" ? KEY_BYTES4 + TAG_BYTES : 0;
+    return n2;
+  }
+  /** The keys a DH token uses: whether the local one is the static key, and the remote one. */
+  dhKeys(token) {
+    const i2 = this.initiator;
+    const local = token === "ee" || token === "es" && i2 || token === "se" && !i2 ? "e" : "s";
+    const remote = token === "ee" || token === "es" && !i2 || token === "se" && i2 ? this.re : this.rs;
+    return { local, remote };
+  }
+  /** A DH with the ephemeral key, synchronous: the shared secret mixed into the key, or a failure. */
+  dhEphemeral(remote) {
+    let out;
+    try {
+      out = this.sodium.crypto_scalarmult(this.eSecret, remote);
+    } catch {
+      return failure("dh");
+    }
+    if (isZero(out)) return failure("dh");
+    this.symmetric.mixKey(out);
+    this.sodium.memzero(out);
+    return null;
+  }
+  /**
+   * A DH with the static key, awaited; its output zeroed on every path. If
+   * the handshake died meanwhile, nothing more is done, and call() gives
+   * dead whatever this returns.
+   */
+  async dhStatic(remote) {
+    let got;
+    try {
+      got = await this.staticKey.dh(remote.slice());
+    } catch {
+      return failure("dh");
+    }
+    const out = isBytes(got) ? new Uint8Array(got) : null;
+    if (isBytes(got)) got.fill(0);
+    if (this.dead || out === null || out.length !== KEY_BYTES4 || isZero(out)) {
+      if (out !== null) this.sodium.memzero(out);
+      return failure("dh");
+    }
+    this.symmetric.mixKey(out);
+    this.sodium.memzero(out);
+    return null;
+  }
+  ephemeral() {
+    this.eSecret ??= this.sodium.randombytes_buf(KEY_BYTES4);
+    return this.sodium.crypto_scalarmult_base(this.eSecret);
+  }
+  async write(given) {
+    if (!isBytes(given)) this.mistake("payload is not bytes");
+    const payload = new Uint8Array(given);
+    if (payload.length > 0 && !this.payloads) this.mistake("a handshake payload");
+    const tokens = this.pattern.messages[this.index];
+    if (this.fixedLength(tokens) + payload.length > MAX_MESSAGE) this.mistake("payload too long");
+    const s2 = this.symmetric;
+    const out = [];
+    for (const t2 of tokens) {
+      if (t2 === "e") {
+        const e = this.ephemeral();
+        out.push(e.slice());
+        s2.mixHash(e);
+        if (this.pattern.psk) s2.mixKey(e);
+      } else if (t2 === "s") out.push(s2.encryptAndHash(this.staticPublic));
+      else if (t2 === "psk") s2.mixKeyAndHash(this.psk);
+      else {
+        const { local, remote } = this.dhKeys(t2);
+        const f2 = local === "e" ? this.dhEphemeral(remote) : await this.dhStatic(remote);
+        if (f2) return f2;
+      }
+    }
+    out.push(s2.encryptAndHash(payload));
+    const message = new Uint8Array(out.reduce((n2, p2) => n2 + p2.length, 0));
+    let at2 = 0;
+    for (const p2 of out) {
+      message.set(p2, at2);
+      at2 += p2.length;
+    }
+    this.index++;
+    return { ok: true, message, ...this.finish() };
+  }
+  async read(given) {
+    if (!isBytes(given)) this.mistake("message is not bytes");
+    const message = new Uint8Array(given);
+    const tokens = this.pattern.messages[this.index];
+    const fixed = this.fixedLength(tokens);
+    if (message.length > MAX_MESSAGE || (this.payloads ? message.length < fixed : message.length !== fixed)) return failure("length");
+    const s2 = this.symmetric;
+    let at2 = 0;
+    for (const t2 of tokens) {
+      if (t2 === "e") {
+        this.re = message.slice(at2, at2 + KEY_BYTES4);
+        at2 += KEY_BYTES4;
+        s2.mixHash(this.re);
+        if (this.pattern.psk) s2.mixKey(this.re);
+      } else if (t2 === "s") {
+        const rs = s2.decryptAndHash(message.subarray(at2, at2 + KEY_BYTES4 + TAG_BYTES));
+        if (rs === null) return failure("decrypt");
+        this.rs = rs;
+        at2 += KEY_BYTES4 + TAG_BYTES;
+      } else if (t2 === "psk") s2.mixKeyAndHash(this.psk);
+      else {
+        const { local, remote } = this.dhKeys(t2);
+        const f2 = local === "e" ? this.dhEphemeral(remote) : await this.dhStatic(remote);
+        if (f2) return f2;
+      }
+    }
+    const payload = s2.decryptAndHash(message.subarray(at2));
+    if (payload === null) return failure("decrypt");
+    this.index++;
+    return { ok: true, payload, ...this.finish() };
+  }
+  /** After the last message: the transport, and every secret of the handshake zeroed. */
+  finish() {
+    if (this.index < this.pattern.messages.length) return {};
+    const [first, second] = this.symmetric.split();
+    const hash = this.symmetric.h.slice();
+    const ikResponder = this.pattern.responderKnown && !this.initiator;
+    const xxInitiator = this.pattern.psk && this.initiator;
+    const confirmed = !ikResponder && !xxInitiator;
+    const transport = this.initiator ? new Transport(this.sodium, first, second, this.rs, hash, confirmed, ikResponder) : new Transport(this.sodium, second, first, this.rs, hash, confirmed, ikResponder);
+    this.wipe();
+    return { transport };
+  }
+  die() {
+    this.dead = true;
+    this.wipe();
+  }
+  wipe() {
+    this.symmetric.wipe();
+    if (this.eSecret) this.sodium.memzero(this.eSecret);
+    if (this.psk) this.sodium.memzero(this.psk);
+  }
+};
+function once(start) {
+  let started;
+  return () => {
+    started ??= start().catch((e) => {
+      started = void 0;
+      throw e;
+    });
+    return started;
+  };
+}
+
+// e2e/noise.ts
+var CHANNEL_CONTEXT = "pirc-e2e-v2 channel";
+var CHANNEL_VERSION = 1n;
+var ACCOUNT_ID_BYTES2 = 32;
+function channelPrologue(accountId) {
+  if (!isBytes(accountId) || accountId.length !== ACCOUNT_ID_BYTES2) throw new TypeError(`noise: the account ID is not ${ACCOUNT_ID_BYTES2} bytes`);
+  return framed(CHANNEL_CONTEXT, framedNumber(CHANNEL_VERSION), accountId, framedNumber(BigInt(ROLE_CLIENT)), framedNumber(BigInt(ROLE_COMPUTER)));
+}
+function transportFacade(t2) {
+  return Object.freeze({
+    get remoteStatic() {
+      return t2.remoteStatic;
+    },
+    get handshakeHash() {
+      return t2.handshakeHash;
+    },
+    get confirmed() {
+      return t2.confirmed;
+    },
+    send: (plaintext) => t2.send(plaintext),
+    receive: (message) => t2.receive(message),
+    close: () => t2.close()
+  });
+}
+function facade(core) {
+  return Object.freeze({
+    writeMessage: async () => {
+      const r2 = await core.writeMessage();
+      return r2.ok ? { ok: true, message: r2.message, ...r2.transport ? { transport: transportFacade(r2.transport) } : {} } : r2;
+    },
+    readMessage: async (message) => {
+      const r2 = await core.readMessage(message);
+      return r2.ok ? { ok: true, ...r2.transport ? { transport: transportFacade(r2.transport) } : {} } : r2;
+    },
+    get remoteStatic() {
+      return core.remoteStatic;
+    }
+  });
+}
+function sodiumStaticKey(secretKey) {
+  if (!isBytes(secretKey) || secretKey.length !== KEY_BYTES4) throw new TypeError(`noise: the secret key is not ${KEY_BYTES4} bytes`);
+  const secret = new Uint8Array(secretKey);
+  const publicKey = libsodium_wrappers_default.crypto_scalarmult_base(secret);
+  let disposed = false;
+  return Object.freeze({
+    get publicKey() {
+      return publicKey.slice();
+    },
+    // libsodium refuses a result of all zeros, and the handshake checks again.
+    dh: async (theirPublic) => {
+      if (disposed) throw new Error("noise: the static key is disposed");
+      return libsodium_wrappers_default.crypto_scalarmult(secret, theirPublic);
+    },
+    dispose: () => {
+      disposed = true;
+      libsodium_wrappers_default.memzero(secret);
+    }
+  });
+}
+function handshakeFor(init) {
+  return new Handshake(libsodium_wrappers_default, { ...init, ephemeral: void 0, payloads: false });
+}
+var noise = {
+  staticKey: sodiumStaticKey,
+  ikInitiator: ({ staticKey, responderKey, accountId }) => facade(handshakeFor({ pattern: IK, initiator: true, staticKey, remoteStatic: responderKey, prologue: channelPrologue(accountId) })),
+  ikResponder: ({ staticKey, accountId }) => facade(handshakeFor({ pattern: IK, initiator: false, staticKey, prologue: channelPrologue(accountId) })),
+  xxpsk3Initiator: ({ staticKey, prologue, psk }) => facade(handshakeFor({ pattern: XXPSK3, initiator: true, staticKey, prologue, psk })),
+  xxpsk3Responder: ({ staticKey, prologue, psk }) => facade(handshakeFor({ pattern: XXPSK3, initiator: false, staticKey, prologue, psk }))
+};
+Object.freeze(noise);
+var load2 = once(() => libsodium_wrappers_default.ready.then(() => noise));
+
+// relay-client/hosted-ws.ts
+var wsSocket = (url, on) => {
+  const ws = new wrapper_default(url, { handshakeTimeout: 1e4, perMessageDeflate: false });
+  ws.binaryType = "nodebuffer";
+  ws.on("open", () => on.open());
+  ws.on("pong", () => on.pong());
+  ws.on("message", (data, isBinary) => {
+    if (!isBinary) on.error("relay sent a text frame");
+    else on.message(new Uint8Array(data));
+  });
+  ws.on("close", (code, reason) => on.close(code, reason.toString()));
+  ws.on("error", (err) => on.error(err.message));
+  return {
+    send: (d2) => ws.send(d2),
+    close: () => {
+      ws.removeAllListeners();
+      ws.on("error", () => {
+      });
+      ws.terminate();
+    },
+    get bufferedAmount() {
+      return ws.bufferedAmount;
+    },
+    ping: () => ws.ping()
+  };
+};
+
+// extension/src/host.ts
+import { randomBytes as randomBytes6 } from "node:crypto";
+
+// extension/src/account.ts
+import { createHash, createPrivateKey as createPrivateKey2, createPublicKey as createPublicKey2, randomBytes as randomBytes2, sign as sign2 } from "node:crypto";
+import { closeSync, fsyncSync, linkSync as linkSync2, mkdirSync as mkdirSync3, openSync, readdirSync, readFileSync as readFileSync3, renameSync as renameSync2, rmSync, unlinkSync as unlinkSync2, writeSync } from "node:fs";
+import { dirname as dirname4, join as join2 } from "node:path";
+var ACCOUNT_DIR = "account";
+var KEY_BYTES5 = 32;
+var ED25519_PKCS8_PREFIX = Buffer.from("302e020100300506032b657004220420", "hex");
+function accountDir(configPath2) {
+  return join2(dirname4(configPath2), ACCOUNT_DIR);
+}
+function newSecrets() {
+  return { signing: new Uint8Array(randomBytes2(KEY_BYTES5)), channel: new Uint8Array(randomBytes2(KEY_BYTES5)), box: new Uint8Array(randomBytes2(KEY_BYTES5)) };
+}
+function keysOf(s2, scalarmultBase) {
+  const privateKey = createPrivateKey2({ key: Buffer.concat([ED25519_PKCS8_PREFIX, Buffer.from(s2.signing)]), format: "der", type: "pkcs8" });
+  const jwk = createPublicKey2(privateKey).export({ format: "jwk" });
+  return {
+    signingKey: new Uint8Array(Buffer.from(jwk.x, "base64url")),
+    sign: (m2) => new Uint8Array(sign2(null, m2, privateKey)),
+    channelSecret: s2.channel,
+    channelKey: scalarmultBase(s2.channel),
+    boxSecret: s2.box,
+    boxKey: scalarmultBase(s2.box)
+  };
+}
+function selfDevice(k2) {
+  return { role: ROLE_COMPUTER, signingKey: k2.signingKey, channelKey: k2.channelKey, boxKey: k2.boxKey, readOnlyKey: new Uint8Array(0), notificationKey: new Uint8Array(0) };
+}
+var b64 = (b2) => Buffer.from(b2).toString("base64url");
+function bytes32(v2, what) {
+  if (typeof v2 !== "string") throw new Error(`${what} is missing`);
+  const b2 = new Uint8Array(Buffer.from(v2, "base64url"));
+  if (b2.length !== KEY_BYTES5 || b64(b2) !== v2) throw new Error(`${what} is not 32 bytes of base64url`);
+  return b2;
+}
+function hasAccount(dir) {
+  try {
+    readdirSync(dir);
+    return true;
+  } catch (e) {
+    if (e.code === "ENOENT") return false;
+    throw e;
+  }
+}
+function readSecrets(dir) {
+  const f2 = JSON.parse(readFileSync3(join2(dir, "keys"), "utf8"));
+  return { signing: bytes32(f2.signing, "keys: signing"), channel: bytes32(f2.channel, "keys: channel"), box: bytes32(f2.box, "keys: box") };
+}
+function readInfo(dir) {
+  const f2 = JSON.parse(readFileSync3(join2(dir, "account.json"), "utf8"));
+  if (typeof f2.origin !== "string" || !f2.origin) throw new Error("account.json: origin is missing");
+  return { accountId: bytes32(f2.accountId, "account.json: accountId"), phoneKey: bytes32(f2.phoneKey, "account.json: phoneKey"), origin: f2.origin };
+}
+function flushFolder(dir) {
+  const fd = openSync(dir, "r");
+  try {
+    fsyncSync(fd);
+  } finally {
+    closeSync(fd);
+  }
+}
+function writeFlushed(path, data, mode) {
+  const fd = openSync(path, "wx", mode);
+  try {
+    writeSync(fd, typeof data === "string" ? Buffer.from(data) : data);
+    fsyncSync(fd);
+  } finally {
+    closeSync(fd);
+  }
+}
+function writeAccount(dir, s2, info, lists) {
+  const parent = dirname4(dir);
+  mkdirSync3(parent, { recursive: true, mode: 448 });
+  const tmp = join2(parent, `.${ACCOUNT_DIR}-${process.pid}-${randomBytes2(4).toString("hex")}`);
+  mkdirSync3(join2(tmp, "lists"), { recursive: true, mode: 448 });
+  writeFlushed(join2(tmp, "keys"), JSON.stringify({ signing: b64(s2.signing), channel: b64(s2.channel), box: b64(s2.box) }) + "\n", 384);
+  writeFlushed(join2(tmp, "account.json"), JSON.stringify({ accountId: b64(info.accountId), phoneKey: b64(info.phoneKey), origin: info.origin }, null, 2) + "\n", 384);
+  for (const l2 of lists) writeFlushed(join2(tmp, "lists", String(l2.counter)), l2.bytes, 384);
+  flushFolder(join2(tmp, "lists"));
+  flushFolder(tmp);
+  const old = `${tmp}.old`;
+  let moved = false;
+  try {
+    renameSync2(dir, old);
+    moved = true;
+  } catch (e) {
+    if (e.code !== "ENOENT") throw e;
+  }
+  renameSync2(tmp, dir);
+  flushFolder(parent);
+  if (moved) rmSync(old, { recursive: true, force: true });
+}
+function removeAccount(dir) {
+  const gone = `${dir}.${process.pid}-${randomBytes2(4).toString("hex")}.gone`;
+  try {
+    renameSync2(dir, gone);
+  } catch (e) {
+    if (e.code === "ENOENT") return;
+    throw e;
+  }
+  flushFolder(dirname4(dir));
+  rmSync(gone, { recursive: true, force: true });
+}
+function folderIdentity(dir) {
+  try {
+    const h2 = createHash("sha256");
+    for (const f2 of ["keys", "account.json"]) {
+      const b2 = readFileSync3(join2(dir, f2));
+      h2.update(String(b2.length)).update(":").update(b2);
+    }
+    return h2.digest("hex");
+  } catch (e) {
+    if (e.code === "ENOENT" || e.code === "ENOTDIR") return void 0;
+    throw e;
+  }
+}
+var sameBytes2 = (a2, b2) => a2.length === b2.length && a2.every((x2, i2) => x2 === b2[i2]);
+var ListFolder = class {
+  constructor(dir, e2e, info, report) {
+    this.dir = dir;
+    this.e2e = e2e;
+    this.info = info;
+    this.report = report;
+    this.identity = folderIdentity(dir);
+  }
+  dir;
+  e2e;
+  info;
+  report;
+  held;
+  // Files already found wanting, so each is reported once.
+  refused = /* @__PURE__ */ new Set();
+  identity;
+  left = false;
+  /** Whether the folder is still the account this one opened; once not, never again. */
+  ours() {
+    if (this.left) return false;
+    let now;
+    try {
+      now = folderIdentity(this.dir);
+    } catch (e) {
+      this.report(`account folder: ${e.message}`);
+      return true;
+    }
+    if (now !== void 0 && now === this.identity) return true;
+    this.left = true;
+    return false;
+  }
+  get newest() {
+    return this.held;
+  }
+  get lists() {
+    return join2(this.dir, "lists");
+  }
+  check(bytes, counter) {
+    const r2 = this.e2e.checkList(
+      counter === 1n ? { bytes, phoneKey: this.info.phoneKey, mode: "first", accountId: this.info.accountId, highest: 0n } : { bytes, phoneKey: this.info.phoneKey, mode: "later", accountId: this.info.accountId, highest: 0n }
+    );
+    if (r2.result !== "accepted") return r2.result === "refused" || r2.result === "unsupported" ? `${r2.result} (${r2.reason})` : r2.result;
+    if (r2.counter !== counter) return `holds version ${r2.counter}`;
+    return { counter, bytes, body: r2.list };
+  }
+  // Whether these bytes are a version this account's phone signed, as `counter`.
+  signedHere(b2, counter) {
+    return typeof this.check(b2, counter) !== "string";
+  }
+  /** Reads the folder for a version newer than the one held; true if it found one. */
+  scan() {
+    if (!this.ours()) return false;
+    let names;
+    try {
+      names = readdirSync(this.lists);
+    } catch (e) {
+      this.report(`account lists: ${e.message}`);
+      return false;
+    }
+    const above = this.held?.counter ?? 0n;
+    const counters = names.filter((n2) => /^[1-9][0-9]{0,18}$/.test(n2)).map((n2) => BigInt(n2)).filter((c2) => c2 > above).sort((a2, b2) => a2 < b2 ? 1 : a2 > b2 ? -1 : 0);
+    for (const c2 of counters) {
+      const name = String(c2);
+      if (this.refused.has(name)) continue;
+      let got;
+      try {
+        got = this.check(new Uint8Array(readFileSync3(join2(this.lists, name))), c2);
+      } catch (e) {
+        got = e.message;
+      }
+      if (typeof got === "string") {
+        this.refused.add(name);
+        this.report(`account list ${name} is not usable: ${got}`);
+        continue;
+      }
+      this.held = got;
+      return true;
+    }
+    return false;
+  }
+  /** A version from the relay or a client: stored and taken if newer. */
+  offer(bytes) {
+    if (!this.ours()) return { result: "gone" };
+    const r2 = this.e2e.checkList({ bytes, phoneKey: this.info.phoneKey, mode: "later", accountId: this.info.accountId, highest: this.held?.counter ?? 0n });
+    if (r2.result === "refused" || r2.result === "unsupported") return { result: "refused", reason: `${r2.result} (${r2.reason})` };
+    const path = join2(this.lists, String(r2.counter));
+    if (r2.result === "old") {
+      let mine;
+      try {
+        mine = new Uint8Array(readFileSync3(path));
+      } catch {
+      }
+      if (mine && !sameBytes2(mine, bytes) && this.signedHere(mine, r2.counter)) return { result: "conflict", counter: r2.counter };
+      return { result: "old", counter: r2.counter };
+    }
+    const tmp = join2(this.lists, `.tmp-${process.pid}-${randomBytes2(4).toString("hex")}`);
+    writeFlushed(tmp, bytes, 384);
+    try {
+      linkSync2(tmp, path);
+    } catch (e) {
+      if (e.code !== "EEXIST") throw e;
+      const there = new Uint8Array(readFileSync3(path));
+      if (!sameBytes2(there, bytes)) {
+        if (this.signedHere(there, r2.counter)) return { result: "conflict", counter: r2.counter };
+        renameSync2(tmp, path);
+        this.report(`account list ${r2.counter} was not this account's; replaced`);
+        flushFolder(this.lists);
+        this.held = { counter: r2.counter, bytes, body: r2.list };
+        return { result: "newer", list: this.held };
+      }
+    } finally {
+      unlinkSafe(tmp);
+    }
+    flushFolder(this.lists);
+    this.held = { counter: r2.counter, bytes, body: r2.list };
+    return { result: "newer", list: this.held };
+  }
+};
+function unlinkSafe(p2) {
+  try {
+    unlinkSync2(p2);
+  } catch (e) {
+    if (e.code !== "ENOENT") throw e;
+  }
+}
+function listsSelf(list, self2) {
+  return list.devices.some(
+    (d2) => d2.role === ROLE_COMPUTER && sameBytes2(d2.signingKey, self2.signingKey) && sameBytes2(d2.channelKey, self2.channelKey) && sameBytes2(d2.boxKey, self2.boxKey)
+  );
+}
+function clientByChannelKey(list, channelKey) {
+  return list.devices.find((d2) => d2.role === ROLE_CLIENT && sameBytes2(d2.channelKey, channelKey));
+}
+
+// relay-client/join.ts
+var JOIN_MS = 10 * 6e4;
+var NAME_MAX_BYTES2 = 200;
+var sameDevice2 = (a2, b2) => a2.role === b2.role && [a2.signingKey, a2.channelKey, a2.boxKey, a2.readOnlyKey, a2.notificationKey].every((k2, i2) => {
+  const o2 = [b2.signingKey, b2.channelKey, b2.boxKey, b2.readOnlyKey, b2.notificationKey][i2];
+  return k2.length === o2.length && k2.every((x2, j2) => x2 === o2[j2]);
+});
+var expiredText = "the code expired after ten minutes; start the join again";
+var DeviceJoin = class {
+  constructor(d2) {
+    this.d = d2;
+    this.secret = d2.random(SECRET_BYTES);
+    this.lookup = newLookup(d2.random);
+    this.text = joinText(this.lookup, this.secret);
+    this.done = new Promise((resolve, reject) => this.settle = { resolve, reject });
+    this.conn = new HostedConnection({
+      origin: d2.origin,
+      accountId: new Uint8Array(0),
+      signer: { publicKey: d2.self.signingKey, sign: d2.sign },
+      open: d2.open,
+      onFrame: (f2) => this.onFrame(f2),
+      onState: (s2) => {
+        if (this.over || this.expired()) return;
+        if (s2.kind === "refused") this.fail(`the relay refused: ${s2.reason}`);
+        else if (s2.kind === "ready") {
+          if (this.joinId) return this.fail("the connection to the relay was lost; start the join again");
+          this.send({ case: "joinWait", value: { lookup: this.lookup } });
+          d2.onWaiting?.();
+        } else if (s2.kind === "unsupported") this.fail(`the relay: ${s2.reason}`);
+      },
+      onError: (where, e) => d2.log(`join ${where}: ${e.message}`)
+    });
+  }
+  d;
+  text;
+  lookup;
+  done;
+  secret;
+  conn;
+  joinId = "";
+  handshake;
+  transport;
+  step = 0;
+  timer;
+  settle;
+  chain = Promise.resolve();
+  over = false;
+  deadline = 0;
+  /** Waits under the lookup; the code works for ten minutes. */
+  start() {
+    const ms = this.d.joinMs ?? JOIN_MS;
+    this.deadline = this.now() + ms;
+    this.timer = setTimeout(() => this.fail(expiredText), ms);
+    this.timer.unref?.();
+    this.conn.start();
+    return this.done;
+  }
+  cancel() {
+    this.fail("cancelled");
+  }
+  now() {
+    return this.d.now ? this.d.now() : Date.now();
+  }
+  // Ends the join once its ten minutes are over; true then.
+  expired() {
+    if (this.now() < this.deadline) return false;
+    this.fail(expiredText);
+    return true;
+  }
+  send(body) {
+    this.conn.send(create(FrameSchema2, { body }));
+  }
+  finish() {
+    this.over = true;
+    clearTimeout(this.timer);
+    if (this.joinId) this.send({ case: "joinEnded", value: { joinId: this.joinId } });
+    this.transport?.close();
+    this.conn.stop();
+  }
+  fail(why) {
+    if (this.over) return;
+    this.finish();
+    this.settle?.reject(new Error(why));
+  }
+  onFrame(f2) {
+    if (this.over || this.expired()) return;
+    const b2 = f2.body;
+    switch (b2.case) {
+      case "error":
+        return this.fail(`the relay: ${b2.value.message || "refused the join"}`);
+      case "joinPaired":
+        if (this.joinId) return this.fail("the relay paired the join twice");
+        this.joinId = b2.value.joinId;
+        this.handshake = this.d.noise.xxpsk3Responder({ staticKey: this.d.staticKey, prologue: joinPrologue(this.lookup), psk: this.secret });
+        this.d.onPaired?.();
+        return;
+      case "joinMessage":
+        if (b2.value.joinId !== this.joinId || !this.joinId) return this.fail("a step of another join");
+        this.chain = this.chain.then(() => this.onStep(b2.value.step)).catch((e) => this.fail(e.message));
+        return;
+      case "joinEnded":
+        if (b2.value.joinId === this.joinId) this.fail("the phone ended the join");
+        return;
+    }
+  }
+  async onStep(step) {
+    if (this.over || this.expired()) return;
+    const n2 = this.step++;
+    if (n2 === 0) {
+      const r1 = await this.handshake.readMessage(step);
+      if (!r1.ok) return this.fail("the phone's first message did not check out");
+      const r2 = await this.handshake.writeMessage();
+      if (!r2.ok) return this.fail("the handshake failed");
+      return this.send({ case: "joinMessage", value: { joinId: this.joinId, step: r2.message } });
+    }
+    if (n2 === 1) {
+      const r3 = await this.handshake.readMessage(step);
+      if (!r3.ok || !r3.transport) return this.fail("the code did not match: start the join again");
+      const transport = r3.transport;
+      this.transport = transport;
+      this.handshake = void 0;
+      const signature = await this.d.sign(offerSigned(this.d.self, transport.handshakeHash));
+      if (this.over) return;
+      const sent = transport.send(makeOffer(this.d.self, transport.handshakeHash, () => signature));
+      if (!sent.ok) return this.fail("the handshake failed");
+      return this.send({ case: "joinMessage", value: { joinId: this.joinId, step: sent.message } });
+    }
+    if (n2 === 2) {
+      const r2 = this.transport.receive(step);
+      if (!r2.ok) return this.fail("the phone's answer did not check out");
+      let accept;
+      try {
+        accept = fromBinary(JoinAcceptSchema, r2.plaintext);
+      } catch {
+        return this.fail("the phone's answer did not parse");
+      }
+      const joined = this.check(accept);
+      if (typeof joined === "string") return this.fail(joined);
+      this.finish();
+      this.settle?.resolve(joined);
+      return;
+    }
+    this.fail("the phone sent more than a join has");
+  }
+  check(a2) {
+    const t2 = this.transport;
+    if (!a2.phone) return "the phone sent no offer";
+    const offer = this.d.e2e.checkOffer({ offer: a2.phone, role: ROLE_CLIENT, remoteStatic: t2.remoteStatic ?? new Uint8Array(0), handshakeHash: t2.handshakeHash });
+    if (offer.result !== "accepted") return `the phone's offer was refused (${offer.reason})`;
+    const phone = offer.device;
+    if (phone.readOnlyKey.length === 0) return "the device that answered is not a phone";
+    const first = this.d.e2e.checkList({ bytes: a2.first, phoneKey: phone.signingKey, mode: "first", highest: 0n });
+    if (first.result !== "accepted") return `version 1 of the list was refused (${first.result === "refused" || first.result === "unsupported" ? first.reason : first.result})`;
+    if (!sameDevice2(first.list.devices[0], phone)) return "version 1 of the list is not that phone's";
+    const accountId = first.hash;
+    const newest = this.d.e2e.checkList({ bytes: a2.list, phoneKey: phone.signingKey, mode: "later", accountId, highest: 1n, self: this.d.self });
+    if (newest.result !== "accepted") return `the list was refused (${newest.result === "refused" || newest.result === "unsupported" ? newest.reason : newest.result})`;
+    const name = a2.phoneName.length <= NAME_MAX_BYTES2 ? new TextDecoder("utf-8", { fatal: false }).decode(a2.phoneName).replace(/[\p{Cc}\p{Cf}]/gu, "") : "";
+    return {
+      accountId,
+      phoneKey: phone.signingKey,
+      lists: [{ counter: 1n, bytes: a2.first }, { counter: newest.counter, bytes: a2.list }],
+      phoneName: name
+    };
+  }
+};
+
+// node_modules/.pnpm/uqr@0.1.3/node_modules/uqr/dist/index.mjs
+var QrCodeDataType = /* @__PURE__ */ ((QrCodeDataType2) => {
+  QrCodeDataType2[QrCodeDataType2["Border"] = -1] = "Border";
+  QrCodeDataType2[QrCodeDataType2["Data"] = 0] = "Data";
+  QrCodeDataType2[QrCodeDataType2["Function"] = 1] = "Function";
+  QrCodeDataType2[QrCodeDataType2["Position"] = 2] = "Position";
+  QrCodeDataType2[QrCodeDataType2["Timing"] = 3] = "Timing";
+  QrCodeDataType2[QrCodeDataType2["Alignment"] = 4] = "Alignment";
+  return QrCodeDataType2;
+})(QrCodeDataType || {});
+var LOW = [0, 1];
+var MEDIUM = [1, 0];
+var QUARTILE = [2, 3];
+var HIGH = [3, 2];
+var EccMap = {
+  L: LOW,
+  M: MEDIUM,
+  Q: QUARTILE,
+  H: HIGH
+};
+var NUMERIC_REGEX = /^\d*$/;
+var ALPHANUMERIC_REGEX = /^[A-Z0-9 $%*+./:-]*$/;
+var ALPHANUMERIC_CHARSET = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ $%*+-./:";
+var MIN_VERSION = 1;
+var MAX_VERSION = 40;
+var PENALTY_N1 = 3;
+var PENALTY_N2 = 3;
+var PENALTY_N3 = 40;
+var PENALTY_N4 = 10;
+var ECC_CODEWORDS_PER_BLOCK = [
+  // Version: (note that index 0 is for padding, and is set to an illegal value)
+  // 0,  1,  2,  3,  4,  5,  6,  7,  8,  9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40    Error correction level
+  [-1, 7, 10, 15, 20, 26, 18, 20, 24, 30, 18, 20, 24, 26, 30, 22, 24, 28, 30, 28, 28, 28, 28, 30, 30, 26, 28, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30],
+  // Low
+  [-1, 10, 16, 26, 18, 24, 16, 18, 22, 22, 26, 30, 22, 22, 24, 24, 28, 28, 26, 26, 26, 26, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28],
+  // Medium
+  [-1, 13, 22, 18, 26, 18, 24, 18, 22, 20, 24, 28, 26, 24, 20, 30, 24, 28, 28, 26, 30, 28, 30, 30, 30, 30, 28, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30],
+  // Quartile
+  [-1, 17, 28, 22, 16, 22, 28, 26, 26, 24, 28, 24, 28, 22, 24, 24, 30, 28, 28, 26, 28, 30, 24, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30]
+  // High
+];
+var NUM_ERROR_CORRECTION_BLOCKS = [
+  // Version: (note that index 0 is for padding, and is set to an illegal value)
+  // 0, 1, 2, 3, 4, 5, 6, 7, 8, 9,10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40    Error correction level
+  [-1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 4, 4, 4, 4, 4, 6, 6, 6, 6, 7, 8, 8, 9, 9, 10, 12, 12, 12, 13, 14, 15, 16, 17, 18, 19, 19, 20, 21, 22, 24, 25],
+  // Low
+  [-1, 1, 1, 1, 2, 2, 4, 4, 4, 5, 5, 5, 8, 9, 9, 10, 10, 11, 13, 14, 16, 17, 17, 18, 20, 21, 23, 25, 26, 28, 29, 31, 33, 35, 37, 38, 40, 43, 45, 47, 49],
+  // Medium
+  [-1, 1, 1, 2, 2, 4, 4, 6, 6, 8, 8, 8, 10, 12, 16, 12, 17, 16, 18, 21, 20, 23, 23, 25, 27, 29, 34, 34, 35, 38, 40, 43, 45, 48, 51, 53, 56, 59, 62, 65, 68],
+  // Quartile
+  [-1, 1, 1, 2, 4, 4, 4, 5, 6, 8, 8, 11, 11, 16, 16, 18, 16, 19, 21, 25, 25, 25, 34, 30, 32, 35, 37, 40, 42, 45, 48, 51, 54, 57, 60, 63, 66, 70, 74, 77, 81]
+  // High
+];
+var QrCode = class {
+  /* -- Constructor (low level) and fields -- */
+  // Creates a new QR Code with the given version number,
+  // error correction level, data codeword bytes, and mask number.
+  // This is a low-level API that most users should not use directly.
+  // A mid-level API is the encodeSegments() function.
+  constructor(version, ecc, dataCodewords, msk) {
+    this.version = version;
+    this.ecc = ecc;
+    if (version < MIN_VERSION || version > MAX_VERSION)
+      throw new RangeError("Version value out of range");
+    if (msk < -1 || msk > 7)
+      throw new RangeError("Mask value out of range");
+    this.size = version * 4 + 17;
+    const row = Array.from({ length: this.size }).fill(false);
+    for (let i2 = 0; i2 < this.size; i2++) {
+      this.modules.push(row.slice());
+      this.types.push(row.map(() => 0));
+    }
+    this.drawFunctionPatterns();
+    const allCodewords = this.addEccAndInterleave(dataCodewords);
+    this.drawCodewords(allCodewords);
+    if (msk === -1) {
+      let minPenalty = 1e9;
+      for (let i2 = 0; i2 < 8; i2++) {
+        this.applyMask(i2);
+        this.drawFormatBits(i2);
+        const penalty = this.getPenaltyScore();
+        if (penalty < minPenalty) {
+          msk = i2;
+          minPenalty = penalty;
+        }
+        this.applyMask(i2);
+      }
+    }
+    this.mask = msk;
+    this.applyMask(msk);
+    this.drawFormatBits(msk);
+  }
+  /* -- Fields -- */
+  // The width and height of this QR Code, measured in modules, between
+  // 21 and 177 (inclusive). This is equal to version * 4 + 17.
+  size;
+  // The index of the mask pattern used in this QR Code, which is between 0 and 7 (inclusive).
+  // Even if a QR Code is created with automatic masking requested (mask = -1),
+  // the resulting object still has a mask value between 0 and 7.
+  mask;
+  // The modules of this QR Code (false = light, true = dark).
+  // Immutable after constructor finishes. Accessed through getModule().
+  modules = [];
+  types = [];
+  /* -- Accessor methods -- */
+  // Returns the color of the module (pixel) at the given coordinates, which is false
+  // for light or true for dark. The top left corner has the coordinates (x=0, y=0).
+  // If the given coordinates are out of bounds, then false (light) is returned.
+  getModule(x2, y2) {
+    return x2 >= 0 && x2 < this.size && y2 >= 0 && y2 < this.size && this.modules[y2][x2];
+  }
+  /* -- Private helper methods for constructor: Drawing function modules -- */
+  // Reads this object's version field, and draws and marks all function modules.
+  drawFunctionPatterns() {
+    for (let i2 = 0; i2 < this.size; i2++) {
+      this.setFunctionModule(6, i2, i2 % 2 === 0, QrCodeDataType.Timing);
+      this.setFunctionModule(i2, 6, i2 % 2 === 0, QrCodeDataType.Timing);
+    }
+    this.drawFinderPattern(3, 3);
+    this.drawFinderPattern(this.size - 4, 3);
+    this.drawFinderPattern(3, this.size - 4);
+    const alignPatPos = this.getAlignmentPatternPositions();
+    const numAlign = alignPatPos.length;
+    for (let i2 = 0; i2 < numAlign; i2++) {
+      for (let j2 = 0; j2 < numAlign; j2++) {
+        if (!(i2 === 0 && j2 === 0 || i2 === 0 && j2 === numAlign - 1 || i2 === numAlign - 1 && j2 === 0))
+          this.drawAlignmentPattern(alignPatPos[i2], alignPatPos[j2]);
+      }
+    }
+    this.drawFormatBits(0);
+    this.drawVersion();
+  }
+  // Draws two copies of the format bits (with its own error correction code)
+  // based on the given mask and this object's error correction level field.
+  drawFormatBits(mask) {
+    const data = this.ecc[1] << 3 | mask;
+    let rem = data;
+    for (let i2 = 0; i2 < 10; i2++)
+      rem = rem << 1 ^ (rem >>> 9) * 1335;
+    const bits = (data << 10 | rem) ^ 21522;
+    for (let i2 = 0; i2 <= 5; i2++)
+      this.setFunctionModule(8, i2, getBit(bits, i2));
+    this.setFunctionModule(8, 7, getBit(bits, 6));
+    this.setFunctionModule(8, 8, getBit(bits, 7));
+    this.setFunctionModule(7, 8, getBit(bits, 8));
+    for (let i2 = 9; i2 < 15; i2++)
+      this.setFunctionModule(14 - i2, 8, getBit(bits, i2));
+    for (let i2 = 0; i2 < 8; i2++)
+      this.setFunctionModule(this.size - 1 - i2, 8, getBit(bits, i2));
+    for (let i2 = 8; i2 < 15; i2++)
+      this.setFunctionModule(8, this.size - 15 + i2, getBit(bits, i2));
+    this.setFunctionModule(8, this.size - 8, true);
+  }
+  // Draws two copies of the version bits (with its own error correction code),
+  // based on this object's version field, iff 7 <= version <= 40.
+  drawVersion() {
+    if (this.version < 7)
+      return;
+    let rem = this.version;
+    for (let i2 = 0; i2 < 12; i2++)
+      rem = rem << 1 ^ (rem >>> 11) * 7973;
+    const bits = this.version << 12 | rem;
+    for (let i2 = 0; i2 < 18; i2++) {
+      const color = getBit(bits, i2);
+      const a2 = this.size - 11 + i2 % 3;
+      const b2 = Math.floor(i2 / 3);
+      this.setFunctionModule(a2, b2, color);
+      this.setFunctionModule(b2, a2, color);
+    }
+  }
+  // Draws a 9*9 finder pattern including the border separator,
+  // with the center module at (x, y). Modules can be out of bounds.
+  drawFinderPattern(x2, y2) {
+    for (let dy = -4; dy <= 4; dy++) {
+      for (let dx = -4; dx <= 4; dx++) {
+        const dist = Math.max(Math.abs(dx), Math.abs(dy));
+        const xx = x2 + dx;
+        const yy = y2 + dy;
+        if (xx >= 0 && xx < this.size && yy >= 0 && yy < this.size)
+          this.setFunctionModule(xx, yy, dist !== 2 && dist !== 4, QrCodeDataType.Position);
+      }
+    }
+  }
+  // Draws a 5*5 alignment pattern, with the center module
+  // at (x, y). All modules must be in bounds.
+  drawAlignmentPattern(x2, y2) {
+    for (let dy = -2; dy <= 2; dy++) {
+      for (let dx = -2; dx <= 2; dx++) {
+        this.setFunctionModule(
+          x2 + dx,
+          y2 + dy,
+          Math.max(Math.abs(dx), Math.abs(dy)) !== 1,
+          QrCodeDataType.Alignment
+        );
+      }
+    }
+  }
+  // Sets the color of a module and marks it as a function module.
+  // Only used by the constructor. Coordinates must be in bounds.
+  setFunctionModule(x2, y2, isDark, type = QrCodeDataType.Function) {
+    this.modules[y2][x2] = isDark;
+    this.types[y2][x2] = type;
+  }
+  /* -- Private helper methods for constructor: Codewords and masking -- */
+  // Returns a new byte string representing the given data with the appropriate error correction
+  // codewords appended to it, based on this object's version and error correction level.
+  addEccAndInterleave(data) {
+    const ver = this.version;
+    const ecl = this.ecc;
+    if (data.length !== getNumDataCodewords(ver, ecl))
+      throw new RangeError("Invalid argument");
+    const numBlocks = NUM_ERROR_CORRECTION_BLOCKS[ecl[0]][ver];
+    const blockEccLen = ECC_CODEWORDS_PER_BLOCK[ecl[0]][ver];
+    const rawCodewords = Math.floor(getNumRawDataModules(ver) / 8);
+    const numShortBlocks = numBlocks - rawCodewords % numBlocks;
+    const shortBlockLen = Math.floor(rawCodewords / numBlocks);
+    const blocks = [];
+    const rsDiv = reedSolomonComputeDivisor(blockEccLen);
+    for (let i2 = 0, k2 = 0; i2 < numBlocks; i2++) {
+      const dat = data.slice(k2, k2 + shortBlockLen - blockEccLen + (i2 < numShortBlocks ? 0 : 1));
+      k2 += dat.length;
+      const ecc = reedSolomonComputeRemainder(dat, rsDiv);
+      if (i2 < numShortBlocks)
+        dat.push(0);
+      blocks.push(dat.concat(ecc));
+    }
+    const result = [];
+    for (let i2 = 0; i2 < blocks[0].length; i2++) {
+      blocks.forEach((block, j2) => {
+        if (i2 !== shortBlockLen - blockEccLen || j2 >= numShortBlocks)
+          result.push(block[i2]);
+      });
+    }
+    return result;
+  }
+  // Draws the given sequence of 8-bit codewords (data and error correction) onto the entire
+  // data area of this QR Code. Function modules need to be marked off before this is called.
+  drawCodewords(data) {
+    if (data.length !== Math.floor(getNumRawDataModules(this.version) / 8))
+      throw new RangeError("Invalid argument");
+    let i2 = 0;
+    for (let right = this.size - 1; right >= 1; right -= 2) {
+      if (right === 6)
+        right = 5;
+      for (let vert = 0; vert < this.size; vert++) {
+        for (let j2 = 0; j2 < 2; j2++) {
+          const x2 = right - j2;
+          const upward = (right + 1 & 2) === 0;
+          const y2 = upward ? this.size - 1 - vert : vert;
+          if (!this.types[y2][x2] && i2 < data.length * 8) {
+            this.modules[y2][x2] = getBit(data[i2 >>> 3], 7 - (i2 & 7));
+            i2++;
           }
         }
-      });
-      return [item, ...calls];
+      }
     }
-    case "toolResult": {
-      const text = textOf(m.content);
-      return [create(ConversationItemSchema, {
-        ...base,
-        body: { case: "toolResult", value: { toolCallId: m.toolCallId, isError: m.isError, text: clip(text), ...resultFacts(m, text) } }
-      })];
+  }
+  // XORs the codeword modules in this QR Code with the given mask pattern.
+  // The function modules must be marked and the codeword bits must be drawn
+  // before masking. Due to the arithmetic of XOR, calling applyMask() with
+  // the same mask value a second time will undo the mask. A final well-formed
+  // QR Code needs exactly one (not zero, two, etc.) mask applied.
+  applyMask(mask) {
+    if (mask < 0 || mask > 7)
+      throw new RangeError("Mask value out of range");
+    for (let y2 = 0; y2 < this.size; y2++) {
+      for (let x2 = 0; x2 < this.size; x2++) {
+        let invert;
+        switch (mask) {
+          case 0:
+            invert = (x2 + y2) % 2 === 0;
+            break;
+          case 1:
+            invert = y2 % 2 === 0;
+            break;
+          case 2:
+            invert = x2 % 3 === 0;
+            break;
+          case 3:
+            invert = (x2 + y2) % 3 === 0;
+            break;
+          case 4:
+            invert = (Math.floor(x2 / 3) + Math.floor(y2 / 2)) % 2 === 0;
+            break;
+          case 5:
+            invert = x2 * y2 % 2 + x2 * y2 % 3 === 0;
+            break;
+          case 6:
+            invert = (x2 * y2 % 2 + x2 * y2 % 3) % 2 === 0;
+            break;
+          case 7:
+            invert = ((x2 + y2) % 2 + x2 * y2 % 3) % 2 === 0;
+            break;
+          default:
+            throw new Error("Unreachable");
+        }
+        if (!this.types[y2][x2] && invert)
+          this.modules[y2][x2] = !this.modules[y2][x2];
+      }
     }
-    default:
+  }
+  // Calculates and returns the penalty score based on state of this QR Code's current modules.
+  // This is used by the automatic mask choice algorithm to find the mask pattern that yields the lowest score.
+  getPenaltyScore() {
+    let result = 0;
+    for (let y2 = 0; y2 < this.size; y2++) {
+      let runColor = false;
+      let runX = 0;
+      const runHistory = [0, 0, 0, 0, 0, 0, 0];
+      for (let x2 = 0; x2 < this.size; x2++) {
+        if (this.modules[y2][x2] === runColor) {
+          runX++;
+          if (runX === 5)
+            result += PENALTY_N1;
+          else if (runX > 5)
+            result++;
+        } else {
+          this.finderPenaltyAddHistory(runX, runHistory);
+          if (!runColor)
+            result += this.finderPenaltyCountPatterns(runHistory) * PENALTY_N3;
+          runColor = this.modules[y2][x2];
+          runX = 1;
+        }
+      }
+      result += this.finderPenaltyTerminateAndCount(runColor, runX, runHistory) * PENALTY_N3;
+    }
+    for (let x2 = 0; x2 < this.size; x2++) {
+      let runColor = false;
+      let runY = 0;
+      const runHistory = [0, 0, 0, 0, 0, 0, 0];
+      for (let y2 = 0; y2 < this.size; y2++) {
+        if (this.modules[y2][x2] === runColor) {
+          runY++;
+          if (runY === 5)
+            result += PENALTY_N1;
+          else if (runY > 5)
+            result++;
+        } else {
+          this.finderPenaltyAddHistory(runY, runHistory);
+          if (!runColor)
+            result += this.finderPenaltyCountPatterns(runHistory) * PENALTY_N3;
+          runColor = this.modules[y2][x2];
+          runY = 1;
+        }
+      }
+      result += this.finderPenaltyTerminateAndCount(runColor, runY, runHistory) * PENALTY_N3;
+    }
+    for (let y2 = 0; y2 < this.size - 1; y2++) {
+      for (let x2 = 0; x2 < this.size - 1; x2++) {
+        const color = this.modules[y2][x2];
+        if (color === this.modules[y2][x2 + 1] && color === this.modules[y2 + 1][x2] && color === this.modules[y2 + 1][x2 + 1]) {
+          result += PENALTY_N2;
+        }
+      }
+    }
+    let dark = 0;
+    for (const row of this.modules)
+      dark = row.reduce((sum, color) => sum + (color ? 1 : 0), dark);
+    const total = this.size * this.size;
+    const k2 = Math.ceil(Math.abs(dark * 20 - total * 10) / total) - 1;
+    result += k2 * PENALTY_N4;
+    return result;
+  }
+  /* -- Private helper functions -- */
+  // Returns an ascending list of positions of alignment patterns for this version number.
+  // Each position is in the range [0,177), and are used on both the x and y axes.
+  // This could be implemented as lookup table of 40 variable-length lists of integers.
+  getAlignmentPatternPositions() {
+    if (this.version === 1) {
       return [];
-  }
-}
-function resultFacts(m, text) {
-  const out = {};
-  if (typeof m.durationMs === "number" && Number.isFinite(m.durationMs) && m.durationMs >= 0) out.durationMs = Math.min(Math.round(m.durationMs), 4294967295);
-  if (m.toolName === "bash") {
-    const code = /Command exited with code (\d+)\s*$/.exec(text);
-    if (code) out.exitCode = Number(code[1]);
-    else if (!m.isError) out.exitCode = 0;
-  }
-  const patch = m.details?.patch;
-  if (m.toolName === "edit" && typeof patch === "string" && patch) out.diff = clip(patch);
-  return out;
-}
-function atMs(ms) {
-  return timestampFromMs(ms ?? Date.now());
-}
-function atIso(iso) {
-  return timestampFromDate(new Date(iso));
-}
-function historyItems(branch2) {
-  const items = [];
-  let turnId = "";
-  for (const e of branch2) {
-    if (e.type === "message") {
-      if (e.message.role === "user") turnId = e.id;
-      items.push(...messageItems(e.message, { entryId: e.id, turnId, at: atIso(e.timestamp) }));
-    } else if (e.type === "compaction") {
-      items.push(compactionItem(e, turnId));
-    } else if (e.type === "branch_summary") {
-      items.push(create(ConversationItemSchema, {
-        entryId: e.id,
-        turnId,
-        at: atIso(e.timestamp),
-        body: { case: "branchSummary", value: { summary: clip(e.summary) } }
-      }));
+    } else {
+      const numAlign = Math.floor(this.version / 7) + 2;
+      const step = this.version === 32 ? 26 : Math.ceil((this.version * 4 + 4) / (numAlign * 2 - 2)) * 2;
+      const result = [6];
+      for (let pos = this.size - 7; result.length < numAlign; pos -= step)
+        result.splice(1, 0, pos);
+      return result;
     }
   }
-  return items;
-}
-function branches(sm) {
-  const current = sm.getLeafId() ?? "";
-  const here = current ? sm.getBranch(current) : [];
-  const onCurrent = new Set(here.map((e) => e.id));
-  const leaves = [];
-  const stack = [...sm.getTree()];
-  while (stack.length > 0) {
-    const n = stack.pop();
-    if (n.children.length === 0) leaves.push(n.entry);
-    else stack.push(...n.children);
+  // Can only be called immediately after a light run is added, and
+  // returns either 0, 1, or 2. A helper function for getPenaltyScore().
+  finderPenaltyCountPatterns(runHistory) {
+    const n2 = runHistory[1];
+    const core = n2 > 0 && runHistory[2] === n2 && runHistory[3] === n2 * 3 && runHistory[4] === n2 && runHistory[5] === n2;
+    return (core && runHistory[0] >= n2 * 4 && runHistory[6] >= n2 ? 1 : 0) + (core && runHistory[6] >= n2 * 4 && runHistory[0] >= n2 ? 1 : 0);
   }
-  const others = [];
-  for (const leaf of leaves) {
-    if (onCurrent.has(leaf.id)) continue;
-    const path = sm.getBranch(leaf.id);
-    let split = path.length;
-    while (split > 0 && !onCurrent.has(path[split - 1].id)) split--;
-    const b = branch(leaf.id, false, path.slice(split), path);
-    if (b.messageCount > 0) others.push(b);
-  }
-  others.sort((a, b) => Number(timestampMs(b.modifiedAt) - timestampMs(a.modifiedAt)));
-  return [branch(current, true, here, here), ...others];
-}
-function branch(leafId, current, own, path) {
-  const messages = own.flatMap((e) => e.type === "message" && (e.message.role === "user" || e.message.role === "assistant") ? [e.message] : []);
-  const said = (m) => {
-    const text = textOf(m.content);
-    return firstLine(m.role === "user" ? promptText(text) : text);
-  };
-  const prompts = messages.filter((m) => m.role === "user");
-  const prompt = current ? prompts[prompts.length - 1] : prompts[0];
-  const last = [...messages].reverse().find((m) => said(m));
-  const end = path[path.length - 1];
-  return create(BranchSchema, {
-    leafId,
-    current,
-    prompt: prompt ? said(prompt) : "",
-    last: last ? said(last) : "",
-    modifiedAt: end ? atIso(end.timestamp) : timestampFromMs(0),
-    messageCount: messages.length
-  });
-}
-function compactionItem(e, turnId) {
-  return create(ConversationItemSchema, {
-    entryId: e.id,
-    turnId,
-    at: atIso(e.timestamp),
-    body: { case: "compaction", value: { summary: clip(e.summary), tokensBefore: count(e.tokensBefore) } }
-  });
-}
-function lastTurnId(branch2) {
-  for (let i = branch2.length - 1; i >= 0; i--) {
-    const e = branch2[i];
-    if (e.type === "message" && e.message.role === "user") return e.id;
-  }
-  return "";
-}
-function firstPrompt(branch2) {
-  for (const e of branch2) {
-    if (e.type !== "message" || e.message.role !== "user") continue;
-    const line = firstLine(promptText(textOf(e.message.content)));
-    if (line) return line;
-  }
-  return "";
-}
-var SKILL = /^<skill name="([^"]+)" location="[^"]+">\n[\s\S]*?\n<\/skill>(?:\n\n([\s\S]+))?$/;
-function promptText(text) {
-  const m = SKILL.exec(text);
-  return m ? m[2]?.trim() || `/skill:${m[1]}` : text;
-}
-var FIRST_CHARS = 120;
-function firstLine(text) {
-  const line = (text.split("\n").find((l) => l.trim()) ?? "").trim();
-  return line.length > FIRST_CHARS ? `${line.slice(0, FIRST_CHARS - 1)}\u2026` : line;
-}
-function fitItem(item, budget) {
-  let size = toBinary(ConversationItemSchema, item).length;
-  if (size <= budget) return item;
-  const b = item.body;
-  if (b.case === "userMessage" && b.value.images.some((i) => i.data.length > 0)) {
-    for (const i of b.value.images) i.data = new Uint8Array();
-    size = toBinary(ConversationItemSchema, item).length;
-  }
-  for (let round = 0; size > budget && round < 8; round++) {
-    const cut2 = (t) => clip(t, Math.max(64, Math.floor(t.length * budget / size / 2)));
-    switch (b.case) {
-      case "userMessage":
-        b.value.text = cut2(b.value.text);
-        break;
-      case "assistantMessage":
-        for (const c of b.value.content) if (typeof c.body.value === "string") c.body.value = cut2(c.body.value);
-        break;
-      case "toolCall":
-        b.value.argumentsJson = cut2(b.value.argumentsJson);
-        break;
-      case "toolResult":
-        b.value.text = cut2(b.value.text);
-        b.value.diff = cut2(b.value.diff);
-        break;
-      case "compaction":
-      case "branchSummary":
-        b.value.summary = cut2(b.value.summary);
-        break;
+  // Must be called at the end of a line (row or column) of modules. A helper function for getPenaltyScore().
+  finderPenaltyTerminateAndCount(currentRunColor, currentRunLength, runHistory) {
+    if (currentRunColor) {
+      this.finderPenaltyAddHistory(currentRunLength, runHistory);
+      currentRunLength = 0;
     }
-    size = toBinary(ConversationItemSchema, item).length;
+    currentRunLength += this.size;
+    this.finderPenaltyAddHistory(currentRunLength, runHistory);
+    return this.finderPenaltyCountPatterns(runHistory);
   }
-  return item;
+  // Pushes the given value to the front and drops the last value. A helper function for getPenaltyScore().
+  finderPenaltyAddHistory(currentRunLength, runHistory) {
+    if (runHistory[0] === 0)
+      currentRunLength += this.size;
+    runHistory.pop();
+    runHistory.unshift(currentRunLength);
+  }
+};
+function appendBits(val, len, bb) {
+  if (len < 0 || len > 31 || val >>> len !== 0)
+    throw new RangeError("Value out of range");
+  for (let i2 = len - 1; i2 >= 0; i2--)
+    bb.push(val >>> i2 & 1);
 }
-function withNotes(items, notes) {
-  if (notes.length === 0) return items;
-  const out = notes.filter((n) => n.after === "").map((n) => n.item);
-  items.forEach((item, i) => {
-    out.push(item);
-    const id = item.entryId;
-    if (id && items[i + 1]?.entryId !== id) {
-      for (const n of notes) if (n.after === id) out.push(n.item);
+function getBit(x2, i2) {
+  return (x2 >>> i2 & 1) !== 0;
+}
+var QrSegment = class {
+  // Creates a new QR Code segment with the given attributes and data.
+  // The character count (numChars) must agree with the mode and the bit buffer length,
+  // but the constraint isn't checked. The given bit buffer is cloned and stored.
+  constructor(mode, numChars, bitData) {
+    this.mode = mode;
+    this.numChars = numChars;
+    this.bitData = bitData;
+    if (numChars < 0)
+      throw new RangeError("Invalid argument");
+    this.bitData = bitData.slice();
+  }
+  /* -- Methods -- */
+  // Returns a new copy of the data bits of this segment.
+  getData() {
+    return this.bitData.slice();
+  }
+};
+var MODE_NUMERIC = [1, 10, 12, 14];
+var MODE_ALPHANUMERIC = [2, 9, 11, 13];
+var MODE_BYTE = [4, 8, 16, 16];
+function numCharCountBits(mode, ver) {
+  return mode[Math.floor((ver + 7) / 17) + 1];
+}
+function makeBytes(data) {
+  const bb = [];
+  for (const b2 of data)
+    appendBits(b2, 8, bb);
+  return new QrSegment(MODE_BYTE, data.length, bb);
+}
+function makeNumeric(digits) {
+  if (!isNumeric(digits))
+    throw new RangeError("String contains non-numeric characters");
+  const bb = [];
+  for (let i2 = 0; i2 < digits.length; ) {
+    const n2 = Math.min(digits.length - i2, 3);
+    appendBits(Number.parseInt(digits.substring(i2, i2 + n2), 10), n2 * 3 + 1, bb);
+    i2 += n2;
+  }
+  return new QrSegment(MODE_NUMERIC, digits.length, bb);
+}
+function makeAlphanumeric(text) {
+  if (!isAlphanumeric(text))
+    throw new RangeError("String contains unencodable characters in alphanumeric mode");
+  const bb = [];
+  let i2;
+  for (i2 = 0; i2 + 2 <= text.length; i2 += 2) {
+    let temp = ALPHANUMERIC_CHARSET.indexOf(text.charAt(i2)) * 45;
+    temp += ALPHANUMERIC_CHARSET.indexOf(text.charAt(i2 + 1));
+    appendBits(temp, 11, bb);
+  }
+  if (i2 < text.length)
+    appendBits(ALPHANUMERIC_CHARSET.indexOf(text.charAt(i2)), 6, bb);
+  return new QrSegment(MODE_ALPHANUMERIC, text.length, bb);
+}
+function makeSegments(text) {
+  if (text === "")
+    return [];
+  else if (isNumeric(text))
+    return [makeNumeric(text)];
+  else if (isAlphanumeric(text))
+    return [makeAlphanumeric(text)];
+  else
+    return [makeBytes(toUtf8ByteArray(text))];
+}
+function isNumeric(text) {
+  return NUMERIC_REGEX.test(text);
+}
+function isAlphanumeric(text) {
+  return ALPHANUMERIC_REGEX.test(text);
+}
+function getTotalBits(segs, version) {
+  let result = 0;
+  for (const seg of segs) {
+    const ccbits = numCharCountBits(seg.mode, version);
+    if (seg.numChars >= 1 << ccbits)
+      return Number.POSITIVE_INFINITY;
+    result += 4 + ccbits + seg.bitData.length;
+  }
+  return result;
+}
+function toUtf8ByteArray(str3) {
+  str3 = encodeURI(str3);
+  const result = [];
+  for (let i2 = 0; i2 < str3.length; i2++) {
+    if (str3.charAt(i2) !== "%") {
+      result.push(str3.charCodeAt(i2));
+    } else {
+      result.push(Number.parseInt(str3.substring(i2 + 1, i2 + 3), 16));
+      i2 += 2;
+    }
+  }
+  return result;
+}
+function getNumRawDataModules(ver) {
+  if (ver < MIN_VERSION || ver > MAX_VERSION)
+    throw new RangeError("Version number out of range");
+  let result = (16 * ver + 128) * ver + 64;
+  if (ver >= 2) {
+    const numAlign = Math.floor(ver / 7) + 2;
+    result -= (25 * numAlign - 10) * numAlign - 55;
+    if (ver >= 7)
+      result -= 36;
+  }
+  return result;
+}
+function getNumDataCodewords(ver, ecl) {
+  return Math.floor(getNumRawDataModules(ver) / 8) - ECC_CODEWORDS_PER_BLOCK[ecl[0]][ver] * NUM_ERROR_CORRECTION_BLOCKS[ecl[0]][ver];
+}
+function reedSolomonComputeDivisor(degree) {
+  if (degree < 1 || degree > 255)
+    throw new RangeError("Degree out of range");
+  const result = [];
+  for (let i2 = 0; i2 < degree - 1; i2++)
+    result.push(0);
+  result.push(1);
+  let root = 1;
+  for (let i2 = 0; i2 < degree; i2++) {
+    for (let j2 = 0; j2 < result.length; j2++) {
+      result[j2] = reedSolomonMultiply(result[j2], root);
+      if (j2 + 1 < result.length)
+        result[j2] ^= result[j2 + 1];
+    }
+    root = reedSolomonMultiply(root, 2);
+  }
+  return result;
+}
+function reedSolomonComputeRemainder(data, divisor) {
+  const result = divisor.map((_2) => 0);
+  for (const b2 of data) {
+    const factor = b2 ^ result.shift();
+    result.push(0);
+    divisor.forEach((coef, i2) => result[i2] ^= reedSolomonMultiply(coef, factor));
+  }
+  return result;
+}
+function reedSolomonMultiply(x2, y2) {
+  if (x2 >>> 8 !== 0 || y2 >>> 8 !== 0)
+    throw new RangeError("Byte out of range");
+  let z2 = 0;
+  for (let i2 = 7; i2 >= 0; i2--) {
+    z2 = z2 << 1 ^ (z2 >>> 7) * 285;
+    z2 ^= (y2 >>> i2 & 1) * x2;
+  }
+  return z2;
+}
+function encodeSegments(segs, ecl, minVersion = 1, maxVersion = 40, mask = -1, boostEcl = true) {
+  if (!(MIN_VERSION <= minVersion && minVersion <= maxVersion && maxVersion <= MAX_VERSION) || mask < -1 || mask > 7) {
+    throw new RangeError("Invalid value");
+  }
+  let version;
+  let dataUsedBits;
+  for (version = minVersion; ; version++) {
+    const dataCapacityBits2 = getNumDataCodewords(version, ecl) * 8;
+    const usedBits = getTotalBits(segs, version);
+    if (usedBits <= dataCapacityBits2) {
+      dataUsedBits = usedBits;
+      break;
+    }
+    if (version >= maxVersion)
+      throw new RangeError("Data too long");
+  }
+  for (const newEcl of [MEDIUM, QUARTILE, HIGH]) {
+    if (boostEcl && dataUsedBits <= getNumDataCodewords(version, newEcl) * 8)
+      ecl = newEcl;
+  }
+  const bb = [];
+  for (const seg of segs) {
+    appendBits(seg.mode[0], 4, bb);
+    appendBits(seg.numChars, numCharCountBits(seg.mode, version), bb);
+    for (const b2 of seg.getData())
+      bb.push(b2);
+  }
+  const dataCapacityBits = getNumDataCodewords(version, ecl) * 8;
+  appendBits(0, Math.min(4, dataCapacityBits - bb.length), bb);
+  appendBits(0, (8 - bb.length % 8) % 8, bb);
+  for (let padByte = 236; bb.length < dataCapacityBits; padByte ^= 236 ^ 17)
+    appendBits(padByte, 8, bb);
+  const dataCodewords = Array.from({ length: Math.ceil(bb.length / 8) }, () => 0);
+  bb.forEach((b2, i2) => dataCodewords[i2 >>> 3] |= b2 << 7 - (i2 & 7));
+  return new QrCode(version, ecl, dataCodewords, mask);
+}
+function encode(data, options) {
+  const {
+    ecc = "L",
+    boostEcc = false,
+    minVersion = 1,
+    maxVersion = 40,
+    maskPattern = -1,
+    border = 1
+  } = options || {};
+  const segment = typeof data === "string" ? makeSegments(data) : Array.isArray(data) ? [makeBytes(data)] : void 0;
+  if (!segment)
+    throw new Error(`uqr only supports encoding string and binary data, but got: ${typeof data}`);
+  const qr2 = encodeSegments(
+    segment,
+    EccMap[ecc],
+    minVersion,
+    maxVersion,
+    maskPattern,
+    boostEcc
+  );
+  const result = addBorder({
+    version: qr2.version,
+    maskPattern: qr2.mask,
+    size: qr2.size,
+    data: qr2.modules,
+    types: qr2.types
+  }, border);
+  if (options?.invert)
+    result.data = result.data.map((row) => row.map((mod) => !mod));
+  options?.onEncoded?.(result);
+  return result;
+}
+function addBorder(input, border = 1) {
+  if (!border)
+    return input;
+  const { size } = input;
+  const newSize = size + border * 2;
+  input.size = newSize;
+  input.data.forEach((row) => {
+    for (let i2 = 0; i2 < border; i2++) {
+      row.unshift(false);
+      row.push(false);
     }
   });
-  return out;
+  for (let i2 = 0; i2 < border; i2++) {
+    input.data.unshift(Array.from({ length: newSize }, (_2) => false));
+    input.data.push(Array.from({ length: newSize }, (_2) => false));
+  }
+  const b2 = QrCodeDataType.Border;
+  input.types.forEach((row) => {
+    for (let i2 = 0; i2 < border; i2++) {
+      row.unshift(b2);
+      row.push(b2);
+    }
+  });
+  for (let i2 = 0; i2 < border; i2++) {
+    input.types.unshift(Array.from({ length: newSize }, (_2) => b2));
+    input.types.push(Array.from({ length: newSize }, (_2) => b2));
+  }
+  return input;
 }
 
-// extension/src/notice.ts
-var NOTICE_CHARS = 120;
-var PLAIN_CHARS = 2e3;
-function plainText(md) {
-  let head = md.slice(0, PLAIN_CHARS);
-  if (/[\ud800-\udbff]$/.test(head)) head = head.slice(0, -1);
-  const lines = [];
-  let fence;
-  for (const line of head.split("\n")) {
-    const f = /^\s*(`{3,}|~{3,})/.exec(line)?.[1];
-    if (fence !== void 0) {
-      if (f && f[0] === fence[0] && f.length >= fence.length && !line.trim().slice(f.length)) fence = void 0;
-      else lines.push(line);
-      continue;
-    }
-    if (f) {
-      fence = f;
-      continue;
-    }
-    if (/^\s*([-*_]\s*){3,}$/.test(line) || /^\s*=+\s*$/.test(line)) continue;
-    if (/^\s*\|?\s*:?-+:?\s*(\|\s*:?-+:?\s*)+\|?\s*$/.test(line)) continue;
-    let l = line.replace(/^(\s*>)+\s?/, "");
-    const heading = /^\s{0,3}#{1,6}\s+(.*?)(\s+#+)?\s*$/.exec(l);
-    if (heading) {
-      const h = inline(heading[1]).trim();
-      lines.push(h && !/[.:!?…]$/.test(h) ? `${h}:` : h);
-      continue;
-    }
-    l = l.replace(/^\s*([-*+]|\d+[.)])\s+(\[[ xX]\]\s+)?/, "");
-    if (/^\s*\|.*\|\s*$/.test(l)) {
-      l = l.trim().slice(1, -1).split(/(?<!\\)\|/).map((c) => c.trim()).join(" \xB7 ");
-    }
-    lines.push(inline(l));
+// extension/src/join.ts
+var ComputerJoin = class {
+  constructor(d2) {
+    this.d = d2;
+    const keys = keysOf(this.secrets, (s2) => {
+      const k2 = d2.noise.staticKey(s2);
+      const p2 = k2.publicKey;
+      k2.dispose();
+      return p2;
+    });
+    this.staticKey = d2.noise.staticKey(this.secrets.channel);
+    this.join = new DeviceJoin({ ...d2, self: selfDevice(keys), staticKey: this.staticKey, sign: async (m2) => keys.sign(m2) });
+    this.text = this.join.text;
+    this.lookup = this.join.lookup;
   }
-  return lines.join("\n");
+  d;
+  text;
+  lookup;
+  secrets = newSecrets();
+  staticKey;
+  join;
+  /** Waits under the lookup; the code works for ten minutes. */
+  async start() {
+    try {
+      const j2 = await this.join.start();
+      return { secrets: this.secrets, info: { accountId: j2.accountId, phoneKey: j2.phoneKey, origin: this.d.origin }, lists: j2.lists, phoneName: j2.phoneName };
+    } catch (e) {
+      throw new Error(e.message.replace("start the join again", "run /pirc join again"));
+    } finally {
+      this.staticKey.dispose();
+    }
+  }
+  cancel() {
+    this.join.cancel();
+  }
+};
+var QR_COLOURS = "\x1B[38;5;16;48;5;231m";
+var QR_RESET = "\x1B[0m";
+function qrLines(text) {
+  const { data } = encode(text, { ecc: "M", border: 4 });
+  const lines = [];
+  for (let y2 = 0; y2 < data.length; y2 += 2) {
+    let line = "";
+    for (let x2 = 0; x2 < data.length; x2++) {
+      const top = data[y2][x2];
+      const bottom = y2 + 1 < data.length && data[y2 + 1][x2];
+      line += top && bottom ? "\u2588" : top ? "\u2580" : bottom ? "\u2584" : " ";
+    }
+    lines.push(QR_COLOURS + line + QR_RESET);
+  }
+  return lines;
 }
-function inline(s) {
-  const spans = [];
-  return s.replace(/\\([\\`*_{}\[\]()#+\-.!|~>])/g, (_, c) => String.fromCharCode(57344 + c.charCodeAt(0))).replace(/(`+)([^`]|[^`].*?[^`])\1(?!`)/g, (_, _ticks, code) => {
-    spans.push(code.trim() ? code.trim() : code);
-    return String.fromCharCode(57600 + spans.length - 1);
-  }).replace(/!\[([^\]]*)\]\((?:[^()\s]|\([^()\s]*\))*(?:\s+"[^"]*")?\)/g, "$1").replace(/\[([^\]]+)\]\((?:[^()\s]|\([^()\s]*\))*(?:\s+"[^"]*")?\)/g, "$1").replace(/<((https?|mailto):[^>\s]+)>/g, "$1").replace(/(^|[^\w/])(\*\*|__)(?=\S)(.+?)(?<=\S)\2(?![\w/])/g, "$1$3").replace(/~~(?=\S)(.+?)(?<=\S)~~/g, "$1").replace(/(^|[^\w*/])\*(?=[^\s*])(.+?)(?<=[^\s*])\*(?![\w*/])/g, "$1$2").replace(/(^|[^\w])_(?=[^\s_])(.+?)(?<=[^\s_])_(?!\w)/g, "$1$2").replace(/[-]/g, (c) => spans[c.charCodeAt(0) - 57600] ?? c).replace(/[-]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 57344));
+
+// extension/src/hosted.ts
+import { randomBytes as randomBytes3 } from "node:crypto";
+import { writeFileSync as writeFileSync3 } from "node:fs";
+import { join as join3 } from "node:path";
+
+// relay-client/channel.ts
+var PIECE_DATA_MAX = 65518;
+var FRAME_MAX = (1 << 20) + 4096;
+var LAST = 1;
+var MORE = 0;
+var WINDOW_MESSAGES = 16;
+var WINDOW_BYTES = 256 * 1024;
+var ACK_MESSAGES = 8;
+var ACK_BYTES = 128 * 1024;
+var QUEUE_BYTES = 4 << 20;
+function pieces(frame) {
+  const out = [];
+  for (let at2 = 0; ; at2 += PIECE_DATA_MAX) {
+    const data = frame.subarray(at2, at2 + PIECE_DATA_MAX);
+    const last = at2 + PIECE_DATA_MAX >= frame.length;
+    const p2 = new Uint8Array(1 + data.length);
+    p2[0] = last ? LAST : MORE;
+    p2.set(data, 1);
+    out.push(p2);
+    if (last) return out;
+  }
 }
-function noticeText(s) {
-  const points = [...s.replace(/\s+/g, " ").trim()];
-  if (points.length <= NOTICE_CHARS) return points.join("");
-  return `${points.slice(0, NOTICE_CHARS - 1).join("").trimEnd()}\u2026`;
+var Joiner = class {
+  parts = [];
+  size = 0;
+  /** Whether no frame is part way. */
+  get empty() {
+    return this.parts.length === 0;
+  }
+  push(piece) {
+    if (piece.length < 1 || piece[0] !== LAST && piece[0] !== MORE) return "invalid";
+    const data = piece.subarray(1);
+    this.size += data.length;
+    if (this.size > FRAME_MAX) return "invalid";
+    this.parts.push(data);
+    if (piece[0] === MORE) return void 0;
+    const frame = new Uint8Array(this.size);
+    let at2 = 0;
+    for (const p2 of this.parts) {
+      frame.set(p2, at2);
+      at2 += p2.length;
+    }
+    this.parts = [];
+    this.size = 0;
+    return frame;
+  }
+};
+
+// extension/src/channel.ts
+var MAX_WAITING = 16;
+var MAX_CHANNELS = 128;
+var WAIT_MS = 3e4;
+var IK_MESSAGE_1_BYTES = 96;
+var Channel = class {
+  constructor(id, host, onClosed) {
+    this.id = id;
+    this.host = host;
+    this.onClosed = onClosed;
+  }
+  id;
+  host;
+  onClosed;
+  state = "handshake";
+  /** The client, once its list checked out. */
+  client;
+  handshake;
+  transport;
+  joiner = new Joiner();
+  // In order: incoming Noise messages wait for the handshake.
+  chain = Promise.resolve();
+  timer;
+  // Pieces waiting for the window; every message sent and not yet counted
+  // by the client, with its size, 0 for a count of ours.
+  queue = [];
+  queued = 0;
+  inFlight = [];
+  inFlightBytes = 0;
+  inFlightMessages = 0;
+  sent = 0n;
+  acked = 0n;
+  // The client's messages taken, and those since our last count.
+  taken = 0n;
+  sinceMessages = 0;
+  sinceBytes = 0;
+  start(message1) {
+    this.timer = setTimeout(() => this.close(9 /* TIMEOUT */), WAIT_MS);
+    this.timer.unref?.();
+    this.run(async () => {
+      if (message1.length !== IK_MESSAGE_1_BYTES) return this.close(4 /* INVALID */);
+      this.host.refreshList();
+      this.handshake = this.host.noise.ikResponder({ staticKey: this.host.staticKey, accountId: this.host.accountId });
+      const hs = this.handshake;
+      const r1 = await hs.readMessage(message1);
+      if (this.state === "closed") return;
+      if (!r1.ok) return this.close(2 /* PERMISSION_DENIED */);
+      const r2 = await hs.writeMessage();
+      if (this.state === "closed") return r2.ok ? r2.transport?.close() : void 0;
+      if (!r2.ok || !r2.transport) return this.close(12 /* INTERNAL */);
+      this.transport = r2.transport;
+      this.handshake = void 0;
+      this.state = "waiting";
+      this.host.sendFrame(create(FrameSchema2, { body: { case: "channelMessage", value: { channelId: this.id, message: r2.message } } }));
+    });
+  }
+  run(step) {
+    this.chain = this.chain.then(step).catch((e) => {
+      this.host.log(`channel ${this.id}: ${e.message}`);
+      this.close(12 /* INTERNAL */);
+    });
+  }
+  /** A Noise message from the client. */
+  message(m2) {
+    this.run(() => {
+      if (this.state === "closed") return;
+      const t2 = this.transport;
+      if (!t2) return this.close(4 /* INVALID */);
+      const r2 = t2.receive(m2);
+      if (!r2.ok) return this.close(2 /* PERMISSION_DENIED */);
+      this.taken++;
+      const whole = this.joiner.empty && r2.plaintext[0] === LAST;
+      const frame = this.joiner.push(r2.plaintext);
+      if (frame === "invalid") return this.close(4 /* INVALID */);
+      const count2 = frame ? this.frame(frame) || !whole : true;
+      if (count2 && this.state === "ready") {
+        this.sinceMessages++;
+        this.sinceBytes += m2.length;
+        if (this.sinceMessages >= ACK_MESSAGES || this.sinceBytes >= ACK_BYTES) this.count();
+      }
+    });
+  }
+  // Tells the client how many of its messages were taken.
+  count() {
+    this.sinceMessages = 0;
+    this.sinceBytes = 0;
+    const [p2] = pieces(toBinary(ChannelFrameSchema, create(ChannelFrameSchema, { body: { case: "received", value: this.taken } })));
+    this.transmit(p2, false);
+  }
+  // Acts on a whole frame; false for a count of the client's.
+  frame(bytes) {
+    let f2;
+    try {
+      f2 = fromBinary(ChannelFrameSchema, bytes);
+    } catch {
+      this.close(4 /* INVALID */);
+      return true;
+    }
+    const b2 = f2.body;
+    if (this.state === "waiting") {
+      const deny = () => (this.close(2 /* PERMISSION_DENIED */), true);
+      if (b2.case !== "list") return deny();
+      const offered = this.host.offerList(b2.value);
+      if (offered.result === "refused" || offered.result === "conflict" || offered.result === "gone") return deny();
+      const newest = this.host.newestList();
+      if (!newest || !this.host.listed()) return deny();
+      const client = clientByChannelKey(newest.body, this.transport.remoteStatic ?? new Uint8Array(0));
+      if (!client) return deny();
+      const clientCounter = offered.result === "newer" ? offered.list.counter : offered.counter;
+      this.client = client;
+      this.state = "ready";
+      clearTimeout(this.timer);
+      this.send(create(ChannelFrameSchema, { body: { case: "listState", value: { counter: newest.counter, list: newest.counter > clientCounter ? newest.bytes : new Uint8Array(0) } } }));
+      this.host.ready(this);
+      return true;
+    }
+    if (this.state !== "ready") return true;
+    if (b2.case === "received") {
+      this.ack(b2.value);
+      return false;
+    }
+    if (b2.case === "session" && b2.value.sessionId) this.host.session(this, b2.value);
+    else this.close(4 /* INVALID */);
+    return true;
+  }
+  ack(n2) {
+    if (n2 < this.acked || n2 > this.sent) return this.close(4 /* INVALID */);
+    for (; this.acked < n2; this.acked++) {
+      const size = this.inFlight.shift();
+      if (size > 0) {
+        this.inFlightBytes -= size;
+        this.inFlightMessages--;
+      }
+    }
+    this.pump();
+  }
+  /** Sends a frame to the client, when ready; false if the channel is over. */
+  send(f2) {
+    if (this.state !== "ready") return false;
+    const ps = pieces(toBinary(ChannelFrameSchema, f2));
+    for (const p2 of ps) {
+      this.queue.push(p2);
+      this.queued += p2.length;
+    }
+    if (this.queued > QUEUE_BYTES) {
+      this.close(11 /* RATE_LIMITED */);
+      return false;
+    }
+    this.pump();
+    return this.state === "ready";
+  }
+  sendSession(s2) {
+    return this.send(create(ChannelFrameSchema, { body: { case: "session", value: s2 } }));
+  }
+  pump() {
+    while (this.state === "ready" && this.queue.length && this.inFlightMessages < WINDOW_MESSAGES && this.inFlightBytes + this.queue[0].length <= WINDOW_BYTES) {
+      const p2 = this.queue.shift();
+      this.queued -= p2.length;
+      this.transmit(p2, true);
+    }
+  }
+  // Encrypts and sends one piece; windowed unless it is a count of ours.
+  transmit(p2, windowed) {
+    const r2 = this.transport.send(p2);
+    if (!r2.ok) return this.close(12 /* INTERNAL */);
+    this.inFlight.push(windowed ? r2.message.length : 0);
+    if (windowed) {
+      this.inFlightBytes += r2.message.length;
+      this.inFlightMessages++;
+    }
+    this.sent++;
+    if (!this.host.sendFrame(create(FrameSchema2, { body: { case: "channelMessage", value: { channelId: this.id, message: r2.message } } }))) {
+      this.close(7 /* SESSION_GONE */, false);
+    }
+  }
+  /** Ends the channel, telling the relay unless it was the relay that ended it. */
+  close(code, tell = true) {
+    if (this.state === "closed") return;
+    this.state = "closed";
+    clearTimeout(this.timer);
+    this.transport?.close();
+    this.transport = void 0;
+    this.handshake = void 0;
+    this.queue = [];
+    if (tell) this.host.sendFrame(create(FrameSchema2, { body: { case: "closeChannel", value: { channelId: this.id, code } } }));
+    this.onClosed(this);
+  }
+};
+var sameKey = (a2, b2) => a2.length === b2.length && a2.every((x2, i2) => x2 === b2[i2]);
+var Channels = class {
+  constructor(host) {
+    this.host = host;
+  }
+  host;
+  all = /* @__PURE__ */ new Map();
+  get ready() {
+    return [...this.all.values()].filter((c2) => c2.state === "ready");
+  }
+  get size() {
+    return this.all.size;
+  }
+  /** A frame from the relay; false if it was not a channel's. */
+  onFrame(f2) {
+    const b2 = f2.body;
+    if (b2.case === "openChannel") {
+      const { channelId, message } = b2.value;
+      const refuse = (code) => this.host.sendFrame(create(FrameSchema2, { body: { case: "closeChannel", value: { channelId, code } } }));
+      if (this.all.has(channelId)) return refuse(4 /* INVALID */), true;
+      const waiting = [...this.all.values()].filter((c2) => c2.state !== "ready").length;
+      if (waiting >= MAX_WAITING || this.all.size >= MAX_CHANNELS) return refuse(11 /* RATE_LIMITED */), true;
+      const ch = new Channel(channelId, this.host, (c2) => this.all.delete(c2.id));
+      this.all.set(channelId, ch);
+      ch.start(message);
+      return true;
+    }
+    if (b2.case === "channelMessage") {
+      const ch = this.all.get(b2.value.channelId);
+      if (ch) ch.message(b2.value.message);
+      return true;
+    }
+    if (b2.case === "closeChannel") {
+      this.all.get(b2.value.channelId)?.close(b2.value.code, false);
+      return true;
+    }
+    return false;
+  }
+  /** The client's newest ready channel, by its signing key. */
+  newestFor(signingKey) {
+    let found;
+    for (const ch of this.all.values()) if (ch.state === "ready" && ch.client && sameKey(ch.client.signingKey, signingKey) && (!found || ch.id > found.id)) found = ch;
+    return found;
+  }
+  /** Closes the channels of clients the newest list no longer has. */
+  dropUnlisted(newest) {
+    for (const ch of this.ready) {
+      const still = ch.client && clientByChannelKey(newest.body, ch.client.channelKey);
+      if (!still || !sameKey(still.signingKey, ch.client.signingKey)) ch.close(2 /* PERMISSION_DENIED */);
+    }
+  }
+  /** Every channel ends: the connection went (tell false) or the computer left. */
+  closeAll(code, tell) {
+    for (const ch of [...this.all.values()]) ch.close(code, tell);
+  }
+};
+
+// extension/src/hosted.ts
+var ENDED_FILE = "ended";
+var RESCAN_MS = 1e4;
+var HOSTED_PAYLOAD_BYTES = FRAME_MAX - 4096;
+var utf83 = new TextEncoder();
+var Hosted = class _Hosted {
+  constructor(e2e, noise2, info, keys, dir, sink, rescanMs) {
+    this.e2e = e2e;
+    this.noise = noise2;
+    this.info = info;
+    this.keys = keys;
+    this.dir = dir;
+    this.sink = sink;
+    this.rescanMs = rescanMs;
+    this.accountId = info.accountId;
+    this.staticKey = noise2.staticKey(keys.channelSecret);
+    this.self = selfDevice(keys);
+    this.lists = new ListFolder(dir, e2e, info, (m2) => sink.log(m2));
+    this.channels = new Channels(this);
+    this.conn = new HostedConnection({
+      origin: info.origin,
+      accountId: info.accountId,
+      signer: { publicKey: keys.signingKey, sign: async (m2) => keys.sign(m2) },
+      listCounter: () => this.lists.newest?.counter ?? 0n,
+      instanceId: sink.instanceId,
+      open: wsSocket,
+      onFrame: (f2) => this.onFrame(f2),
+      onState: (s2) => this.onState(s2),
+      onError: (where, e) => sink.fail(where, e)
+    });
+  }
+  e2e;
+  noise;
+  info;
+  keys;
+  dir;
+  sink;
+  rescanMs;
+  accountId;
+  staticKey;
+  conn;
+  channels;
+  lists;
+  self;
+  status = { kind: "stopped" };
+  rescan;
+  lastOrdering = 0n;
+  over = false;
+  /** The account in `dir`, read and checked; throws, saying what is wrong. */
+  static async open(dir, sink, opts = {}) {
+    const [e2e, noise2] = await Promise.all([load(), load2()]);
+    const before = folderIdentity(dir);
+    const info = readInfo(dir);
+    const keys = keysOf(readSecrets(dir), (secret) => {
+      const k2 = noise2.staticKey(secret);
+      const pub = k2.publicKey;
+      k2.dispose();
+      return pub;
+    });
+    const h2 = new _Hosted(e2e, noise2, info, keys, dir, sink, opts.rescanMs ?? RESCAN_MS);
+    if (before === void 0 || h2.lists.identity !== before) {
+      h2.staticKey.dispose();
+      throw new Error("the account folder changed while it was read; /pirc reconnect");
+    }
+    return h2;
+  }
+  get signingKey() {
+    return this.keys.signingKey;
+  }
+  get current() {
+    return this.status;
+  }
+  get listCounter() {
+    return this.lists.newest?.counter ?? 0n;
+  }
+  start() {
+    this.lists.scan();
+    if (!this.check()) return;
+    this.rescan = setInterval(() => this.refreshList(), this.rescanMs);
+    this.rescan.unref?.();
+    this.conn.start();
+  }
+  stop() {
+    clearInterval(this.rescan);
+    this.channels.closeAll(7 /* SESSION_GONE */, true);
+    this.conn.stop();
+    this.staticKey.dispose();
+  }
+  setStatus(s2) {
+    this.status = s2;
+    this.sink.onStatus(s2);
+  }
+  // Stops for good on a removal, a conflict, or the folder no longer this
+  // account; false then.
+  check(conflict) {
+    if (this.over) return false;
+    const newest = this.lists.newest;
+    const ours = this.lists.ours();
+    if (ours && conflict === void 0 && newest && listsSelf(newest.body, this.self)) return true;
+    this.over = true;
+    clearInterval(this.rescan);
+    this.channels.closeAll(2 /* PERMISSION_DENIED */, true);
+    this.conn.stop();
+    const end = !ours ? { kind: "left" } : conflict !== void 0 ? { kind: "conflict", counter: conflict } : { kind: "removed" };
+    if (ours) {
+      try {
+        writeFileSync3(join3(this.dir, ENDED_FILE), end.kind + "\n", { mode: 384 });
+      } catch {
+      }
+    }
+    this.setStatus(end);
+    return false;
+  }
+  onState(s2) {
+    if (this.over) return;
+    if (s2.kind !== "ready") this.channels.closeAll(7 /* SESSION_GONE */, false);
+    switch (s2.kind) {
+      case "ready":
+        if (!this.check()) return;
+        if (s2.welcome.list.length) this.take(this.lists.offer(s2.welcome.list), false);
+        if (this.over) return;
+        if (this.lists.newest && s2.welcome.listCounter < this.lists.newest.counter) this.publish(this.lists.newest.bytes);
+        this.setStatus({ kind: "ready" });
+        return;
+      case "offline":
+      case "refused":
+      case "unsupported":
+        return this.setStatus({ kind: s2.kind, reason: s2.reason });
+      default:
+        return this.setStatus({ kind: s2.kind });
+    }
+  }
+  onFrame(f2) {
+    if (this.over) return;
+    if (this.channels.onFrame(f2)) return;
+    const b2 = f2.body;
+    if (b2.case === "list") return void this.take(this.lists.offer(b2.value.list), false);
+    if (b2.case === "error") return this.sink.log(`relay: ${b2.value.message}`);
+  }
+  // A version offered by the relay or a client, after the folder's check.
+  take(o2, fromClient) {
+    if (o2.result === "refused") this.sink.log(`a list was refused: ${o2.reason}`);
+    if (o2.result === "conflict") this.check(o2.counter);
+    if (o2.result === "gone") this.check();
+    if (o2.result !== "newer") return o2;
+    this.newer(o2.list);
+    if (fromClient && !this.over) this.publish(o2.list.bytes);
+    return o2;
+  }
+  publish(list) {
+    this.conn.send(create(FrameSchema2, { body: { case: "publishList", value: { requestId: randomBytes3(8).toString("hex"), list } } }));
+  }
+  newer(list) {
+    this.sink.log(`list version ${list.counter}`);
+    if (!this.check()) return;
+    this.channels.dropUnlisted(list);
+    if (this.status.kind === "ready") for (const live of this.sink.lives()) this.sink.announce(live);
+  }
+  // --- ChannelHost ----------------------------------------------------
+  refreshList() {
+    if (this.over) return;
+    if (this.lists.scan()) this.newer(this.lists.newest);
+    else this.check();
+  }
+  newestList() {
+    return this.lists.newest;
+  }
+  offerList(bytes) {
+    return this.take(this.lists.offer(bytes), true);
+  }
+  listed() {
+    return !this.over;
+  }
+  sendFrame(f2) {
+    return this.conn.send(f2);
+  }
+  ready(ch) {
+    for (const live of this.sink.lives()) this.sendAnnouncement(ch, live);
+  }
+  session(ch, s2) {
+    if (s2.body.case !== "message") return ch.close(4 /* INVALID */);
+    let m2;
+    try {
+      m2 = fromBinary(SessionMessageSchema, s2.body.value);
+    } catch {
+      return ch.close(4 /* INVALID */);
+    }
+    const client = ch.client;
+    this.sink.request(s2.sessionId, client.signingKey, m2, (reply) => {
+      const to = ch.state === "ready" ? ch : this.channels.newestFor(client.signingKey);
+      to?.sendSession({ $typeName: "pirc.v1alpha2.SessionFrame", sessionId: s2.sessionId, body: { case: "message", value: toBinary(SessionMessageSchema, reply) } });
+    });
+  }
+  log(msg) {
+    this.sink.log(msg);
+  }
+  // --- Sessions ---------------------------------------------------------
+  sendAnnouncement(ch, live) {
+    ch.sendSession({ $typeName: "pirc.v1alpha2.SessionFrame", sessionId: live.sessionId, body: { case: "announcement", value: toBinary(SessionAnnouncementSchema, live.announcement()) } });
+  }
+  broadcast(sessionId, m2) {
+    const bytes = toBinary(SessionMessageSchema, m2);
+    for (const ch of this.channels.ready) ch.sendSession({ $typeName: "pirc.v1alpha2.SessionFrame", sessionId, body: { case: "message", value: bytes } });
+  }
+  ordering() {
+    const now = BigInt(Date.now());
+    this.lastOrdering = now > this.lastOrdering ? now : this.lastOrdering + 1n;
+    return this.lastOrdering;
+  }
+  /**
+   * Seals the session's announcement to every client and its notice to
+   * every phone, sends them with push when asked, and sends the whole
+   * announcement down every channel; false when it could not be sent.
+   */
+  announce(live, push = false) {
+    const newest = this.lists.newest;
+    if (this.over || this.status.kind !== "ready" || !newest) return false;
+    const a2 = live.announcement();
+    for (const ch of this.channels.ready) this.sendAnnouncement(ch, live);
+    const slot = { accountId: this.accountId, computerKey: this.keys.signingKey, sessionId: utf83.encode(live.sessionId) };
+    const list = { counter: newest.counter, devices: newest.body.devices };
+    const name = a2.name || a2.firstPrompt;
+    const notice = a2.notice;
+    const announcements = this.e2e.seal({
+      list,
+      boxSecretKey: this.keys.boxSecret,
+      slot: { ...slot, kind: "announcement" },
+      ordering: this.ordering(),
+      body: { sessionName: name, folder: a2.cwd, model: a2.model ? a2.model.name || a2.model.id : "", computerName: this.sink.computerName, notice: notice?.text ?? "" }
+    });
+    const notices = notice ? this.e2e.seal({ list, boxSecretKey: this.keys.boxSecret, slot: { ...slot, kind: "notice" }, ordering: notice.number, body: { sessionName: name, computerName: this.sink.computerName, notice: notice.text } }) : { copies: [], skipped: [] };
+    for (const k2 of [...announcements.skipped, ...notices.skipped]) this.sink.log(`sealing skipped a key: ${Buffer.from(k2).toString("base64url")}`);
+    const copy = (c2) => ({ recipientKey: c2.recipientKey, sealed: c2.sealed });
+    return this.conn.send(
+      create(FrameSchema2, {
+        body: {
+          case: "sessionAnnounce",
+          value: { session: { hostKey: this.keys.signingKey, sessionId: live.sessionId, instanceId: this.sink.instanceId }, push, announcements: announcements.copies.map(copy), notices: notices.copies.map(copy) }
+        }
+      })
+    );
+  }
+  end(live) {
+    this.conn.send(create(FrameSchema2, { body: { case: "sessionEnd", value: { session: { hostKey: this.keys.signingKey, sessionId: live.sessionId, instanceId: this.sink.instanceId } } } }));
+  }
+};
+
+// extension/src/live.ts
+import { randomBytes as randomBytes4 } from "node:crypto";
+import { existsSync as existsSync3 } from "node:fs";
+import { hostname as hostname2 } from "node:os";
+
+// extension/src/attachments.ts
+import { closeSync as closeSync2, existsSync, lstatSync, mkdirSync as mkdirSync4, openSync as openSync2, readdirSync as readdirSync2, renameSync as renameSync3, rmSync as rmSync2, writeSync as writeSync2 } from "node:fs";
+import { tmpdir } from "node:os";
+import { basename, join as join4 } from "node:path";
+var ATTACHMENTS_MAX = 10 * 1024 * 1024;
+var UPLOAD_IDLE_MS = 2 * 60 * 1e3;
+var SWEEP_AGE_MS = 24 * 60 * 60 * 1e3;
+var NAME_MAX = 200;
+var TAKEN_MAX = 200;
+var MARK = "[pirc attachment]";
+var LINE = /^\[pirc attachment\] (.+) \(([^\s(),]+), (\d+) bytes\)$/;
+function attachmentsBase(root = tmpdir()) {
+  const uid = process.getuid?.() ?? 0;
+  const base = join4(root, `pirc-attachments-${uid}`);
+  mkdirSync4(base, { recursive: true, mode: 448 });
+  const st2 = lstatSync(base);
+  if (!st2.isDirectory() || st2.isSymbolicLink()) throw new Error(`${base} is not a directory`);
+  if (process.getuid && st2.uid !== uid) throw new Error(`${base} belongs to another user`);
+  if ((st2.mode & 63) !== 0) throw new Error(`${base} is open to other users`);
+  return base;
 }
-function nextNumber(last, now = Date.now()) {
-  const n = BigInt(now);
-  return last !== void 0 && n <= last ? last + 1n : n;
+function safeName(name) {
+  let n2 = basename(name.replaceAll("\\", "/")).replace(/[\u0000-\u001f\u007f]/g, "").trim();
+  if (n2 === "" || n2 === "." || n2 === "..") n2 = "file";
+  if (Buffer.byteLength(n2) <= NAME_MAX) return n2;
+  const dot = n2.lastIndexOf(".");
+  const ext = dot > 0 && n2.length - dot <= 16 ? n2.slice(dot) : "";
+  let stem = [...ext ? n2.slice(0, dot) : n2];
+  while (stem.length > 1 && Buffer.byteLength(stem.join("") + ext) > NAME_MAX) stem = stem.slice(0, -1);
+  return stem.join("") + ext;
 }
-function turnNotice(reply, number) {
-  const r = reply?.role === "assistant" ? reply : void 0;
-  if (r?.stopReason === "aborted") return void 0;
-  if (r?.stopReason === "error") return create(NoticeSchema, { number, kind: 2 /* FAILED */, text: noticeText(r.errorMessage ?? "") });
-  const text = (r?.content ?? []).flatMap((c) => c.type === "text" ? [c.text] : []).join("\n");
-  return create(NoticeSchema, { number, kind: 1 /* FINISHED */, text: noticeText(plainText(text)) });
+function safeMime(mime) {
+  return /^[\w.+-]+\/[\w.+-]+$/.test(mime) ? mime.toLowerCase() : "application/octet-stream";
 }
-function questionNotice(q, number) {
-  return create(NoticeSchema, { number, kind: 3 /* QUESTION */, text: noticeText(plainText([q.title, q.message].join("\n"))) });
+function attachmentLine(f2) {
+  return `${MARK} ${f2.path} (${f2.mimeType}, ${f2.size} bytes)`;
 }
+function withAttachments(text, files) {
+  if (files.length === 0) return text;
+  const lines = files.map(attachmentLine).join("\n");
+  return text ? `${text}
+
+${lines}` : lines;
+}
+function splitAttachments(text) {
+  if (!text.includes(MARK)) return { text, attachments: [] };
+  const lines = text.split("\n");
+  const attachments = [];
+  let end = lines.length;
+  while (end > 0) {
+    const m2 = LINE.exec(lines[end - 1]);
+    if (!m2) break;
+    attachments.unshift({ name: basename(m2[1]), mimeType: m2[2], size: BigInt(m2[3]) });
+    end--;
+  }
+  if (attachments.length === 0) return { text, attachments };
+  while (end > 0 && lines[end - 1] === "") end--;
+  return { text: lines.slice(0, end).join("\n"), attachments };
+}
+var Uploads = class {
+  constructor(root) {
+    this.root = root;
+  }
+  root;
+  uploads = /* @__PURE__ */ new Map();
+  // Each file a prompt took, by its upload's key: a retry of the prompt,
+  // after an answer that let it be tried again, names the same ids
+  // without sending their pieces again.
+  taken = /* @__PURE__ */ new Map();
+  base;
+  baseDir() {
+    this.base ??= attachmentsBase(this.root);
+    return this.base;
+  }
+  // Whether the directory is there, without making it.
+  exists() {
+    return this.base !== void 0 || existsSync(join4(this.root ?? tmpdir(), `pirc-attachments-${process.getuid?.() ?? 0}`));
+  }
+  sessionDir(sessionId) {
+    return join4(this.baseDir(), safeName(sessionId));
+  }
+  key(sessionId, client, id) {
+    return `${sessionId}/${client}/${id}`;
+  }
+  // What the client has on its way for the session, in bytes.
+  pending(sessionId, client) {
+    const prefix2 = `${sessionId}/${client}/`;
+    let n2 = 0;
+    for (const [k2, u2] of this.uploads) if (k2.startsWith(prefix2) && !u2.failed) n2 += u2.received;
+    return n2;
+  }
+  // Takes one chunk. Unanswered: a chunk out of order, or one past the
+  // cap, fails its upload, and the prompt naming it is refused with why.
+  // A chunk at offset 0 starts the upload afresh, as a client's retry does.
+  chunk(sessionId, client, c2) {
+    if (!c2.id) return;
+    const k2 = this.key(sessionId, client, c2.id);
+    let u2 = this.uploads.get(k2);
+    if (c2.offset === 0n) {
+      if (u2) this.drop(k2);
+      const dir = join4(this.sessionDir(sessionId), `${safeName(client).slice(0, 16)}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`);
+      mkdirSync4(dir, { recursive: true, mode: 448 });
+      u2 = { dir, fd: openSync2(join4(dir, ".part"), "wx", 384), received: 0, timer: this.idleTimer(k2) };
+      this.uploads.set(k2, u2);
+    }
+    if (!u2) {
+      const failed = { dir: "", fd: void 0, received: 0, failed: "its file's first piece is missing", timer: this.idleTimer(k2) };
+      this.uploads.set(k2, failed);
+      return;
+    }
+    if (u2.failed) return;
+    this.touch(k2, u2);
+    if (c2.offset !== BigInt(u2.received)) return this.fail(u2, "its file's pieces came out of order");
+    if (this.pending(sessionId, client) + c2.data.length > ATTACHMENTS_MAX) return this.fail(u2, `its files are over ${ATTACHMENTS_MAX / (1024 * 1024)} MiB`);
+    writeSync2(u2.fd, c2.data);
+    u2.received += c2.data.length;
+  }
+  // The files a prompt names, saved under their names, or why not. Either
+  // way the uploads are done with.
+  take(sessionId, client, attachments) {
+    const keys = attachments.map((a2) => this.key(sessionId, client, a2.id));
+    try {
+      if (new Set(keys).size !== keys.length) return { error: "a file is named twice" };
+      let total = 0n;
+      for (const a2 of attachments) total += a2.size;
+      if (total > BigInt(ATTACHMENTS_MAX)) return { error: `its files are over ${ATTACHMENTS_MAX / (1024 * 1024)} MiB` };
+      const files = [];
+      for (const [i2, a2] of attachments.entries()) {
+        const u2 = this.uploads.get(keys[i2]);
+        const kept = this.taken.get(keys[i2]);
+        if (a2.id && !u2 && kept && BigInt(kept.size) === a2.size && existsSync(kept.path)) {
+          files.push(kept);
+          continue;
+        }
+        if (!a2.id || !u2) return { error: `no file came for ${safeName(a2.name)}` };
+        if (u2.failed) return { error: u2.failed };
+        if (BigInt(u2.received) !== a2.size) return { error: `${safeName(a2.name)} came incomplete` };
+        closeSync2(u2.fd);
+        u2.fd = void 0;
+        const path = join4(u2.dir, safeName(a2.name));
+        renameSync3(join4(u2.dir, ".part"), path);
+        files.push({ path, name: safeName(a2.name), mimeType: safeMime(a2.mimeType), size: u2.received });
+      }
+      for (const [i2, k2] of keys.entries()) {
+        this.forget(k2);
+        this.taken.delete(k2);
+        this.taken.set(k2, files[i2]);
+      }
+      while (this.taken.size > TAKEN_MAX) this.taken.delete(this.taken.keys().next().value);
+      return { files };
+    } finally {
+      for (const k2 of keys) if (this.uploads.has(k2)) this.drop(k2);
+    }
+  }
+  // The session's files and uploads, gone: it has ended.
+  endSession(sessionId) {
+    for (const k2 of [...this.uploads.keys()]) if (k2.startsWith(`${sessionId}/`)) this.drop(k2);
+    for (const k2 of [...this.taken.keys()]) if (k2.startsWith(`${sessionId}/`)) this.taken.delete(k2);
+    if (!this.exists()) return;
+    rmSync2(this.sessionDir(sessionId), { recursive: true, force: true });
+  }
+  // Every session's files older than a day, gone.
+  sweep(now = Date.now()) {
+    if (!this.exists()) return;
+    const base = this.baseDir();
+    for (const session of readdirSync2(base)) {
+      const dir = join4(base, session);
+      let uploads;
+      try {
+        uploads = readdirSync2(dir);
+      } catch {
+        continue;
+      }
+      for (const u2 of uploads) {
+        const path = join4(dir, u2);
+        if (now - lstatSync(path).mtimeMs > SWEEP_AGE_MS) rmSync2(path, { recursive: true, force: true });
+      }
+      if (readdirSync2(dir).length === 0 && now - lstatSync(dir).mtimeMs > SWEEP_AGE_MS) rmSync2(dir, { recursive: true, force: true });
+    }
+  }
+  // Every upload let go, as the extension unloads; files stay for their
+  // session.
+  stop() {
+    for (const k2 of [...this.uploads.keys()]) {
+      const u2 = this.uploads.get(k2);
+      clearTimeout(u2.timer);
+      if (u2.fd !== void 0) closeSync2(u2.fd);
+      this.uploads.delete(k2);
+    }
+  }
+  idleTimer(k2) {
+    const t2 = setTimeout(() => this.drop(k2), UPLOAD_IDLE_MS);
+    t2.unref();
+    return t2;
+  }
+  touch(k2, u2) {
+    clearTimeout(u2.timer);
+    u2.timer = this.idleTimer(k2);
+  }
+  fail(u2, why) {
+    u2.failed = why;
+    if (u2.fd !== void 0) closeSync2(u2.fd);
+    u2.fd = void 0;
+    if (u2.dir) rmSync2(u2.dir, { recursive: true, force: true });
+    u2.received = 0;
+  }
+  // The upload done with, its file kept.
+  forget(k2) {
+    const u2 = this.uploads.get(k2);
+    if (!u2) return;
+    clearTimeout(u2.timer);
+    this.uploads.delete(k2);
+  }
+  // The upload done with, its file gone.
+  drop(k2) {
+    const u2 = this.uploads.get(k2);
+    if (!u2) return;
+    clearTimeout(u2.timer);
+    if (u2.fd !== void 0) closeSync2(u2.fd);
+    if (u2.dir) rmSync2(u2.dir, { recursive: true, force: true });
+    this.uploads.delete(k2);
+  }
+};
 
 // extension/src/photos.ts
-import { readFileSync as readFileSync4 } from "node:fs";
-import { dirname as dirname5, join as join3 } from "node:path";
+import { readFileSync as readFileSync5 } from "node:fs";
+import { dirname as dirname6, join as join6 } from "node:path";
 import { pathToFileURL } from "node:url";
 
 // extension/src/pi.ts
-import { readFileSync as readFileSync3, realpathSync } from "node:fs";
-import { dirname as dirname4, join as join2 } from "node:path";
+import { readFileSync as readFileSync4, realpathSync } from "node:fs";
+import { dirname as dirname5, join as join5 } from "node:path";
 function piPackageDir() {
   try {
-    let dir = dirname4(realpathSync(process.argv[1]));
-    for (let i = 0; i < 5; i++, dir = dirname4(dir)) {
+    let dir = dirname5(realpathSync(process.argv[1]));
+    for (let i2 = 0; i2 < 5; i2++, dir = dirname5(dir)) {
       try {
-        const pkg = JSON.parse(readFileSync3(join2(dir, "package.json"), "utf8"));
+        const pkg = JSON.parse(readFileSync4(join5(dir, "package.json"), "utf8"));
         if (pkg.name === "@earendil-works/pi-coding-agent") return dir;
       } catch {
       }
@@ -7948,33 +14120,35 @@ function piVersion() {
   const dir = piPackageDir();
   if (!dir) return "unknown";
   try {
-    return String(JSON.parse(readFileSync3(join2(dir, "package.json"), "utf8")).version);
+    return String(JSON.parse(readFileSync4(join5(dir, "package.json"), "utf8")).version);
   } catch {
     return "unknown";
   }
 }
 function piRangeNote(version) {
-  const m = /^(\d+)\.\d+\.\d+/.exec(version);
-  if (!m || Number(m[1]) === 1) return void 0;
+  const m2 = /^(\d+)\.\d+\.\d+/.exec(version);
+  if (!m2 || Number(m2[1]) === 1) return void 0;
   return `pi ${version} is outside the range PiRC is tested with (1.0.0 to 1.x); something may not work`;
 }
 
 // extension/src/photos.ts
 var PHOTO_ENTRY = "pirc:photos";
-var isTui = (m) => typeof m?.Image === "function" && typeof m.getCapabilities === "function" && typeof m.imageFallback === "function" && typeof m.getImageDimensions === "function";
+var resize;
+var resizer = () => resize;
+var isTui = (m2) => typeof m2?.Image === "function" && typeof m2.getCapabilities === "function" && typeof m2.imageFallback === "function" && typeof m2.getImageDimensions === "function";
 var tui;
 var convertToPng;
 var loading;
 function tuiEntry(pi) {
-  const dirs = [join3(dirname5(pi), "tui")];
-  for (let d = pi; ; d = dirname5(d)) {
-    dirs.push(join3(d, "node_modules", "@earendil-works", "pi-tui"));
-    if (dirname5(d) === d) break;
+  const dirs = [join6(dirname6(pi), "tui")];
+  for (let d2 = pi; ; d2 = dirname6(d2)) {
+    dirs.push(join6(d2, "node_modules", "@earendil-works", "pi-tui"));
+    if (dirname6(d2) === d2) break;
   }
   for (const dir of dirs) {
     try {
-      const pkg = JSON.parse(readFileSync4(join3(dir, "package.json"), "utf8"));
-      return join3(dir, pkg.exports?.["."]?.import ?? pkg.main ?? "dist/index.js");
+      const pkg = JSON.parse(readFileSync5(join6(dir, "package.json"), "utf8"));
+      return join6(dir, pkg.exports?.["."]?.import ?? pkg.main ?? "dist/index.js");
     } catch {
     }
   }
@@ -8020,13 +14194,27 @@ function loadPhotos(given = {}, pi = piPackageDir()) {
       from.push("conversion from pi's loader");
     } else {
       const named2 = await byName("@earendil-works/pi-coding-agent");
-      const got = typeof named2?.convertToPng === "function" || !pi ? { module: named2 } : await byPath(join3(pi, "dist", "utils", "image-convert.js"));
+      const got = typeof named2?.convertToPng === "function" || !pi ? { module: named2 } : await byPath(join6(pi, "dist", "utils", "image-convert.js"));
       const fn = got.module?.convertToPng;
       if (typeof fn === "function") {
         convertToPng = fn;
         from.push(named2 === got.module ? "conversion by name" : "conversion from pi's install");
       } else if (!problem) {
         problem = `pi's conversion to PNG did not load (${got.error ?? "no convertToPng"}), so in terminals that speak kitty's protocol a photo shows as a line of text`;
+      }
+    }
+    if (typeof given.resizeImage === "function") {
+      resize = given.resizeImage;
+      from.push("resizing from pi's loader");
+    } else {
+      const named2 = await byName("@earendil-works/pi-coding-agent");
+      const got = typeof named2?.resizeImage === "function" || !pi ? { module: named2 } : await byPath(join6(pi, "dist", "utils", "image-resize.js"));
+      const fn = got.module?.resizeImage;
+      if (typeof fn === "function") {
+        resize = fn;
+        from.push(named2 === got.module ? "resizing by name" : "resizing from pi's install");
+      } else if (!problem) {
+        problem = `pi's image resizing did not load (${got.error ?? "no resizeImage"}), so a tool's large images reach the apps as placeholders`;
       }
     }
     return { problem, from: from.join(", ") || "nothing" };
@@ -8036,7 +14224,7 @@ function loadPhotos(given = {}, pi = piPackageDir()) {
 function photosOf(message) {
   const content = message?.role === "user" ? message.content : void 0;
   if (!Array.isArray(content)) return [];
-  return content.filter((c) => c?.type === "image" && typeof c.data === "string" && c.data !== "" && typeof c.mimeType === "string");
+  return content.filter((c2) => c2?.type === "image" && typeof c2.data === "string" && c2.data !== "" && typeof c2.mimeType === "string");
 }
 var pngs = /* @__PURE__ */ new WeakMap();
 var converting = /* @__PURE__ */ new WeakSet();
@@ -8045,16 +14233,16 @@ var converted = () => {
 function onConverted(fn) {
   converted = fn;
 }
-var needsPng = (p) => tui?.getCapabilities().images === "kitty" && p.mimeType !== "image/png";
+var needsPng = (p2) => tui?.getCapabilities().images === "kitty" && p2.mimeType !== "image/png";
 function preparePhotos(photos) {
-  for (const p of photos) {
-    if (!convertToPng || !needsPng(p) || pngs.has(p) || converting.has(p)) continue;
-    converting.add(p);
-    convertToPng(p.data, p.mimeType).then(
-      (png) => pngs.set(p, png),
-      () => pngs.set(p, null)
+  for (const p2 of photos) {
+    if (!convertToPng || !needsPng(p2) || pngs.has(p2) || converting.has(p2)) continue;
+    converting.add(p2);
+    convertToPng(p2.data, p2.mimeType).then(
+      (png) => pngs.set(p2, png),
+      () => pngs.set(p2, null)
     ).finally(() => {
-      converting.delete(p);
+      converting.delete(p2);
       converted();
     });
   }
@@ -8077,50 +14265,50 @@ var Photos = class {
   }
   render(width) {
     if (!this.photos) {
-      const m = this.find(this.messageId);
-      if (m === void 0) return [];
-      this.photos = photosOf(m);
+      const m2 = this.find(this.messageId);
+      if (m2 === void 0) return [];
+      this.photos = photosOf(m2);
     }
     const lines = [];
-    for (const p of this.photos) {
-      const c = this.component(p);
-      if (!c) continue;
+    for (const p2 of this.photos) {
+      const c2 = this.component(p2);
+      if (!c2) continue;
       if (lines.length > 0) lines.push("");
-      lines.push(...c.render(width));
+      lines.push(...c2.render(width));
     }
     return lines;
   }
   invalidate() {
-    for (const c of this.drawn.values()) c.invalidate();
+    for (const c2 of this.drawn.values()) c2.invalidate();
   }
-  component(p) {
-    const t = tui;
+  component(p2) {
+    const t2 = tui;
     const line = () => ({
       render: (width) => {
-        const s = this.shown.color(t.imageFallback(p.mimeType, t.getImageDimensions(p.data, p.mimeType) ?? void 0));
-        return [t.truncateToWidth ? t.truncateToWidth(s, width) : s];
+        const s2 = this.shown.color(t2.imageFallback(p2.mimeType, t2.getImageDimensions(p2.data, p2.mimeType) ?? void 0));
+        return [t2.truncateToWidth ? t2.truncateToWidth(s2, width) : s2];
       },
       invalidate() {
       }
     });
     if (!this.shown.show) return line();
-    let image = p;
-    if (needsPng(p)) {
+    let image = p2;
+    if (needsPng(p2)) {
       if (!convertToPng) return line();
-      const png = pngs.get(p);
+      const png = pngs.get(p2);
       if (png === void 0) {
-        preparePhotos([p]);
+        preparePhotos([p2]);
         return void 0;
       }
       if (png === null) return line();
       image = png;
     }
-    let c = this.drawn.get(p);
-    if (!c) {
-      c = new t.Image(image.data, image.mimeType, { fallbackColor: this.shown.color }, { maxWidthCells: this.shown.width });
-      this.drawn.set(p, c);
+    let c2 = this.drawn.get(p2);
+    if (!c2) {
+      c2 = new t2.Image(image.data, image.mimeType, { fallbackColor: this.shown.color }, { maxWidthCells: this.shown.width });
+      this.drawn.set(p2, c2);
     }
-    return c;
+    return c2;
   }
 };
 function shown(settings, color) {
@@ -8135,22 +14323,418 @@ function photoRenderer(find, settings) {
   const made = /* @__PURE__ */ new WeakMap();
   return (entry, _options, theme) => {
     if (!tui || typeof entry.data?.message !== "string") return void 0;
-    const now = shown(settings(), (s) => theme.fg("dim", s));
-    let c = made.get(entry);
-    if (c) {
-      c.show(now);
-      return c;
+    const now = shown(settings(), (s2) => theme.fg("dim", s2));
+    let c2 = made.get(entry);
+    if (c2) {
+      c2.show(now);
+      return c2;
     }
-    c = new Photos(entry.data.message, find, now);
-    made.set(entry, c);
-    return c;
+    c2 = new Photos(entry.data.message, find, now);
+    made.set(entry, c2);
+    return c2;
   };
 }
 
+// extension/src/toolimages.ts
+var TOOL_IMAGE_SIDE = 2e3;
+var TOOL_IMAGE_BYTES = 2 * 1024 * 1024;
+var SHRINK_WAIT_MS = 5e3;
+var shrunk = /* @__PURE__ */ new WeakMap();
+function imageBlocks(content) {
+  if (!Array.isArray(content)) return [];
+  return content.filter((c2) => c2?.type === "image" && typeof c2.data === "string" && c2.data !== "" && typeof c2.mimeType === "string");
+}
+function shareOf(budget, count2) {
+  return Math.max(1024, Math.min(TOOL_IMAGE_BYTES, Math.floor(budget * 0.9 / Math.max(1, count2))));
+}
+function shrinkImages(blocks, maxBytes, resize2 = resizer()) {
+  const todo = blocks.filter((b2) => !shrunk.has(b2));
+  if (todo.length === 0) return Promise.resolve();
+  if (!resize2) {
+    for (const b2 of todo) shrunk.set(b2, null);
+    return Promise.resolve();
+  }
+  return Promise.all(todo.map(async (b2) => {
+    try {
+      const r2 = await resize2(new Uint8Array(Buffer.from(b2.data, "base64")), b2.mimeType, { maxWidth: TOOL_IMAGE_SIDE, maxHeight: TOOL_IMAGE_SIDE, maxBytes: Math.floor(maxBytes * 4 / 3) });
+      shrunk.set(b2, r2 ? create(ImageSchema, { mimeType: r2.mimeType, data: new Uint8Array(Buffer.from(r2.data, "base64")) }) : null);
+    } catch {
+      shrunk.set(b2, null);
+    }
+  })).then(() => void 0);
+}
+function shrinkingDone(blocks) {
+  return blocks.every((b2) => shrunk.has(b2));
+}
+function toolImages(content) {
+  return imageBlocks(content).map((b2) => {
+    const s2 = shrunk.get(b2);
+    return create(ImageSchema, { mimeType: s2?.mimeType ?? b2.mimeType, data: s2?.data ?? new Uint8Array() });
+  });
+}
+
+// extension/src/convert.ts
+var MAX_TEXT = 256 * 1024;
+function clip(s2, max = MAX_TEXT) {
+  return s2.length <= max ? s2 : s2.slice(0, max) + `
+[\u2026 ${s2.length - max} more characters not sent]`;
+}
+function modelRef(m2) {
+  return create(ModelSchema, { provider: m2.provider, id: m2.id, name: m2.name ?? "" });
+}
+function modelInfo(m2) {
+  return create(ModelInfoSchema, {
+    model: modelRef(m2),
+    reasoning: m2.reasoning === true,
+    contextWindow: count(m2.contextWindow),
+    images: m2.input?.includes("image") === true
+  });
+}
+function sessionTotals(entries) {
+  const t2 = { input: 0, output: 0, cacheRead: 0, cacheWrite: 0, cost: 0 };
+  const add = (u2) => {
+    if (!u2) return;
+    t2.input += u2.input ?? 0;
+    t2.output += u2.output ?? 0;
+    t2.cacheRead += u2.cacheRead ?? 0;
+    t2.cacheWrite += u2.cacheWrite ?? 0;
+    t2.cost += u2.cost?.total ?? 0;
+  };
+  for (const e of entries) {
+    if (e.type === "usage" || e.type === "compaction" || e.type === "branch_summary") add(e.usage);
+    else if (e.type === "message" && (e.message?.role === "assistant" || e.message?.role === "toolResult")) add(e.message.usage);
+  }
+  return create(UsageSchema, {
+    inputTokens: count(t2.input),
+    outputTokens: count(t2.output),
+    cacheReadTokens: count(t2.cacheRead),
+    cacheWriteTokens: count(t2.cacheWrite),
+    cost: t2.cost
+  });
+}
+var STOP = {
+  stop: 1 /* STOP */,
+  length: 2 /* LENGTH */,
+  toolUse: 3 /* TOOL_USE */,
+  aborted: 4 /* ABORTED */,
+  error: 5 /* ERROR */,
+  deferred: 6 /* DEFERRED */
+};
+function count(n2) {
+  return Number.isFinite(n2) && n2 > 0 ? BigInt(Math.round(n2)) : 0n;
+}
+function stopReason(r2) {
+  return r2 && STOP[r2] || 0 /* UNSPECIFIED */;
+}
+function textOf(content) {
+  if (content === void 0) return "";
+  if (typeof content === "string") return content;
+  return content.filter((c2) => c2.type === "text").map((c2) => c2.text ?? "").join("");
+}
+function imagesOf(content) {
+  if (content === void 0 || typeof content === "string") return [];
+  return content.filter((c2) => c2.type === "image" && c2.data).map((c2) => create(ImageSchema, { mimeType: c2.mimeType ?? "", data: new Uint8Array(Buffer.from(c2.data, "base64")) }));
+}
+function messageItems(m2, c2, extra = {}) {
+  const base = { entryId: c2.entryId, turnId: c2.turnId, at: c2.at };
+  switch (m2.role) {
+    case "user": {
+      const { text, attachments } = splitAttachments(textOf(m2.content));
+      return [create(ConversationItemSchema, {
+        ...base,
+        body: { case: "userMessage", value: { text: clip(text), images: imagesOf(m2.content), requestId: extra.requestId ?? "", attachments } }
+      })];
+    }
+    case "assistant": {
+      const content = [];
+      const calls = [];
+      for (const b2 of m2.content) {
+        if (b2.type === "text") {
+          content.push(create(ContentBlockSchema, { body: { case: "text", value: clip(b2.text) } }));
+        } else if (b2.type === "thinking") {
+          if (b2.thinking) content.push(create(ContentBlockSchema, { body: { case: "thinking", value: clip(b2.thinking) } }));
+        } else if (b2.type === "toolCall") {
+          calls.push(create(ConversationItemSchema, {
+            ...base,
+            body: { case: "toolCall", value: { toolCallId: b2.id, toolName: b2.name, argumentsJson: clip(JSON.stringify(b2.arguments ?? {})) } }
+          }));
+        }
+      }
+      const u2 = m2.usage;
+      const item = create(ConversationItemSchema, {
+        ...base,
+        body: {
+          case: "assistantMessage",
+          value: {
+            messageId: extra.messageId ?? c2.entryId,
+            content,
+            usage: u2 && {
+              inputTokens: count(u2.input),
+              outputTokens: count(u2.output),
+              cacheReadTokens: count(u2.cacheRead),
+              cacheWriteTokens: count(u2.cacheWrite),
+              cost: u2.cost?.total ?? 0
+            },
+            stopReason: stopReason(m2.stopReason),
+            model: { provider: m2.provider, id: m2.model },
+            errorMessage: m2.stopReason === "error" ? clip(m2.errorMessage ?? "", 4096) : ""
+          }
+        }
+      });
+      return [item, ...calls];
+    }
+    case "toolResult": {
+      const text = textOf(m2.content);
+      return [create(ConversationItemSchema, {
+        ...base,
+        body: { case: "toolResult", value: { toolCallId: m2.toolCallId, isError: m2.isError, text: clip(text), ...resultFacts(m2, text), images: toolImages(m2.content) } }
+      })];
+    }
+    case "custom":
+      return m2.display ? [extensionItem(m2, base)] : [];
+    default:
+      return [];
+  }
+}
+function extensionItem(m2, base) {
+  return create(ConversationItemSchema, {
+    entryId: base.entryId,
+    turnId: base.turnId,
+    at: base.at,
+    body: { case: "extensionMessage", value: { type: clip(String(m2.customType ?? ""), 200), text: clip(textOf(m2.content ?? "")), images: imagesOf(m2.content) } }
+  });
+}
+function resultFacts(m2, text) {
+  const out = {};
+  if (typeof m2.durationMs === "number" && Number.isFinite(m2.durationMs) && m2.durationMs >= 0) out.durationMs = Math.min(Math.round(m2.durationMs), 4294967295);
+  if (m2.toolName === "bash") {
+    const code = /Command exited with code (\d+)\s*$/.exec(text);
+    if (code) out.exitCode = Number(code[1]);
+    else if (!m2.isError) out.exitCode = 0;
+  }
+  const patch = m2.details?.patch;
+  if (m2.toolName === "edit" && typeof patch === "string" && patch) out.diff = clip(patch);
+  return out;
+}
+function atMs(ms) {
+  return timestampFromMs(ms ?? Date.now());
+}
+function atIso(iso) {
+  return timestampFromDate(new Date(iso));
+}
+function historyItems(branch2) {
+  const items = [];
+  let turnId = "";
+  for (const e of branch2) {
+    if (e.type === "message") {
+      if (e.message.role === "user") turnId = e.id;
+      items.push(...messageItems(e.message, { entryId: e.id, turnId, at: atIso(e.timestamp) }));
+    } else if (e.type === "compaction") {
+      items.push(compactionItem(e, turnId));
+    } else if (e.type === "custom_message") {
+      if (e.display) items.push(extensionItem(e, { entryId: e.id, turnId, at: atIso(e.timestamp) }));
+    } else if (e.type === "branch_summary") {
+      items.push(create(ConversationItemSchema, {
+        entryId: e.id,
+        turnId,
+        at: atIso(e.timestamp),
+        body: { case: "branchSummary", value: { summary: clip(e.summary) } }
+      }));
+    }
+  }
+  return items;
+}
+function branches(sm) {
+  const current = sm.getLeafId() ?? "";
+  const here = current ? sm.getBranch(current) : [];
+  const onCurrent = new Set(here.map((e) => e.id));
+  const leaves = [];
+  const stack = [...sm.getTree()];
+  while (stack.length > 0) {
+    const n2 = stack.pop();
+    if (n2.children.length === 0) leaves.push(n2.entry);
+    else stack.push(...n2.children);
+  }
+  const others = [];
+  for (const leaf of leaves) {
+    if (onCurrent.has(leaf.id)) continue;
+    const path = sm.getBranch(leaf.id);
+    let split = path.length;
+    while (split > 0 && !onCurrent.has(path[split - 1].id)) split--;
+    const b2 = branch(leaf.id, false, path.slice(split), path);
+    if (b2.messageCount > 0) others.push(b2);
+  }
+  others.sort((a2, b2) => Number(timestampMs(b2.modifiedAt) - timestampMs(a2.modifiedAt)));
+  return [branch(current, true, here, here), ...others];
+}
+function branch(leafId, current, own2, path) {
+  const messages = own2.flatMap((e) => e.type === "message" && (e.message.role === "user" || e.message.role === "assistant") ? [e.message] : []);
+  const said = (m2) => {
+    const text = textOf(m2.content);
+    return firstLine(m2.role === "user" ? promptText(text) : text);
+  };
+  const prompts = messages.filter((m2) => m2.role === "user");
+  const prompt = current ? prompts[prompts.length - 1] : prompts[0];
+  const last = [...messages].reverse().find((m2) => said(m2));
+  const end = path[path.length - 1];
+  return create(BranchSchema, {
+    leafId,
+    current,
+    prompt: prompt ? said(prompt) : "",
+    last: last ? said(last) : "",
+    modifiedAt: end ? atIso(end.timestamp) : timestampFromMs(0),
+    messageCount: messages.length
+  });
+}
+function compactionItem(e, turnId) {
+  return create(ConversationItemSchema, {
+    entryId: e.id,
+    turnId,
+    at: atIso(e.timestamp),
+    body: { case: "compaction", value: { summary: clip(e.summary), tokensBefore: count(e.tokensBefore) } }
+  });
+}
+function lastTurnId(branch2) {
+  for (let i2 = branch2.length - 1; i2 >= 0; i2--) {
+    const e = branch2[i2];
+    if (e.type === "message" && e.message.role === "user") return e.id;
+  }
+  return "";
+}
+function firstPrompt(branch2) {
+  for (const e of branch2) {
+    if (e.type !== "message" || e.message.role !== "user") continue;
+    const line = firstLine(promptText(textOf(e.message.content)));
+    if (line) return line;
+  }
+  return "";
+}
+var SKILL = /^<skill name="([^"]+)" location="[^"]+">\n[\s\S]*?\n<\/skill>(?:\n\n([\s\S]+))?$/;
+function promptText(text) {
+  const m2 = SKILL.exec(text);
+  return m2 ? m2[2]?.trim() || `/skill:${m2[1]}` : text;
+}
+var FIRST_CHARS = 120;
+function firstLine(text) {
+  const line = (text.split("\n").find((l2) => l2.trim()) ?? "").trim();
+  return line.length > FIRST_CHARS ? `${line.slice(0, FIRST_CHARS - 1)}\u2026` : line;
+}
+function fitItem(item, budget) {
+  let size = toBinary(ConversationItemSchema, item).length;
+  if (size <= budget) return item;
+  const b2 = item.body;
+  if ((b2.case === "userMessage" || b2.case === "toolResult" || b2.case === "extensionMessage") && b2.value.images.some((i2) => i2.data.length > 0)) {
+    for (const i2 of b2.value.images) i2.data = new Uint8Array();
+    size = toBinary(ConversationItemSchema, item).length;
+  }
+  for (let round = 0; size > budget && round < 8; round++) {
+    const cut2 = (t2) => clip(t2, Math.max(64, Math.floor(t2.length * budget / size / 2)));
+    switch (b2.case) {
+      case "userMessage":
+        b2.value.text = cut2(b2.value.text);
+        break;
+      case "assistantMessage":
+        for (const c2 of b2.value.content) if (typeof c2.body.value === "string") c2.body.value = cut2(c2.body.value);
+        break;
+      case "toolCall":
+        b2.value.argumentsJson = cut2(b2.value.argumentsJson);
+        break;
+      case "toolResult":
+        b2.value.text = cut2(b2.value.text);
+        b2.value.diff = cut2(b2.value.diff);
+        break;
+      case "compaction":
+      case "branchSummary":
+        b2.value.summary = cut2(b2.value.summary);
+        break;
+      case "extensionMessage":
+        b2.value.text = cut2(b2.value.text);
+        break;
+    }
+    size = toBinary(ConversationItemSchema, item).length;
+  }
+  return item;
+}
+function withNotes(items, notes) {
+  if (notes.length === 0) return items;
+  const out = notes.filter((n2) => n2.after === "").map((n2) => n2.item);
+  items.forEach((item, i2) => {
+    out.push(item);
+    const id = item.entryId;
+    if (id && items[i2 + 1]?.entryId !== id) {
+      for (const n2 of notes) if (n2.after === id) out.push(n2.item);
+    }
+  });
+  return out;
+}
+
+// extension/src/notice.ts
+var NOTICE_CHARS = 120;
+var PLAIN_CHARS = 2e3;
+function plainText(md) {
+  let head = md.slice(0, PLAIN_CHARS);
+  if (/[\ud800-\udbff]$/.test(head)) head = head.slice(0, -1);
+  const lines = [];
+  let fence;
+  for (const line of head.split("\n")) {
+    const f2 = /^\s*(`{3,}|~{3,})/.exec(line)?.[1];
+    if (fence !== void 0) {
+      if (f2 && f2[0] === fence[0] && f2.length >= fence.length && !line.trim().slice(f2.length)) fence = void 0;
+      else lines.push(line);
+      continue;
+    }
+    if (f2) {
+      fence = f2;
+      continue;
+    }
+    if (/^\s*([-*_]\s*){3,}$/.test(line) || /^\s*=+\s*$/.test(line)) continue;
+    if (/^\s*\|?\s*:?-+:?\s*(\|\s*:?-+:?\s*)+\|?\s*$/.test(line)) continue;
+    let l2 = line.replace(/^(\s*>)+\s?/, "");
+    const heading = /^\s{0,3}#{1,6}\s+(.*?)(\s+#+)?\s*$/.exec(l2);
+    if (heading) {
+      const h2 = inline(heading[1]).trim();
+      lines.push(h2 && !/[.:!?…]$/.test(h2) ? `${h2}:` : h2);
+      continue;
+    }
+    l2 = l2.replace(/^\s*([-*+]|\d+[.)])\s+(\[[ xX]\]\s+)?/, "");
+    if (/^\s*\|.*\|\s*$/.test(l2)) {
+      l2 = l2.trim().slice(1, -1).split(/(?<!\\)\|/).map((c2) => c2.trim()).join(" \xB7 ");
+    }
+    lines.push(inline(l2));
+  }
+  return lines.join("\n");
+}
+function inline(s2) {
+  const spans = [];
+  return s2.replace(/\\([\\`*_{}\[\]()#+\-.!|~>])/g, (_2, c2) => String.fromCharCode(57344 + c2.charCodeAt(0))).replace(/(`+)([^`]|[^`].*?[^`])\1(?!`)/g, (_2, _ticks, code) => {
+    spans.push(code.trim() ? code.trim() : code);
+    return String.fromCharCode(57600 + spans.length - 1);
+  }).replace(/!\[([^\]]*)\]\((?:[^()\s]|\([^()\s]*\))*(?:\s+"[^"]*")?\)/g, "$1").replace(/\[([^\]]+)\]\((?:[^()\s]|\([^()\s]*\))*(?:\s+"[^"]*")?\)/g, "$1").replace(/<((https?|mailto):[^>\s]+)>/g, "$1").replace(/(^|[^\w/])(\*\*|__)(?=\S)(.+?)(?<=\S)\2(?![\w/])/g, "$1$3").replace(/~~(?=\S)(.+?)(?<=\S)~~/g, "$1").replace(/(^|[^\w*/])\*(?=[^\s*])(.+?)(?<=[^\s*])\*(?![\w*/])/g, "$1$2").replace(/(^|[^\w])_(?=[^\s_])(.+?)(?<=[^\s_])_(?!\w)/g, "$1$2").replace(/[-]/g, (c2) => spans[c2.charCodeAt(0) - 57600] ?? c2).replace(/[-]/g, (c2) => String.fromCharCode(c2.charCodeAt(0) - 57344));
+}
+function noticeText(s2) {
+  const points = [...s2.replace(/\s+/g, " ").trim()];
+  if (points.length <= NOTICE_CHARS) return points.join("");
+  return `${points.slice(0, NOTICE_CHARS - 1).join("").trimEnd()}\u2026`;
+}
+function nextNumber(last, now = Date.now()) {
+  const n2 = BigInt(now);
+  return last !== void 0 && n2 <= last ? last + 1n : n2;
+}
+function turnNotice(reply, number) {
+  const r2 = reply?.role === "assistant" ? reply : void 0;
+  if (r2?.stopReason === "aborted") return void 0;
+  if (r2?.stopReason === "error") return create(NoticeSchema, { number, kind: 2 /* FAILED */, text: noticeText(r2.errorMessage ?? "") });
+  const text = (r2?.content ?? []).flatMap((c2) => c2.type === "text" ? [c2.text] : []).join("\n");
+  return create(NoticeSchema, { number, kind: 1 /* FINISHED */, text: noticeText(plainText(text)) });
+}
+function questionNotice(q2, number) {
+  return create(NoticeSchema, { number, kind: 3 /* QUESTION */, text: noticeText(plainText([q2.title, q2.message].join("\n"))) });
+}
+
 // extension/src/launch.ts
-import { existsSync, statSync } from "node:fs";
+import { existsSync as existsSync2, statSync } from "node:fs";
 import { homedir as homedir2 } from "node:os";
-import { join as join4 } from "node:path";
+import { join as join7 } from "node:path";
 
 // extension/src/place.ts
 import { execFile } from "node:child_process";
@@ -8158,24 +14742,24 @@ import { createConnection } from "node:net";
 var DETECT_MS = 2e3;
 var MAX_NAME = 128;
 var PLACE_EVENT = "pirc:place";
-function cut(s) {
-  return typeof s === "string" ? cutUtf8(s.trim(), MAX_NAME) : "";
+function cut(s2) {
+  return typeof s2 === "string" ? cutUtf8(s2.trim(), MAX_NAME) : "";
 }
-function num(n) {
-  return typeof n === "number" && Number.isInteger(n) && n >= 0 && n < 2 ** 32 ? n : void 0;
+function num(n2) {
+  return typeof n2 === "number" && Number.isInteger(n2) && n2 >= 0 && n2 < 2 ** 32 ? n2 : void 0;
 }
-function place(p) {
-  const v = {
-    kind: cut(p.kind),
-    group: cut(p.group),
-    window: cut(p.window),
-    pane: cut(p.pane),
-    display: cut(p.display),
-    groupNumber: num(p.groupNumber),
-    windowNumber: num(p.windowNumber)
+function place(p2) {
+  const v2 = {
+    kind: cut(p2.kind),
+    group: cut(p2.group),
+    window: cut(p2.window),
+    pane: cut(p2.pane),
+    display: cut(p2.display),
+    groupNumber: num(p2.groupNumber),
+    windowNumber: num(p2.windowNumber)
   };
-  if (!v.group && !v.window && !v.pane && !v.display) return void 0;
-  return create(PlaceSchema, v);
+  if (!v2.group && !v2.window && !v2.pane && !v2.display) return void 0;
+  return create(PlaceSchema, v2);
 }
 function parseGiven(data) {
   if (data === null) return null;
@@ -8191,16 +14775,16 @@ async function tmuxPlace(env) {
   const pane = env.TMUX_PANE;
   if (!env.TMUX || !pane) return void 0;
   const out = await run("tmux", ["display-message", "-p", "-t", pane, "#{session_name}	#{window_index}	#{window_name}"], env);
-  const [group, windowNumber, window] = out.replace(/\n$/, "").split("	");
-  return place({ kind: "tmux", group, window, windowNumber: Number(windowNumber) });
+  const [group, windowNumber, window2] = out.replace(/\n$/, "").split("	");
+  return place({ kind: "tmux", group, window: window2, windowNumber: Number(windowNumber) });
 }
 function herdrSession(path) {
   const open = /* @__PURE__ */ new Set();
-  let n = 0;
+  let n2 = 0;
   let closed = false;
   return {
     ask(method, params) {
-      const id = `pirc-${++n}`;
+      const id = `pirc-${++n2}`;
       return new Promise((resolve, reject) => {
         if (closed) return reject(new Error("herdr did not answer in time"));
         const socket = createConnection(path);
@@ -8216,21 +14800,21 @@ function herdrSession(path) {
           else resolve(result);
         };
         socket.setEncoding("utf8");
-        socket.on("data", (d) => {
-          buf += d;
-          let i;
-          while ((i = buf.indexOf("\n")) >= 0) {
-            const line = buf.slice(0, i);
-            buf = buf.slice(i + 1);
-            let m;
+        socket.on("data", (d2) => {
+          buf += d2;
+          let i2;
+          while ((i2 = buf.indexOf("\n")) >= 0) {
+            const line = buf.slice(0, i2);
+            buf = buf.slice(i2 + 1);
+            let m2;
             try {
-              m = JSON.parse(line);
+              m2 = JSON.parse(line);
             } catch {
               continue;
             }
-            if (m.id !== id) continue;
-            if (m.result) finish(void 0, m.result);
-            else finish(new Error(`herdr: ${m.error?.message ?? "no result"}`));
+            if (m2.id !== id) continue;
+            if (m2.result) finish(void 0, m2.result);
+            else finish(new Error(`herdr: ${m2.error?.message ?? "no result"}`));
           }
         });
         socket.on("error", (e) => finish(new Error(`herdr: ${e.message}`)));
@@ -8241,7 +14825,7 @@ function herdrSession(path) {
     },
     close() {
       closed = true;
-      for (const s of open) s.destroy();
+      for (const s2 of open) s2.destroy();
     }
   };
 }
@@ -8252,17 +14836,17 @@ function herdrPane(env) {
   return { socket: process.platform === "win32" ? `\\\\.\\pipe\\${path}` : path, paneId };
 }
 async function herdrPlace(env) {
-  const at = herdrPane(env);
-  if (!at) return void 0;
-  const paneId = at.paneId;
-  const h = herdrSession(at.socket);
-  const timer = setTimeout(() => h.close(), DETECT_MS);
+  const at2 = herdrPane(env);
+  if (!at2) return void 0;
+  const paneId = at2.paneId;
+  const h2 = herdrSession(at2.socket);
+  const timer = setTimeout(() => h2.close(), DETECT_MS);
   try {
-    const { pane } = await h.ask("pane.current", { caller_pane_id: paneId });
+    const { pane } = await h2.ask("pane.current", { caller_pane_id: paneId });
     if (!pane?.workspace_id || !pane.tab_id) return void 0;
     const [{ workspace }, { tab }] = await Promise.all([
-      h.ask("workspace.get", { workspace_id: pane.workspace_id }),
-      h.ask("tab.get", { tab_id: pane.tab_id })
+      h2.ask("workspace.get", { workspace_id: pane.workspace_id }),
+      h2.ask("tab.get", { tab_id: pane.tab_id })
     ]);
     return place({
       kind: "herdr",
@@ -8274,7 +14858,7 @@ async function herdrPlace(env) {
     });
   } finally {
     clearTimeout(timer);
-    h.close();
+    h2.close();
   }
 }
 async function detectPlace(env = process.env) {
@@ -8299,11 +14883,11 @@ var PlaceTracker = class {
   }
   // From the pirc:place event.
   give(data) {
-    const before = key(this.current);
-    const p = parseGiven(data);
-    this.given = p === null ? void 0 : { place: p };
-    if (key(this.current) !== before) this.onChange();
-    if (p === null) void this.refresh();
+    const before = key2(this.current);
+    const p2 = parseGiven(data);
+    this.given = p2 === null ? void 0 : { place: p2 };
+    if (key2(this.current) !== before) this.onChange();
+    if (p2 === null) void this.refresh();
   }
   // Checks again; concurrent calls share one check, and a call during one
   // runs another after it.
@@ -8316,16 +14900,16 @@ var PlaceTracker = class {
     this.checking = (async () => {
       do {
         this.again = false;
-        let p;
+        let p2;
         try {
-          p = await this.detect();
+          p2 = await this.detect();
         } catch (e) {
           this.onError(e);
           continue;
         }
         if (this.given) return;
-        if (key(p) !== key(this.detected)) {
-          this.detected = p;
+        if (key2(p2) !== key2(this.detected)) {
+          this.detected = p2;
           this.onChange();
         }
       } while (this.again);
@@ -8333,8 +14917,8 @@ var PlaceTracker = class {
     return this.checking;
   }
 };
-function key(p) {
-  return p ? JSON.stringify([p.kind, p.group, p.groupNumber, p.window, p.windowNumber, p.pane, p.display]) : "";
+function key2(p2) {
+  return p2 ? JSON.stringify([p2.kind, p2.group, p2.groupNumber, p2.window, p2.windowNumber, p2.pane, p2.display]) : "";
 }
 
 // extension/src/launch.ts
@@ -8344,22 +14928,23 @@ var LAUNCHER_EVENT = "pirc:launcher";
 function parseLauncher(data) {
   if (data === null) return null;
   if (data === false) return void 0;
-  const l = data;
-  if (typeof l?.name !== "string" || !l.name.trim() || typeof l.launch !== "function") {
-    throw new Error("pirc:launcher takes { name, launch({ cwd, command, env, name }) }, false, or null");
+  const l2 = data;
+  if (typeof l2?.name !== "string" || !l2.name.trim() || typeof l2.launch !== "function") {
+    throw new Error("pirc:launcher takes { name, label?, description?, launch({ cwd, command, env, name }) }, false, or null");
   }
-  const launch = l.launch.bind(l);
-  return { name: l.name.trim().slice(0, 64), launch: async (o) => void await launch(o) };
+  const launch = l2.launch.bind(l2);
+  const text = (v2, max) => typeof v2 === "string" && v2.trim() ? v2.replace(/[\p{Cc}\s]+/gu, " ").trim().slice(0, max) : void 0;
+  return { name: l2.name.trim().slice(0, 64), label: text(l2.label, 64), description: text(l2.description, 120), launch: async (o2) => void await launch(o2) };
 }
 function piCommand(argv = process.argv, execPath = process.execPath) {
   const entry = argv[1];
-  return entry && existsSync(entry) ? [execPath, entry] : ["pi"];
+  return entry && existsSync2(entry) ? [execPath, entry] : ["pi"];
 }
 function launchEnv(env, launchId) {
   const out = {};
-  for (const [k, v] of Object.entries(env)) {
-    if (v === void 0 || !/^(PI|PIRC)_/.test(k) || k === "PIRC_TOKEN" || k === LAUNCH_ENV || k === "PI_CODING_AGENT") continue;
-    out[k] = v;
+  for (const [k2, v2] of Object.entries(env)) {
+    if (v2 === void 0 || !/^(PI|PIRC)_/.test(k2) || k2 === "PIRC_TOKEN" || k2 === LAUNCH_ENV || k2 === "PI_CODING_AGENT") continue;
+    out[k2] = v2;
   }
   out[LAUNCH_ENV] = launchId;
   return out;
@@ -8367,7 +14952,7 @@ function launchEnv(env, launchId) {
 function launchFolder(cwd, home = homedir2()) {
   const given = cwd.trim();
   if (!given) return { problem: "no folder given" };
-  const path = given === "~" ? home : given.startsWith("~/") ? join4(home, given.slice(2)) : given;
+  const path = given === "~" ? home : given.startsWith("~/") ? join7(home, given.slice(2)) : given;
   if (!path.startsWith("/")) return { problem: `not a full path: ${given}` };
   try {
     if (!statSync(path).isDirectory()) return { problem: `not a folder: ${path}` };
@@ -8376,38 +14961,46 @@ function launchFolder(cwd, home = homedir2()) {
   }
   return { path };
 }
+function launcherDescription(l2, place2) {
+  if (l2.description) return l2.description;
+  if (place2?.group && l2.name === "tmux") return `a window in tmux session ${place2.group}`;
+  if (place2?.group && l2.name === "herdr") return `a tab in herdr workspace ${place2.group}`;
+  return "";
+}
 function launchName(name) {
   return name.replace(/[\p{Cc}\s]+/gu, " ").trim().slice(0, 64);
 }
-function tmuxLauncher(env, exec = run) {
+function tmuxLauncher(env, exec2 = run) {
   const pane = env.TMUX_PANE;
   if (!env.TMUX || !pane) return void 0;
   return {
     name: "tmux",
+    label: "new tmux window",
     async launch({ cwd, command, env: extra, name }) {
-      const window = (await exec("tmux", ["display-message", "-p", "-t", pane, "#{window_id}"], env)).trim();
-      if (!window) throw new Error("tmux did not say which window pi is in");
-      const vars = Object.entries(extra).flatMap(([k, v]) => ["-e", `${k}=${v}`]);
+      const window2 = (await exec2("tmux", ["display-message", "-p", "-t", pane, "#{window_id}"], env)).trim();
+      if (!window2) throw new Error("tmux did not say which window pi is in");
+      const vars = Object.entries(extra).flatMap(([k2, v2]) => ["-e", `${k2}=${v2}`]);
       const named = name ? ["-n", name.replaceAll("#", "##")] : [];
-      await exec("tmux", ["new-window", "-d", "-a", "-t", window, ...named, "-c", cwd, ...vars, "--", ...command], env);
+      await exec2("tmux", ["new-window", "-d", "-a", "-t", window2, ...named, "-c", cwd, ...vars, "--", ...command], env);
     }
   };
 }
 function herdrLauncher(env, connect = herdrSession) {
-  const at = herdrPane(env);
-  if (!at) return void 0;
+  const at2 = herdrPane(env);
+  if (!at2) return void 0;
   return {
     name: "herdr",
+    label: "new herdr tab",
     async launch({ cwd, command, env: extra, name }) {
-      const h = connect(at.socket);
-      const timer = setTimeout(() => h.close(), LAUNCH_MS);
+      const h2 = connect(at2.socket);
+      const timer = setTimeout(() => h2.close(), LAUNCH_MS);
       try {
-        const { pane } = await h.ask("pane.current", { caller_pane_id: at.paneId });
+        const { pane } = await h2.ask("pane.current", { caller_pane_id: at2.paneId });
         if (!pane?.workspace_id) throw new Error("herdr did not say which workspace pi is in");
-        await h.ask("layout.apply", { workspace_id: pane.workspace_id, ...name ? { tab_label: name } : {}, focus: false, root: { type: "pane", cwd, command, env: extra } });
+        await h2.ask("layout.apply", { workspace_id: pane.workspace_id, ...name ? { tab_label: name } : {}, focus: false, root: { type: "pane", cwd, command, env: extra } });
       } finally {
         clearTimeout(timer);
-        h.close();
+        h2.close();
       }
     }
   };
@@ -8429,13 +15022,14 @@ var LauncherChoice = class {
   // From the pirc:launcher event.
   give(data) {
     const before = this.current?.name ?? "";
-    const l = parseLauncher(data);
-    this.given = l === null ? void 0 : { launcher: l };
+    const l2 = parseLauncher(data);
+    this.given = l2 === null ? void 0 : { launcher: l2 };
     if ((this.current?.name ?? "") !== before) this.onChange();
   }
 };
 
 // extension/src/live.ts
+var MUTED_ENTRY = "pirc:muted";
 var ORIGIN = {
   startup: 1 /* STARTUP */,
   reload: 5 /* RELOAD */,
@@ -8454,7 +15048,7 @@ var LEVEL2 = { info: 1 /* INFO */, warning: 2 /* WARNING */, error: 3 /* ERROR *
 var STOP_DELAY_MS = 300;
 var PERSIST_MS = 2e3;
 var SHOWN = /* @__PURE__ */ new Set(["user", "assistant", "toolResult"]);
-var cancelled = (what) => (r) => r.cancelled ? `another extension cancelled the ${what}` : void 0;
+var cancelled = (what) => (r2) => r2.cancelled ? `another extension cancelled the ${what}` : void 0;
 var SESSION_COMMANDS = {
   new: {
     name: "pirc:new",
@@ -8528,13 +15122,18 @@ var REQUESTS = {
   stop: "change",
   launch: "change",
   answer: "change",
+  // Never answered: the host takes it (attachments.ts).
+  attachmentChunk: "question",
   historyRequest: "question",
   listModels: "question",
   statsRequest: "question",
   listCommands: "question",
   listPastSessions: "question",
-  listTree: "question"
+  listTree: "question",
+  checkFolder: "question",
+  setMuted: "change"
 };
+var LAUNCHER_REQUESTS = ["launch", "checkFolder", "listPastSessions"];
 function forkProblem(ctx, id, position) {
   const sm = ctx.sessionManager;
   const e = id ? sm.getEntry(id) : void 0;
@@ -8542,7 +15141,7 @@ function forkProblem(ctx, id, position) {
   if (position === "before" && !(e.type === "message" && e.message.role === "user")) return "not a user message of this session";
   const target = position === "at" ? e.id : e.parentId;
   const file = sm.getSessionFile();
-  if (target && file && !existsSync2(file)) return "pi has not saved this session yet: it has no reply to keep";
+  if (target && file && !existsSync3(file)) return "pi has not saved this session yet: it has no reply to keep";
   return void 0;
 }
 function treeProblem(ctx, id) {
@@ -8559,10 +15158,10 @@ async function pastSessions(ctx, allFolders) {
 async function resumeProblem(ctx, path) {
   if (!path) return "no session given";
   if (path === ctx.sessionManager.getSessionFile()) return "pi has this session open already";
-  const find = async (all) => (await pastSessions(ctx, all)).find((s) => s.path === path);
+  const find = async (all) => (await pastSessions(ctx, all)).find((s2) => s2.path === path);
   const info = await find(false) ?? await find(true);
   if (!info) return "pi has no such saved session";
-  if (info.cwd && !existsSync2(info.cwd)) return `its folder no longer exists: ${info.cwd}`;
+  if (info.cwd && !existsSync3(info.cwd)) return `its folder no longer exists: ${info.cwd}`;
   return void 0;
 }
 var BUILTIN_COMMANDS = /* @__PURE__ */ new Set([
@@ -8629,7 +15228,7 @@ var Live = class {
     this.versions = versions;
     this.seq = seq;
     this.notice = notice;
-    this.seenQuestions = new Set(sink.questions().map((q) => q.id));
+    this.seenQuestions = new Set(sink.questions().map((q2) => q2.id));
     this.sessionId = ctx.sessionManager.getSessionId();
     this.origin = ORIGIN[reason] ?? 0 /* UNSPECIFIED */;
     const branch2 = ctx.sessionManager.getBranch();
@@ -8660,10 +15259,11 @@ var Live = class {
   // A prompt has come in (pi's input) and its run has not started: a
   // question asked now (in before_agent_start) holds that run up.
   runComing = false;
-  // Notifications shown in pi's terminal: those sent, for History, and
-  // those waiting for the items before them (resolvePending).
+  // Notifications shown in pi's terminal: those sent, for History; and
+  // they and extensions' messages waiting for the items before them
+  // (resolvePending), a notification to be kept.
   notes = [];
-  notesWaiting = [];
+  waiting = [];
   // Until when the run coming is to be stopped as it starts: a dismissed
   // question held it up (the answer case below).
   stopComing = 0;
@@ -8712,6 +15312,8 @@ var Live = class {
     const sm = this.ctx.sessionManager;
     const model = this.ctx.model;
     const started = sm.getHeader()?.timestamp;
+    const launcher = this.sink.launcher();
+    const place2 = this.sink.place();
     return create(SessionAnnouncementSchema, {
       name: this.pi.getSessionName() ?? "",
       cwd: this.ctx.cwd,
@@ -8725,15 +15327,31 @@ var Live = class {
       origin: this.origin,
       piVersion: this.versions.pi,
       extensionVersion: this.versions.extension,
-      place: this.sink.place(),
+      place: place2,
       firstPrompt: this.firstPrompt,
-      requests: Object.keys(REQUESTS).map(requestName),
-      launcher: this.sink.launcher()?.name ?? "",
+      requests: (this.sink.startsAgents ? LAUNCHER_REQUESTS : Object.keys(REQUESTS)).map(requestName),
+      startsAgents: this.sink.startsAgents,
+      launcher: launcher?.name ?? "",
+      launcherLabel: launcher ? launcher.label ?? launcher.name : "",
+      launcherDescription: launcher ? launcherDescription(launcher, place2) : "",
+      updateAvailable: this.sink.updateAvailable(),
+      notificationsMuted: this.muted(),
       launchId: this.sink.launchId,
       questions: this.sink.questions(),
       notice: this.notice.notice,
       ...this.usage()
     });
+  }
+  // Whether the person muted the session's notifications: the latest
+  // SetMuted kept in its file, so that a reload or a resume keeps it.
+  muted() {
+    if (this.sink.startsAgents) return false;
+    const entries = this.ctx.sessionManager.getEntries();
+    for (let i2 = entries.length - 1; i2 >= 0; i2--) {
+      const e = entries[i2];
+      if (e.type === "custom" && e.customType === MUTED_ENTRY) return e.data?.muted === true;
+    }
+    return false;
   }
   // What the session has cost and how full its context is, as Stats has
   // them.
@@ -8752,13 +15370,13 @@ var Live = class {
     this.disposed = true;
     clearTimeout(this.pendingTimer);
     clearTimeout(this.deltaTimer);
-    for (const p of this.progress.values()) clearTimeout(p.timer);
+    for (const p2 of this.progress.values()) clearTimeout(p2.timer);
     clearImmediate(this.releasing);
     clearTimeout(this.startTimer);
     this.held = [];
-    for (const u of this.unconfirmed.splice(0)) {
-      clearTimeout(u.timer);
-      u.respond(errorReply(u.requestId, 7 /* SESSION_GONE */, "the session ended before the prompt ran"));
+    for (const u2 of this.unconfirmed.splice(0)) {
+      clearTimeout(u2.timer);
+      u2.respond(errorReply(u2.requestId, 7 /* SESSION_GONE */, "the session ended before the prompt ran"));
     }
     this.compaction?.respond(errorReply("", 7 /* SESSION_GONE */, "the session ended before the compaction finished"));
     this.compaction = void 0;
@@ -8771,31 +15389,31 @@ var Live = class {
   // pi is shutting this session down; a replacement waiting for that is
   // answered now, before the session's end goes out.
   onShutdown(reason) {
-    const r = this.replacement;
-    if (!r || reason !== reasonOf(r.which)) return;
+    const r2 = this.replacement;
+    if (!r2 || reason !== reasonOf(r2.which)) return;
     this.endReplacement();
-    r.respond(accepted(""));
+    r2.respond(accepted(""));
   }
   // One of SESSION_COMMANDS is running: one that keeps the session is
   // answered when it has run, however long that takes (a summary).
   onCommandStart(which) {
-    const r = this.replacement;
-    if (r?.which === which && !reasonOf(which)) clearTimeout(r.timer);
+    const r2 = this.replacement;
+    if (r2?.which === which && !reasonOf(which)) clearTimeout(r2.timer);
   }
   // One of SESSION_COMMANDS has run, failing (it was cancelled, or failed)
   // if failed says why.
   onCommandRan(which, failed) {
-    const r = this.replacement;
-    if (r?.which !== which || !failed && reasonOf(which)) return;
+    const r2 = this.replacement;
+    if (r2?.which !== which || !failed && reasonOf(which)) return;
     this.endReplacement();
-    r.respond(failed ? errorReply("", 13 /* PI_FAILED */, failed) : accepted(""));
+    r2.respond(failed ? errorReply("", 13 /* PI_FAILED */, failed) : accepted(""));
   }
   endReplacement() {
-    const r = this.replacement;
-    if (!r) return;
+    const r2 = this.replacement;
+    if (!r2) return;
     this.replacement = void 0;
-    clearTimeout(r.timer);
-    if (r.summarizing) this.onCompactEnd();
+    clearTimeout(r2.timer);
+    if (r2.summarizing) this.onCompactEnd();
   }
   // The session moved in its tree, at a client's request or at pi's
   // terminal: clients ask for the conversation again.
@@ -8835,8 +15453,8 @@ var Live = class {
   }
   findEntry(message) {
     const entries = this.ctx.sessionManager.getEntries();
-    for (let i = entries.length - 1, n = 0; i >= 0 && n < 200; i--, n++) {
-      const e = entries[i];
+    for (let i2 = entries.length - 1, n2 = 0; i2 >= 0 && n2 < 200; i2--, n2++) {
+      const e = entries[i2];
       if (e.type === "message" && e.message === message) return e.id;
     }
     return void 0;
@@ -8847,29 +15465,30 @@ var Live = class {
     const now = Date.now();
     let replied = false;
     while (this.pending.length > 0) {
-      const p = this.pending[0];
-      const entryId = this.findEntry(p.message);
-      if (entryId === void 0 && now - p.since < PERSIST_MS) break;
+      const p2 = this.pending[0];
+      const entryId = this.findEntry(p2.message);
+      if (entryId === void 0 && now - p2.since < PERSIST_MS) break;
+      if (p2.shrinking && !shrinkingDone(p2.shrinking) && now - p2.since < SHRINK_WAIT_MS) break;
       this.pending.shift();
-      if (p.message.role === "assistant") replied = true;
-      if (p.message.role === "user" && entryId) this.turnId = entryId;
-      if (p.message.role === "user" && !this.firstPrompt) {
-        this.firstPrompt = firstLine(promptText(textOf(p.message.content)));
+      if (p2.message.role === "assistant") replied = true;
+      if (p2.message.role === "user" && entryId) this.turnId = entryId;
+      if (p2.message.role === "user" && !this.firstPrompt) {
+        this.firstPrompt = firstLine(promptText(textOf(p2.message.content)));
         if (this.firstPrompt) this.onAnnouncementChanged();
       }
-      const at = atMs(p.message.timestamp);
-      const m = p.took !== void 0 && p.message.durationMs === void 0 ? { ...p.message, durationMs: p.took } : p.message;
-      for (const item of messageItems(m, { entryId: entryId ?? "", turnId: this.turnId, at }, p)) {
+      const at2 = atMs(p2.message.timestamp);
+      const m2 = p2.took !== void 0 && p2.message.durationMs === void 0 ? { ...p2.message, durationMs: p2.took } : p2.message;
+      for (const item of messageItems(m2, { entryId: entryId ?? "", turnId: this.turnId, at: at2 }, p2)) {
         this.emitItem(item);
       }
-      if (p.requestId && entryId && photosOf(p.message).length > 0) {
+      if (p2.requestId && entryId && photosOf(p2.message).length > 0) {
         this.pi.appendEntry(PHOTO_ENTRY, { message: entryId });
       }
     }
     clearTimeout(this.pendingTimer);
     this.pendingTimer = void 0;
     if (replied && !this.disposed) this.onAnnouncementChanged();
-    if (this.pending.length === 0) for (const n of this.notesWaiting.splice(0)) this.sendNote(n);
+    if (this.pending.length === 0) for (const w2 of this.waiting.splice(0)) w2.note ? this.sendNote(w2.item) : this.emitItem(w2.item);
     if (this.pending.length > 0 && !this.disposed) this.waitForPending();
   }
   // The last message of a run has no next event to resolve it: look again
@@ -8880,10 +15499,10 @@ var Live = class {
       this.resolvePending();
     }), 10);
   }
-  onMessageStart(m) {
+  onMessageStart(m2) {
     this.catchUp();
-    if (m.role === "assistant") {
-      this.assistantId = "m-" + randomBytes2(8).toString("hex");
+    if (m2.role === "assistant") {
+      this.assistantId = "m-" + randomBytes4(8).toString("hex");
     }
   }
   onMessageUpdate(e) {
@@ -8891,9 +15510,9 @@ var Live = class {
     const ev = e.assistantMessageEvent;
     if (ev.type !== "text_delta" && ev.type !== "thinking_delta") return;
     const kind = ev.type === "text_delta" ? "text" : "thinking";
-    const d = this.delta;
-    if (d && d.messageId === this.assistantId && d.index === ev.contentIndex && d.kind === kind) {
-      d.text += ev.delta;
+    const d2 = this.delta;
+    if (d2 && d2.messageId === this.assistantId && d2.index === ev.contentIndex && d2.kind === kind) {
+      d2.text += ev.delta;
       return;
     }
     this.flushDelta();
@@ -8903,53 +15522,58 @@ var Live = class {
   flushDelta() {
     clearTimeout(this.deltaTimer);
     this.deltaTimer = void 0;
-    const d = this.delta;
-    if (!d) return;
+    const d2 = this.delta;
+    if (!d2) return;
     this.delta = void 0;
     this.emit({
       case: "assistantDelta",
-      value: { messageId: d.messageId, turnId: d.turnId, blockIndex: d.index, body: { case: d.kind, value: d.text } }
+      value: { messageId: d2.messageId, turnId: d2.turnId, blockIndex: d2.index, body: { case: d2.kind, value: d2.text } }
     });
   }
-  onMessageEnd(m) {
+  onMessageEnd(m2) {
     this.catchUp();
-    if (!SHOWN.has(m.role)) return;
-    const p = { message: m, since: Date.now() };
-    if (m.role === "toolResult") {
-      p.took = this.toolTook.get(m.toolCallId);
-      this.toolTook.delete(m.toolCallId);
+    if (!SHOWN.has(m2.role)) return;
+    const p2 = { message: m2, since: Date.now() };
+    if (m2.role === "toolResult") {
+      p2.took = this.toolTook.get(m2.toolCallId);
+      this.toolTook.delete(m2.toolCallId);
+      const blocks = imageBlocks(m2.content);
+      if (blocks.length > 0) {
+        p2.shrinking = blocks;
+        void shrinkImages(blocks, shareOf(this.sink.maxPayloadBytes() - 1024, blocks.length)).then(this.guard("tool images", () => this.resolvePending()));
+      }
     }
-    if (m.role === "user") {
-      p.requestId = this.matchPrompt(textOf(m.content), Array.isArray(m.content) && m.content.some((c) => c.type === "image"));
-      if (p.requestId) this.confirm((u) => u.requestId === p.requestId);
-      if (p.requestId) preparePhotos(photosOf(m));
+    if (m2.role === "user") {
+      p2.requestId = this.matchPrompt(textOf(m2.content), Array.isArray(m2.content) && m2.content.some((c2) => c2.type === "image"));
+      if (p2.requestId) this.confirm((u2) => u2.requestId === p2.requestId);
+      if (p2.requestId) preparePhotos(photosOf(m2));
     }
-    if (m.role === "assistant") {
-      p.messageId = this.assistantId;
-      this.reply = m;
+    if (m2.role === "assistant") {
+      p2.messageId = this.assistantId;
+      this.reply = m2;
     }
-    this.pending.push(p);
+    this.pending.push(p2);
     if (!this.pendingTimer) this.waitForPending();
   }
   onToolUpdate(e) {
     this.catchUp();
     if (e.parentToolCallId) return;
     const text = clip(textOf(e.partialResult?.content), Math.floor(this.sink.maxPayloadBytes() / 4));
-    let p = this.progress.get(e.toolCallId);
-    if (!p) {
-      p = { text, timer: void 0, sentAt: 0 };
-      this.progress.set(e.toolCallId, p);
+    let p2 = this.progress.get(e.toolCallId);
+    if (!p2) {
+      p2 = { text, timer: void 0, sentAt: 0 };
+      this.progress.set(e.toolCallId, p2);
     }
-    p.text = text;
-    if (p.timer) return;
+    p2.text = text;
+    if (p2.timer) return;
     const send = () => {
-      p.timer = void 0;
-      p.sentAt = Date.now();
-      this.emit({ case: "toolProgress", value: { toolCallId: e.toolCallId, turnId: this.turnId, text: p.text } });
+      p2.timer = void 0;
+      p2.sentAt = Date.now();
+      this.emit({ case: "toolProgress", value: { toolCallId: e.toolCallId, turnId: this.turnId, text: p2.text } });
     };
-    const wait = PROGRESS_MS - (Date.now() - p.sentAt);
+    const wait = PROGRESS_MS - (Date.now() - p2.sentAt);
     if (wait <= 0) send();
-    else p.timer = setTimeout(this.guard("progress", send), wait);
+    else p2.timer = setTimeout(this.guard("progress", send), wait);
   }
   onToolStart(toolCallId) {
     this.toolStarts.set(toolCallId, Date.now());
@@ -8962,8 +15586,8 @@ var Live = class {
       if (this.toolTook.size > 100) this.toolTook.clear();
       this.toolTook.set(toolCallId, Date.now() - start);
     }
-    const p = this.progress.get(toolCallId);
-    if (p) clearTimeout(p.timer);
+    const p2 = this.progress.get(toolCallId);
+    if (p2) clearTimeout(p2.timer);
     this.progress.delete(toolCallId);
   }
   // A notification an extension showed in pi's terminal (ctx.ui.notify),
@@ -8974,15 +15598,27 @@ var Live = class {
     const item = create(ConversationItemSchema, {
       turnId: this.turnId,
       at: timestampFromDate(/* @__PURE__ */ new Date()),
-      body: { case: "notification", value: { id: randomBytes2(8).toString("hex"), level: LEVEL2[type] ?? 1 /* INFO */, text: clip(text, NOTE_TEXT_MAX) } }
+      body: { case: "notification", value: { id: randomBytes4(8).toString("hex"), level: LEVEL2[type] ?? 1 /* INFO */, text: clip(text, NOTE_TEXT_MAX) } }
     });
-    if (this.pending.length > 0) this.notesWaiting.push(item);
+    if (this.pending.length > 0 || this.waiting.length > 0) this.waiting.push({ item, note: true });
     else this.sendNote(item);
+  }
+  // A message another extension put in the conversation (extmessages.ts),
+  // just saved: after the messages before it, as a notification.
+  onExtensionMessage(m2) {
+    this.catchUp();
+    const item = extensionItem(m2, { entryId: m2.id, turnId: this.turnId, at: atIso(m2.timestamp) });
+    if (this.pending.length > 0 || this.waiting.length > 0) this.waiting.push({ item, note: false });
+    else this.emitItem(item);
   }
   sendNote(item) {
     this.notes.push({ after: this.ctx.sessionManager.getLeafId() ?? "", item });
     if (this.notes.length > NOTES_KEPT) this.notes.splice(0, this.notes.length - NOTES_KEPT);
     this.emitItem(item);
+  }
+  // Other extensions' widgets or status texts changed (widgets.ts).
+  onExtensionUi() {
+    this.emit({ case: "extensionUi", value: this.sink.extensionUi() });
   }
   // pi has taken a prompt in; its run starts after before_agent_start.
   onInput() {
@@ -8996,7 +15632,7 @@ var Live = class {
     if (working && !this.working) this.reply = void 0;
     if (!working && this.working) this.raise(turnNotice(this.reply, this.nextNumber()));
     if (working) {
-      this.confirm((u, i) => i === 0 && u.text.startsWith("/"));
+      this.confirm((u2, i2) => i2 === 0 && u2.text.startsWith("/"));
     } else if (!this.compaction) {
       this.compacting = false;
     }
@@ -9011,9 +15647,9 @@ var Live = class {
     this.onAnnouncementChanged();
   }
   onAnnouncementChanged() {
-    const a = this.announcement();
-    this.emit({ case: "announcement", value: a });
-    this.building = a;
+    const a2 = this.announcement();
+    this.emit({ case: "announcement", value: a2 });
+    this.building = a2;
     try {
       this.sink.announce(this);
     } finally {
@@ -9023,14 +15659,14 @@ var Live = class {
   // pi refuses prompts while it compacts. A compaction before a prompt's
   // run (pi compacts first when the context is full) pauses its deadline.
   onCompactStart() {
-    for (const u of this.unconfirmed) clearTimeout(u.timer);
+    for (const u2 of this.unconfirmed) clearTimeout(u2.timer);
     clearTimeout(this.startTimer);
     if (this.compacting) return;
     this.compacting = true;
     this.onAnnouncementChanged();
   }
   onCompactEnd() {
-    if (!this.sink.questions().length) for (const u of this.unconfirmed) this.armConfirm(u);
+    if (!this.sink.questions().length) for (const u2 of this.unconfirmed) this.armConfirm(u2);
     if (this.starting) this.armStart();
     this.release();
     if (!this.compacting) return;
@@ -9042,13 +15678,13 @@ var Live = class {
   // while one is asked.
   onQuestionsChanged() {
     const now = this.sink.questions();
-    const fresh = now.filter((q) => !this.seenQuestions.has(q.id));
-    this.seenQuestions = new Set(now.map((q) => q.id));
+    const fresh = now.filter((q2) => !this.seenQuestions.has(q2.id));
+    this.seenQuestions = new Set(now.map((q2) => q2.id));
     if (fresh.length > 0) this.raise(questionNotice(fresh[fresh.length - 1], this.nextNumber()));
     const asking = now.length > 0;
-    for (const u of this.unconfirmed) {
-      if (asking) clearTimeout(u.timer);
-      else if (!this.compacting) this.armConfirm(u);
+    for (const u2 of this.unconfirmed) {
+      if (asking) clearTimeout(u2.timer);
+      else if (!this.compacting) this.armConfirm(u2);
     }
   }
   onCompact(entry) {
@@ -9059,17 +15695,17 @@ var Live = class {
   // --- Requests from clients ------------------------------------------
   prunePrompts() {
     const now = Date.now();
-    this.prompts = this.prompts.filter((p) => now - p.at < PROMPT_ECHO_MS);
+    this.prompts = this.prompts.filter((p2) => now - p2.at < PROMPT_ECHO_MS);
   }
   // The request a user message echoes: the same text, or failing that the
   // oldest prompt it starts with, since pi appends notes to a prompt with
   // images ("[image resized]"), also to one with no text.
   matchPrompt(text, images) {
     this.prunePrompts();
-    let i = this.prompts.findIndex((p) => p.text === text);
-    if (i < 0) i = this.prompts.findIndex((p) => p.text === "" ? p.images && images : text.startsWith(p.text));
-    if (i < 0) return void 0;
-    return this.prompts.splice(i, 1)[0].requestId;
+    let i2 = this.prompts.findIndex((p2) => p2.text === text);
+    if (i2 < 0) i2 = this.prompts.findIndex((p2) => p2.text === "" ? p2.images && images : text.startsWith(p2.text));
+    if (i2 < 0) return void 0;
+    return this.prompts.splice(i2, 1)[0].requestId;
   }
   // Sends the held prompts once pi has finished compacting: pi clears its
   // compaction only after its hooks return, so not before then. An idle pi
@@ -9081,10 +15717,10 @@ var Live = class {
       this.releasing = void 0;
       while (this.held.length > 0 && !this.compacting && !this.starting && !this.disposed) {
         const idle = this.ctx.isIdle();
-        const h = this.held.shift();
+        const h2 = this.held.shift();
         this.prunePrompts();
-        this.prompts.push({ requestId: h.requestId, text: h.text, images: h.images, at: Date.now() });
-        this.pi.sendUserMessage(h.content, { deliverAs: h.deliverAs, expandPromptTemplates: true });
+        this.prompts.push({ requestId: h2.requestId, text: h2.text, images: h2.images, at: Date.now() });
+        this.pi.sendUserMessage(h2.content, { deliverAs: h2.deliverAs, expandPromptTemplates: true });
         if (idle) {
           this.starting = true;
           this.armStart();
@@ -9103,24 +15739,24 @@ var Live = class {
     return nextNumber(this.notice.notice?.number);
   }
   // A notice goes out with the next announcement.
-  raise(n) {
-    if (n) this.notice = { ...this.notice, notice: n };
+  raise(n2) {
+    if (n2) this.notice = { ...this.notice, notice: n2 };
   }
   // Answers Accepted to the unconfirmed prompts `which` picks.
   confirm(which) {
     const keep = [];
-    this.unconfirmed.forEach((u, i) => {
-      if (!which(u, i)) return keep.push(u);
-      clearTimeout(u.timer);
-      u.respond(accepted(u.requestId));
+    this.unconfirmed.forEach((u2, i2) => {
+      if (!which(u2, i2)) return keep.push(u2);
+      clearTimeout(u2.timer);
+      u2.respond(accepted(u2.requestId));
     });
     this.unconfirmed = keep;
   }
-  armConfirm(u) {
-    clearTimeout(u.timer);
-    u.timer = setTimeout(this.guard("confirm", () => {
-      this.unconfirmed = this.unconfirmed.filter((x) => x !== u);
-      u.respond(errorReply(u.requestId, 9 /* TIMEOUT */, "pi did not start the prompt; it may have refused it (see pi's screen)"));
+  armConfirm(u2) {
+    clearTimeout(u2.timer);
+    u2.timer = setTimeout(this.guard("confirm", () => {
+      this.unconfirmed = this.unconfirmed.filter((x2) => x2 !== u2);
+      u2.respond(errorReply(u2.requestId, 9 /* TIMEOUT */, "pi did not start the prompt; it may have refused it (see pi's screen)"));
     }), CONFIRM_MS);
   }
   // Whether text runs an extension command, which pi handles at once, even
@@ -9128,7 +15764,7 @@ var Live = class {
   isCommand(text) {
     const name = commandName(text);
     if (name === void 0) return false;
-    return this.pi.getCommands().some((c) => c.source === "extension" && c.name === name);
+    return this.pi.getCommands().some((c2) => c2.source === "extension" && c2.name === name);
   }
   // Why compacting or replacing the session cannot start now, if so.
   busy() {
@@ -9140,11 +15776,11 @@ var Live = class {
   }
   // Runs then with what a promise of pi's gives, unless the session has
   // ended by then; a rejection is answered PI_FAILED.
-  whenSettled(requestId, where, p, respond, then) {
-    p.then(
-      (v) => {
+  whenSettled(requestId, where, p2, respond, then) {
+    p2.then(
+      (v2) => {
         if (this.disposed) return respond(errorReply(requestId, 7 /* SESSION_GONE */, "the session ended"));
-        this.guard(where, () => then(v))();
+        this.guard(where, () => then(v2))();
       },
       (e) => respond(errorReply(requestId, 13 /* PI_FAILED */, errorText(e)))
     );
@@ -9162,7 +15798,7 @@ var Live = class {
       this.endReplacement();
       respond(errorReply(requestId, 9 /* TIMEOUT */, timeout));
     }), CONFIRM_MS);
-    this.replacement = { respond: (r) => respond(withRequestId(r, requestId)), timer, which, summarizing };
+    this.replacement = { respond: (r2) => respond(withRequestId(r2, requestId)), timer, which, summarizing };
     if (summarizing) this.onCompactStart();
     try {
       this.pi.sendUserMessage(command, { deliverAs: "followUp", expandPromptTemplates: true });
@@ -9171,20 +15807,24 @@ var Live = class {
     }
   }
   // Handles one request, answering it through respond, now or later.
-  onRequest(m, respond) {
-    const body = m.body;
+  onRequest(m2, respond, files = []) {
+    const body = m2.body;
+    if (this.sink.startsAgents && body.case && !LAUNCHER_REQUESTS.includes(body.case)) {
+      return respond(errorReply(messageRequestId(m2), 4 /* INVALID */, "this pi only starts agents"));
+    }
     switch (body.case) {
       case "prompt": {
-        const { requestId, text, images, delivery } = body.value;
+        const { requestId, images, delivery } = body.value;
+        const text = withAttachments(body.value.text, files);
         if (!text && images.length === 0) return respond(errorReply(requestId, 4 /* INVALID */, "empty prompt"));
         const name = commandName(text);
         const refused = name === void 0 ? void 0 : refusedCommand(name);
         if (refused) return respond(errorReply(requestId, 4 /* INVALID */, refused));
-        const command = images.length === 0 && this.isCommand(text);
+        const command = images.length === 0 && files.length === 0 && this.isCommand(text);
         if (!command && !this.ctx.model) return respond(errorReply(requestId, 13 /* PI_FAILED */, "no model is selected in pi"));
         const content = images.length === 0 ? text : [
           ...text ? [{ type: "text", text }] : [],
-          ...images.map((i) => ({ type: "image", mimeType: i.mimeType, data: Buffer.from(i.data).toString("base64") }))
+          ...images.map((i2) => ({ type: "image", mimeType: i2.mimeType, data: Buffer.from(i2.data).toString("base64") }))
         ];
         const deliverAs = delivery === 1 /* STEER */ ? "steer" : "followUp";
         if (!command && (this.compacting || this.held.length > 0)) {
@@ -9196,9 +15836,9 @@ var Live = class {
         if (!command) this.prompts.push({ requestId, text, images: images.length > 0, at: Date.now() });
         this.pi.sendUserMessage(content, { deliverAs, expandPromptTemplates: true });
         if (command || !idle) return respond(accepted(requestId));
-        const u = { requestId, text, respond, timer: void 0 };
-        this.unconfirmed.push(u);
-        if (!this.compacting && !this.sink.questions().length) this.armConfirm(u);
+        const u2 = { requestId, text, respond, timer: void 0 };
+        this.unconfirmed.push(u2);
+        if (!this.compacting && !this.sink.questions().length) this.armConfirm(u2);
         return;
       }
       case "abort":
@@ -9251,14 +15891,14 @@ var Live = class {
         const why = this.busy();
         if (why) return respond(errorReply(requestId, 8 /* BUSY */, why));
         if (!this.ctx.model) return respond(errorReply(requestId, 13 /* PI_FAILED */, "no model is selected in pi"));
-        const c = { respond: (r) => respond(withRequestId(r, requestId)) };
-        this.compaction = c;
+        const c2 = { respond: (r2) => respond(withRequestId(r2, requestId)) };
+        this.compaction = c2;
         this.onCompactStart();
         const finish = (reply) => this.guard("compact", () => {
-          if (this.compaction !== c) return;
+          if (this.compaction !== c2) return;
           this.compaction = void 0;
           this.onCompactEnd();
-          c.respond(reply);
+          c2.respond(reply);
         })();
         this.ctx.compact({
           customInstructions: instructions || void 0,
@@ -9316,6 +15956,17 @@ var Live = class {
         setTimeout(this.guard("stop", () => this.ctx.shutdown()), STOP_DELAY_MS);
         return;
       }
+      case "setMuted": {
+        const { requestId, muted } = body.value;
+        if (muted !== this.muted()) this.pi.appendEntry(MUTED_ENTRY, { muted });
+        this.onAnnouncementChanged();
+        return respond(accepted(requestId));
+      }
+      case "checkFolder": {
+        const { requestId } = body.value;
+        const folder = launchFolder(body.value.path);
+        return respond("problem" in folder ? errorReply(requestId, 4 /* INVALID */, folder.problem) : accepted(requestId));
+      }
       case "launch": {
         const { requestId } = body.value;
         const launcher = this.sink.launcher();
@@ -9326,7 +15977,7 @@ var Live = class {
       }
       case "answer": {
         const { requestId, value } = body.value;
-        const note = body.value.note.trim();
+        const note = value.case === "questionnaire" ? "" : body.value.note.trim();
         const turn = this.working;
         const why = this.sink.answer(body.value, () => {
           if (note && turn) this.pi.sendUserMessage(note, { deliverAs: "steer" });
@@ -9359,27 +16010,27 @@ var Live = class {
             case: "commands",
             value: {
               requestId: body.value.requestId,
-              commands: this.pi.getCommands().filter((c) => !isPircCommand(c.name)).map((c) => ({ name: c.name, description: c.description ?? "", source: SOURCE[c.source] ?? 0 /* UNSPECIFIED */ }))
+              commands: this.pi.getCommands().filter((c2) => !isPircCommand(c2.name)).map((c2) => ({ name: c2.name, description: c2.description ?? "", source: SOURCE[c2.source] ?? 0 /* UNSPECIFIED */ }))
             }
           }
         }));
       default:
-        return respond(errorReply(m.requestId, 4 /* INVALID */, body.case ? `not a request: ${body.case}` : `this session's extension (${this.versions.extension}) does not take that request; update it`));
+        return respond(errorReply(m2.requestId, 4 /* INVALID */, body.case ? `not a request: ${body.case}` : `this session's extension (${this.versions.extension}) does not take that request; update it`));
     }
   }
   // The saved sessions but this one, newest first, within one frame.
   pastSessions(requestId, all) {
     const budget = this.sink.maxPayloadBytes() - 1024;
     const current = this.ctx.sessionManager.getSessionFile();
-    const shown2 = all.filter((s) => s.path !== current).map((s) => ({
-      path: s.path,
-      sessionId: s.id,
-      cwd: s.cwd,
-      name: s.name ?? "",
-      firstPrompt: firstLine(promptText(s.firstMessage)),
-      createdAt: timestampFromDate(s.created),
-      modifiedAt: timestampFromDate(s.modified),
-      messageCount: s.messageCount
+    const shown2 = all.filter((s2) => s2.path !== current).map((s2) => ({
+      path: s2.path,
+      sessionId: s2.id,
+      cwd: s2.cwd,
+      name: s2.name ?? "",
+      firstPrompt: firstLine(promptText(s2.firstMessage)),
+      createdAt: timestampFromDate(s2.created),
+      modifiedAt: timestampFromDate(s2.modified),
+      messageCount: s2.messageCount
     }));
     return fitting(shown2.slice().reverse(), budget, (kept) => create(SessionMessageSchema, {
       body: { case: "pastSessions", value: { requestId, sessions: kept.slice().reverse(), truncated: kept.length < shown2.length } }
@@ -9390,41 +16041,340 @@ var Live = class {
     this.flushDelta();
     this.resolvePending();
     const budget = this.sink.maxPayloadBytes() - 1024;
-    const all = withNotes(historyItems(this.ctx.sessionManager.getBranch()), this.notes).map((i) => fitItem(i, budget - 256));
-    const at = afterEntryId ? all.findLastIndex((i) => i.entryId === afterEntryId) : -1;
-    if (at >= 0 && (limit === 0 || all.length - at - 1 <= limit)) {
-      const after = all.slice(at + 1);
-      const m = fitting(after, budget, (kept) => create(SessionMessageSchema, { body: { case: "history", value: create(HistorySchema, { requestId, items: kept, seq: this.seq, fromEntry: true }) } }));
-      if (m.body.case === "history" && m.body.value.items.length === after.length) return m;
+    for (const e of this.ctx.sessionManager.getBranch()) {
+      if (e.type !== "message" || e.message.role !== "toolResult") continue;
+      const blocks = imageBlocks(e.message.content);
+      if (blocks.length > 0 && !shrinkingDone(blocks)) void shrinkImages(blocks, shareOf(budget, blocks.length)).catch(() => {
+      });
+    }
+    const ui = this.sink.extensionUi();
+    const extensionUi = ui.widgets.length > 0 || ui.statuses.length > 0 ? ui : void 0;
+    const all = withNotes(historyItems(this.ctx.sessionManager.getBranch()), this.notes).map((i2) => fitItem(i2, budget - 256));
+    const at2 = afterEntryId ? all.findLastIndex((i2) => i2.entryId === afterEntryId) : -1;
+    if (at2 >= 0 && (limit === 0 || all.length - at2 - 1 <= limit)) {
+      const after = all.slice(at2 + 1);
+      const m2 = fitting(after, budget, (kept) => create(SessionMessageSchema, { body: { case: "history", value: create(HistorySchema, { requestId, items: kept, seq: this.seq, fromEntry: true, extensionUi }) } }));
+      if (m2.body.case === "history" && m2.body.value.items.length === after.length) return m2;
     }
     const items = limit > 0 ? all.slice(-limit) : all;
-    return fitting(items, budget, (kept) => create(SessionMessageSchema, { body: { case: "history", value: create(HistorySchema, { requestId, items: kept, seq: this.seq, truncated: kept.length < all.length }) } }));
+    return fitting(items, budget, (kept) => create(SessionMessageSchema, { body: { case: "history", value: create(HistorySchema, { requestId, items: kept, seq: this.seq, truncated: kept.length < all.length, extensionUi }) } }));
   }
 };
 function fitting(items, budget, build) {
   let kept = items;
-  let m = build(kept);
-  while (kept.length > 0 && toBinary(SessionMessageSchema, m).length > budget) {
+  let m2 = build(kept);
+  while (kept.length > 0 && toBinary(SessionMessageSchema, m2).length > budget) {
     kept = kept.slice(Math.max(1, Math.floor(kept.length / 8)));
-    m = build(kept);
+    m2 = build(kept);
   }
-  return m;
+  return m2;
 }
 function errorText(e) {
   return e?.message ?? String(e);
 }
-function withRequestId(m, requestId) {
-  if (m.body.case === "accepted" || m.body.case === "error") m.body.value.requestId = requestId;
-  return m;
+function withRequestId(m2, requestId) {
+  if (m2.body.case === "accepted" || m2.body.case === "error") m2.body.value.requestId = requestId;
+  return m2;
 }
 
 // extension/src/questions.ts
-import { randomBytes as randomBytes3 } from "node:crypto";
+import { randomBytes as randomBytes5 } from "node:crypto";
+
+// extension/src/tuikit.ts
+import { existsSync as existsSync4, readFileSync as readFileSync6, statSync as statSync2 } from "node:fs";
+import { dirname as dirname7, join as join8 } from "node:path";
+var KIT = "@narumitw/pi-tui-kit";
+var KIT_TESTED = /^0\.75\./;
+var isRecord = (v2) => typeof v2 === "object" && v2 !== null && !Array.isArray(v2);
+var str = (v2) => typeof v2 === "string" ? v2 : "";
+var KIT_TOOLS = {
+  // pi-plan-mode: 1-3 questions of 2-4 options, one chosen each, or the
+  // person's own words, with a note each (its question-tool.ts).
+  plan_mode_question: {
+    questions(args) {
+      if (!isRecord(args) || !Array.isArray(args.questions)) return void 0;
+      return args.questions.filter(isRecord).map((q2) => ({
+        header: str(q2.header),
+        question: str(q2.question),
+        options: (Array.isArray(q2.options) ? q2.options : []).filter(isRecord).map((o2) => ({ label: str(o2.label), description: str(o2.description) }))
+      }));
+    },
+    textMax: 4e3
+  }
+};
+function kitVersion(path) {
+  try {
+    let dir = statSync2(path).isDirectory() ? path : dirname7(path);
+    for (; ; ) {
+      const pkg = join8(dir, "node_modules", KIT, "package.json");
+      if (existsSync4(pkg)) {
+        const p2 = JSON.parse(readFileSync6(pkg, "utf8"));
+        return p2.name === KIT ? str(p2.version) : "";
+      }
+      const up = dirname7(dir);
+      if (up === dir) return "";
+      dir = up;
+    }
+  } catch {
+    return "";
+  }
+}
+var MARK2 = "\uF8FFpirc:";
+var key3 = (a2) => MARK2 + a2;
+var CLOSE = "";
+var LEFT = "\x1B[D";
+var NOTE = "n";
+var paste = (text) => `\x1B[200~${text}\x1B[201~`;
+function withKeys(kb) {
+  if (!isRecord(kb) || typeof kb.matches !== "function") return kb;
+  return new Proxy(kb, {
+    get(target, prop, receiver) {
+      if (prop === "matches") {
+        return (data, action) => typeof data === "string" && data.startsWith(MARK2) ? data === MARK2 + action : target.matches(data, action);
+      }
+      const v2 = Reflect.get(target, prop, receiver);
+      return typeof v2 === "function" ? v2.bind(target) : v2;
+    }
+  });
+}
+function noteKey(kb) {
+  try {
+    const k2 = kb;
+    return !["tui.select.cancel", "tui.select.up", "tui.select.down", "tui.select.confirm", "tui.input.tab"].some((a2) => k2.getKeys(a2).includes(NOTE));
+  } catch {
+    return false;
+  }
+}
+function keysFor(questions, replies) {
+  const keys = [];
+  const review = questions.length > 1;
+  for (const [i2, r2] of replies.entries()) {
+    const n2 = questions[i2].options.length;
+    const at2 = r2.option ?? n2;
+    for (let j2 = 0; j2 < at2; j2++) keys.push(key3("tui.select.down"));
+    if (r2.option !== void 0) {
+      if (r2.note) keys.push(NOTE, paste(r2.note), key3("tui.input.submit"));
+      keys.push(key3("tui.select.confirm"));
+    } else {
+      keys.push(key3("tui.select.confirm"), paste(r2.text ?? ""), key3("tui.input.submit"));
+      if (r2.note) keys.push(LEFT, NOTE, paste(r2.note), key3("tui.input.submit"), key3("tui.input.tab"));
+    }
+  }
+  if (review) keys.push(key3("tui.select.confirm"));
+  return keys;
+}
+var closeKeys = () => [CLOSE];
+var KIT_MENUS = [
+  // pi-plan-mode's, once a plan is complete (its interactive-ui.ts,
+  // showReadyPlanMenu).
+  {
+    title: "Proposed plan ready. What next?",
+    items: ["Implement here", "Start fresh and implement", "Export plan\u2026", "Save for later", "Stay in Plan mode", "Discard plan and exit"],
+    choices: [0, 3, 4, 5]
+  }
+];
+function kitMenu(lines) {
+  const text = lines.join("\n");
+  return KIT_MENUS.find((m2) => {
+    let at2 = text.indexOf(m2.title);
+    if (at2 < 0) return false;
+    for (const item of m2.items) {
+      at2 = text.indexOf(item, at2);
+      if (at2 < 0) return false;
+      at2 += item.length;
+    }
+    return true;
+  });
+}
+function menuKeys(index) {
+  return [...Array.from({ length: index }, () => key3("tui.select.down")), key3("tui.select.confirm")];
+}
+
+// extension/src/widgets.ts
+var WIDGET_COLUMNS = 60;
+var WIDGETS_MAX = 10;
+var LINES_MAX = 40;
+var LINE_MAX = 300;
+var STATUSES_MAX = 10;
+var STATUS_MAX = 200;
+var SEND_MS = 500;
+var LOOK_MS = 1e3;
+var own = (key4) => key4 === "pirc" || key4.startsWith("pirc-") || key4.startsWith("pirc:");
+var ORIGINALS = /* @__PURE__ */ Symbol.for("pirc.widgets.originals");
+var ESCAPES = /\x1b(?:\[[0-?]*[ -/]*[@-~]|\][^\x07\x1b]*(?:\x07|\x1b\\)|_[^\x1b]*\x1b\\|P[^\x1b]*\x1b\\|[@-Z\\-_])/g;
+function plain(s2, max) {
+  const t2 = String(s2 ?? "").replace(ESCAPES, "").replace(/\t/g, " ").replace(/[\x00-\x08\x0b-\x1f\x7f]/g, "").replace(/\s+$/, "");
+  return t2.length > max ? `${t2.slice(0, max - 1)}\u2026` : t2;
+}
+var Widgets = class {
+  constructor(onChange) {
+    this.onChange = onChange;
+  }
+  onChange;
+  widgets = /* @__PURE__ */ new Map();
+  statuses = /* @__PURE__ */ new Map();
+  last = "";
+  sentAt = -Infinity;
+  timer;
+  looking;
+  // Why wrapping failed, if it did.
+  problem = "";
+  // Wraps pi's ui object, if not already this load's; again after a newer
+  // load, or when pi makes a new one.
+  install(ui, current) {
+    try {
+      const u2 = ui;
+      const orig = u2[ORIGINALS] ?? { setWidget: u2.setWidget, setStatus: u2.setStatus };
+      if (u2[ORIGINALS] && u2.setStatus.pirc === this) return;
+      Object.defineProperty(u2, ORIGINALS, { value: orig, configurable: true });
+      const setStatus = (key4, text) => {
+        orig.setStatus.call(ui, key4, text);
+        current().status(key4, text);
+      };
+      setStatus.pirc = this;
+      u2.setStatus = setStatus;
+      u2.setWidget = ((key4, content, options) => {
+        const w2 = current();
+        if (typeof content === "function") {
+          const shown2 = { factory: content, below: options?.placement === "belowEditor" };
+          const factory = (tui2, theme) => {
+            const c2 = content(tui2, theme);
+            shown2.component = c2;
+            w2.changed();
+            return c2;
+          };
+          w2.widget(key4, shown2, false);
+          const r2 = orig.setWidget.call(ui, key4, factory, options);
+          w2.changed();
+          return r2;
+        }
+        w2.widget(key4, content === void 0 ? void 0 : { lines: Array.isArray(content) ? content.map(String) : [], below: options?.placement === "belowEditor" });
+        return orig.setWidget.call(ui, key4, content, options);
+      });
+      if (u2.setStatus !== setStatus) throw new Error("pi's ui object cannot be changed");
+      this.problem = "";
+    } catch (e) {
+      this.problem = `extensions' widgets are not shown to clients: ${e.message}`;
+    }
+  }
+  widget(key4, shown2, tell = true) {
+    if (own(key4)) return;
+    if (shown2) this.widgets.set(key4, shown2);
+    else this.widgets.delete(key4);
+    if (tell) this.changed();
+  }
+  status(key4, text) {
+    if (own(key4)) return;
+    if (text === void 0 || text === "") this.statuses.delete(key4);
+    else this.statuses.set(key4, String(text));
+    this.changed();
+  }
+  // The state as clients get it.
+  state() {
+    const widgets = [...this.widgets.entries()].slice(0, WIDGETS_MAX).flatMap(([key4, w2]) => {
+      let lines = w2.lines;
+      if (w2.component) {
+        try {
+          lines = w2.component.render(WIDGET_COLUMNS);
+        } catch {
+          lines = void 0;
+        }
+      }
+      if (!lines) return [];
+      const kept = lines.slice(0, LINES_MAX).map((l2) => plain(l2, LINE_MAX));
+      while (kept.length > 0 && kept[kept.length - 1] === "") kept.pop();
+      return kept.length > 0 ? [{ key: key4, lines: kept, belowEditor: w2.below }] : [];
+    });
+    const statuses = [...this.statuses.entries()].sort(([a2], [b2]) => a2.localeCompare(b2)).slice(0, STATUSES_MAX).map(([key4, text]) => ({ key: key4, text: plain(text.replace(/[\r\n\t]+/g, " "), STATUS_MAX) })).filter((s2) => s2.text !== "");
+    return create(ExtensionUiSchema, { widgets, statuses });
+  }
+  // Tells of the state if it differs from what was told, at most every
+  // SEND_MS; and keeps looking at drawn widgets while there are any.
+  changed() {
+    if (this.timer) return;
+    const wait = SEND_MS - (Date.now() - this.sentAt);
+    const send = () => {
+      this.timer = void 0;
+      const s2 = this.state();
+      const text = JSON.stringify(s2.widgets.map((w2) => [w2.key, w2.lines, w2.belowEditor]).concat(s2.statuses.map((x2) => [x2.key, x2.text])));
+      this.lookLater();
+      if (text === this.last) return;
+      this.last = text;
+      this.sentAt = Date.now();
+      try {
+        this.onChange();
+      } catch {
+      }
+    };
+    if (wait <= 0) send();
+    else {
+      this.timer = setTimeout(send, wait);
+      this.timer.unref?.();
+    }
+  }
+  lookLater() {
+    const drawn = [...this.widgets.values()].some((w2) => w2.component);
+    if (!drawn) {
+      clearTimeout(this.looking);
+      this.looking = void 0;
+      return;
+    }
+    if (this.looking) return;
+    this.looking = setTimeout(() => {
+      this.looking = void 0;
+      this.changed();
+    }, LOOK_MS);
+    this.looking.unref?.();
+  }
+  // Nothing shown: a new session's extensions set theirs again.
+  dispose() {
+    clearTimeout(this.timer);
+    clearTimeout(this.looking);
+    this.timer = this.looking = void 0;
+  }
+};
+
+// extension/src/questions.ts
 var TEXT_MAX = 2e3;
 var OPTION_MAX = 500;
 var OPTIONS_MAX = 200;
-var ORIGINALS = /* @__PURE__ */ Symbol.for("pirc.questions.originals");
-var clip2 = (s, n) => s.length > n ? `${s.slice(0, n - 1)}\u2026` : s;
+var ORIGINALS2 = /* @__PURE__ */ Symbol.for("pirc.questions.originals");
+var ASK_PROMPT = "rpiv:ask-user:prompt";
+var ASK_BLOCKED = "rpiv:ask-user:blocked";
+var ASK_ANSWER = "rpiv:ask-user:answer";
+var ASK_RESULT = "rpiv:ask-user:answer-result";
+var ITEMS_MAX = 8;
+var ITEM_OPTIONS_MAX = 12;
+var HEADER_MAX = 60;
+var isRecord2 = (v2) => typeof v2 === "object" && v2 !== null && !Array.isArray(v2);
+var str2 = (v2) => typeof v2 === "string" ? v2 : "";
+function watched(dialog, kit) {
+  if (typeof dialog !== "object" || dialog === null) return dialog;
+  const d2 = dialog;
+  return new Proxy(d2, {
+    get(target, prop) {
+      const v2 = Reflect.get(target, prop, target);
+      if (typeof v2 !== "function") return v2;
+      if (prop === "handleInput") {
+        return (data) => {
+          if (!kit.giving) kit.touched = true;
+          return v2.call(target, data);
+        };
+      }
+      if (prop === "handleMouse") {
+        return (event) => {
+          if (!kit.giving && (event?.type === "press" || event?.type === "click")) kit.touched = true;
+          return v2.call(target, event);
+        };
+      }
+      return v2.bind(target);
+    },
+    set(target, prop, value) {
+      return Reflect.set(target, prop, value, target);
+    }
+  });
+}
+var clip2 = (s2, n2) => s2.length > n2 ? `${s2.slice(0, n2 - 1)}\u2026` : s2;
 var Questions = class {
   constructor(onChange, onNotify = () => {
   }) {
@@ -9434,6 +16384,12 @@ var Questions = class {
   onChange;
   onNotify;
   pending = [];
+  // Where questionnaires are answered, and the verdict on the answer being
+  // given, which the extension sends back at once.
+  bus;
+  // pi's ui object, wrapped: whether another extension's editor is in use.
+  ui;
+  verdict;
   // Why wrapping failed, if it did.
   problem = "";
   notified(message, type = "info") {
@@ -9444,58 +16400,59 @@ var Questions = class {
   }
   // The questions now, oldest first.
   list() {
-    return this.pending.map((p) => p.question);
+    return this.pending.map((p2) => p2.question);
   }
   // Wraps pi's ui object, if not already this extension's; again after a
   // newer load, or when pi makes a new one.
   install(ui, current) {
     try {
-      const u = ui;
-      const kept = u[ORIGINALS];
-      const orig = kept ? { ...kept, notify: kept.notify ?? u.notify } : { select: u.select, confirm: u.confirm, input: u.input, editor: u.editor, custom: u.custom, notify: u.notify };
-      if (u[ORIGINALS] && u.select.pirc === this) return;
-      Object.defineProperty(u, ORIGINALS, { value: orig, configurable: true });
-      const select = (title, options, opts) => current().ask({ kind: 1 /* SELECT */, title, options }, opts, (o) => orig.select.call(ui, title, options, o));
+      const u2 = ui;
+      const kept = u2[ORIGINALS2];
+      const orig = kept ? { ...kept, notify: kept.notify ?? u2.notify } : { select: u2.select, confirm: u2.confirm, input: u2.input, editor: u2.editor, custom: u2.custom, notify: u2.notify };
+      if (u2[ORIGINALS2] && u2.select.pirc === this) return;
+      Object.defineProperty(u2, ORIGINALS2, { value: orig, configurable: true });
+      const select = (title, options, opts) => current().ask({ kind: 1 /* SELECT */, title, options }, opts, (o2) => orig.select.call(ui, title, options, o2));
       select.pirc = this;
-      u.select = select;
-      u.confirm = (title, message, opts) => current().ask({ kind: 2 /* CONFIRM */, title, message }, opts, (o) => orig.confirm.call(ui, title, message, o));
-      u.input = (title, placeholder, opts) => current().ask({ kind: 3 /* INPUT */, title, placeholder }, opts, (o) => orig.input.call(ui, title, placeholder, o));
-      u.editor = (title, prefill) => current().show({ kind: 4 /* EDITOR */, title }, () => orig.editor.call(ui, title, prefill));
-      u.notify = (message, type) => {
+      u2.select = select;
+      u2.confirm = (title, message, opts) => current().ask({ kind: 2 /* CONFIRM */, title, message }, opts, (o2) => orig.confirm.call(ui, title, message, o2));
+      u2.input = (title, placeholder, opts) => current().ask({ kind: 3 /* INPUT */, title, placeholder }, opts, (o2) => orig.input.call(ui, title, placeholder, o2));
+      u2.editor = (title, prefill) => current().show({ kind: 4 /* EDITOR */, title }, () => orig.editor.call(ui, title, prefill));
+      u2.notify = (message, type) => {
         orig.notify.call(ui, message, type);
         current().notified(String(message ?? ""), type ?? "info");
       };
-      u.custom = ((factory, options) => current().show({ kind: 5 /* CUSTOM */, title: "" }, () => orig.custom.call(ui, factory, options)));
-      if (u.select !== select) throw new Error("pi's ui object cannot be changed");
+      u2.custom = ((factory, options) => current().custom(factory, (f2) => orig.custom.call(ui, f2, options)));
+      if (u2.select !== select) throw new Error("pi's ui object cannot be changed");
+      this.ui = ui;
       this.problem = "";
     } catch (e) {
       this.problem = `questions cannot be answered from clients: ${e.message}`;
     }
   }
-  add(q, answerable) {
-    const options = q.options ?? [];
+  add(q2, answerable) {
+    const options = q2.options ?? [];
     const fits = options.length <= OPTIONS_MAX;
-    const p = {
+    const p2 = {
       question: create(QuestionSchema, {
-        id: randomBytes3(8).toString("hex"),
-        kind: q.kind,
-        title: clip2(q.title ?? "", TEXT_MAX),
-        message: clip2(q.message ?? "", TEXT_MAX),
-        options: fits ? options.map((o) => clip2(String(o), OPTION_MAX)) : [],
-        placeholder: clip2(q.placeholder ?? "", TEXT_MAX),
+        id: randomBytes5(8).toString("hex"),
+        kind: q2.kind,
+        title: clip2(q2.title ?? "", TEXT_MAX),
+        message: clip2(q2.message ?? "", TEXT_MAX),
+        options: fits ? options.map((o2) => clip2(String(o2), OPTION_MAX)) : [],
+        placeholder: clip2(q2.placeholder ?? "", TEXT_MAX),
         answerable: answerable && fits,
         askedAt: atMs(Date.now())
       }),
-      ...q.options ? { options: q.options } : {}
+      ...q2.options ? { options: q2.options } : {}
     };
-    this.pending.push(p);
+    this.pending.push(p2);
     this.changed();
-    return p;
+    return p2;
   }
-  remove(p) {
-    const i = this.pending.indexOf(p);
-    if (i < 0) return;
-    this.pending.splice(i, 1);
+  remove(p2) {
+    const i2 = this.pending.indexOf(p2);
+    if (i2 < 0) return;
+    this.pending.splice(i2, 1);
     this.changed();
   }
   changed() {
@@ -9506,76 +16463,334 @@ var Questions = class {
   }
   // Asked in the terminal and of clients; the first answer wins, and a
   // client's closes the terminal's dialog.
-  ask(q, opts, run2) {
+  ask(q2, opts, run2) {
     const closing = new AbortController();
     const given = opts?.signal;
     if (given?.aborted) closing.abort();
     given?.addEventListener("abort", () => closing.abort(), { once: true });
-    const p = this.add(q, true);
+    const p2 = this.add(q2, true);
     return new Promise((resolve, reject) => {
       let settled = false;
-      const settle = (f) => {
+      const settle = (f2) => {
         if (settled) return;
         settled = true;
-        this.remove(p);
-        f();
+        this.remove(p2);
+        f2();
       };
-      p.answer = (value) => {
+      p2.answer = (value) => {
         settle(() => resolve(value));
         closing.abort();
       };
-      run2({ ...opts, signal: closing.signal }).then((v) => settle(() => resolve(v)), (e) => settle(() => reject(e)));
+      run2({ ...opts, signal: closing.signal }).then((v2) => settle(() => resolve(v2)), (e) => settle(() => reject(e)));
     });
   }
   // Shown to clients until the terminal answers it.
-  show(q, run2) {
-    const p = this.add(q, false);
-    return run2().finally(() => this.remove(p));
+  show(q2, run2) {
+    const p2 = this.add(q2, false);
+    return run2().finally(() => this.remove(p2));
+  }
+  // A dialog an extension draws itself. One of an open questionnaire's is
+  // the questionnaire, shown already. A pi-tui-kit one's is given PiRC's
+  // keys, kept, and watched for the terminal's.
+  custom(factory, run2) {
+    const mine = this.pending.find((x2) => x2.toolCallId && !x2.drawn);
+    if (!mine) return this.drawnDialog(factory, run2);
+    mine.drawn = true;
+    const kit = mine.kit;
+    if (!kit) return run2(factory);
+    const kept = (tui2, theme, keybindings, done) => {
+      kit.keybindings = keybindings;
+      const made = factory(tui2, theme, withKeys(keybindings), (r2) => {
+        kit.finished = true;
+        done(r2);
+      });
+      return Promise.resolve(made).then((d2) => {
+        kit.dialog = d2;
+        return watched(d2, kit);
+      });
+    };
+    return run2(kept).finally(() => this.remove(mine));
+  }
+  // A dialog of an extension's own, shown to clients as waiting; asked as
+  // a select if it is a kit's menu PiRC knows (tuikit.ts, KIT_MENUS), when
+  // the kit is a version checked.
+  drawnDialog(factory, run2) {
+    const p2 = this.add({ kind: 5 /* CUSTOM */, title: "" }, false);
+    const dialog = {};
+    const kept = (tui2, theme, keybindings, done) => {
+      dialog.keybindings = keybindings;
+      const made = factory(tui2, theme, this.menusTested ? withKeys(keybindings) : keybindings, (r2) => {
+        dialog.finished = true;
+        done(r2);
+      });
+      if (!this.menusTested) return made;
+      return Promise.resolve(made).then((d2) => {
+        dialog.dialog = d2;
+        this.knownMenu(p2, dialog);
+        return watched(d2, dialog);
+      });
+    };
+    return run2(kept).finally(() => this.remove(p2));
+  }
+  // Whether the kit's menus are a version checked, as the tools known to
+  // use it load it (index.ts).
+  menusTested = false;
+  knownMenu(p2, dialog) {
+    try {
+      const d2 = dialog.dialog;
+      if (d2?.capturesViewportInput !== true) return;
+      const lines = d2.render?.(120);
+      if (!Array.isArray(lines)) return;
+      const menu = kitMenu(lines.map((l2) => plain(String(l2), 1e3)));
+      if (!menu || !this.pending.includes(p2)) return;
+      const options = menu.choices.map((i2) => menu.items[i2]);
+      p2.question = create(QuestionSchema, { ...p2.question, kind: 1 /* SELECT */, title: menu.title, options, answerable: true });
+      p2.options = options;
+      p2.menu = { dialog, choices: menu.choices };
+      this.changed();
+    } catch {
+    }
+  }
+  // A client's choice in a kit's menu, given as keys: why it was refused.
+  answerMenu(p2, a2) {
+    const { dialog, choices } = p2.menu;
+    if (dialog.touched) return "it is being answered in pi's terminal; answer it there";
+    const v2 = a2.value;
+    let keys;
+    if (v2.case === "dismissed") keys = closeKeys();
+    else if (v2.case === "option" && v2.value < choices.length) keys = menuKeys(choices[v2.value]);
+    else return "a select is answered with one of its options";
+    if (a2.note.trim()) return "a note cannot go with this menu's choice";
+    return this.give(p2, dialog, keys);
+  }
+  // Keys given to a kit's dialog: refused, and left to the terminal, if
+  // the dialog did not finish with them.
+  give(p2, dialog, keys) {
+    const d2 = dialog.dialog;
+    if (!d2?.handleInput) return "pi has not shown that question yet; answer again in a moment";
+    dialog.giving = true;
+    try {
+      for (const k2 of keys) {
+        if (dialog.finished) break;
+        d2.handleInput(k2);
+      }
+    } catch {
+    } finally {
+      dialog.giving = false;
+    }
+    if (!dialog.finished) {
+      dialog.touched = true;
+      p2.question.answerable = false;
+      this.changed();
+      return "pi's dialog did not take the answer; answer it in pi's terminal";
+    }
+    this.remove(p2);
+    return void 0;
+  }
+  // A tool call starting: a pi-tui-kit questionnaire if it is one of the
+  // tools known to ask through it, answerable from clients if the kit, as
+  // the tool's extension loads it, is a version checked (tuikit.ts).
+  toolStarted(toolCallId, toolName, args, tested) {
+    const tool = Object.hasOwn(KIT_TOOLS, toolName) ? KIT_TOOLS[toolName] : void 0;
+    const questions = tool?.questions(args);
+    if (!tool || !questions || questions.length === 0 || !toolCallId) return;
+    if (this.pending.some((p2) => p2.toolCallId === toolCallId)) return;
+    this.addQuestionnaire(
+      questions.map((q2) => ({ ...q2, multiSelect: false })),
+      toolCallId,
+      tested,
+      { kit: { tool } }
+    );
+  }
+  // A tool call ended: its questionnaire, if still asked, no longer is.
+  toolEnded(toolCallId) {
+    const p2 = this.pending.find((x2) => x2.kit && x2.toolCallId === toolCallId);
+    if (p2) this.remove(p2);
+  }
+  // Listens for questionnaires on pi's event bus; returns how to stop.
+  listen(bus) {
+    this.bus = bus;
+    const offs = [
+      bus.on(ASK_PROMPT, (d2) => this.questionnaire(d2)),
+      bus.on(ASK_BLOCKED, (d2) => {
+        if (isRecord2(d2) && d2.active === false && typeof d2.toolCallId === "string") this.closeQuestionnaire(d2.toolCallId);
+      }),
+      bus.on(ASK_RESULT, (d2) => {
+        if (isRecord2(d2) && this.verdict && d2.requestId === this.verdict.requestId) this.verdict.result = d2;
+      })
+    ];
+    return () => {
+      for (const off of offs) off();
+      if (this.bus === bus) this.bus = void 0;
+    };
+  }
+  // A questionnaire opened: asked of clients until it closes. One without
+  // its tool call's ID (an older extension) cannot be answered from here.
+  questionnaire(d2) {
+    if (!isRecord2(d2) || !Array.isArray(d2.questions) || d2.questions.length === 0) return;
+    const toolCallId = str2(d2.toolCallId);
+    if (toolCallId && this.pending.some((p2) => p2.toolCallId === toolCallId)) return;
+    const items = d2.questions.filter(isRecord2).map((q2) => ({
+      header: str2(q2.header),
+      question: str2(q2.question),
+      multiSelect: q2.multiSelect === true,
+      options: (Array.isArray(q2.options) ? q2.options : []).filter(isRecord2).map((o2) => ({ label: str2(o2.label), description: str2(o2.description) }))
+    }));
+    this.addQuestionnaire(items, toolCallId, toolCallId !== "", {});
+  }
+  addQuestionnaire(given, toolCallId, answerable, more) {
+    const items = given.map((i2) => ({
+      header: clip2(i2.header, HEADER_MAX),
+      question: clip2(i2.question, TEXT_MAX),
+      multiSelect: i2.multiSelect,
+      options: i2.options.map((o2) => ({ label: clip2(o2.label, OPTION_MAX), description: clip2(o2.description, OPTION_MAX) }))
+    }));
+    const fits = items.length <= ITEMS_MAX && items.every((i2) => i2.options.length <= ITEM_OPTIONS_MAX);
+    const p2 = {
+      question: create(QuestionSchema, {
+        id: randomBytes5(8).toString("hex"),
+        kind: 6 /* QUESTIONNAIRE */,
+        title: items[0]?.question ?? "",
+        message: items.length > 1 ? `and ${items.length - 1} more question${items.length > 2 ? "s" : ""}` : "",
+        items: fits ? items : [],
+        answerable: fits && answerable,
+        askedAt: atMs(Date.now())
+      }),
+      ...toolCallId ? { toolCallId } : {},
+      ...more
+    };
+    this.pending.push(p2);
+    this.changed();
+  }
+  // A client's answer to a pi-tui-kit questionnaire, given as keys to its
+  // dialog: why it was refused, if it was.
+  answerKit(p2, a2) {
+    const kit = p2.kit;
+    const dialog = kit.dialog;
+    if (!dialog?.handleInput) return "pi has not shown that question yet; answer again in a moment";
+    if (kit.touched) return "it is being answered in pi's terminal; answer it there";
+    const v2 = a2.value;
+    let keys;
+    if (v2.case === "dismissed") keys = closeKeys();
+    else if (v2.case === "questionnaire") {
+      const why = repliesProblem(p2.question, v2.value);
+      if (why) return why;
+      const last = v2.value.replies.length - 1;
+      const replies = v2.value.replies.map((r2, i2) => {
+        const note = [r2.note.trim(), i2 === last ? a2.note.trim() : ""].filter(Boolean).join("\n\n");
+        if (r2.options.length > 0) return { option: r2.options[0], ...note ? { note } : {} };
+        if (last === 0) return { text: note ? `${r2.text}
+
+${note}` : r2.text };
+        return { text: r2.text, ...note ? { note } : {} };
+      });
+      if (replies.some((r2) => (r2.text?.length ?? 0) > kit.tool.textMax || (r2.note?.length ?? 0) > kit.tool.textMax)) return `an answer or note takes at most ${kit.tool.textMax} characters`;
+      const written = replies.some((r2) => r2.text !== void 0 || r2.note);
+      if (written && this.ui?.getEditorComponent?.()) return "with another editor in pi, only options can be chosen from here; write in pi's terminal";
+      if (replies.some((r2) => r2.note) && !noteKey(kit.keybindings)) return "n is bound to another key in pi, so notes can be added only in pi's terminal";
+      keys = keysFor(p2.question.items, replies);
+    } else return "a questionnaire is answered with a reply to each of its questions";
+    return this.give(p2, kit, keys);
+  }
+  closeQuestionnaire(toolCallId) {
+    const p2 = this.pending.find((x2) => x2.toolCallId === toolCallId);
+    if (p2) this.remove(p2);
+  }
+  // A client's answer to a questionnaire, given through the extension's
+  // event: why it was refused, if it was.
+  answerQuestionnaire(p2, a2) {
+    const v2 = a2.value;
+    let payload;
+    if (v2.case === "dismissed") payload = { cancel: true };
+    else if (v2.case === "questionnaire") {
+      const why = repliesProblem(p2.question, v2.value);
+      if (why) return why;
+      payload = {
+        answers: v2.value.replies.map((r2, i2) => ({
+          questionIndex: i2,
+          ...r2.options.length > 0 ? { optionIndexes: [...r2.options] } : {},
+          ...r2.text.trim() ? { text: r2.text } : {},
+          ...r2.note.trim() ? { notes: r2.note } : {}
+        })),
+        ...a2.note.trim() ? { globalNote: a2.note } : {}
+      };
+    } else return "a questionnaire is answered with a reply to each of its questions";
+    const bus = this.bus;
+    if (!bus) return "that question can be answered only in pi's terminal";
+    const requestId = randomBytes5(8).toString("hex");
+    const verdict = { requestId };
+    this.verdict = verdict;
+    try {
+      bus.emit(ASK_ANSWER, { toolCallId: p2.toolCallId, requestId, ...payload });
+    } finally {
+      this.verdict = void 0;
+    }
+    const result = verdict.result;
+    if (!result) return "the extension asking did not take the answer; update rpiv-ask-user-question, or answer in pi's terminal";
+    if (result.ok !== true) return result.code === "not_found" ? "that question is no longer asked" : `the extension refused the answer: ${clip2(str2(result.reason) || str2(result.code), 300)}`;
+    this.remove(p2);
+    return void 0;
   }
   // A client's answer: why it cannot be taken, or undefined once given.
   // giving runs once the answer is known to fit, just before the extension
   // gets it: where a note is queued for pi, so that the model reads it
   // with what follows from the answer (live.ts).
-  answer(a, giving = () => {
+  answer(a2, giving = () => {
   }) {
-    const p = this.pending.find((x) => x.question.id === a.questionId);
-    if (!p) return "that question is no longer asked";
-    if (!p.question.answerable || !p.answer) return "that question can be answered only in pi's terminal";
-    const v = a.value;
-    const noted = a.note.trim() !== "";
-    if (noted && (v.case === "dismissed" || v.case === "text")) return "a note goes with an option or a yes or no";
+    const p2 = this.pending.find((x2) => x2.question.id === a2.questionId);
+    if (!p2) return "that question is no longer asked";
+    const v2 = a2.value;
+    const noted = a2.note.trim() !== "";
+    if (p2.question.kind === 6 /* QUESTIONNAIRE */ && p2.question.answerable) {
+      if (noted && v2.case === "dismissed") return "a note goes with the answers";
+      return p2.kit ? this.answerKit(p2, a2) : this.answerQuestionnaire(p2, a2);
+    }
+    if (p2.menu && p2.question.answerable) return this.answerMenu(p2, a2);
+    if (!p2.question.answerable || !p2.answer) return "that question can be answered only in pi's terminal";
+    if (noted && (v2.case === "dismissed" || v2.case === "text")) return "a note goes with an option or a yes or no";
     let value;
-    if (v.case === "dismissed") {
-      value = p.question.kind === 2 /* CONFIRM */ ? false : void 0;
+    if (v2.case === "dismissed") {
+      value = p2.question.kind === 2 /* CONFIRM */ ? false : void 0;
     } else {
-      switch (p.question.kind) {
+      switch (p2.question.kind) {
         case 1 /* SELECT */:
-          if (v.case !== "option" || v.value >= (p.options?.length ?? 0)) return "a select is answered with one of its options";
-          value = p.options[v.value];
+          if (v2.case !== "option" || v2.value >= (p2.options?.length ?? 0)) return "a select is answered with one of its options";
+          value = p2.options[v2.value];
           break;
         case 2 /* CONFIRM */:
-          if (v.case !== "confirmed") return "a confirm is answered yes or no";
-          value = v.value;
+          if (v2.case !== "confirmed") return "a confirm is answered yes or no";
+          value = v2.value;
           break;
         case 3 /* INPUT */:
-          if (v.case !== "text") return "an input is answered with text";
-          value = v.value;
+          if (v2.case !== "text") return "an input is answered with text";
+          value = v2.value;
           break;
         default:
           return "that question can be answered only in pi's terminal";
       }
     }
     giving();
-    p.answer(value);
+    p2.answer(value);
     return void 0;
   }
 };
-
-// extension/src/hosted/enabled.ts
-var HOSTED = true ? false : true;
+function repliesProblem(q2, a2) {
+  if (a2.replies.length !== q2.items.length) return `a questionnaire of ${q2.items.length} questions takes ${q2.items.length} replies`;
+  for (const [i2, r2] of a2.replies.entries()) {
+    const item = q2.items[i2];
+    const n2 = `question ${i2 + 1}`;
+    if (r2.options.some((o2) => o2 >= item.options.length)) return `${n2} has no such option`;
+    if (new Set(r2.options).size !== r2.options.length) return `${n2} has an option twice`;
+    const own2 = r2.text.trim() !== "";
+    if (item.multiSelect ? r2.options.length === 0 && !own2 : r2.options.length + (own2 ? 1 : 0) !== 1) {
+      return item.multiSelect ? `${n2} takes options, your own answer, or both` : `${n2} takes one option or your own answer`;
+    }
+  }
+  return void 0;
+}
 
 // extension/src/host.ts
-var isChange = (c) => c !== void 0 && Object.hasOwn(REQUESTS, c) && REQUESTS[c] === "change";
+var isChange = (c2) => c2 !== void 0 && Object.hasOwn(REQUESTS, c2) && REQUESTS[c2] === "change";
 var IDEMPOTENCY_ENTRIES = 1e3;
 var RETRYABLE = /* @__PURE__ */ new Set([8 /* BUSY */, 9 /* TIMEOUT */, 13 /* PI_FAILED */, 4 /* INVALID */, 7 /* SESSION_GONE */]);
 var HANDOVER_MS = 3e4;
@@ -9590,12 +16805,12 @@ var Host = class _Host {
   config;
   key;
   conn;
-  // In a hosted account: the anchor, and why it no longer lets this host
-  // serve, if so.
-  anchor;
-  anchorProblem;
-  // Bumped by every connect, so that a hosted connect still reading the
-  // anchor gives way to a later one.
+  // In a hosted account (account.ts) instead of conn.
+  hosted;
+  hostedStatus;
+  joining;
+  // Each connect() counts, so a hosted account still opening is dropped
+  // when another connect() came since.
   connects = 0;
   state = { kind: "stopped" };
   live;
@@ -9630,10 +16845,22 @@ var Host = class _Host {
     this.live?.onQuestionsChanged();
     if (this.state.kind === "ready") this.live?.onAnnouncementChanged();
   }, (message, type) => this.live?.onNotify(message, type));
+  // What other extensions show around pi's input, shown to clients too.
+  widgets = new Widgets(() => this.live?.onExtensionUi());
+  // Why extensions' messages reach clients only with History, if they do.
+  messagesProblem = "";
   // The Launch that started this process, if one did.
   launchId = process.env[LAUNCH_ENV] ?? "";
+  // Whether this process only starts agents (pi --pirc-launcher), set at
+  // each session_start.
+  startsAgents = false;
+  // A newer release of the extension, when a launcher has found one.
+  newerRelease = "";
   // The host this one took over from, until it is let go (HANDOVER_MS).
   predecessor;
+  // Files on their way from clients, and those saved for sessions.
+  uploads = new Uploads();
+  swept = false;
   // A host for this process, taking over from the one another version of
   // the extension made, if any: the same instance, with sequence numbers
   // carrying on, so clients see the session continue. The old host keeps
@@ -9641,45 +16868,46 @@ var Host = class _Host {
   // any reload), until this one has announced: the relay ends the sessions
   // of a connection that closes, but lets a newer one take a session over.
   static succeeding(previous, instanceId, versions) {
-    const p = previous;
-    const host = new _Host(p?.instanceId ?? instanceId, versions);
-    if (!p) return host;
-    for (const [id, seq] of p.seqs ?? []) host.seqs.set(id, seq);
-    for (const [k, v] of p.replies ?? []) if (v !== "pending" && typeof v === "object") host.replies.set(k, v);
-    for (const [id, n] of p.notices ?? []) host.notices.set(id, n);
-    for (const live of [p.suspended, p.live]) {
+    const p2 = previous;
+    const host = new _Host(p2?.instanceId ?? instanceId, versions);
+    if (!p2) return host;
+    for (const [id, seq] of p2.seqs ?? []) host.seqs.set(id, seq);
+    for (const [k2, v2] of p2.replies ?? []) if (v2 !== "pending" && typeof v2 === "object") host.replies.set(k2, v2);
+    for (const [id, n2] of p2.notices ?? []) host.notices.set(id, n2);
+    for (const live of [p2.suspended, p2.live]) {
       if (!live) continue;
       host.seqs.set(live.sessionId, live.lastSeq);
       if (live.notice) host.notices.set(live.sessionId, live.notice);
     }
     const timer = setTimeout(() => host.releasePredecessor(), HANDOVER_MS);
     timer.unref();
-    host.predecessor = { host: p, timer, announced: false };
+    host.predecessor = { host: p2, timer, announced: false };
     return host;
   }
   releasePredecessor() {
-    const p = this.predecessor;
-    if (!p) return;
+    const p2 = this.predecessor;
+    if (!p2) return;
     this.predecessor = void 0;
-    clearTimeout(p.timer);
-    const old = p.host;
+    clearTimeout(p2.timer);
+    const old = p2.host;
     try {
       const lives = [old.suspended, old.live];
       old.live = old.suspended = void 0;
       for (const live of lives) live?.dispose();
       old.conn?.stop();
+      old.hosted?.stop();
     } catch (e) {
       this.fail("previous version", e);
     }
   }
   // Lets the predecessor go shortly after this host first announces.
   announced() {
-    const p = this.predecessor;
-    if (!p || p.announced) return;
-    p.announced = true;
-    clearTimeout(p.timer);
-    p.timer = setTimeout(() => this.releasePredecessor(), HANDOVER_AFTER_ANNOUNCE_MS);
-    p.timer.unref();
+    const p2 = this.predecessor;
+    if (!p2 || p2.announced) return;
+    p2.announced = true;
+    clearTimeout(p2.timer);
+    p2.timer = setTimeout(() => this.releasePredecessor(), HANDOVER_AFTER_ANNOUNCE_MS);
+    p2.timer.unref();
   }
   // The live session that `pi` belongs to, if it is still current.
   liveFor(pi) {
@@ -9699,6 +16927,14 @@ var Host = class _Host {
     this.log(this.lastError);
   }
   bind(pi, ctx, ev) {
+    if (!this.swept) {
+      this.swept = true;
+      try {
+        this.uploads.sweep();
+      } catch (e) {
+        this.fail("attachments", e);
+      }
+    }
     const id = ctx.sessionManager.getSessionId();
     if (this.suspended?.sessionId === id) {
       this.live = this.suspended;
@@ -9708,12 +16944,12 @@ var Host = class _Host {
     } else {
       if (this.suspended) this.endSession(this.suspended);
       if (this.live) this.endSession(this.live);
-      this.live = new Live(pi, ctx, this, () => this.key?.publicKey ?? new Uint8Array(), this.instanceId, ev.reason, this.previousSessionId, this.versions, this.seqs.get(id), this.notices.get(id));
+      this.live = new Live(pi, ctx, this, () => this.hosted?.signingKey ?? this.key?.publicKey ?? new Uint8Array(), this.instanceId, ev.reason, this.previousSessionId, this.versions, this.seqs.get(id), this.notices.get(id));
     }
     this.suspended = void 0;
     this.log(`session ${id} (${ev.reason})`);
     void this.places.refresh();
-    if (!this.conn) this.connect();
+    if (!this.conn && !this.hosted) this.connect();
     else if (this.state.kind === "ready") this.announce(this.live);
     this.showStatus();
   }
@@ -9731,6 +16967,8 @@ var Host = class _Host {
     this.endSession(live);
     if (reason === "quit") {
       this.conn?.stop();
+      this.hosted?.stop();
+      this.hosted = void 0;
       this.releasePredecessor();
     }
   }
@@ -9738,81 +16976,24 @@ var Host = class _Host {
     this.seqs.set(live.sessionId, live.lastSeq);
     this.notices.set(live.sessionId, live.notice);
     live.dispose();
-    this.conn?.send(create(FrameSchema, { body: { case: "sessionEnd", value: { session: live.ref } } }));
+    try {
+      this.uploads.endSession(live.sessionId);
+    } catch (e) {
+      this.fail("attachments", e);
+    }
+    if (this.hosted) this.hosted.end(live);
+    else this.conn?.send(create(FrameSchema, { body: { case: "sessionEnd", value: { session: live.ref } } }));
   }
   // (Re)connects with the current configuration; token, when given, is a
   // registration token from /pirc enrol.
   connect(token) {
+    const n2 = ++this.connects;
     this.conn?.stop();
     this.conn = void 0;
-    this.anchor = void 0;
-    this.anchorProblem = void 0;
-    const attempt = ++this.connects;
-    if (HOSTED) {
-      void this.connectHosted(attempt).then((hosted) => {
-        if (!hosted && attempt === this.connects) this.connectSelfHosted(token);
-      }, (e) => {
-        this.fail("hosted", e);
-        this.showStatus();
-      });
-      return;
-    }
-    this.connectSelfHosted(token);
-  }
-  // A machine whose anchor says it joined a hosted account: true when it
-  // has one, connected or not.
-  async connectHosted(attempt) {
-    const { Anchor } = await Promise.resolve().then(() => (init_anchor(), anchor_exports));
-    const anchor = await Anchor.read();
-    if (!anchor) return false;
-    if (attempt !== this.connects) return true;
-    this.anchor = anchor;
-    try {
-      this.config = loadConfig();
-    } catch (e) {
-      this.fail("config", e);
-    }
-    if (process.env.PIRC_RELAY) {
-      this.fail("hosted", new Error("PIRC_RELAY is set: a computer in a hosted account does not connect while it is; unset it"));
-      this.showStatus();
-      return true;
-    }
-    const state = anchor.state((this.key ??= loadOrCreateKey(this.config?.keyFile ?? "")).publicKey, (await anchor.refresh()).forks);
-    if (state.kind !== "joined") {
-      this.onAnchor(state);
-      return true;
-    }
-    const key2 = this.key;
-    const { HostedTransport } = await Promise.resolve().then(() => (init_transport(), transport_exports));
-    if (attempt !== this.connects) return true;
-    this.conn = new HostedTransport(
-      { anchor, signer: { publicKey: key2.publicKey, sign: async (m) => signWith(key2, m) }, instanceId: this.instanceId },
-      {
-        onFrame: (f) => this.onFrame(f),
-        onState: (s) => this.onState(s),
-        onAnchor: (s) => this.onAnchor(s),
-        log: (m) => this.log(`hosted: ${m}`),
-        fail: (where, e) => this.fail(where, e)
-      }
-    );
-    this.conn.start();
-    return true;
-  }
-  // The anchor no longer lets this host serve. Removed: the anchor goes,
-  // as on a phone its keys (docs/e2e.md, section 3, Removal); a fork or a
-  // failed join: the anchor stays, and /pirc join is needed.
-  onAnchor(s) {
-    this.anchorProblem = s;
-    this.conn?.stop();
-    this.conn = void 0;
-    this.log(`hosted: ${s.kind}`);
-    if (s.kind === "removed") {
-      void Promise.resolve().then(() => (init_anchor(), anchor_exports)).then(({ Anchor }) => Anchor.remove(), (e) => this.fail("hosted", e));
-    }
+    this.hosted?.stop();
+    this.hosted = void 0;
+    this.hostedStatus = void 0;
     this.state = { kind: "stopped" };
-    this.showStatus();
-  }
-  connectSelfHosted(token) {
     let config;
     try {
       config = loadConfig();
@@ -9821,6 +17002,15 @@ var Host = class _Host {
       return this.showStatus();
     }
     this.config = config;
+    let joined;
+    try {
+      joined = hasAccount(accountDir(configPath()));
+    } catch (e) {
+      this.fail("account", e);
+      return this.showStatus();
+    }
+    if (joined) return this.connectHosted(n2, config);
+    if (config.relay?.startsWith("pirc-e2e:")) return this.showStatus();
     if (!config.relay || config.removed) return this.showStatus();
     try {
       this.key = loadOrCreateKey(config.keyFile);
@@ -9836,8 +17026,8 @@ var Host = class _Host {
         token: token ?? config.token,
         label: config.label,
         software: `pirc-extension/${this.versions.extension}`,
-        onFrame: (f) => this.onFrame(f),
-        onState: (s) => this.onState(s),
+        onFrame: (f2) => this.onFrame(f2),
+        onState: (s2) => this.onState(s2),
         onRegistered: () => this.log("connected with the registration token"),
         onError: (where, e) => this.fail(where, e)
       });
@@ -9847,19 +17037,114 @@ var Host = class _Host {
     }
     this.conn.start();
   }
-  onState(s) {
-    this.state = s;
-    this.log(`relay ${s.kind}${"reason" in s ? `: ${s.reason}` : ""}`);
-    if (s.kind === "refused" && s.removed && this.config) {
-      const at = /* @__PURE__ */ new Date();
-      this.config = { ...this.config, removed: at.toISOString() };
+  // /pirc join, at pi's terminal: the code shown in a widget until the
+  // join ends; on success the account folder replaces any before it.
+  join(origin, ui) {
+    if (process.env.PIRC_RELAY !== void 0) return ui.notify("pirc: unset PIRC_RELAY first: every PiRC on this machine reads it, older ones too", "error");
+    this.joining?.cancel();
+    const run2 = async () => {
+      const [e2e, noise2] = await Promise.all([load(), load2()]);
+      const j2 = new ComputerJoin({ origin, e2e, noise: noise2, open: wsSocket, random: (n2) => new Uint8Array(randomBytes6(n2)), log: (m2) => this.log(m2) });
+      this.joining = j2;
+      ui.setWidget("pirc-join", [
+        "PiRC: paste this into PiRC on the account's phone, or scan the code below with it.",
+        "Whoever uses it gets full control of this machine. It works once, for ten minutes.",
+        j2.text,
+        ...qrLines(j2.text)
+      ]);
       try {
-        saveRemoved(at);
+        const joined = await j2.start();
+        saveRelay(HOSTED_MARKER);
+        writeAccount(accountDir(configPath()), joined.secrets, joined.info, joined.lists);
+        this.connect();
+        ui.notify(`pirc: joined the account, approved by '${joined.phoneName || "the account's phone"}'. If your phone does not show this computer now, run /pirc leave.`, "info");
+      } catch (e) {
+        if (this.joining === j2) ui.notify(`pirc: not joined: ${e.message}`, "error");
+      } finally {
+        if (this.joining === j2) {
+          this.joining = void 0;
+          ui.setWidget("pirc-join", void 0);
+        }
+      }
+    };
+    run2().catch((e) => {
+      this.fail("join", e);
+      ui.notify(`pirc: not joined: ${e.message}`, "error");
+    });
+  }
+  inAccount() {
+    return hasAccount(accountDir(configPath()));
+  }
+  // /pirc leave: the account folder goes; host.json keeps the marker, so
+  // no older PiRC connects anywhere in its place.
+  leave() {
+    this.joining?.cancel();
+    const dir = accountDir(configPath());
+    if (!hasAccount(dir)) return "pirc: this computer is in no hosted account";
+    this.hosted?.stop();
+    this.hosted = void 0;
+    removeAccount(dir);
+    this.connect();
+    return "pirc: left the account. Remove this computer on the account's phone too.";
+  }
+  // A computer in a hosted account: never the relay host.json names, and
+  // not while PIRC_RELAY is set, since every install on this machine,
+  // older ones included, reads it (docs/e2e.md, section 9).
+  connectHosted(n2, config) {
+    if (process.env.PIRC_RELAY !== void 0) {
+      this.hostedStatus = { kind: "refused", reason: "PIRC_RELAY is set: unset it, since every PiRC on this machine reads it, older ones too" };
+      return this.showStatus();
+    }
+    this.hostedStatus = { kind: "connecting" };
+    const dir = accountDir(configPath());
+    Hosted.open(dir, {
+      instanceId: this.instanceId,
+      computerName: config.label,
+      lives: () => [this.live, this.suspended].filter((l2) => l2 !== void 0),
+      announce: (live) => this.announce(live),
+      request: (sessionId, clientKey, m2, deliver) => this.request(sessionId, clientKey, m2, deliver),
+      onStatus: (s2) => this.onHostedStatus(s2),
+      log: (m2) => this.log(m2),
+      fail: (where, e) => this.fail(where, e)
+    }).then(
+      (h2) => {
+        if (n2 !== this.connects) return h2.stop();
+        this.hosted = h2;
+        h2.start();
+      },
+      (e) => {
+        if (n2 !== this.connects) return;
+        this.fail("account", e);
+        this.hostedStatus = { kind: "refused", reason: `the account files: ${e.message}` };
+        this.showStatus();
+      }
+    );
+    this.showStatus();
+  }
+  onHostedStatus(s2) {
+    this.hostedStatus = s2;
+    this.log(`hosted ${s2.kind}${"reason" in s2 ? `: ${s2.reason}` : ""}`);
+    this.state = s2.kind === "ready" ? { kind: "ready", maxFrameBytes: HOSTED_PAYLOAD_BYTES + 512 } : s2.kind === "connecting" ? { kind: "connecting" } : { kind: "offline", reason: s2.kind };
+    if (s2.kind === "ready") {
+      if (this.live) this.announce(this.live);
+      if (this.suspended) this.announce(this.suspended);
+      void this.places.refresh();
+    }
+    this.showStatus();
+  }
+  onState(s2) {
+    this.state = s2;
+    this.log(`relay ${s2.kind}${"reason" in s2 ? `: ${s2.reason}` : ""}`);
+    if (s2.kind === "refused" && s2.removed && this.config) {
+      const at2 = /* @__PURE__ */ new Date();
+      this.config = { ...this.config, removed: at2.toISOString() };
+      try {
+        saveRemoved(at2);
       } catch (e) {
         this.fail("config", e);
       }
     }
-    if (s.kind === "ready") {
+    if (s2.kind === "ready") {
       if (this.live) this.announce(this.live);
       if (this.suspended) this.announce(this.suspended);
       void this.places.refresh();
@@ -9867,19 +17152,30 @@ var Host = class _Host {
     this.showStatus();
   }
   statusText() {
-    const s = this.state;
-    switch (this.anchorProblem?.kind) {
-      case "removed":
-        return "pirc: removed from the account";
-      case "fork":
-        return "pirc: stopped: the account's list has forked";
-      case "join-failed":
-        return "pirc: the join did not take";
+    const h2 = this.hostedStatus;
+    if (h2) {
+      switch (h2.kind) {
+        case "ready":
+          return "pirc: online";
+        case "connecting":
+          return "pirc: connecting";
+        case "stopped":
+          return "pirc: off";
+        case "removed":
+          return "pirc: removed from the account";
+        case "left":
+          return "pirc: left the account, or joined another, in another pi on this computer; /pirc reconnect takes the account as it now is";
+        case "conflict":
+          return `pirc: the account's phone signed two lists numbered ${h2.counter}; run /pirc leave and join again`;
+        default:
+          return `pirc: ${h2.kind}`;
+      }
     }
-    if (!this.anchor && !this.config?.relay) return "pirc: not enrolled";
-    if (!this.anchor && this.config?.relay?.startsWith("pirc-e2e:")) return "pirc: left the account";
-    if (!this.anchor && this.config?.removed) return "pirc: removed from the relay";
-    switch (s.kind) {
+    const s2 = this.state;
+    if (!this.config?.relay) return "pirc: not enrolled";
+    if (this.config.relay.startsWith("pirc-e2e:")) return "pirc: left the account";
+    if (this.config.removed) return "pirc: removed from the relay";
+    switch (s2.kind) {
       case "ready":
         return "pirc: online";
       case "connecting":
@@ -9896,38 +17192,29 @@ var Host = class _Host {
   }
   statusReport() {
     const lines = [this.statusText()];
-    const c = this.config;
-    const a = this.anchor;
-    if (a) {
-      lines.push(`account ${a.account.accountId.slice(0, 16)} on ${a.account.origin}, end-to-end encrypted`);
-      lines.push(`joined ${a.account.joinedAt}, approved by ${a.account.approverName ? `'${a.account.approverName}'` : a.account.approver.slice(0, 16)}`);
-      lines.push(`list version ${a.latest.body.number}`);
-      if (this.key) lines.push(`key ${Buffer.from(this.key.publicKey).toString("base64url")}`);
-    } else if (c) {
-      lines.push(`config ${c.path}`);
-      if (c.relay) lines.push(`relay ${c.relay}`);
-      lines.push(`key ${c.keyFile}${this.key ? ` (${Buffer.from(this.key.publicKey).toString("base64url")})` : ""}`);
-      lines.push(`label asked for ${c.label} (the relay's name for this machine may differ: pirc-relay list)`);
+    const c2 = this.config;
+    const h2 = this.hosted;
+    if (this.hostedStatus) {
+      lines.push(`account ${accountDir(configPath())}`);
+      if (h2) lines.push(`relay ${h2.info.origin}`, `key ${Buffer.from(h2.signingKey).toString("base64url")}`, `list version ${h2.listCounter}`);
+      if ("reason" in this.hostedStatus) lines.push(`relay said: ${this.hostedStatus.reason}`);
+    } else if (c2) {
+      lines.push(`config ${c2.path}`);
+      if (c2.relay) lines.push(`relay ${c2.relay}`);
+      lines.push(`key ${c2.keyFile}${this.key ? ` (${Buffer.from(this.key.publicKey).toString("base64url")})` : ""}`);
+      lines.push(`label asked for ${c2.label} (the relay's name for this machine may differ: pirc-relay list)`);
     }
     if ("reason" in this.state) lines.push(`relay said: ${this.state.reason}`);
     if (this.live) lines.push(`session ${this.live.sessionId}, instance ${this.instanceId}`);
     const range = piRangeNote(this.versions.pi);
     if (range) lines.push(range);
     if (this.dialogs.problem) lines.push(this.dialogs.problem);
+    if (this.widgets.problem) lines.push(this.widgets.problem);
+    if (this.messagesProblem) lines.push(this.messagesProblem);
     if (this.lastError) lines.push(`last error: ${this.lastError}`);
-    const p = this.anchorProblem;
-    if (p?.kind === "removed") lines.push("a client removed this computer from the account; to join again: /pirc join");
-    if (p?.kind === "fork") lines.push(`two versions ${p.number} of the account's list, neither withdrawn: this computer cannot tell which is its account's, so it serves nothing until /pirc join is run again here`);
-    if (p?.kind === "join-failed") lines.push("the version that added this computer was withdrawn; join again with /pirc join");
-    if (!a && c?.removed) lines.push(`removed from the relay ${c.removed}; to join again: /pirc enrol <relay-url> [token]`);
-    if (!a && !c?.relay) lines.push("enrol with: /pirc enrol <relay-url> [token]; without a token, approve this key in the web app or with pirc-relay approve");
+    if (c2?.removed) lines.push(`removed from the relay ${c2.removed}; to join again: /pirc enrol <relay-url> [token]`);
+    if (!c2?.relay) lines.push("enrol with: /pirc enrol <relay-url> [token]; without a token, approve this key in the web app or with pirc-relay approve");
     return lines.join("\n");
-  }
-  // This machine's key as a signer, and its name, for /pirc join.
-  joinIdentity() {
-    const config = loadConfig();
-    const key2 = this.key ??= loadOrCreateKey(config.keyFile);
-    return { signer: { publicKey: key2.publicKey, sign: async (m) => signWith(key2, m) }, name: config.label };
   }
   // Says something at pi's terminal, through the session's context.
   notify(message, type) {
@@ -9939,8 +17226,9 @@ var Host = class _Host {
   // The footer shows only what needs attention: online, the usual state,
   // takes no line.
   showStatus() {
+    const online = this.hostedStatus ? this.hostedStatus.kind === "ready" : this.state.kind === "ready" && this.config?.relay && !this.config.removed;
     try {
-      this.live?.ctx.ui.setStatus("pirc", this.state.kind === "ready" && this.config?.relay && !this.config.removed ? void 0 : this.statusText());
+      this.live?.ctx.ui.setStatus("pirc", online ? void 0 : this.statusText());
     } catch {
     }
   }
@@ -9957,26 +17245,33 @@ var Host = class _Host {
     this.showStatus();
   }
   // --- Sink -------------------------------------------------------------
-  routed(session, clientKey, m) {
+  routed(session, clientKey, m2) {
     this.conn?.send(create(FrameSchema, {
-      body: { case: "routed", value: { session, clientKey, payload: toBinary(SessionMessageSchema, m) } }
+      body: { case: "routed", value: { session, clientKey, payload: toBinary(SessionMessageSchema, m2) } }
     }));
   }
-  broadcast(live, m) {
-    if (live === this.live) this.routed(live.ref, new Uint8Array(), m);
+  broadcast(live, m2) {
+    if (live !== this.live) return;
+    if (this.hosted) this.hosted.broadcast(live.sessionId, m2);
+    else this.routed(live.ref, new Uint8Array(), m2);
   }
-  reply(live, clientKey, m) {
-    this.routed(live.ref, clientKey, m);
+  reply(live, clientKey, m2) {
+    this.routed(live.ref, clientKey, m2);
   }
   // With push set for a notice not yet announced with it, as one raised
-  // while the relay was out of reach (docs/design.md, section 12, step 13).
+  // while the relay was out of reach (docs/design.md, section 12, step 13);
+  // never for a session whose notifications are muted, whose notices count
+  // as pushed so that unmuting wakes no phone for them.
   announce(live) {
     if (this.state.kind !== "ready") return;
     const number = live.notice.notice?.number;
-    const push = number !== void 0 && number > live.notice.pushed;
+    const fresh = number !== void 0 && number > live.notice.pushed;
+    const muted = fresh && live.muted();
+    const push = fresh && !muted;
     let sent;
     try {
-      sent = this.conn?.send(create(FrameSchema, {
+      if (this.hosted) sent = this.hosted.announce(live, push);
+      else sent = this.conn?.send(create(FrameSchema, {
         body: { case: "sessionAnnounce", value: { session: live.ref, payload: live.announcementBytes(), push } }
       }));
     } catch (e) {
@@ -9984,11 +17279,19 @@ var Host = class _Host {
       return;
     }
     if (!sent) return;
-    if (push) live.notice = { ...live.notice, pushed: number };
+    if (push || muted) live.notice = { ...live.notice, pushed: number };
     this.announced();
   }
   place() {
     return this.places.current;
+  }
+  // Sends the announcement again, when something in it changed outside
+  // the session.
+  announceAgain() {
+    if (this.state.kind === "ready") this.live?.onAnnouncementChanged();
+  }
+  updateAvailable() {
+    return this.newerRelease;
   }
   launcher() {
     return this.launchers.current;
@@ -9996,15 +17299,27 @@ var Host = class _Host {
   questions() {
     return this.dialogs.list();
   }
-  answer(a, giving) {
-    return this.dialogs.answer(a, giving);
+  extensionUi() {
+    return this.widgets.state();
+  }
+  // A message another extension just put in the conversation.
+  extensionMessage(m2) {
+    try {
+      this.live?.onExtensionMessage(m2);
+    } catch (e) {
+      this.fail("extension message", e);
+    }
+  }
+  answer(a2, giving) {
+    return this.dialogs.answer(a2, giving);
   }
   maxPayloadBytes() {
+    if (this.hosted) return HOSTED_PAYLOAD_BYTES;
     return this.state.kind === "ready" ? this.state.maxFrameBytes - 512 : 1 << 20;
   }
   // --- Frames from the relay ------------------------------------------
-  onFrame(f) {
-    const body = f.body;
+  onFrame(f2) {
+    const body = f2.body;
     if (body.case === "error") {
       this.lastError = `relay: ${body.value.message}`;
       this.log(this.lastError);
@@ -10012,28 +17327,44 @@ var Host = class _Host {
     }
     if (body.case !== "routed") return;
     const { session, clientKey, payload } = body.value;
-    let m;
+    let m2;
     try {
-      m = fromBinary(SessionMessageSchema, payload);
+      m2 = fromBinary(SessionMessageSchema, payload);
     } catch {
       if (session) this.routed(session, clientKey, errorReply("", 4 /* INVALID */, "undecodable message"));
       return;
     }
     if (!session || !this.key || !sameBytes(session.hostKey, this.key.publicKey)) return;
-    const is = (l) => l !== void 0 && session.sessionId === l.sessionId && session.instanceId === l.instanceId;
-    if (is(this.suspended)) {
-      this.routed(session, clientKey, errorReply(messageRequestId(m), 8 /* BUSY */, "pi is reloading; try again shortly"));
+    if (session.instanceId !== this.instanceId) {
+      this.routed(session, clientKey, errorReply(messageRequestId(m2), 7 /* SESSION_GONE */, "session is no longer live in this process"));
+      return;
+    }
+    this.request(session.sessionId, clientKey, m2, (reply) => this.routed(session, clientKey, reply));
+  }
+  // A client's request for a session: run, or answered from the replies
+  // kept for repeats; deliver sends the answer to that client.
+  request(sessionId, clientKey, m2, deliver) {
+    if (this.suspended?.sessionId === sessionId) {
+      deliver(errorReply(messageRequestId(m2), 8 /* BUSY */, "pi is reloading; try again shortly"));
       return;
     }
     const live = this.live;
-    if (!is(live)) {
-      this.routed(session, clientKey, errorReply(messageRequestId(m), 7 /* SESSION_GONE */, "session is no longer live in this process"));
+    if (live?.sessionId !== sessionId) {
+      deliver(errorReply(messageRequestId(m2), 7 /* SESSION_GONE */, "session is no longer live in this process"));
       return;
     }
-    const idem = isChange(m.body.case) ? `${live.sessionId}/${hex(clientKey)}/${messageRequestId(m)}` : void 0;
+    if (m2.body.case === "attachmentChunk") {
+      try {
+        this.uploads.chunk(sessionId, hex(clientKey), m2.body.value);
+      } catch (e) {
+        this.fail("attachment", e);
+      }
+      return;
+    }
+    const idem = isChange(m2.body.case) ? `${live.sessionId}/${hex(clientKey)}/${messageRequestId(m2)}` : void 0;
     const seen = idem && this.replies.get(idem);
     if (seen === "pending") return;
-    if (seen) return this.reply(live, clientKey, seen);
+    if (seen) return deliver(seen);
     if (idem) this.remember(idem, "pending");
     let answered = false;
     const respond = (reply) => {
@@ -10044,33 +17375,248 @@ var Host = class _Host {
         if (failed) this.replies.delete(idem);
         else this.remember(idem, reply);
       }
-      this.reply(live, clientKey, reply);
+      deliver(reply);
     };
     void this.places.refresh();
+    let files = [];
+    if (m2.body.case === "prompt" && m2.body.value.attachments.length > 0) {
+      let taken;
+      try {
+        taken = this.uploads.take(sessionId, hex(clientKey), m2.body.value.attachments);
+      } catch (e) {
+        this.fail("attachments", e);
+        taken = { error: `its files could not be saved: ${errorText(e)}` };
+      }
+      if ("error" in taken) return respond(errorReply(m2.body.value.requestId, 4 /* INVALID */, taken.error));
+      files = taken.files;
+    }
     try {
-      live.onRequest(m, respond);
+      live.onRequest(m2, respond, files);
     } catch (e) {
       this.fail("request", e);
-      respond(errorReply(messageRequestId(m), 13 /* PI_FAILED */, errorText(e)));
+      respond(errorReply(messageRequestId(m2), 13 /* PI_FAILED */, errorText(e)));
     }
   }
-  remember(key2, v) {
-    this.replies.delete(key2);
-    this.replies.set(key2, v);
+  remember(key4, v2) {
+    this.replies.delete(key4);
+    this.replies.set(key4, v2);
     if (this.replies.size > IDEMPOTENCY_ENTRIES) this.replies.delete(this.replies.keys().next().value);
   }
 };
 
+// extension/src/extmessages.ts
+var STATE = /* @__PURE__ */ Symbol.for("pirc.extmessages.state");
+function watchMessages(manager, listener) {
+  try {
+    const sm = manager;
+    const kept = sm[STATE];
+    if (kept) {
+      kept.listener = listener;
+      return "";
+    }
+    const original = sm.appendCustomMessageEntry;
+    if (typeof original !== "function") return "extensions' messages reach clients only with History: pi's session manager has no appendCustomMessageEntry";
+    const state = { original, listener };
+    Object.defineProperty(sm, STATE, { value: state, configurable: true });
+    const wrapped = function(customType, content, display, details) {
+      const id = state.original.call(this, customType, content, display, details);
+      try {
+        if (display) state.listener({ id, customType, content, display, timestamp: (/* @__PURE__ */ new Date()).toISOString() });
+      } catch {
+      }
+      return id;
+    };
+    sm.appendCustomMessageEntry = wrapped;
+    if (sm.appendCustomMessageEntry !== wrapped) return "extensions' messages reach clients only with History: pi's session manager cannot be changed";
+    return "";
+  } catch (e) {
+    return `extensions' messages reach clients only with History: ${e.message}`;
+  }
+}
+
+// extension/src/launcher.ts
+import { execFile as execFile2 } from "node:child_process";
+import { existsSync as existsSync5, mkdirSync as mkdirSync5, readFileSync as readFileSync7, rmSync as rmSync3, writeFileSync as writeFileSync4 } from "node:fs";
+import { homedir as homedir3 } from "node:os";
+import { dirname as dirname8, join as join9 } from "node:path";
+var LAUNCHER_FLAG = "pirc-launcher";
+var TMUX_SESSION = "pirc";
+var LAUNCHER_WINDOW = "launcher";
+var UPDATE_CHECK_MS = 6e4;
+var RELEASE_CHECK_MS = 6 * 60 * 60 * 1e3;
+var DAY_MS = 24 * 60 * 60 * 1e3;
+var LABEL = "dev.pirc.launcher";
+var UNIT = "pirc-launcher.service";
+var exec = (cmd, args, env = process.env) => new Promise((resolve, reject) => {
+  execFile2(cmd, args, { env, timeout: 12e4, encoding: "utf8" }, (err, out, stderr) => err ? reject(new Error(`${cmd} ${args[0] ?? ""}: ${(stderr || err.message).trim()}`)) : resolve(out));
+});
+function settingsPath(config) {
+  return join9(dirname8(config), "launcher.json");
+}
+function readSettings(config) {
+  try {
+    return JSON.parse(readFileSync7(settingsPath(config), "utf8"));
+  } catch {
+    return void 0;
+  }
+}
+function writeSettings(config, s2) {
+  mkdirSync5(dirname8(config), { recursive: true, mode: 448 });
+  writeFileSync4(settingsPath(config), `${JSON.stringify(s2, null, 2)}
+`, { mode: 384 });
+}
+function keptEnv(env) {
+  const out = {};
+  for (const [k2, v2] of Object.entries(env)) {
+    if (v2 !== void 0 && /^(PI|PIRC)_/.test(k2) && !["PIRC_TOKEN", "PIRC_LAUNCH", "PI_CODING_AGENT"].includes(k2)) out[k2] = v2;
+  }
+  return out;
+}
+function installedVersion(root) {
+  try {
+    const v2 = JSON.parse(readFileSync7(join9(root, "package.json"), "utf8")).version;
+    return typeof v2 === "string" ? v2 : void 0;
+  } catch {
+    return void 0;
+  }
+}
+function newerInstalled(loaded2, installed) {
+  return loaded2 !== "dev" && installed !== void 0 && installed !== loaded2;
+}
+function newerRelease(latest, loaded2) {
+  const parse = (v2) => {
+    const m2 = /^(\d+)\.(\d+)\.(\d+)(-[^+]*)?(\+.*)?$/.exec(v2.trim());
+    return m2 ? { n: [Number(m2[1]), Number(m2[2]), Number(m2[3])], pre: m2[4] !== void 0 } : void 0;
+  };
+  const a2 = parse(latest);
+  const b2 = parse(loaded2);
+  if (!a2 || !b2 || a2.pre) return false;
+  for (let i2 = 0; i2 < 3; i2++) if (a2.n[i2] !== b2.n[i2]) return a2.n[i2] > b2.n[i2];
+  return b2.pre;
+}
+async function latestOnNpm(source, get = fetch) {
+  const m2 = /^npm:((?:@[^/]+\/)?[^@/]+)$/.exec(source);
+  if (!m2) return void 0;
+  try {
+    const r2 = await get(`https://registry.npmjs.org/${m2[1]}/latest`, { signal: AbortSignal.timeout(15e3) });
+    if (!r2.ok) return void 0;
+    const v2 = (await r2.json()).version;
+    return typeof v2 === "string" ? v2 : void 0;
+  } catch {
+    return void 0;
+  }
+}
+function launchdPlist(command, env, log) {
+  const x2 = (v2) => v2.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+  const args = command.map((a2) => `    <string>${x2(a2)}</string>`).join("\n");
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>${LABEL}</string>
+  <key>ProgramArguments</key>
+  <array>
+${args}
+  </array>
+  <key>EnvironmentVariables</key>
+  <dict>
+${Object.entries(env).map(([k2, v2]) => `    <key>${x2(k2)}</key>
+    <string>${x2(v2)}</string>`).join("\n")}
+  </dict>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>KeepAlive</key>
+  <true/>
+  <key>AbandonProcessGroup</key>
+  <true/>
+  <key>StandardOutPath</key>
+  <string>${x2(log)}</string>
+  <key>StandardErrorPath</key>
+  <string>${x2(log)}</string>
+</dict>
+</plist>
+`;
+}
+function systemdUnit(command, env) {
+  const q2 = (v2) => `"${v2.replaceAll("\\", "\\\\").replaceAll('"', '\\"').replaceAll("%", "%%")}"`;
+  return `[Unit]
+Description=PiRC: starts pi agents for clients
+
+[Service]
+ExecStart=${command.map(q2).join(" ")}
+${Object.entries(env).map(([k2, v2]) => `Environment=${q2(`${k2}=${v2}`)}`).join("\n")}
+Restart=always
+RestartSec=10
+KillMode=process
+
+[Install]
+WantedBy=default.target
+`;
+}
+function serviceFile(platform = process.platform, home = homedir3()) {
+  return platform === "darwin" ? join9(home, "Library", "LaunchAgents", `${LABEL}.plist`) : join9(home, ".config", "systemd", "user", UNIT);
+}
+function superviseCommand(root, node = process.execPath) {
+  const bundle = join9(root, "launcher.js");
+  if (existsSync5(bundle)) return [node, bundle, "run"];
+  return [node, "--experimental-transform-types", "--no-warnings", join9(root, "launcher-cli.ts"), "run"];
+}
+async function enable(o2) {
+  const run2 = o2.run ?? exec;
+  const platform = o2.platform ?? process.platform;
+  const home = o2.home ?? homedir3();
+  writeSettings(o2.config, o2.settings);
+  const command = superviseCommand(o2.root);
+  const file = serviceFile(platform, home);
+  mkdirSync5(dirname8(file), { recursive: true });
+  const updates = o2.settings.autoUpdate ? "PiRC updates itself daily" : "you update it with pi update";
+  if (platform === "darwin") {
+    const domain = `gui/${o2.uid ?? process.getuid?.() ?? 0}`;
+    await run2("launchctl", ["bootout", `${domain}/${LABEL}`]).catch(() => "");
+    writeFileSync4(file, launchdPlist(command, { PATH: o2.settings.path, ...o2.settings.env }, join9(home, "Library", "Logs", "pirc-launcher.log")));
+    await run2("launchctl", ["bootstrap", domain, file]);
+    return `pirc: this computer now starts agents for your devices, in tmux session "${TMUX_SESSION}" (${updates}); /pirc launcher off stops it`;
+  }
+  writeFileSync4(file, systemdUnit(command, { PATH: o2.settings.path, ...o2.settings.env }));
+  await run2("systemctl", ["--user", "daemon-reload"]);
+  await run2("systemctl", ["--user", "enable", UNIT]);
+  await run2("systemctl", ["--user", "restart", UNIT]);
+  return `pirc: this computer now starts agents for your devices, in tmux session "${TMUX_SESSION}" (${updates}); it runs while you are logged in, unless loginctl enable-linger is on; /pirc launcher off stops it`;
+}
+async function disable(o2) {
+  const run2 = o2.run ?? exec;
+  const platform = o2.platform ?? process.platform;
+  const file = serviceFile(platform, o2.home ?? homedir3());
+  if (platform === "darwin") await run2("launchctl", ["bootout", `gui/${o2.uid ?? process.getuid?.() ?? 0}/${LABEL}`]).catch(() => "");
+  else {
+    await run2("systemctl", ["--user", "disable", "--now", UNIT]).catch(() => "");
+    rmSync3(file, { force: true });
+    await run2("systemctl", ["--user", "daemon-reload"]).catch(() => "");
+  }
+  rmSync3(file, { force: true });
+  rmSync3(settingsPath(o2.config), { force: true });
+  const e = { ...process.env };
+  delete e.TMUX;
+  delete e.TMUX_PANE;
+  await run2("tmux", ["kill-window", "-t", `=${TMUX_SESSION}:=${LAUNCHER_WINDOW}`], e).catch(() => "");
+  return "pirc: this computer no longer starts agents for your devices; the agents it started go on";
+}
+function enabled(config, platform = process.platform, home = homedir3()) {
+  return existsSync5(serviceFile(platform, home)) && readSettings(config) !== void 0;
+}
+
 // extension/src/index.ts
-var EXTENSION_VERSION = true ? "0.3.14" : "dev";
-var LOAD = true ? "0.3.14" : `dev ${randomBytes4(4).toString("hex")}`;
+var EXTENSION_VERSION = true ? "0.4.0" : "dev";
+var LOAD = true ? "0.4.0" : `dev ${randomBytes7(4).toString("hex")}`;
 var KEY = /* @__PURE__ */ Symbol.for("pirc.extension");
 var proc = globalThis[KEY] ??= {};
-var USAGE = HOSTED ? "usage: /pirc [status | enrol <relay-url> [token] | join <hosted-relay> | leave | reconnect]" : "usage: /pirc [status | enrol <relay-url> [token] | reconnect]";
+var USAGE = "usage: /pirc [status | enrol <relay-url> [token] | join [relay-origin] | leave | reconnect | launcher [on | off | status]]";
+var HOSTED_ORIGIN = "wss://relay.pirc.dev";
 async function index_default(pi) {
   const twice = claimLoad(pi.events, packageRoot(import.meta.url));
   if (twice) {
-    pi.on("session_start", (_e, ctx) => {
+    pi.on("session_start", (_e2, ctx) => {
       if (ctx.mode !== "tui" || proc.twiceSaid) return;
       proc.twiceSaid = true;
       proc.host?.log(twice);
@@ -10078,8 +17624,9 @@ async function index_default(pi) {
     });
     return;
   }
+  pi.registerFlag(LAUNCHER_FLAG, { description: "PiRC: only start agents for clients, with no conversation (the launcher's service runs this)", type: "boolean", default: false });
   if (!proc.host || proc.load !== LOAD) {
-    proc.host = Host.succeeding(proc.host, randomBytes4(8).toString("hex"), { pi: piVersion(), extension: EXTENSION_VERSION });
+    proc.host = Host.succeeding(proc.host, randomBytes7(8).toString("hex"), { pi: piVersion(), extension: EXTENSION_VERSION });
     proc.load = LOAD;
   }
   let active = false;
@@ -10105,12 +17652,34 @@ async function index_default(pi) {
     if (ctx.mode !== "tui") return;
     active = true;
     try {
+      proc.host.startsAgents = pi.getFlag(LAUNCHER_FLAG) === true;
+      if (proc.host.startsAgents) ctx.ui.notify("pirc: this pi only starts agents for your devices; /pirc launcher off turns that off", "info");
+      if (proc.host.startsAgents && !proc.updateWatch) {
+        const root = packageRoot(import.meta.url);
+        proc.updateWatch = setInterval(() => {
+          if (newerInstalled(EXTENSION_VERSION, installedVersion(root))) ctx.shutdown();
+        }, UPDATE_CHECK_MS);
+        proc.updateWatch.unref();
+        const look = async () => {
+          const latest = await latestOnNpm(installOf(root));
+          const newer = latest !== void 0 && newerRelease(latest, EXTENSION_VERSION) ? latest : "";
+          if (newer !== proc.host.newerRelease) {
+            proc.host.newerRelease = newer;
+            proc.host.announceAgain();
+          }
+        };
+        void look();
+        proc.releaseWatch = setInterval(() => void look(), RELEASE_CHECK_MS);
+        proc.releaseWatch.unref();
+      }
       if (photos.problem && !proc.photosProblem) {
         proc.photosProblem = photos.problem;
         proc.host.fail("photos", new Error(photos.problem));
         ctx.ui.notify(`pirc: clients' photos cannot be shown in this pi's chat: ${photos.problem}`, "warning");
       }
       proc.host.dialogs.install(ctx.ui, () => proc.host.dialogs);
+      proc.host.widgets.install(ctx.ui, () => proc.host.widgets);
+      proc.host.messagesProblem = watchMessages(ctx.sessionManager, (m2) => proc.host.extensionMessage(m2));
       proc.host.bind(pi, ctx, e);
       proc.host.log(`photos: ${photos.from}`);
       proc.host.redraw();
@@ -10132,12 +17701,41 @@ async function index_default(pi) {
   pi.on("tool_execution_start", on("tool_execution_start", (live, e) => live.onToolStart(e.toolCallId)));
   pi.on("tool_execution_update", on("tool_execution_update", (live, e) => live.onToolUpdate(e)));
   pi.on("tool_execution_end", on("tool_execution_end", (live, e) => live.onToolEnd(e.toolCallId)));
+  const kitTested = (tool) => {
+    const path = pi.getAllTools().find((t2) => t2.name === tool)?.sourceInfo?.path ?? "";
+    return path !== "" && KIT_TESTED.test(kitVersion(path));
+  };
+  pi.on("tool_execution_start", (e) => {
+    try {
+      if (!Object.hasOwn(KIT_TOOLS, e.toolName)) return;
+      proc.host.dialogs.toolStarted(e.toolCallId, e.toolName, e.args, kitTested(e.toolName));
+    } catch (err) {
+      proc.host.fail("tool_execution_start", err);
+    }
+  });
+  const menusTested = () => {
+    try {
+      proc.host.dialogs.menusTested = Object.keys(KIT_TOOLS).some(kitTested);
+    } catch (err) {
+      proc.host.fail("pi-tui-kit", err);
+    }
+  };
+  pi.on("session_start", menusTested);
+  pi.on("agent_start", menusTested);
+  pi.on("tool_execution_end", (e) => {
+    try {
+      proc.host.dialogs.toolEnded(e.toolCallId);
+    } catch (err) {
+      proc.host.fail("tool_execution_end", err);
+    }
+  });
   pi.on("input", (e) => {
     on("input", (live) => live.onInput())(e);
     return { action: "continue" };
   });
   pi.on("agent_start", on("agent_start", (live) => {
     proc.host.dialogs.install(live.ctx.ui, () => proc.host.dialogs);
+    proc.host.widgets.install(live.ctx.ui, () => proc.host.widgets);
     live.onWorking(true);
     void proc.host.places.refresh();
   }));
@@ -10145,6 +17743,8 @@ async function index_default(pi) {
     live.onWorking(false);
     void proc.host.places.refresh();
   }));
+  proc.stopAsk?.();
+  proc.stopAsk = proc.host.dialogs.listen(pi.events);
   proc.stopPlace?.();
   proc.stopPlace = pi.events.on(PLACE_EVENT, (data) => {
     try {
@@ -10168,14 +17768,14 @@ async function index_default(pi) {
   pi.on("session_compact", on("session_compact", (live, e) => live.onCompact(e.compactionEntry)));
   pi.on("session_compact_failed", on("session_compact_failed", (live) => live.onCompactEnd()));
   pi.on("session_tree", on("session_tree", (live, e) => live.onTree(e.newLeafId)));
-  for (const [which, c] of Object.entries(SESSION_COMMANDS)) {
-    pi.registerCommand(c.name, {
-      description: c.description,
+  for (const [which, c2] of Object.entries(SESSION_COMMANDS)) {
+    pi.registerCommand(c2.name, {
+      description: c2.description,
       handler: async (args, ctx) => {
         proc.host.liveFor(pi)?.onCommandStart(which);
         let failed;
         try {
-          failed = await c.run(args.trim(), ctx);
+          failed = await c2.run(args.trim(), ctx);
         } catch (err) {
           failed = errorText(err);
         }
@@ -10184,7 +17784,7 @@ async function index_default(pi) {
     });
   }
   pi.registerCommand("pirc", {
-    description: HOSTED ? "PiRC: status, enrol <relay-url> [token], join <hosted-relay>, leave, reconnect" : "PiRC: status, enrol <relay-url> [token], reconnect",
+    description: "PiRC: status, enrol <relay-url> [token], join [relay-origin], leave, reconnect",
     handler: async (args, ctx) => {
       const [sub = "status", ...rest] = args.trim().split(/\s+/).filter(Boolean);
       switch (sub) {
@@ -10195,9 +17795,7 @@ async function index_default(pi) {
         case "enroll": {
           const [url, token] = rest;
           if (!url || rest.length > 2) return ctx.ui.notify(USAGE, "error");
-          if (HOSTED && await Promise.resolve().then(() => (init_anchor(), anchor_exports)).then(({ Anchor }) => Anchor.read())) {
-            return ctx.ui.notify("pirc: this computer is in a hosted account: /pirc leave first", "error");
-          }
+          if (proc.host.inAccount()) return ctx.ui.notify("pirc: this computer is in a hosted account; /pirc leave first", "error");
           try {
             relayURL(url);
             saveRelay(url);
@@ -10208,66 +17806,52 @@ async function index_default(pi) {
           ctx.ui.notify(`pirc: enrolling with ${url}; /pirc status shows the result`, "info");
           return;
         }
+        case "join": {
+          if (!ctx.hasUI || rest.length > 1) return ctx.ui.notify(ctx.hasUI ? USAGE : "pirc: /pirc join runs only in pi's terminal", "error");
+          let origin;
+          try {
+            origin = hostedOrigin(rest[0] ?? HOSTED_ORIGIN);
+          } catch (err) {
+            return ctx.ui.notify(`pirc: ${err.message}`, "error");
+          }
+          proc.host.join(origin, ctx.ui);
+          return;
+        }
+        case "leave":
+          if (!ctx.hasUI || rest.length) return ctx.ui.notify(ctx.hasUI ? USAGE : "pirc: /pirc leave runs only in pi's terminal", "error");
+          try {
+            ctx.ui.notify(proc.host.leave(), "info");
+          } catch (err) {
+            ctx.ui.notify(`pirc: ${err.message}`, "error");
+          }
+          return;
         case "reconnect":
           proc.host.connect();
           ctx.ui.notify("pirc: reconnecting", "info");
           return;
-        case "join":
-          if (!HOSTED) return ctx.ui.notify(USAGE, "error");
-          return joinCommand(rest, (m, t) => ctx.ui.notify(m, t));
-        case "leave":
-          if (!HOSTED) return ctx.ui.notify(USAGE, "error");
-          return leaveCommand((m, t) => ctx.ui.notify(m, t));
+        case "launcher": {
+          const [what = "status"] = rest;
+          if (rest.length > 1 || !["on", "off", "status"].includes(what)) return ctx.ui.notify(USAGE, "error");
+          if (what === "status") {
+            return ctx.ui.notify(enabled(configPath()) ? `pirc: this computer starts agents for your devices (tmux session "${TMUX_SESSION}"); /pirc launcher off stops it` : "pirc: this computer starts agents only beside a running pi; /pirc launcher on lets your devices start one with none running", "info");
+          }
+          if (!ctx.hasUI) return ctx.ui.notify("pirc: /pirc launcher runs only in pi's terminal", "error");
+          try {
+            if (what === "off") return ctx.ui.notify(await disable({ config: configPath() }), "info");
+            const autoUpdate = await ctx.ui.confirm("PiRC launcher", "Keep PiRC up to date automatically? It would run pi update for PiRC only, once a day. No leaves updates to you.");
+            const root = packageRoot(import.meta.url);
+            const settings = { pi: piCommand(), path: process.env.PATH ?? "/usr/bin:/bin", env: keptEnv(process.env), source: installOf(root), autoUpdate };
+            ctx.ui.notify(await enable({ config: configPath(), root, settings }), "info");
+          } catch (err) {
+            ctx.ui.notify(`pirc: ${err.message}`, "error");
+          }
+          return;
+        }
         default:
           ctx.ui.notify(USAGE, "error");
       }
     }
   });
-}
-async function joinCommand(args, say) {
-  const [origin] = args;
-  if (!origin || args.length > 1) return say(USAGE, "error");
-  if (process.env.PIRC_RELAY) return say("pirc: PIRC_RELAY is set: unset it first, since every install of PiRC on this machine reads it, older ones included", "error");
-  const { hostedOrigin } = await Promise.resolve().then(() => (init_hosted(), hosted_exports));
-  try {
-    hostedOrigin(origin);
-  } catch (err) {
-    return say(`pirc: ${err.message}`, "error");
-  }
-  const { join: join5 } = await Promise.resolve().then(() => (init_join(), join_exports));
-  proc.joining?.cancel();
-  const host = proc.host;
-  const me = host.joinIdentity();
-  const j = join5({
-    origin,
-    signer: me.signer,
-    name: me.name,
-    log: (m) => host.log(m),
-    onCode: (shown2, until) => {
-      const at = until.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-      say(`pirc: type ${shown2} into a PiRC app of your account, under Add a device. Whoever types this code gets full control of this computer: never read it out to anyone. It works once, until ${at}.`, "warning");
-    }
-  });
-  proc.joining = j;
-  try {
-    const { approverName } = await j.done;
-    saveRelay(HOSTED_MARKER);
-    host.connect();
-    host.notify(`pirc: joined the account, approved by ${approverName ? `'${approverName}'` : "a client"}`, "info");
-  } catch (err) {
-    host.notify(`pirc: the join failed: ${err.message}. Run /pirc join again for a new code.`, "error");
-  } finally {
-    if (proc.joining === j) proc.joining = void 0;
-  }
-}
-async function leaveCommand(say) {
-  const { Anchor } = await Promise.resolve().then(() => (init_anchor(), anchor_exports));
-  if (!await Anchor.read()) return say("pirc: this computer is in no hosted account", "error");
-  proc.joining?.cancel();
-  Anchor.remove();
-  clearRelay();
-  proc.host.connect();
-  say("pirc: left the account; remove this computer from the account's list in a PiRC app", "info");
 }
 export {
   index_default as default

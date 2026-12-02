@@ -1,7 +1,7 @@
 {
   "name": "pirc-extension",
-  "version": "0.3.14",
-  "description": "PiRC: remote control for pi from your iPhone, Android phone or browser",
+  "version": "0.4.0",
+  "description": "PiRC: remote control for pi, the coding agent: every session on every machine, on your phone or in a browser",
   "license": "MIT",
   "homepage": "https://pirc.dev",
   "repository": {
