@@ -1,4 +1,4 @@
-// PiRC extension 0.4.0. Third-party code in this file: @bufbuild/protobuf@2.16.0, libsodium-sumo@0.8.4, libsodium-wrappers-sumo@0.8.4, uqr@0.1.3, ws@8.22.0; see NOTICE.
+// PiRC extension 0.4.1. Third-party code in this file: @bufbuild/protobuf@2.16.0, libsodium-sumo@0.8.4, libsodium-wrappers-sumo@0.8.4, uqr@0.1.3, ws@8.22.0; see NOTICE.
 import { createRequire as __pircCreateRequire } from "node:module";
 const require = __pircCreateRequire(import.meta.url);
 var __create = Object.create;
@@ -13319,6 +13319,40 @@ function qrLines(text) {
   }
   return lines;
 }
+var visible = (line) => line.replace(/\x1b\[[0-9;]*m/g, "").length;
+function wrap(text, width) {
+  const lines = [];
+  let line = "";
+  for (let word of text.split(" ").filter(Boolean)) {
+    if (line && line.length + 1 + word.length <= width) {
+      line += ` ${word}`;
+      continue;
+    }
+    if (line) lines.push(line);
+    while (word.length > width) {
+      lines.push(word.slice(0, width));
+      word = word.slice(width);
+    }
+    line = word;
+  }
+  if (line || !lines.length) lines.push(line);
+  return lines;
+}
+function joinWidget(text, qr2) {
+  const qrWidth = Math.max(0, ...qr2.map(visible));
+  return () => ({
+    render(width) {
+      const inner = Math.max(1, width - 1);
+      const words = (t2) => wrap(t2, inner).map((l2) => ` ${l2}`);
+      const out = text.flatMap(words);
+      if (qrWidth <= inner) out.push(...qr2.map((l2) => ` ${l2}`));
+      else out.push(...words(`The QR code needs a terminal ${qrWidth + 1} columns wide: widen this one to see it, or paste the code above.`));
+      return out;
+    },
+    invalidate() {
+    }
+  });
+}
 
 // extension/src/hosted.ts
 import { randomBytes as randomBytes3 } from "node:crypto";
@@ -14732,9 +14766,10 @@ function questionNotice(q2, number) {
 }
 
 // extension/src/launch.ts
-import { existsSync as existsSync2, statSync } from "node:fs";
+import { execFile as execFile2 } from "node:child_process";
+import { accessSync, constants, existsSync as existsSync2, statSync } from "node:fs";
 import { homedir as homedir2 } from "node:os";
-import { join as join7 } from "node:path";
+import { basename as basename2, join as join7 } from "node:path";
 
 // extension/src/place.ts
 import { execFile } from "node:child_process";
@@ -14923,6 +14958,7 @@ function key2(p2) {
 
 // extension/src/launch.ts
 var LAUNCH_MS = 5e3;
+var STARTED_MS = 2e3;
 var LAUNCH_ENV = "PIRC_LAUNCH";
 var LAUNCHER_EVENT = "pirc:launcher";
 function parseLauncher(data) {
@@ -14939,6 +14975,50 @@ function parseLauncher(data) {
 function piCommand(argv = process.argv, execPath = process.execPath) {
   const entry = argv[1];
   return entry && existsSync2(entry) ? [execPath, entry] : ["pi"];
+}
+function runsPi(command, env) {
+  return new Promise(
+    (resolve) => execFile2(
+      command[0],
+      [...command.slice(1), "--version"],
+      { env, timeout: LAUNCH_MS, encoding: "utf8" },
+      (err, _out, stderr) => resolve(err ? (stderr.trim().split("\n")[0] || err.message).slice(0, 300) : void 0)
+    )
+  );
+}
+function onPath(name, path = "") {
+  for (const dir of path.split(":")) {
+    if (!dir.startsWith("/")) continue;
+    const file = join7(dir, name);
+    try {
+      accessSync(file, constants.X_OK);
+      if (statSync(file).isFile()) return file;
+    } catch {
+    }
+  }
+  return void 0;
+}
+async function runnable(command, env = process.env, check = runsPi) {
+  const [runtime, entry, ...rest] = command;
+  const tries = [command];
+  if (runtime && entry && !rest.length) {
+    const named = onPath(basename2(runtime), env.PATH);
+    if (named && named !== runtime) tries.push([named, entry]);
+    tries.push([entry]);
+  }
+  const pi = onPath("pi", env.PATH);
+  if (pi) tries.push([pi]);
+  let why;
+  const seen = /* @__PURE__ */ new Set();
+  for (const t2 of tries) {
+    const key4 = t2.join("\0");
+    if (seen.has(key4)) continue;
+    seen.add(key4);
+    const problem = await check(t2, env);
+    if (problem === void 0) return t2;
+    why ??= problem;
+  }
+  throw new Error(`pi does not start here: ${why}`);
 }
 function launchEnv(env, launchId) {
   const out = {};
@@ -14970,7 +15050,7 @@ function launcherDescription(l2, place2) {
 function launchName(name) {
   return name.replace(/[\p{Cc}\s]+/gu, " ").trim().slice(0, 64);
 }
-function tmuxLauncher(env, exec2 = run) {
+function tmuxLauncher(env, exec2 = run, wait = (ms) => new Promise((r2) => setTimeout(r2, ms))) {
   const pane = env.TMUX_PANE;
   if (!env.TMUX || !pane) return void 0;
   return {
@@ -14981,7 +15061,19 @@ function tmuxLauncher(env, exec2 = run) {
       if (!window2) throw new Error("tmux did not say which window pi is in");
       const vars = Object.entries(extra).flatMap(([k2, v2]) => ["-e", `${k2}=${v2}`]);
       const named = name ? ["-n", name.replaceAll("#", "##")] : [];
-      await exec2("tmux", ["new-window", "-d", "-a", "-t", window2, ...named, "-c", cwd, ...vars, "--", ...command], env);
+      const opened = (await exec2("tmux", ["new-window", "-d", "-a", "-P", "-F", "#{pane_id}", "-t", window2, ...named, "-c", cwd, ...vars, "--", ...command], env)).trim();
+      if (!opened) return;
+      await wait(STARTED_MS);
+      let dead;
+      try {
+        dead = (await exec2("tmux", ["display-message", "-p", "-t", opened, "#{pane_dead} #{pane_dead_status}"], env)).trim();
+      } catch {
+        dead = "1";
+      }
+      if (dead.startsWith("1")) {
+        const status = dead.split(" ")[1];
+        throw new Error(`pi closed as soon as it started${status ? `, with status ${status}` : ""}; start pi by hand in that folder to see why`);
+      }
     }
   };
 }
@@ -15973,7 +16065,7 @@ var Live = class {
         if (!launcher) return respond(errorReply(requestId, 4 /* INVALID */, "this pi cannot open another: it runs in neither tmux nor herdr, and no extension gives a launcher"));
         const folder = launchFolder(body.value.cwd);
         if ("problem" in folder) return respond(errorReply(requestId, 4 /* INVALID */, folder.problem));
-        return this.whenSettled(requestId, "launch", launcher.launch({ cwd: folder.path, command: piCommand(), env: launchEnv(process.env, requestId), name: launchName(body.value.name) }), respond, () => respond(accepted(requestId)));
+        return this.whenSettled(requestId, "launch", this.sink.piCommand().then((command) => launcher.launch({ cwd: folder.path, command, env: launchEnv(process.env, requestId), name: launchName(body.value.name) })), respond, () => respond(accepted(requestId)));
       }
       case "answer": {
         const { requestId, value } = body.value;
@@ -17046,12 +17138,17 @@ var Host = class _Host {
       const [e2e, noise2] = await Promise.all([load(), load2()]);
       const j2 = new ComputerJoin({ origin, e2e, noise: noise2, open: wsSocket, random: (n2) => new Uint8Array(randomBytes6(n2)), log: (m2) => this.log(m2) });
       this.joining = j2;
-      ui.setWidget("pirc-join", [
-        "PiRC: paste this into PiRC on the account's phone, or scan the code below with it.",
-        "Whoever uses it gets full control of this machine. It works once, for ten minutes.",
-        j2.text,
-        ...qrLines(j2.text)
-      ]);
+      ui.setWidget(
+        "pirc-join",
+        joinWidget(
+          [
+            "PiRC: paste this into PiRC on the account's phone, or scan the code below with it.",
+            "Whoever uses it gets full control of this machine. It works once, for ten minutes.",
+            j2.text
+          ],
+          qrLines(j2.text)
+        )
+      );
       try {
         const joined = await j2.start();
         saveRelay(HOSTED_MARKER);
@@ -17296,6 +17393,9 @@ var Host = class _Host {
   launcher() {
     return this.launchers.current;
   }
+  piCommand() {
+    return runnable(piCommand());
+  }
   questions() {
     return this.dialogs.list();
   }
@@ -17435,7 +17535,7 @@ function watchMessages(manager, listener) {
 }
 
 // extension/src/launcher.ts
-import { execFile as execFile2 } from "node:child_process";
+import { execFile as execFile3 } from "node:child_process";
 import { existsSync as existsSync5, mkdirSync as mkdirSync5, readFileSync as readFileSync7, rmSync as rmSync3, writeFileSync as writeFileSync4 } from "node:fs";
 import { homedir as homedir3 } from "node:os";
 import { dirname as dirname8, join as join9 } from "node:path";
@@ -17448,7 +17548,7 @@ var DAY_MS = 24 * 60 * 60 * 1e3;
 var LABEL = "dev.pirc.launcher";
 var UNIT = "pirc-launcher.service";
 var exec = (cmd, args, env = process.env) => new Promise((resolve, reject) => {
-  execFile2(cmd, args, { env, timeout: 12e4, encoding: "utf8" }, (err, out, stderr) => err ? reject(new Error(`${cmd} ${args[0] ?? ""}: ${(stderr || err.message).trim()}`)) : resolve(out));
+  execFile3(cmd, args, { env, timeout: 12e4, encoding: "utf8" }, (err, out, stderr) => err ? reject(new Error(`${cmd} ${args[0] ?? ""}: ${(stderr || err.message).trim()}`)) : resolve(out));
 });
 function settingsPath(config) {
   return join9(dirname8(config), "launcher.json");
@@ -17607,8 +17707,8 @@ function enabled(config, platform = process.platform, home = homedir3()) {
 }
 
 // extension/src/index.ts
-var EXTENSION_VERSION = true ? "0.4.0" : "dev";
-var LOAD = true ? "0.4.0" : `dev ${randomBytes7(4).toString("hex")}`;
+var EXTENSION_VERSION = true ? "0.4.1" : "dev";
+var LOAD = true ? "0.4.1" : `dev ${randomBytes7(4).toString("hex")}`;
 var KEY = /* @__PURE__ */ Symbol.for("pirc.extension");
 var proc = globalThis[KEY] ??= {};
 var USAGE = "usage: /pirc [status | enrol <relay-url> [token] | join [relay-origin] | leave | reconnect | launcher [on | off | status]]";
