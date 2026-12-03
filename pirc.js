@@ -1,4 +1,4 @@
-// PiRC extension 0.4.1. Third-party code in this file: @bufbuild/protobuf@2.16.0, libsodium-sumo@0.8.4, libsodium-wrappers-sumo@0.8.4, uqr@0.1.3, ws@8.22.0; see NOTICE.
+// PiRC extension 0.4.2. Third-party code in this file: @bufbuild/protobuf@2.16.0, libsodium-sumo@0.8.4, libsodium-wrappers-sumo@0.8.4, uqr@0.1.3, ws@8.22.0; see NOTICE.
 import { createRequire as __pircCreateRequire } from "node:module";
 const require = __pircCreateRequire(import.meta.url);
 var __create = Object.create;
@@ -7504,7 +7504,7 @@ var file_pirc_v1alpha2_relay = /* @__PURE__ */ fileDesc("ChlwaXJjL3YxYWxwaGEyL3J
 var FrameSchema2 = /* @__PURE__ */ messageDesc(file_pirc_v1alpha2_relay, 0);
 
 // protocol/gen/pirc/v1alpha2/account_pb.ts
-var file_pirc_v1alpha2_account = /* @__PURE__ */ fileDesc("ChtwaXJjL3YxYWxwaGEyL2FjY291bnQucHJvdG8SDXBpcmMudjFhbHBoYTIiggEKBkRldmljZRIMCgRyb2xlGAEgASgNEhMKC3NpZ25pbmdfa2V5GAIgASgMEhMKC2NoYW5uZWxfa2V5GAMgASgMEg8KB2JveF9rZXkYBCABKAwSFQoNcmVhZF9vbmx5X2tleRgFIAEoDBIYChBub3RpZmljYXRpb25fa2V5GAYgASgMIm4KCExpc3RCb2R5EhIKCmFjY291bnRfaWQYASABKAwSDwoHY291bnRlchgCIAEoBBIVCg1wcmV2aW91c19oYXNoGAMgASgMEiYKB2RldmljZXMYBCADKAsyFS5waXJjLnYxYWxwaGEyLkRldmljZSJTCgVOYW1lcxIUCgxsaXN0X2NvdW50ZXIYASABKAQSEAoIb3JkZXJpbmcYAiABKAQSIgoFbmFtZXMYAyADKAsyEy5waXJjLnYxYWxwaGEyLk5hbWUiKQoETmFtZRITCgtzaWduaW5nX2tleRgBIAEoDBIMCgRuYW1lGAIgASgMImoKDEFubm91bmNlbWVudBIUCgxzZXNzaW9uX25hbWUYASABKAwSDgoGZm9sZGVyGAIgASgMEg0KBW1vZGVsGAMgASgMEhUKDWNvbXB1dGVyX25hbWUYBCABKAwSDgoGbm90aWNlGAUgASgMIkUKBk5vdGljZRIUCgxzZXNzaW9uX25hbWUYASABKAwSFQoNY29tcHV0ZXJfbmFtZRgCIAEoDBIOCgZub3RpY2UYAyABKAwiRQoJSm9pbk9mZmVyEiUKBmRldmljZRgBIAEoCzIVLnBpcmMudjFhbHBoYTIuRGV2aWNlEhEKCXNpZ25hdHVyZRgCIAEoDCJmCgpKb2luQWNjZXB0EicKBXBob25lGAEgASgLMhgucGlyYy52MWFscGhhMi5Kb2luT2ZmZXISDQoFZmlyc3QYAiABKAwSDAoEbGlzdBgDIAEoDBISCgpwaG9uZV9uYW1lGAQgASgMQq0BChFjb20ucGlyYy52MWFscGhhMkIMQWNjb3VudFByb3RvUAFaNXBpcmMuZGV2L3JlbGF5L2ludGVybmFsL3BiL3BpcmMvdjFhbHBoYTI7cGlyY3YxYWxwaGEyogIDUFhYqgINUGlyYy5WMWFscGhhMsoCDVBpcmNcVjFhbHBoYTLiAhlQaXJjXFYxYWxwaGEyXEdQQk1ldGFkYXRh6gIOUGlyYzo6VjFhbHBoYTJiBnByb3RvMw");
+var file_pirc_v1alpha2_account = /* @__PURE__ */ fileDesc("ChtwaXJjL3YxYWxwaGEyL2FjY291bnQucHJvdG8SDXBpcmMudjFhbHBoYTIiggEKBkRldmljZRIMCgRyb2xlGAEgASgNEhMKC3NpZ25pbmdfa2V5GAIgASgMEhMKC2NoYW5uZWxfa2V5GAMgASgMEg8KB2JveF9rZXkYBCABKAwSFQoNcmVhZF9vbmx5X2tleRgFIAEoDBIYChBub3RpZmljYXRpb25fa2V5GAYgASgMIm4KCExpc3RCb2R5EhIKCmFjY291bnRfaWQYASABKAwSDwoHY291bnRlchgCIAEoBBIVCg1wcmV2aW91c19oYXNoGAMgASgMEiYKB2RldmljZXMYBCADKAsyFS5waXJjLnYxYWxwaGEyLkRldmljZSJTCgVOYW1lcxIUCgxsaXN0X2NvdW50ZXIYASABKAQSEAoIb3JkZXJpbmcYAiABKAQSIgoFbmFtZXMYAyADKAsyEy5waXJjLnYxYWxwaGEyLk5hbWUiKQoETmFtZRITCgtzaWduaW5nX2tleRgBIAEoDBIMCgRuYW1lGAIgASgMInsKDEFubm91bmNlbWVudBIUCgxzZXNzaW9uX25hbWUYASABKAwSDgoGZm9sZGVyGAIgASgMEg0KBW1vZGVsGAMgASgMEhUKDWNvbXB1dGVyX25hbWUYBCABKAwSDgoGbm90aWNlGAUgASgMEg8KB2RldGFpbHMYBiABKAwiRQoGTm90aWNlEhQKDHNlc3Npb25fbmFtZRgBIAEoDBIVCg1jb21wdXRlcl9uYW1lGAIgASgMEg4KBm5vdGljZRgDIAEoDCJFCglKb2luT2ZmZXISJQoGZGV2aWNlGAEgASgLMhUucGlyYy52MWFscGhhMi5EZXZpY2USEQoJc2lnbmF0dXJlGAIgASgMImYKCkpvaW5BY2NlcHQSJwoFcGhvbmUYASABKAsyGC5waXJjLnYxYWxwaGEyLkpvaW5PZmZlchINCgVmaXJzdBgCIAEoDBIMCgRsaXN0GAMgASgMEhIKCnBob25lX25hbWUYBCABKAxCrQEKEWNvbS5waXJjLnYxYWxwaGEyQgxBY2NvdW50UHJvdG9QAVo1cGlyYy5kZXYvcmVsYXkvaW50ZXJuYWwvcGIvcGlyYy92MWFscGhhMjtwaXJjdjFhbHBoYTKiAgNQWFiqAg1QaXJjLlYxYWxwaGEyygINUGlyY1xWMWFscGhhMuICGVBpcmNcVjFhbHBoYTJcR1BCTWV0YWRhdGHqAg5QaXJjOjpWMWFscGhhMmIGcHJvdG8z");
 var DeviceSchema = /* @__PURE__ */ messageDesc(file_pirc_v1alpha2_account, 0);
 var ListBodySchema = /* @__PURE__ */ messageDesc(file_pirc_v1alpha2_account, 1);
 var NamesSchema = /* @__PURE__ */ messageDesc(file_pirc_v1alpha2_account, 2);
@@ -11448,6 +11448,7 @@ var NONCE_BYTES = 24;
 var MAC_BYTES = 16;
 var KEY_BYTES3 = 32;
 var ORDERING_LIMIT = 1n << 63n;
+var DETAILS_MAX_BYTES = 1536;
 var CAPS = Object.freeze({
   announcement: Object.freeze({ sessionName: 200, folder: 1024, model: 200, computerName: 200, notice: 4096 }),
   notice: Object.freeze({ sessionName: 200, computerName: 200, notice: 4096 })
@@ -11487,6 +11488,9 @@ function sealWithNonces(sodium, input, nonceFor) {
   if (!equal(sodium.crypto_scalarmult_base(boxSecretKey), computer.boxKey)) throw new TypeError("seal: the box secret key is not this computer's");
   const cut2 = {};
   for (const [k2, cap] of Object.entries(caps)) cut2[k2] = utf8Cut(fields[k2], cap);
+  const details2 = slot.kind === "announcement" ? fields.details : void 0;
+  if (details2 !== void 0 && !isBytes(details2)) throw new TypeError("seal: details are bytes");
+  if (details2 && details2.length <= DETAILS_MAX_BYTES) cut2.details = details2;
   const encoded = slot.kind === "announcement" ? toBinary(AnnouncementSchema, create(AnnouncementSchema, cut2)) : toBinary(NoticeSchema2, create(NoticeSchema2, cut2));
   const plaintext = concat(prefix(slot.kind, slot), framedNumber(ordering), encoded);
   const recipients = slot.kind === "announcement" ? list.devices.filter((d2) => d2.role === ROLE_CLIENT).map((d2) => ({ d: d2, key: d2.boxKey })) : list.devices.filter((d2) => d2.role === ROLE_CLIENT && d2.notificationKey.length === KEY_BYTES3).map((d2) => ({ d: d2, key: d2.notificationKey }));
@@ -11542,6 +11546,11 @@ function openSealed(sodium, kind, input) {
     const text = b2.length <= cap ? utf8Text(b2) : void 0;
     if (text === void 0) return refused("text");
     body[k2] = text;
+  }
+  if (kind === "announcement") {
+    const d2 = fields.details;
+    if (d2.length > DETAILS_MAX_BYTES) return refused("text");
+    if (d2.length) body.details = d2.slice();
   }
   return { result: "accepted", ordering, body };
 }
@@ -13880,7 +13889,7 @@ var Hosted = class _Hosted {
       boxSecretKey: this.keys.boxSecret,
       slot: { ...slot, kind: "announcement" },
       ordering: this.ordering(),
-      body: { sessionName: name, folder: a2.cwd, model: a2.model ? a2.model.name || a2.model.id : "", computerName: this.sink.computerName, notice: notice?.text ?? "" }
+      body: { sessionName: name, folder: a2.cwd, model: a2.model ? a2.model.name || a2.model.id : "", computerName: this.sink.computerName, notice: notice?.text ?? "", details: details(a2) }
     });
     const notices = notice ? this.e2e.seal({ list, boxSecretKey: this.keys.boxSecret, slot: { ...slot, kind: "notice" }, ordering: notice.number, body: { sessionName: name, computerName: this.sink.computerName, notice: notice.text } }) : { copies: [], skipped: [] };
     for (const k2 of [...announcements.skipped, ...notices.skipped]) this.sink.log(`sealing skipped a key: ${Buffer.from(k2).toString("base64url")}`);
@@ -13898,6 +13907,12 @@ var Hosted = class _Hosted {
     this.conn.send(create(FrameSchema2, { body: { case: "sessionEnd", value: { session: { hostKey: this.keys.signingKey, sessionId: live.sessionId, instanceId: this.sink.instanceId } } } }));
   }
 };
+function details(a2) {
+  return toBinary(
+    SessionAnnouncementSchema,
+    create(SessionAnnouncementSchema, { ...a2, name: "", cwd: "", hostname: "", firstPrompt: "", requests: [], questions: [], notice: void 0 })
+  );
+}
 
 // extension/src/live.ts
 import { randomBytes as randomBytes4 } from "node:crypto";
@@ -17518,8 +17533,8 @@ function watchMessages(manager, listener) {
     if (typeof original !== "function") return "extensions' messages reach clients only with History: pi's session manager has no appendCustomMessageEntry";
     const state = { original, listener };
     Object.defineProperty(sm, STATE, { value: state, configurable: true });
-    const wrapped = function(customType, content, display, details) {
-      const id = state.original.call(this, customType, content, display, details);
+    const wrapped = function(customType, content, display, details2) {
+      const id = state.original.call(this, customType, content, display, details2);
       try {
         if (display) state.listener({ id, customType, content, display, timestamp: (/* @__PURE__ */ new Date()).toISOString() });
       } catch {
@@ -17707,8 +17722,8 @@ function enabled(config, platform = process.platform, home = homedir3()) {
 }
 
 // extension/src/index.ts
-var EXTENSION_VERSION = true ? "0.4.1" : "dev";
-var LOAD = true ? "0.4.1" : `dev ${randomBytes7(4).toString("hex")}`;
+var EXTENSION_VERSION = true ? "0.4.2" : "dev";
+var LOAD = true ? "0.4.2" : `dev ${randomBytes7(4).toString("hex")}`;
 var KEY = /* @__PURE__ */ Symbol.for("pirc.extension");
 var proc = globalThis[KEY] ??= {};
 var USAGE = "usage: /pirc [status | enrol <relay-url> [token] | join [relay-origin] | leave | reconnect | launcher [on | off | status]]";

@@ -1,4 +1,4 @@
-// PiRC extension-join 0.4.1. Third-party code in this file: @bufbuild/protobuf@2.16.0, libsodium-sumo@0.8.4, libsodium-wrappers-sumo@0.8.4, uqr@0.1.3, ws@8.22.0; see NOTICE.
+// PiRC extension-join 0.4.2. Third-party code in this file: @bufbuild/protobuf@2.16.0, libsodium-sumo@0.8.4, libsodium-wrappers-sumo@0.8.4, uqr@0.1.3, ws@8.22.0; see NOTICE.
 import { createRequire as __pircCreateRequire } from "node:module";
 const require = __pircCreateRequire(import.meta.url);
 var __create = Object.create;
@@ -10540,7 +10540,7 @@ var file_pirc_v1alpha2_relay = /* @__PURE__ */ fileDesc("ChlwaXJjL3YxYWxwaGEyL3J
 var FrameSchema = /* @__PURE__ */ messageDesc(file_pirc_v1alpha2_relay, 0);
 
 // protocol/gen/pirc/v1alpha2/account_pb.ts
-var file_pirc_v1alpha2_account = /* @__PURE__ */ fileDesc("ChtwaXJjL3YxYWxwaGEyL2FjY291bnQucHJvdG8SDXBpcmMudjFhbHBoYTIiggEKBkRldmljZRIMCgRyb2xlGAEgASgNEhMKC3NpZ25pbmdfa2V5GAIgASgMEhMKC2NoYW5uZWxfa2V5GAMgASgMEg8KB2JveF9rZXkYBCABKAwSFQoNcmVhZF9vbmx5X2tleRgFIAEoDBIYChBub3RpZmljYXRpb25fa2V5GAYgASgMIm4KCExpc3RCb2R5EhIKCmFjY291bnRfaWQYASABKAwSDwoHY291bnRlchgCIAEoBBIVCg1wcmV2aW91c19oYXNoGAMgASgMEiYKB2RldmljZXMYBCADKAsyFS5waXJjLnYxYWxwaGEyLkRldmljZSJTCgVOYW1lcxIUCgxsaXN0X2NvdW50ZXIYASABKAQSEAoIb3JkZXJpbmcYAiABKAQSIgoFbmFtZXMYAyADKAsyEy5waXJjLnYxYWxwaGEyLk5hbWUiKQoETmFtZRITCgtzaWduaW5nX2tleRgBIAEoDBIMCgRuYW1lGAIgASgMImoKDEFubm91bmNlbWVudBIUCgxzZXNzaW9uX25hbWUYASABKAwSDgoGZm9sZGVyGAIgASgMEg0KBW1vZGVsGAMgASgMEhUKDWNvbXB1dGVyX25hbWUYBCABKAwSDgoGbm90aWNlGAUgASgMIkUKBk5vdGljZRIUCgxzZXNzaW9uX25hbWUYASABKAwSFQoNY29tcHV0ZXJfbmFtZRgCIAEoDBIOCgZub3RpY2UYAyABKAwiRQoJSm9pbk9mZmVyEiUKBmRldmljZRgBIAEoCzIVLnBpcmMudjFhbHBoYTIuRGV2aWNlEhEKCXNpZ25hdHVyZRgCIAEoDCJmCgpKb2luQWNjZXB0EicKBXBob25lGAEgASgLMhgucGlyYy52MWFscGhhMi5Kb2luT2ZmZXISDQoFZmlyc3QYAiABKAwSDAoEbGlzdBgDIAEoDBISCgpwaG9uZV9uYW1lGAQgASgMQq0BChFjb20ucGlyYy52MWFscGhhMkIMQWNjb3VudFByb3RvUAFaNXBpcmMuZGV2L3JlbGF5L2ludGVybmFsL3BiL3BpcmMvdjFhbHBoYTI7cGlyY3YxYWxwaGEyogIDUFhYqgINUGlyYy5WMWFscGhhMsoCDVBpcmNcVjFhbHBoYTLiAhlQaXJjXFYxYWxwaGEyXEdQQk1ldGFkYXRh6gIOUGlyYzo6VjFhbHBoYTJiBnByb3RvMw");
+var file_pirc_v1alpha2_account = /* @__PURE__ */ fileDesc("ChtwaXJjL3YxYWxwaGEyL2FjY291bnQucHJvdG8SDXBpcmMudjFhbHBoYTIiggEKBkRldmljZRIMCgRyb2xlGAEgASgNEhMKC3NpZ25pbmdfa2V5GAIgASgMEhMKC2NoYW5uZWxfa2V5GAMgASgMEg8KB2JveF9rZXkYBCABKAwSFQoNcmVhZF9vbmx5X2tleRgFIAEoDBIYChBub3RpZmljYXRpb25fa2V5GAYgASgMIm4KCExpc3RCb2R5EhIKCmFjY291bnRfaWQYASABKAwSDwoHY291bnRlchgCIAEoBBIVCg1wcmV2aW91c19oYXNoGAMgASgMEiYKB2RldmljZXMYBCADKAsyFS5waXJjLnYxYWxwaGEyLkRldmljZSJTCgVOYW1lcxIUCgxsaXN0X2NvdW50ZXIYASABKAQSEAoIb3JkZXJpbmcYAiABKAQSIgoFbmFtZXMYAyADKAsyEy5waXJjLnYxYWxwaGEyLk5hbWUiKQoETmFtZRITCgtzaWduaW5nX2tleRgBIAEoDBIMCgRuYW1lGAIgASgMInsKDEFubm91bmNlbWVudBIUCgxzZXNzaW9uX25hbWUYASABKAwSDgoGZm9sZGVyGAIgASgMEg0KBW1vZGVsGAMgASgMEhUKDWNvbXB1dGVyX25hbWUYBCABKAwSDgoGbm90aWNlGAUgASgMEg8KB2RldGFpbHMYBiABKAwiRQoGTm90aWNlEhQKDHNlc3Npb25fbmFtZRgBIAEoDBIVCg1jb21wdXRlcl9uYW1lGAIgASgMEg4KBm5vdGljZRgDIAEoDCJFCglKb2luT2ZmZXISJQoGZGV2aWNlGAEgASgLMhUucGlyYy52MWFscGhhMi5EZXZpY2USEQoJc2lnbmF0dXJlGAIgASgMImYKCkpvaW5BY2NlcHQSJwoFcGhvbmUYASABKAsyGC5waXJjLnYxYWxwaGEyLkpvaW5PZmZlchINCgVmaXJzdBgCIAEoDBIMCgRsaXN0GAMgASgMEhIKCnBob25lX25hbWUYBCABKAxCrQEKEWNvbS5waXJjLnYxYWxwaGEyQgxBY2NvdW50UHJvdG9QAVo1cGlyYy5kZXYvcmVsYXkvaW50ZXJuYWwvcGIvcGlyYy92MWFscGhhMjtwaXJjdjFhbHBoYTKiAgNQWFiqAg1QaXJjLlYxYWxwaGEyygINUGlyY1xWMWFscGhhMuICGVBpcmNcVjFhbHBoYTJcR1BCTWV0YWRhdGHqAg5QaXJjOjpWMWFscGhhMmIGcHJvdG8z");
 var DeviceSchema = /* @__PURE__ */ messageDesc(file_pirc_v1alpha2_account, 0);
 var ListBodySchema = /* @__PURE__ */ messageDesc(file_pirc_v1alpha2_account, 1);
 var NamesSchema = /* @__PURE__ */ messageDesc(file_pirc_v1alpha2_account, 2);
@@ -10821,6 +10821,7 @@ var NONCE_BYTES = 24;
 var MAC_BYTES = 16;
 var KEY_BYTES3 = 32;
 var ORDERING_LIMIT = 1n << 63n;
+var DETAILS_MAX_BYTES = 1536;
 var CAPS = Object.freeze({
   announcement: Object.freeze({ sessionName: 200, folder: 1024, model: 200, computerName: 200, notice: 4096 }),
   notice: Object.freeze({ sessionName: 200, computerName: 200, notice: 4096 })
@@ -10860,6 +10861,9 @@ function sealWithNonces(sodium, input, nonceFor) {
   if (!equal(sodium.crypto_scalarmult_base(boxSecretKey), computer.boxKey)) throw new TypeError("seal: the box secret key is not this computer's");
   const cut = {};
   for (const [k2, cap] of Object.entries(caps)) cut[k2] = utf8Cut(fields[k2], cap);
+  const details = slot.kind === "announcement" ? fields.details : void 0;
+  if (details !== void 0 && !isBytes(details)) throw new TypeError("seal: details are bytes");
+  if (details && details.length <= DETAILS_MAX_BYTES) cut.details = details;
   const encoded = slot.kind === "announcement" ? toBinary(AnnouncementSchema, create(AnnouncementSchema, cut)) : toBinary(NoticeSchema, create(NoticeSchema, cut));
   const plaintext = concat(prefix(slot.kind, slot), framedNumber(ordering), encoded);
   const recipients = slot.kind === "announcement" ? list.devices.filter((d2) => d2.role === ROLE_CLIENT).map((d2) => ({ d: d2, key: d2.boxKey })) : list.devices.filter((d2) => d2.role === ROLE_CLIENT && d2.notificationKey.length === KEY_BYTES3).map((d2) => ({ d: d2, key: d2.notificationKey }));
@@ -10915,6 +10919,11 @@ function openSealed(sodium, kind, input) {
     const text = b2.length <= cap ? utf8Text(b2) : void 0;
     if (text === void 0) return refused("text");
     body[k2] = text;
+  }
+  if (kind === "announcement") {
+    const d2 = fields.details;
+    if (d2.length > DETAILS_MAX_BYTES) return refused("text");
+    if (d2.length) body.details = d2.slice();
   }
   return { result: "accepted", ordering, body };
 }
