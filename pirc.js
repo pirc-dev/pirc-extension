@@ -1,4 +1,4 @@
-// PiRC extension 0.5.0. Third-party code in this file: @bufbuild/protobuf@2.16.0, libsodium-sumo@0.8.4, libsodium-wrappers-sumo@0.8.4, uqr@0.1.3, ws@8.22.0; see NOTICE.
+// PiRC extension 0.5.1. Third-party code in this file: @bufbuild/protobuf@2.16.0, libsodium-sumo@0.8.4, libsodium-wrappers-sumo@0.8.4, uqr@0.1.3, ws@8.22.0; see NOTICE.
 import { createRequire as __pircCreateRequire } from "node:module";
 const require = __pircCreateRequire(import.meta.url);
 var __create = Object.create;
@@ -18723,6 +18723,7 @@ var PircdLink = class {
   closed = false;
   statusWaiters = [];
   sys;
+  readers = /* @__PURE__ */ new WeakMap();
   get pidPath() {
     return join11(this.o.paths.stateDir, PID_FILE);
   }
@@ -18903,23 +18904,29 @@ var PircdLink = class {
         socket.destroy();
         resolve2(void 0);
       }, WELCOME_MS);
+      let settled = false;
       const done = (w2) => {
+        if (settled) return;
+        settled = true;
         clearTimeout(t2);
-        socket.removeAllListeners("data");
         socket.removeAllListeners("close");
         resolve2(w2);
       };
       socket.on("error", () => {
       });
       socket.on("close", () => done(void 0));
+      const early = [];
+      const reader = { on: (f2) => early.push(f2), bad: (why) => this.o.log(`pircd sent ${why}`), early };
+      this.readers.set(socket, reader);
       readFrames(socket, decodePircd, (f2) => {
+        if (settled) return reader.on(f2);
         if (f2.kind.case === "welcome") return done(f2.kind.value);
         if (f2.kind.case === "refused") {
           this.o.say(`pirc: pircd refused this pi: ${f2.kind.value.reason}`, "warning");
           socket.destroy();
         }
         done(void 0);
-      }, () => done(void 0));
+      }, (why) => settled ? reader.bad(why) : done(void 0));
       this.send(socket, { case: "hello", value: { minVersion: LOCAL_MIN_VERSION, maxVersion: LOCAL_MAX_VERSION, instanceId: this.o.instanceId, extensionVersion: this.o.version, pid: this.o.pid ?? process.pid } });
     });
   }
@@ -18946,7 +18953,14 @@ var PircdLink = class {
     this.stopReason = void 0;
     this.setState({ kind: "connected", welcome });
     this.o.log(`pircd: connected to ${welcome.pircdVersion}, pid ${welcome.pid}, local version ${welcome.version}`);
-    readFrames(socket, decodePircd, (f2) => this.frame(socket, f2), (why) => this.o.log(`pircd sent ${why}`));
+    const reader = this.readers.get(socket);
+    if (reader) {
+      reader.on = (f2) => this.frame(socket, f2);
+      for (const f2 of reader.early.splice(0)) {
+        if (socket.destroyed || this.socket !== socket) break;
+        this.frame(socket, f2);
+      }
+    }
     socket.on("close", () => this.lost(socket, welcome));
     this.missed = 0;
     this.lastTick = performance.now();
@@ -19286,8 +19300,8 @@ async function migrate(o2) {
 }
 
 // extension/src/index.ts
-var EXTENSION_VERSION = true ? "0.5.0" : "dev";
-var LOAD = true ? "0.5.0" : `dev ${randomBytes7(4).toString("hex")}`;
+var EXTENSION_VERSION = true ? "0.5.1" : "dev";
+var LOAD = true ? "0.5.1" : `dev ${randomBytes7(4).toString("hex")}`;
 var KEY = /* @__PURE__ */ Symbol.for("pirc.extension");
 var proc = globalThis[KEY] ??= {};
 var USAGE = "usage: /pirc [status | enrol <relay-url> [token] | join [relay-origin] | leave | reconnect | launcher [on | off | status] | pircd restart]";
