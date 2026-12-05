@@ -1,4 +1,4 @@
-// PiRC extension 0.4.2. Third-party code in this file: @bufbuild/protobuf@2.16.0, libsodium-sumo@0.8.4, libsodium-wrappers-sumo@0.8.4, uqr@0.1.3, ws@8.22.0; see NOTICE.
+// PiRC extension 0.5.0. Third-party code in this file: @bufbuild/protobuf@2.16.0, libsodium-sumo@0.8.4, libsodium-wrappers-sumo@0.8.4, uqr@0.1.3, ws@8.22.0; see NOTICE.
 import { createRequire as __pircCreateRequire } from "node:module";
 const require = __pircCreateRequire(import.meta.url);
 var __create = Object.create;
@@ -2131,7 +2131,7 @@ var require_extension = __commonJS({
       let inQuotes = false;
       let extensionName;
       let paramName;
-      let start = -1;
+      let start2 = -1;
       let code = -1;
       let end = -1;
       let i2 = 0;
@@ -2139,45 +2139,45 @@ var require_extension = __commonJS({
         code = header.charCodeAt(i2);
         if (extensionName === void 0) {
           if (end === -1 && tokenChars[code] === 1) {
-            if (start === -1) start = i2;
+            if (start2 === -1) start2 = i2;
           } else if (i2 !== 0 && (code === 32 || code === 9)) {
-            if (end === -1 && start !== -1) end = i2;
+            if (end === -1 && start2 !== -1) end = i2;
           } else if (code === 59 || code === 44) {
-            if (start === -1) {
+            if (start2 === -1) {
               throw new SyntaxError(`Unexpected character at index ${i2}`);
             }
             if (end === -1) end = i2;
-            const name = header.slice(start, end);
+            const name = header.slice(start2, end);
             if (code === 44) {
               push(offers, name, params);
               params = /* @__PURE__ */ Object.create(null);
             } else {
               extensionName = name;
             }
-            start = end = -1;
+            start2 = end = -1;
           } else {
             throw new SyntaxError(`Unexpected character at index ${i2}`);
           }
         } else if (paramName === void 0) {
           if (end === -1 && tokenChars[code] === 1) {
-            if (start === -1) start = i2;
+            if (start2 === -1) start2 = i2;
           } else if (code === 32 || code === 9) {
-            if (end === -1 && start !== -1) end = i2;
+            if (end === -1 && start2 !== -1) end = i2;
           } else if (code === 59 || code === 44) {
-            if (start === -1) {
+            if (start2 === -1) {
               throw new SyntaxError(`Unexpected character at index ${i2}`);
             }
             if (end === -1) end = i2;
-            push(params, header.slice(start, end), true);
+            push(params, header.slice(start2, end), true);
             if (code === 44) {
               push(offers, extensionName, params);
               params = /* @__PURE__ */ Object.create(null);
               extensionName = void 0;
             }
-            start = end = -1;
-          } else if (code === 61 && start !== -1 && end === -1) {
-            paramName = header.slice(start, i2);
-            start = end = -1;
+            start2 = end = -1;
+          } else if (code === 61 && start2 !== -1 && end === -1) {
+            paramName = header.slice(start2, i2);
+            start2 = end = -1;
           } else {
             throw new SyntaxError(`Unexpected character at index ${i2}`);
           }
@@ -2186,13 +2186,13 @@ var require_extension = __commonJS({
             if (tokenChars[code] !== 1) {
               throw new SyntaxError(`Unexpected character at index ${i2}`);
             }
-            if (start === -1) start = i2;
+            if (start2 === -1) start2 = i2;
             else if (!mustUnescape) mustUnescape = true;
             isEscaping = false;
           } else if (inQuotes) {
             if (tokenChars[code] === 1) {
-              if (start === -1) start = i2;
-            } else if (code === 34 && start !== -1) {
+              if (start2 === -1) start2 = i2;
+            } else if (code === 34 && start2 !== -1) {
               inQuotes = false;
               end = i2;
             } else if (code === 92) {
@@ -2203,15 +2203,15 @@ var require_extension = __commonJS({
           } else if (code === 34 && header.charCodeAt(i2 - 1) === 61) {
             inQuotes = true;
           } else if (end === -1 && tokenChars[code] === 1) {
-            if (start === -1) start = i2;
-          } else if (start !== -1 && (code === 32 || code === 9)) {
+            if (start2 === -1) start2 = i2;
+          } else if (start2 !== -1 && (code === 32 || code === 9)) {
             if (end === -1) end = i2;
           } else if (code === 59 || code === 44) {
-            if (start === -1) {
+            if (start2 === -1) {
               throw new SyntaxError(`Unexpected character at index ${i2}`);
             }
             if (end === -1) end = i2;
-            let value = header.slice(start, end);
+            let value = header.slice(start2, end);
             if (mustUnescape) {
               value = value.replace(/\\/g, "");
               mustUnescape = false;
@@ -2223,17 +2223,17 @@ var require_extension = __commonJS({
               extensionName = void 0;
             }
             paramName = void 0;
-            start = end = -1;
+            start2 = end = -1;
           } else {
             throw new SyntaxError(`Unexpected character at index ${i2}`);
           }
         }
       }
-      if (start === -1 || inQuotes || code === 32 || code === 9) {
+      if (start2 === -1 || inQuotes || code === 32 || code === 9) {
         throw new SyntaxError("Unexpected end of input");
       }
       if (end === -1) end = i2;
-      const token = header.slice(start, end);
+      const token = header.slice(start2, end);
       if (extensionName === void 0) {
         push(offers, token, params);
       } else {
@@ -2276,7 +2276,7 @@ var require_websocket = __commonJS({
     var http = __require("http");
     var net = __require("net");
     var tls = __require("tls");
-    var { randomBytes: randomBytes8, createHash: createHash2 } = __require("crypto");
+    var { randomBytes: randomBytes8, createHash: createHash3 } = __require("crypto");
     var { Duplex, Readable } = __require("stream");
     var { URL: URL2 } = __require("url");
     var PerMessageDeflate2 = require_permessage_deflate();
@@ -2957,7 +2957,7 @@ var require_websocket = __commonJS({
           abortHandshake(websocket, socket, "Invalid Upgrade header");
           return;
         }
-        const digest = createHash2("sha1").update(key4 + GUID).digest("base64");
+        const digest = createHash3("sha1").update(key4 + GUID).digest("base64");
         if (res.headers["sec-websocket-accept"] !== digest) {
           abortHandshake(websocket, socket, "Invalid Sec-WebSocket-Accept header");
           return;
@@ -3281,34 +3281,34 @@ var require_subprotocol = __commonJS({
     var { tokenChars } = require_validation();
     function parse(header) {
       const protocols = /* @__PURE__ */ new Set();
-      let start = -1;
+      let start2 = -1;
       let end = -1;
       let i2 = 0;
       for (i2; i2 < header.length; i2++) {
         const code = header.charCodeAt(i2);
         if (end === -1 && tokenChars[code] === 1) {
-          if (start === -1) start = i2;
+          if (start2 === -1) start2 = i2;
         } else if (i2 !== 0 && (code === 32 || code === 9)) {
-          if (end === -1 && start !== -1) end = i2;
+          if (end === -1 && start2 !== -1) end = i2;
         } else if (code === 44) {
-          if (start === -1) {
+          if (start2 === -1) {
             throw new SyntaxError(`Unexpected character at index ${i2}`);
           }
           if (end === -1) end = i2;
-          const protocol2 = header.slice(start, end);
+          const protocol2 = header.slice(start2, end);
           if (protocols.has(protocol2)) {
             throw new SyntaxError(`The "${protocol2}" subprotocol is duplicated`);
           }
           protocols.add(protocol2);
-          start = end = -1;
+          start2 = end = -1;
         } else {
           throw new SyntaxError(`Unexpected character at index ${i2}`);
         }
       }
-      if (start === -1 || end !== -1) {
+      if (start2 === -1 || end !== -1) {
         throw new SyntaxError("Unexpected end of input");
       }
-      const protocol = header.slice(start, i2);
+      const protocol = header.slice(start2, i2);
       if (protocols.has(protocol)) {
         throw new SyntaxError(`The "${protocol}" subprotocol is duplicated`);
       }
@@ -3326,7 +3326,7 @@ var require_websocket_server = __commonJS({
     var EventEmitter = __require("events");
     var http = __require("http");
     var { Duplex } = __require("stream");
-    var { createHash: createHash2 } = __require("crypto");
+    var { createHash: createHash3 } = __require("crypto");
     var extension2 = require_extension();
     var PerMessageDeflate2 = require_permessage_deflate();
     var subprotocol2 = require_subprotocol();
@@ -3633,7 +3633,7 @@ var require_websocket_server = __commonJS({
           );
         }
         if (this._state > RUNNING) return abortHandshake(socket, 503);
-        const digest = createHash2("sha1").update(key4 + GUID).digest("base64");
+        const digest = createHash3("sha1").update(key4 + GUID).digest("base64");
         const headers = [
           "HTTP/1.1 101 Switching Protocols",
           "Upgrade: websocket",
@@ -3722,6 +3722,8 @@ var require_websocket_server = __commonJS({
 
 // extension/src/index.ts
 import { randomBytes as randomBytes7 } from "node:crypto";
+import { existsSync as existsSync8 } from "node:fs";
+import { userInfo as userInfo3 } from "node:os";
 
 // node_modules/.pnpm/@bufbuild+protobuf@2.16.0/node_modules/@bufbuild/protobuf/dist/esm/is-message.js
 function isMessage(arg, schema) {
@@ -4537,11 +4539,11 @@ var BinaryWriter = class {
     this.ensureCapacity(len * 3 + 5);
     const lenPrefixSizeGuess = varint32Size(len);
     const buf = this.buffer;
-    const start = this.pos;
-    const { written } = this.encodeUtf8Into(value, buf.subarray(start + lenPrefixSizeGuess));
+    const start2 = this.pos;
+    const { written } = this.encodeUtf8Into(value, buf.subarray(start2 + lenPrefixSizeGuess));
     const lenPrefixSize = varint32Size(written);
     if (lenPrefixSize != lenPrefixSizeGuess) {
-      buf.copyWithin(start + lenPrefixSize, start + lenPrefixSizeGuess, start + lenPrefixSizeGuess + written);
+      buf.copyWithin(start2 + lenPrefixSize, start2 + lenPrefixSizeGuess, start2 + lenPrefixSizeGuess + written);
     }
     this.uint32(written);
     this.pos += written;
@@ -4712,9 +4714,9 @@ var BinaryReader = class {
    * that do not fit in uint32 are rejected.
    */
   tag() {
-    const start = this.pos;
+    const start2 = this.pos;
     const tag = this.uint32();
-    const bytesRead = this.pos - start;
+    const bytesRead = this.pos - start2;
     if (bytesRead > 5 || bytesRead == 5 && this.buf[this.pos - 1] > 15) {
       throw new Error("illegal tag: varint overflows uint32");
     }
@@ -4734,7 +4736,7 @@ var BinaryReader = class {
    * this method throws.
    */
   skip(wireType, fieldNo, recursionLimit = 100) {
-    let start = this.pos;
+    let start2 = this.pos;
     switch (wireType) {
       case WireType.Varint:
         while (this.buf[this.pos++] & 128) {
@@ -4769,7 +4771,7 @@ var BinaryReader = class {
         throw new Error("cant skip wire type " + wireType);
     }
     this.assertBounds();
-    return this.buf.subarray(start, this.pos);
+    return this.buf.subarray(start2, this.pos);
   }
   /**
    * Throws error if position in byte array is out of range.
@@ -4869,10 +4871,10 @@ var BinaryReader = class {
    * Read a `bytes` field, length-delimited arbitrary data.
    */
   bytes() {
-    let len = this.uint32(), start = this.pos;
+    let len = this.uint32(), start2 = this.pos;
     this.pos += len;
     this.assertBounds();
-    return this.buf.subarray(start, start + len);
+    return this.buf.subarray(start2, start2 + len);
   }
   /**
    * Read a `string` field, length-delimited data converted to UTF-8 text. If
@@ -5400,7 +5402,7 @@ function createFileRegistry(...args) {
         if (seen.has(protoFileName)) {
           continue;
         }
-        const dep = resolve(protoFileName);
+        const dep = resolve2(protoFileName);
         if (!dep) {
           throw new Error(`Unable to resolve ${protoFileName}, imported by ${file.name}`);
         }
@@ -5414,7 +5416,7 @@ function createFileRegistry(...args) {
       return deps.concat(...deps.map(recurseDeps));
     };
     const input = args[0];
-    const resolve = args[1];
+    const resolve2 = args[1];
     const seen = /* @__PURE__ */ new Set();
     for (const file of [input, ...recurseDeps(input)].reverse()) {
       addFile(file, registry);
@@ -5915,10 +5917,10 @@ function newField(proto, parentOrFile, reg, oneof, mapEntries) {
     enumerable: true,
     configurable: true
   });
-  const label = proto.label;
+  const label2 = proto.label;
   const type = proto.type;
   const jstype = (_c = proto.options) === null || _c === void 0 ? void 0 : _c.jstype;
-  if (label === LABEL_REPEATED) {
+  if (label2 === LABEL_REPEATED) {
     const mapEntry = type == TYPE_MESSAGE ? mapEntries === null || mapEntries === void 0 ? void 0 : mapEntries.get(trimLeadingDot(proto.typeName)) : void 0;
     if (mapEntry) {
       field.fieldKind = "map";
@@ -7144,7 +7146,7 @@ var file_pirc_v1alpha1_relay = /* @__PURE__ */ fileDesc("ChlwaXJjL3YxYWxwaGExL3J
 var FrameSchema = /* @__PURE__ */ messageDesc(file_pirc_v1alpha1_relay, 0);
 
 // protocol/gen/pirc/v1alpha1/session_pb.ts
-var file_pirc_v1alpha1_session = /* @__PURE__ */ fileDesc("ChtwaXJjL3YxYWxwaGExL3Nlc3Npb24ucHJvdG8SDXBpcmMudjFhbHBoYTEimQYKE1Nlc3Npb25Bbm5vdW5jZW1lbnQSDAoEbmFtZRgBIAEoCRILCgNjd2QYAiABKAkSEAoIaG9zdG5hbWUYAyABKAkSIwoFbW9kZWwYBCABKAsyFC5waXJjLnYxYWxwaGExLk1vZGVsEjQKDnRoaW5raW5nX2xldmVsGAUgASgOMhwucGlyYy52MWFscGhhMS5UaGlua2luZ0xldmVsEg8KB3dvcmtpbmcYBiABKAgSLgoKc3RhcnRlZF9hdBgHIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASGwoTcmVwbGFjZXNfc2Vzc2lvbl9pZBgIIAEoCRIsCgZvcmlnaW4YCSABKA4yHC5waXJjLnYxYWxwaGExLlNlc3Npb25PcmlnaW4SEgoKcGlfdmVyc2lvbhgKIAEoCRIZChFleHRlbnNpb25fdmVyc2lvbhgLIAEoCRISCgpjb21wYWN0aW5nGAwgASgIEiMKBXBsYWNlGA0gASgLMhQucGlyYy52MWFscGhhMS5QbGFjZRIUCgxmaXJzdF9wcm9tcHQYDiABKAkSEAoIcmVxdWVzdHMYDyADKAkSEAoIbGF1bmNoZXIYECABKAkSEQoJbGF1bmNoX2lkGBEgASgJEioKCXF1ZXN0aW9ucxgSIAMoCzIXLnBpcmMudjFhbHBoYTEuUXVlc3Rpb24SJQoGbm90aWNlGBMgASgLMhUucGlyYy52MWFscGhhMS5Ob3RpY2USEQoEY29zdBgUIAEoAUgAiAEBEhsKDmNvbnRleHRfdG9rZW5zGBUgASgESAGIAQESFgoOY29udGV4dF93aW5kb3cYFiABKAQSFQoNc3RhcnRzX2FnZW50cxgXIAEoCBIWCg5sYXVuY2hlcl9sYWJlbBgYIAEoCRIcChRsYXVuY2hlcl9kZXNjcmlwdGlvbhgZIAEoCRIYChB1cGRhdGVfYXZhaWxhYmxlGBogASgJEhsKE25vdGlmaWNhdGlvbnNfbXV0ZWQYGyABKAhCBwoFX2Nvc3RCEQoPX2NvbnRleHRfdG9rZW5zIk8KBk5vdGljZRIOCgZudW1iZXIYASABKAQSJwoEa2luZBgCIAEoDjIZLnBpcmMudjFhbHBoYTEuTm90aWNlS2luZBIMCgR0ZXh0GAMgASgJIvoBCghRdWVzdGlvbhIKCgJpZBgBIAEoCRIpCgRraW5kGAIgASgOMhsucGlyYy52MWFscGhhMS5RdWVzdGlvbktpbmQSDQoFdGl0bGUYAyABKAkSDwoHbWVzc2FnZRgEIAEoCRIPCgdvcHRpb25zGAUgAygJEhMKC3BsYWNlaG9sZGVyGAYgASgJEhIKCmFuc3dlcmFibGUYByABKAgSLAoIYXNrZWRfYXQYCCABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEi8KBWl0ZW1zGAkgAygLMiAucGlyYy52MWFscGhhMS5RdWVzdGlvbm5haXJlSXRlbSKAAQoRUXVlc3Rpb25uYWlyZUl0ZW0SDgoGaGVhZGVyGAEgASgJEhAKCHF1ZXN0aW9uGAIgASgJEjMKB29wdGlvbnMYAyADKAsyIi5waXJjLnYxYWxwaGExLlF1ZXN0aW9ubmFpcmVPcHRpb24SFAoMbXVsdGlfc2VsZWN0GAQgASgIIjkKE1F1ZXN0aW9ubmFpcmVPcHRpb24SDQoFbGFiZWwYASABKAkSEwoLZGVzY3JpcHRpb24YAiABKAkirQEKBVBsYWNlEgwKBGtpbmQYASABKAkSDQoFZ3JvdXAYAiABKAkSGQoMZ3JvdXBfbnVtYmVyGAMgASgNSACIAQESDgoGd2luZG93GAQgASgJEhoKDXdpbmRvd19udW1iZXIYBSABKA1IAYgBARIMCgRwYW5lGAYgASgJEg8KB2Rpc3BsYXkYByABKAlCDwoNX2dyb3VwX251bWJlckIQCg5fd2luZG93X251bWJlciIzCgVNb2RlbBIQCghwcm92aWRlchgBIAEoCRIKCgJpZBgCIAEoCRIMCgRuYW1lGAMgASgJIqIMCg5TZXNzaW9uTWVzc2FnZRISCgpyZXF1ZXN0X2lkGDIgASgJEicKBnByb21wdBgBIAEoCzIVLnBpcmMudjFhbHBoYTEuUHJvbXB0SAASJQoFYWJvcnQYAiABKAsyFC5waXJjLnYxYWxwaGExLkFib3J0SAASOAoPaGlzdG9yeV9yZXF1ZXN0GAMgASgLMh0ucGlyYy52MWFscGhhMS5IaXN0b3J5UmVxdWVzdEgAEjAKC2xpc3RfbW9kZWxzGAQgASgLMhkucGlyYy52MWFscGhhMS5MaXN0TW9kZWxzSAASLAoJc2V0X21vZGVsGAUgASgLMhcucGlyYy52MWFscGhhMS5TZXRNb2RlbEgAEj0KEnNldF90aGlua2luZ19sZXZlbBgGIAEoCzIfLnBpcmMudjFhbHBoYTEuU2V0VGhpbmtpbmdMZXZlbEgAEikKB2NvbXBhY3QYByABKAsyFi5waXJjLnYxYWxwaGExLkNvbXBhY3RIABIwCgtuZXdfc2Vzc2lvbhgIIAEoCzIZLnBpcmMudjFhbHBoYTEuTmV3U2Vzc2lvbkgAEicKBnJlbmFtZRgJIAEoCzIVLnBpcmMudjFhbHBoYTEuUmVuYW1lSAASNAoNc3RhdHNfcmVxdWVzdBgRIAEoCzIbLnBpcmMudjFhbHBoYTEuU3RhdHNSZXF1ZXN0SAASNAoNbGlzdF9jb21tYW5kcxgSIAEoCzIbLnBpcmMudjFhbHBoYTEuTGlzdENvbW1hbmRzSAASIwoEZm9yaxgTIAEoCzITLnBpcmMudjFhbHBoYTEuRm9ya0gAEiUKBWNsb25lGBQgASgLMhQucGlyYy52MWFscGhhMS5DbG9uZUgAEj0KEmxpc3RfcGFzdF9zZXNzaW9ucxgVIAEoCzIfLnBpcmMudjFhbHBoYTEuTGlzdFBhc3RTZXNzaW9uc0gAEicKBnJlc3VtZRgWIAEoCzIVLnBpcmMudjFhbHBoYTEuUmVzdW1lSAASJwoGcmVsb2FkGBggASgLMhUucGlyYy52MWFscGhhMS5SZWxvYWRIABI0Cg1uYXZpZ2F0ZV90cmVlGBkgASgLMhsucGlyYy52MWFscGhhMS5OYXZpZ2F0ZVRyZWVIABIsCglsaXN0X3RyZWUYGiABKAsyFy5waXJjLnYxYWxwaGExLkxpc3RUcmVlSAASIwoEc3RvcBgcIAEoCzITLnBpcmMudjFhbHBoYTEuU3RvcEgAEicKBmxhdW5jaBgdIAEoCzIVLnBpcmMudjFhbHBoYTEuTGF1bmNoSAASJwoGYW5zd2VyGB4gASgLMhUucGlyYy52MWFscGhhMS5BbnN3ZXJIABI6ChBhdHRhY2htZW50X2NodW5rGB8gASgLMh4ucGlyYy52MWFscGhhMS5BdHRhY2htZW50Q2h1bmtIABIyCgxjaGVja19mb2xkZXIYICABKAsyGi5waXJjLnYxYWxwaGExLkNoZWNrRm9sZGVySAASLAoJc2V0X211dGVkGCEgASgLMhcucGlyYy52MWFscGhhMS5TZXRNdXRlZEgAEiwKBWV2ZW50GAogASgLMhsucGlyYy52MWFscGhhMS5TZXNzaW9uRXZlbnRIABIpCgdoaXN0b3J5GAsgASgLMhYucGlyYy52MWFscGhhMS5IaXN0b3J5SAASKwoIYWNjZXB0ZWQYDCABKAsyFy5waXJjLnYxYWxwaGExLkFjY2VwdGVkSAASJQoFZXJyb3IYDSABKAsyFC5waXJjLnYxYWxwaGExLkVycm9ySAASJwoGbW9kZWxzGA4gASgLMhUucGlyYy52MWFscGhhMS5Nb2RlbHNIABIlCgVzdGF0cxgPIAEoCzIULnBpcmMudjFhbHBoYTEuU3RhdHNIABIrCghjb21tYW5kcxgQIAEoCzIXLnBpcmMudjFhbHBoYTEuQ29tbWFuZHNIABI0Cg1wYXN0X3Nlc3Npb25zGBcgASgLMhsucGlyYy52MWFscGhhMS5QYXN0U2Vzc2lvbnNIABIjCgR0cmVlGBsgASgLMhMucGlyYy52MWFscGhhMS5UcmVlSABCBgoEYm9keSIgCgpMaXN0TW9kZWxzEhIKCnJlcXVlc3RfaWQYASABKAkicQoGTW9kZWxzEhIKCnJlcXVlc3RfaWQYASABKAkSKAoGbW9kZWxzGAIgAygLMhgucGlyYy52MWFscGhhMS5Nb2RlbEluZm8SKQoHY3VycmVudBgDIAEoCzIYLnBpcmMudjFhbHBoYTEuTW9kZWxJbmZvImsKCU1vZGVsSW5mbxIjCgVtb2RlbBgBIAEoCzIULnBpcmMudjFhbHBoYTEuTW9kZWwSEQoJcmVhc29uaW5nGAIgASgIEhYKDmNvbnRleHRfd2luZG93GAMgASgEEg4KBmltYWdlcxgEIAEoCCJDCghTZXRNb2RlbBISCgpyZXF1ZXN0X2lkGAEgASgJEiMKBW1vZGVsGAIgASgLMhQucGlyYy52MWFscGhhMS5Nb2RlbCJTChBTZXRUaGlua2luZ0xldmVsEhIKCnJlcXVlc3RfaWQYASABKAkSKwoFbGV2ZWwYAiABKA4yHC5waXJjLnYxYWxwaGExLlRoaW5raW5nTGV2ZWwiMwoHQ29tcGFjdBISCgpyZXF1ZXN0X2lkGAEgASgJEhQKDGluc3RydWN0aW9ucxgCIAEoCSIgCgpOZXdTZXNzaW9uEhIKCnJlcXVlc3RfaWQYASABKAkiLAoERm9yaxISCgpyZXF1ZXN0X2lkGAEgASgJEhAKCGVudHJ5X2lkGAIgASgJIhsKBUNsb25lEhIKCnJlcXVlc3RfaWQYASABKAkiOwoQTGlzdFBhc3RTZXNzaW9ucxISCgpyZXF1ZXN0X2lkGAEgASgJEhMKC2FsbF9mb2xkZXJzGAIgASgIImMKDFBhc3RTZXNzaW9ucxISCgpyZXF1ZXN0X2lkGAEgASgJEiwKCHNlc3Npb25zGAIgAygLMhoucGlyYy52MWFscGhhMS5QYXN0U2Vzc2lvbhIRCgl0cnVuY2F0ZWQYAyABKAgi2AEKC1Bhc3RTZXNzaW9uEgwKBHBhdGgYASABKAkSEgoKc2Vzc2lvbl9pZBgCIAEoCRILCgNjd2QYAyABKAkSDAoEbmFtZRgEIAEoCRIUCgxmaXJzdF9wcm9tcHQYBSABKAkSLgoKY3JlYXRlZF9hdBgGIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASLwoLbW9kaWZpZWRfYXQYByABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEhUKDW1lc3NhZ2VfY291bnQYCCABKA0iKgoGUmVzdW1lEhIKCnJlcXVlc3RfaWQYASABKAkSDAoEcGF0aBgCIAEoCSIcCgZSZWxvYWQSEgoKcmVxdWVzdF9pZBgBIAEoCSIaCgRTdG9wEhIKCnJlcXVlc3RfaWQYASABKAkiLwoLQ2hlY2tGb2xkZXISEgoKcmVxdWVzdF9pZBgBIAEoCRIMCgRwYXRoGAIgASgJIi0KCFNldE11dGVkEhIKCnJlcXVlc3RfaWQYASABKAkSDQoFbXV0ZWQYAiABKAgiNwoGTGF1bmNoEhIKCnJlcXVlc3RfaWQYASABKAkSCwoDY3dkGAIgASgJEgwKBG5hbWUYAyABKAki0QEKBkFuc3dlchISCgpyZXF1ZXN0X2lkGAEgASgJEhMKC3F1ZXN0aW9uX2lkGAIgASgJEhAKBm9wdGlvbhgDIAEoDUgAEhMKCWNvbmZpcm1lZBgEIAEoCEgAEg4KBHRleHQYBSABKAlIABITCglkaXNtaXNzZWQYBiABKAhIABI7Cg1xdWVzdGlvbm5haXJlGAggASgLMiIucGlyYy52MWFscGhhMS5RdWVzdGlvbm5haXJlQW5zd2VySAASDAoEbm90ZRgHIAEoCUIHCgV2YWx1ZSJJChNRdWVzdGlvbm5haXJlQW5zd2VyEjIKB3JlcGxpZXMYASADKAsyIS5waXJjLnYxYWxwaGExLlF1ZXN0aW9ubmFpcmVSZXBseSJBChJRdWVzdGlvbm5haXJlUmVwbHkSDwoHb3B0aW9ucxgBIAMoDRIMCgR0ZXh0GAIgASgJEgwKBG5vdGUYAyABKAkiRwoMTmF2aWdhdGVUcmVlEhIKCnJlcXVlc3RfaWQYASABKAkSEAoIZW50cnlfaWQYAiABKAkSEQoJc3VtbWFyaXplGAMgASgIIh4KCExpc3RUcmVlEhIKCnJlcXVlc3RfaWQYASABKAkiVgoEVHJlZRISCgpyZXF1ZXN0X2lkGAEgASgJEicKCGJyYW5jaGVzGAIgAygLMhUucGlyYy52MWFscGhhMS5CcmFuY2gSEQoJdHJ1bmNhdGVkGAMgASgIIpABCgZCcmFuY2gSDwoHbGVhZl9pZBgBIAEoCRIPCgdjdXJyZW50GAIgASgIEg4KBnByb21wdBgDIAEoCRIMCgRsYXN0GAQgASgJEi8KC21vZGlmaWVkX2F0GAUgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIVCg1tZXNzYWdlX2NvdW50GAYgASgNIioKBlJlbmFtZRISCgpyZXF1ZXN0X2lkGAEgASgJEgwKBG5hbWUYAiABKAkiIgoMU3RhdHNSZXF1ZXN0EhIKCnJlcXVlc3RfaWQYASABKAkiiAEKBVN0YXRzEhIKCnJlcXVlc3RfaWQYASABKAkSIwoFdG90YWwYAiABKAsyFC5waXJjLnYxYWxwaGExLlVzYWdlEhsKDmNvbnRleHRfdG9rZW5zGAMgASgESACIAQESFgoOY29udGV4dF93aW5kb3cYBCABKARCEQoPX2NvbnRleHRfdG9rZW5zIiIKDExpc3RDb21tYW5kcxISCgpyZXF1ZXN0X2lkGAEgASgJIkwKCENvbW1hbmRzEhIKCnJlcXVlc3RfaWQYASABKAkSLAoIY29tbWFuZHMYAiADKAsyGi5waXJjLnYxYWxwaGExLkNvbW1hbmRJbmZvIl4KC0NvbW1hbmRJbmZvEgwKBG5hbWUYASABKAkSEwoLZGVzY3JpcHRpb24YAiABKAkSLAoGc291cmNlGAMgASgOMhwucGlyYy52MWFscGhhMS5Db21tYW5kU291cmNlIqsBCgZQcm9tcHQSEgoKcmVxdWVzdF9pZBgBIAEoCRIMCgR0ZXh0GAIgASgJEiQKBmltYWdlcxgDIAMoCzIULnBpcmMudjFhbHBoYTEuSW1hZ2USKQoIZGVsaXZlcnkYBCABKA4yFy5waXJjLnYxYWxwaGExLkRlbGl2ZXJ5Ei4KC2F0dGFjaG1lbnRzGAUgAygLMhkucGlyYy52MWFscGhhMS5BdHRhY2htZW50IkcKCkF0dGFjaG1lbnQSCgoCaWQYASABKAkSDAoEbmFtZRgCIAEoCRIRCgltaW1lX3R5cGUYAyABKAkSDAoEc2l6ZRgEIAEoBCI7Cg9BdHRhY2htZW50Q2h1bmsSCgoCaWQYASABKAkSDgoGb2Zmc2V0GAIgASgEEgwKBGRhdGEYAyABKAwiKAoFSW1hZ2USEQoJbWltZV90eXBlGAEgASgJEgwKBGRhdGEYAiABKAwiGwoFQWJvcnQSEgoKcmVxdWVzdF9pZBgBIAEoCSJLCg5IaXN0b3J5UmVxdWVzdBISCgpyZXF1ZXN0X2lkGAEgASgJEg0KBWxpbWl0GAIgASgNEhYKDmFmdGVyX2VudHJ5X2lkGAMgASgJIrMBCgdIaXN0b3J5EhIKCnJlcXVlc3RfaWQYASABKAkSLgoFaXRlbXMYAiADKAsyHy5waXJjLnYxYWxwaGExLkNvbnZlcnNhdGlvbkl0ZW0SCwoDc2VxGAMgASgEEhEKCXRydW5jYXRlZBgEIAEoCBISCgpmcm9tX2VudHJ5GAUgASgIEjAKDGV4dGVuc2lvbl91aRgGIAEoCzIaLnBpcmMudjFhbHBoYTEuRXh0ZW5zaW9uVWkiHgoIQWNjZXB0ZWQSEgoKcmVxdWVzdF9pZBgBIAEoCSLOAwoMU2Vzc2lvbkV2ZW50EgsKA3NlcRgBIAEoBBImCgJhdBgCIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASLwoEaXRlbRgDIAEoCzIfLnBpcmMudjFhbHBoYTEuQ29udmVyc2F0aW9uSXRlbUgAEjgKD2Fzc2lzdGFudF9kZWx0YRgEIAEoCzIdLnBpcmMudjFhbHBoYTEuQXNzaXN0YW50RGVsdGFIABI0Cg10b29sX3Byb2dyZXNzGAUgASgLMhsucGlyYy52MWFscGhhMS5Ub29sUHJvZ3Jlc3NIABI4Cg93b3JraW5nX2NoYW5nZWQYBiABKAsyHS5waXJjLnYxYWxwaGExLldvcmtpbmdDaGFuZ2VkSAASOgoMYW5ub3VuY2VtZW50GAcgASgLMiIucGlyYy52MWFscGhhMS5TZXNzaW9uQW5ub3VuY2VtZW50SAASNgoOYnJhbmNoX2NoYW5nZWQYCCABKAsyHC5waXJjLnYxYWxwaGExLkJyYW5jaENoYW5nZWRIABIyCgxleHRlbnNpb25fdWkYCSABKAsyGi5waXJjLnYxYWxwaGExLkV4dGVuc2lvblVpSABCBgoEYm9keSJeCgtFeHRlbnNpb25VaRImCgd3aWRnZXRzGAEgAygLMhUucGlyYy52MWFscGhhMS5XaWRnZXQSJwoIc3RhdHVzZXMYAiADKAsyFS5waXJjLnYxYWxwaGExLlN0YXR1cyI6CgZXaWRnZXQSCwoDa2V5GAEgASgJEg0KBWxpbmVzGAIgAygJEhQKDGJlbG93X2VkaXRvchgDIAEoCCIjCgZTdGF0dXMSCwoDa2V5GAEgASgJEgwKBHRleHQYAiABKAkikwQKEENvbnZlcnNhdGlvbkl0ZW0SEAoIZW50cnlfaWQYASABKAkSDwoHdHVybl9pZBgCIAEoCRImCgJhdBgDIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASMgoMdXNlcl9tZXNzYWdlGAQgASgLMhoucGlyYy52MWFscGhhMS5Vc2VyTWVzc2FnZUgAEjwKEWFzc2lzdGFudF9tZXNzYWdlGAUgASgLMh8ucGlyYy52MWFscGhhMS5Bc3Npc3RhbnRNZXNzYWdlSAASLAoJdG9vbF9jYWxsGAYgASgLMhcucGlyYy52MWFscGhhMS5Ub29sQ2FsbEgAEjAKC3Rvb2xfcmVzdWx0GAcgASgLMhkucGlyYy52MWFscGhhMS5Ub29sUmVzdWx0SAASLwoKY29tcGFjdGlvbhgIIAEoCzIZLnBpcmMudjFhbHBoYTEuQ29tcGFjdGlvbkgAEjYKDmJyYW5jaF9zdW1tYXJ5GAkgASgLMhwucGlyYy52MWFscGhhMS5CcmFuY2hTdW1tYXJ5SAASMwoMbm90aWZpY2F0aW9uGAogASgLMhsucGlyYy52MWFscGhhMS5Ob3RpZmljYXRpb25IABI8ChFleHRlbnNpb25fbWVzc2FnZRgLIAEoCzIfLnBpcmMudjFhbHBoYTEuRXh0ZW5zaW9uTWVzc2FnZUgAQgYKBGJvZHkiVAoQRXh0ZW5zaW9uTWVzc2FnZRIMCgR0eXBlGAEgASgJEgwKBHRleHQYAiABKAkSJAoGaW1hZ2VzGAMgAygLMhQucGlyYy52MWFscGhhMS5JbWFnZSJZCgxOb3RpZmljYXRpb24SCgoCaWQYASABKAkSLwoFbGV2ZWwYAiABKA4yIC5waXJjLnYxYWxwaGExLk5vdGlmaWNhdGlvbkxldmVsEgwKBHRleHQYAyABKAkihQEKC1VzZXJNZXNzYWdlEgwKBHRleHQYASABKAkSJAoGaW1hZ2VzGAIgAygLMhQucGlyYy52MWFscGhhMS5JbWFnZRISCgpyZXF1ZXN0X2lkGAMgASgJEi4KC2F0dGFjaG1lbnRzGAQgAygLMhkucGlyYy52MWFscGhhMS5BdHRhY2htZW50IuUBChBBc3Npc3RhbnRNZXNzYWdlEhIKCm1lc3NhZ2VfaWQYASABKAkSLAoHY29udGVudBgCIAMoCzIbLnBpcmMudjFhbHBoYTEuQ29udGVudEJsb2NrEiMKBXVzYWdlGAMgASgLMhQucGlyYy52MWFscGhhMS5Vc2FnZRIuCgtzdG9wX3JlYXNvbhgEIAEoDjIZLnBpcmMudjFhbHBoYTEuU3RvcFJlYXNvbhIjCgVtb2RlbBgFIAEoCzIULnBpcmMudjFhbHBoYTEuTW9kZWwSFQoNZXJyb3JfbWVzc2FnZRgGIAEoCSI6CgxDb250ZW50QmxvY2sSDgoEdGV4dBgBIAEoCUgAEhIKCHRoaW5raW5nGAIgASgJSABCBgoEYm9keSJ5CgVVc2FnZRIUCgxpbnB1dF90b2tlbnMYASABKAQSFQoNb3V0cHV0X3Rva2VucxgCIAEoBBIZChFjYWNoZV9yZWFkX3Rva2VucxgDIAEoBBIaChJjYWNoZV93cml0ZV90b2tlbnMYBCABKAQSDAoEY29zdBgFIAEoASJ2Cg5Bc3Npc3RhbnREZWx0YRISCgptZXNzYWdlX2lkGAEgASgJEg8KB3R1cm5faWQYAiABKAkSEwoLYmxvY2tfaW5kZXgYAyABKA0SDgoEdGV4dBgEIAEoCUgAEhIKCHRoaW5raW5nGAUgASgJSABCBgoEYm9keSJLCghUb29sQ2FsbBIUCgx0b29sX2NhbGxfaWQYASABKAkSEQoJdG9vbF9uYW1lGAIgASgJEhYKDmFyZ3VtZW50c19qc29uGAMgASgJIsYBCgpUb29sUmVzdWx0EhQKDHRvb2xfY2FsbF9pZBgBIAEoCRIQCghpc19lcnJvchgCIAEoCBIMCgR0ZXh0GAMgASgJEhgKC2R1cmF0aW9uX21zGAQgASgNSACIAQESFgoJZXhpdF9jb2RlGAUgASgFSAGIAQESDAoEZGlmZhgGIAEoCRIkCgZpbWFnZXMYByADKAsyFC5waXJjLnYxYWxwaGExLkltYWdlQg4KDF9kdXJhdGlvbl9tc0IMCgpfZXhpdF9jb2RlIkMKDFRvb2xQcm9ncmVzcxIUCgx0b29sX2NhbGxfaWQYASABKAkSDwoHdHVybl9pZBgCIAEoCRIMCgR0ZXh0GAMgASgJIiEKDldvcmtpbmdDaGFuZ2VkEg8KB3dvcmtpbmcYASABKAgiNAoKQ29tcGFjdGlvbhIPCgdzdW1tYXJ5GAEgASgJEhUKDXRva2Vuc19iZWZvcmUYAiABKAQiIAoNQnJhbmNoU3VtbWFyeRIPCgdzdW1tYXJ5GAEgASgJIiAKDUJyYW5jaENoYW5nZWQSDwoHbGVhZl9pZBgBIAEoCSp1CgpOb3RpY2VLaW5kEhsKF05PVElDRV9LSU5EX1VOU1BFQ0lGSUVEEAASGAoUTk9USUNFX0tJTkRfRklOSVNIRUQQARIWChJOT1RJQ0VfS0lORF9GQUlMRUQQAhIYChROT1RJQ0VfS0lORF9RVUVTVElPThADKtABCgxRdWVzdGlvbktpbmQSHQoZUVVFU1RJT05fS0lORF9VTlNQRUNJRklFRBAAEhgKFFFVRVNUSU9OX0tJTkRfU0VMRUNUEAESGQoVUVVFU1RJT05fS0lORF9DT05GSVJNEAISFwoTUVVFU1RJT05fS0lORF9JTlBVVBADEhgKFFFVRVNUSU9OX0tJTkRfRURJVE9SEAQSGAoUUVVFU1RJT05fS0lORF9DVVNUT00QBRIfChtRVUVTVElPTl9LSU5EX1FVRVNUSU9OTkFJUkUQBiqyAQoNU2Vzc2lvbk9yaWdpbhIeChpTRVNTSU9OX09SSUdJTl9VTlNQRUNJRklFRBAAEhoKFlNFU1NJT05fT1JJR0lOX1NUQVJUVVAQARIWChJTRVNTSU9OX09SSUdJTl9ORVcQAhIZChVTRVNTSU9OX09SSUdJTl9SRVNVTUUQAxIXChNTRVNTSU9OX09SSUdJTl9GT1JLEAQSGQoVU0VTU0lPTl9PUklHSU5fUkVMT0FEEAUq4QEKDVRoaW5raW5nTGV2ZWwSHgoaVEhJTktJTkdfTEVWRUxfVU5TUEVDSUZJRUQQABIWChJUSElOS0lOR19MRVZFTF9PRkYQARIaChZUSElOS0lOR19MRVZFTF9NSU5JTUFMEAISFgoSVEhJTktJTkdfTEVWRUxfTE9XEAMSGQoVVEhJTktJTkdfTEVWRUxfTUVESVVNEAQSFwoTVEhJTktJTkdfTEVWRUxfSElHSBAFEhgKFFRISU5LSU5HX0xFVkVMX1hISUdIEAYSFgoSVEhJTktJTkdfTEVWRUxfTUFYEAcqggEKDUNvbW1hbmRTb3VyY2USHgoaQ09NTUFORF9TT1VSQ0VfVU5TUEVDSUZJRUQQABIcChhDT01NQU5EX1NPVVJDRV9FWFRFTlNJT04QARIZChVDT01NQU5EX1NPVVJDRV9QUk9NUFQQAhIYChRDT01NQU5EX1NPVVJDRV9TS0lMTBADKlAKCERlbGl2ZXJ5EhgKFERFTElWRVJZX1VOU1BFQ0lGSUVEEAASEgoOREVMSVZFUllfU1RFRVIQARIWChJERUxJVkVSWV9GT0xMT1dfVVAQAiqSAQoRTm90aWZpY2F0aW9uTGV2ZWwSIgoeTk9USUZJQ0FUSU9OX0xFVkVMX1VOU1BFQ0lGSUVEEAASGwoXTk9USUZJQ0FUSU9OX0xFVkVMX0lORk8QARIeChpOT1RJRklDQVRJT05fTEVWRUxfV0FSTklORxACEhwKGE5PVElGSUNBVElPTl9MRVZFTF9FUlJPUhADKrsBCgpTdG9wUmVhc29uEhsKF1NUT1BfUkVBU09OX1VOU1BFQ0lGSUVEEAASFAoQU1RPUF9SRUFTT05fU1RPUBABEhYKElNUT1BfUkVBU09OX0xFTkdUSBACEhgKFFNUT1BfUkVBU09OX1RPT0xfVVNFEAMSFwoTU1RPUF9SRUFTT05fQUJPUlRFRBAEEhUKEVNUT1BfUkVBU09OX0VSUk9SEAUSGAoUU1RPUF9SRUFTT05fREVGRVJSRUQQBkKtAQoRY29tLnBpcmMudjFhbHBoYTFCDFNlc3Npb25Qcm90b1ABWjVwaXJjLmRldi9yZWxheS9pbnRlcm5hbC9wYi9waXJjL3YxYWxwaGExO3BpcmN2MWFscGhhMaICA1BYWKoCDVBpcmMuVjFhbHBoYTHKAg1QaXJjXFYxYWxwaGEx4gIZUGlyY1xWMWFscGhhMVxHUEJNZXRhZGF0YeoCDlBpcmM6OlYxYWxwaGExYgZwcm90bzM", [file_google_protobuf_timestamp, file_pirc_v1alpha1_common]);
+var file_pirc_v1alpha1_session = /* @__PURE__ */ fileDesc("ChtwaXJjL3YxYWxwaGExL3Nlc3Npb24ucHJvdG8SDXBpcmMudjFhbHBoYTEitwYKE1Nlc3Npb25Bbm5vdW5jZW1lbnQSDAoEbmFtZRgBIAEoCRILCgNjd2QYAiABKAkSEAoIaG9zdG5hbWUYAyABKAkSIwoFbW9kZWwYBCABKAsyFC5waXJjLnYxYWxwaGExLk1vZGVsEjQKDnRoaW5raW5nX2xldmVsGAUgASgOMhwucGlyYy52MWFscGhhMS5UaGlua2luZ0xldmVsEg8KB3dvcmtpbmcYBiABKAgSLgoKc3RhcnRlZF9hdBgHIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASGwoTcmVwbGFjZXNfc2Vzc2lvbl9pZBgIIAEoCRIsCgZvcmlnaW4YCSABKA4yHC5waXJjLnYxYWxwaGExLlNlc3Npb25PcmlnaW4SEgoKcGlfdmVyc2lvbhgKIAEoCRIZChFleHRlbnNpb25fdmVyc2lvbhgLIAEoCRISCgpjb21wYWN0aW5nGAwgASgIEiMKBXBsYWNlGA0gASgLMhQucGlyYy52MWFscGhhMS5QbGFjZRIUCgxmaXJzdF9wcm9tcHQYDiABKAkSEAoIcmVxdWVzdHMYDyADKAkSEAoIbGF1bmNoZXIYECABKAkSEQoJbGF1bmNoX2lkGBEgASgJEioKCXF1ZXN0aW9ucxgSIAMoCzIXLnBpcmMudjFhbHBoYTEuUXVlc3Rpb24SJQoGbm90aWNlGBMgASgLMhUucGlyYy52MWFscGhhMS5Ob3RpY2USEQoEY29zdBgUIAEoAUgAiAEBEhsKDmNvbnRleHRfdG9rZW5zGBUgASgESAGIAQESFgoOY29udGV4dF93aW5kb3cYFiABKAQSFQoNc3RhcnRzX2FnZW50cxgXIAEoCBIWCg5sYXVuY2hlcl9sYWJlbBgYIAEoCRIcChRsYXVuY2hlcl9kZXNjcmlwdGlvbhgZIAEoCRIYChB1cGRhdGVfYXZhaWxhYmxlGBogASgJEhsKE25vdGlmaWNhdGlvbnNfbXV0ZWQYGyABKAgSHAoUbGF1bmNoZXJfdW5hdmFpbGFibGUYHCABKAlCBwoFX2Nvc3RCEQoPX2NvbnRleHRfdG9rZW5zIk8KBk5vdGljZRIOCgZudW1iZXIYASABKAQSJwoEa2luZBgCIAEoDjIZLnBpcmMudjFhbHBoYTEuTm90aWNlS2luZBIMCgR0ZXh0GAMgASgJIvoBCghRdWVzdGlvbhIKCgJpZBgBIAEoCRIpCgRraW5kGAIgASgOMhsucGlyYy52MWFscGhhMS5RdWVzdGlvbktpbmQSDQoFdGl0bGUYAyABKAkSDwoHbWVzc2FnZRgEIAEoCRIPCgdvcHRpb25zGAUgAygJEhMKC3BsYWNlaG9sZGVyGAYgASgJEhIKCmFuc3dlcmFibGUYByABKAgSLAoIYXNrZWRfYXQYCCABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEi8KBWl0ZW1zGAkgAygLMiAucGlyYy52MWFscGhhMS5RdWVzdGlvbm5haXJlSXRlbSKAAQoRUXVlc3Rpb25uYWlyZUl0ZW0SDgoGaGVhZGVyGAEgASgJEhAKCHF1ZXN0aW9uGAIgASgJEjMKB29wdGlvbnMYAyADKAsyIi5waXJjLnYxYWxwaGExLlF1ZXN0aW9ubmFpcmVPcHRpb24SFAoMbXVsdGlfc2VsZWN0GAQgASgIIjkKE1F1ZXN0aW9ubmFpcmVPcHRpb24SDQoFbGFiZWwYASABKAkSEwoLZGVzY3JpcHRpb24YAiABKAkirQEKBVBsYWNlEgwKBGtpbmQYASABKAkSDQoFZ3JvdXAYAiABKAkSGQoMZ3JvdXBfbnVtYmVyGAMgASgNSACIAQESDgoGd2luZG93GAQgASgJEhoKDXdpbmRvd19udW1iZXIYBSABKA1IAYgBARIMCgRwYW5lGAYgASgJEg8KB2Rpc3BsYXkYByABKAlCDwoNX2dyb3VwX251bWJlckIQCg5fd2luZG93X251bWJlciIzCgVNb2RlbBIQCghwcm92aWRlchgBIAEoCRIKCgJpZBgCIAEoCRIMCgRuYW1lGAMgASgJIqIMCg5TZXNzaW9uTWVzc2FnZRISCgpyZXF1ZXN0X2lkGDIgASgJEicKBnByb21wdBgBIAEoCzIVLnBpcmMudjFhbHBoYTEuUHJvbXB0SAASJQoFYWJvcnQYAiABKAsyFC5waXJjLnYxYWxwaGExLkFib3J0SAASOAoPaGlzdG9yeV9yZXF1ZXN0GAMgASgLMh0ucGlyYy52MWFscGhhMS5IaXN0b3J5UmVxdWVzdEgAEjAKC2xpc3RfbW9kZWxzGAQgASgLMhkucGlyYy52MWFscGhhMS5MaXN0TW9kZWxzSAASLAoJc2V0X21vZGVsGAUgASgLMhcucGlyYy52MWFscGhhMS5TZXRNb2RlbEgAEj0KEnNldF90aGlua2luZ19sZXZlbBgGIAEoCzIfLnBpcmMudjFhbHBoYTEuU2V0VGhpbmtpbmdMZXZlbEgAEikKB2NvbXBhY3QYByABKAsyFi5waXJjLnYxYWxwaGExLkNvbXBhY3RIABIwCgtuZXdfc2Vzc2lvbhgIIAEoCzIZLnBpcmMudjFhbHBoYTEuTmV3U2Vzc2lvbkgAEicKBnJlbmFtZRgJIAEoCzIVLnBpcmMudjFhbHBoYTEuUmVuYW1lSAASNAoNc3RhdHNfcmVxdWVzdBgRIAEoCzIbLnBpcmMudjFhbHBoYTEuU3RhdHNSZXF1ZXN0SAASNAoNbGlzdF9jb21tYW5kcxgSIAEoCzIbLnBpcmMudjFhbHBoYTEuTGlzdENvbW1hbmRzSAASIwoEZm9yaxgTIAEoCzITLnBpcmMudjFhbHBoYTEuRm9ya0gAEiUKBWNsb25lGBQgASgLMhQucGlyYy52MWFscGhhMS5DbG9uZUgAEj0KEmxpc3RfcGFzdF9zZXNzaW9ucxgVIAEoCzIfLnBpcmMudjFhbHBoYTEuTGlzdFBhc3RTZXNzaW9uc0gAEicKBnJlc3VtZRgWIAEoCzIVLnBpcmMudjFhbHBoYTEuUmVzdW1lSAASJwoGcmVsb2FkGBggASgLMhUucGlyYy52MWFscGhhMS5SZWxvYWRIABI0Cg1uYXZpZ2F0ZV90cmVlGBkgASgLMhsucGlyYy52MWFscGhhMS5OYXZpZ2F0ZVRyZWVIABIsCglsaXN0X3RyZWUYGiABKAsyFy5waXJjLnYxYWxwaGExLkxpc3RUcmVlSAASIwoEc3RvcBgcIAEoCzITLnBpcmMudjFhbHBoYTEuU3RvcEgAEicKBmxhdW5jaBgdIAEoCzIVLnBpcmMudjFhbHBoYTEuTGF1bmNoSAASJwoGYW5zd2VyGB4gASgLMhUucGlyYy52MWFscGhhMS5BbnN3ZXJIABI6ChBhdHRhY2htZW50X2NodW5rGB8gASgLMh4ucGlyYy52MWFscGhhMS5BdHRhY2htZW50Q2h1bmtIABIyCgxjaGVja19mb2xkZXIYICABKAsyGi5waXJjLnYxYWxwaGExLkNoZWNrRm9sZGVySAASLAoJc2V0X211dGVkGCEgASgLMhcucGlyYy52MWFscGhhMS5TZXRNdXRlZEgAEiwKBWV2ZW50GAogASgLMhsucGlyYy52MWFscGhhMS5TZXNzaW9uRXZlbnRIABIpCgdoaXN0b3J5GAsgASgLMhYucGlyYy52MWFscGhhMS5IaXN0b3J5SAASKwoIYWNjZXB0ZWQYDCABKAsyFy5waXJjLnYxYWxwaGExLkFjY2VwdGVkSAASJQoFZXJyb3IYDSABKAsyFC5waXJjLnYxYWxwaGExLkVycm9ySAASJwoGbW9kZWxzGA4gASgLMhUucGlyYy52MWFscGhhMS5Nb2RlbHNIABIlCgVzdGF0cxgPIAEoCzIULnBpcmMudjFhbHBoYTEuU3RhdHNIABIrCghjb21tYW5kcxgQIAEoCzIXLnBpcmMudjFhbHBoYTEuQ29tbWFuZHNIABI0Cg1wYXN0X3Nlc3Npb25zGBcgASgLMhsucGlyYy52MWFscGhhMS5QYXN0U2Vzc2lvbnNIABIjCgR0cmVlGBsgASgLMhMucGlyYy52MWFscGhhMS5UcmVlSABCBgoEYm9keSIgCgpMaXN0TW9kZWxzEhIKCnJlcXVlc3RfaWQYASABKAkicQoGTW9kZWxzEhIKCnJlcXVlc3RfaWQYASABKAkSKAoGbW9kZWxzGAIgAygLMhgucGlyYy52MWFscGhhMS5Nb2RlbEluZm8SKQoHY3VycmVudBgDIAEoCzIYLnBpcmMudjFhbHBoYTEuTW9kZWxJbmZvImsKCU1vZGVsSW5mbxIjCgVtb2RlbBgBIAEoCzIULnBpcmMudjFhbHBoYTEuTW9kZWwSEQoJcmVhc29uaW5nGAIgASgIEhYKDmNvbnRleHRfd2luZG93GAMgASgEEg4KBmltYWdlcxgEIAEoCCJDCghTZXRNb2RlbBISCgpyZXF1ZXN0X2lkGAEgASgJEiMKBW1vZGVsGAIgASgLMhQucGlyYy52MWFscGhhMS5Nb2RlbCJTChBTZXRUaGlua2luZ0xldmVsEhIKCnJlcXVlc3RfaWQYASABKAkSKwoFbGV2ZWwYAiABKA4yHC5waXJjLnYxYWxwaGExLlRoaW5raW5nTGV2ZWwiMwoHQ29tcGFjdBISCgpyZXF1ZXN0X2lkGAEgASgJEhQKDGluc3RydWN0aW9ucxgCIAEoCSIgCgpOZXdTZXNzaW9uEhIKCnJlcXVlc3RfaWQYASABKAkiLAoERm9yaxISCgpyZXF1ZXN0X2lkGAEgASgJEhAKCGVudHJ5X2lkGAIgASgJIhsKBUNsb25lEhIKCnJlcXVlc3RfaWQYASABKAkiOwoQTGlzdFBhc3RTZXNzaW9ucxISCgpyZXF1ZXN0X2lkGAEgASgJEhMKC2FsbF9mb2xkZXJzGAIgASgIImMKDFBhc3RTZXNzaW9ucxISCgpyZXF1ZXN0X2lkGAEgASgJEiwKCHNlc3Npb25zGAIgAygLMhoucGlyYy52MWFscGhhMS5QYXN0U2Vzc2lvbhIRCgl0cnVuY2F0ZWQYAyABKAgi2AEKC1Bhc3RTZXNzaW9uEgwKBHBhdGgYASABKAkSEgoKc2Vzc2lvbl9pZBgCIAEoCRILCgNjd2QYAyABKAkSDAoEbmFtZRgEIAEoCRIUCgxmaXJzdF9wcm9tcHQYBSABKAkSLgoKY3JlYXRlZF9hdBgGIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASLwoLbW9kaWZpZWRfYXQYByABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEhUKDW1lc3NhZ2VfY291bnQYCCABKA0iKgoGUmVzdW1lEhIKCnJlcXVlc3RfaWQYASABKAkSDAoEcGF0aBgCIAEoCSIcCgZSZWxvYWQSEgoKcmVxdWVzdF9pZBgBIAEoCSIaCgRTdG9wEhIKCnJlcXVlc3RfaWQYASABKAkiLwoLQ2hlY2tGb2xkZXISEgoKcmVxdWVzdF9pZBgBIAEoCRIMCgRwYXRoGAIgASgJIi0KCFNldE11dGVkEhIKCnJlcXVlc3RfaWQYASABKAkSDQoFbXV0ZWQYAiABKAgiNwoGTGF1bmNoEhIKCnJlcXVlc3RfaWQYASABKAkSCwoDY3dkGAIgASgJEgwKBG5hbWUYAyABKAki0QEKBkFuc3dlchISCgpyZXF1ZXN0X2lkGAEgASgJEhMKC3F1ZXN0aW9uX2lkGAIgASgJEhAKBm9wdGlvbhgDIAEoDUgAEhMKCWNvbmZpcm1lZBgEIAEoCEgAEg4KBHRleHQYBSABKAlIABITCglkaXNtaXNzZWQYBiABKAhIABI7Cg1xdWVzdGlvbm5haXJlGAggASgLMiIucGlyYy52MWFscGhhMS5RdWVzdGlvbm5haXJlQW5zd2VySAASDAoEbm90ZRgHIAEoCUIHCgV2YWx1ZSJJChNRdWVzdGlvbm5haXJlQW5zd2VyEjIKB3JlcGxpZXMYASADKAsyIS5waXJjLnYxYWxwaGExLlF1ZXN0aW9ubmFpcmVSZXBseSJBChJRdWVzdGlvbm5haXJlUmVwbHkSDwoHb3B0aW9ucxgBIAMoDRIMCgR0ZXh0GAIgASgJEgwKBG5vdGUYAyABKAkiRwoMTmF2aWdhdGVUcmVlEhIKCnJlcXVlc3RfaWQYASABKAkSEAoIZW50cnlfaWQYAiABKAkSEQoJc3VtbWFyaXplGAMgASgIIh4KCExpc3RUcmVlEhIKCnJlcXVlc3RfaWQYASABKAkiVgoEVHJlZRISCgpyZXF1ZXN0X2lkGAEgASgJEicKCGJyYW5jaGVzGAIgAygLMhUucGlyYy52MWFscGhhMS5CcmFuY2gSEQoJdHJ1bmNhdGVkGAMgASgIIpABCgZCcmFuY2gSDwoHbGVhZl9pZBgBIAEoCRIPCgdjdXJyZW50GAIgASgIEg4KBnByb21wdBgDIAEoCRIMCgRsYXN0GAQgASgJEi8KC21vZGlmaWVkX2F0GAUgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIVCg1tZXNzYWdlX2NvdW50GAYgASgNIioKBlJlbmFtZRISCgpyZXF1ZXN0X2lkGAEgASgJEgwKBG5hbWUYAiABKAkiIgoMU3RhdHNSZXF1ZXN0EhIKCnJlcXVlc3RfaWQYASABKAkiiAEKBVN0YXRzEhIKCnJlcXVlc3RfaWQYASABKAkSIwoFdG90YWwYAiABKAsyFC5waXJjLnYxYWxwaGExLlVzYWdlEhsKDmNvbnRleHRfdG9rZW5zGAMgASgESACIAQESFgoOY29udGV4dF93aW5kb3cYBCABKARCEQoPX2NvbnRleHRfdG9rZW5zIiIKDExpc3RDb21tYW5kcxISCgpyZXF1ZXN0X2lkGAEgASgJIkwKCENvbW1hbmRzEhIKCnJlcXVlc3RfaWQYASABKAkSLAoIY29tbWFuZHMYAiADKAsyGi5waXJjLnYxYWxwaGExLkNvbW1hbmRJbmZvIl4KC0NvbW1hbmRJbmZvEgwKBG5hbWUYASABKAkSEwoLZGVzY3JpcHRpb24YAiABKAkSLAoGc291cmNlGAMgASgOMhwucGlyYy52MWFscGhhMS5Db21tYW5kU291cmNlIqsBCgZQcm9tcHQSEgoKcmVxdWVzdF9pZBgBIAEoCRIMCgR0ZXh0GAIgASgJEiQKBmltYWdlcxgDIAMoCzIULnBpcmMudjFhbHBoYTEuSW1hZ2USKQoIZGVsaXZlcnkYBCABKA4yFy5waXJjLnYxYWxwaGExLkRlbGl2ZXJ5Ei4KC2F0dGFjaG1lbnRzGAUgAygLMhkucGlyYy52MWFscGhhMS5BdHRhY2htZW50IkcKCkF0dGFjaG1lbnQSCgoCaWQYASABKAkSDAoEbmFtZRgCIAEoCRIRCgltaW1lX3R5cGUYAyABKAkSDAoEc2l6ZRgEIAEoBCI7Cg9BdHRhY2htZW50Q2h1bmsSCgoCaWQYASABKAkSDgoGb2Zmc2V0GAIgASgEEgwKBGRhdGEYAyABKAwiKAoFSW1hZ2USEQoJbWltZV90eXBlGAEgASgJEgwKBGRhdGEYAiABKAwiGwoFQWJvcnQSEgoKcmVxdWVzdF9pZBgBIAEoCSJLCg5IaXN0b3J5UmVxdWVzdBISCgpyZXF1ZXN0X2lkGAEgASgJEg0KBWxpbWl0GAIgASgNEhYKDmFmdGVyX2VudHJ5X2lkGAMgASgJIrMBCgdIaXN0b3J5EhIKCnJlcXVlc3RfaWQYASABKAkSLgoFaXRlbXMYAiADKAsyHy5waXJjLnYxYWxwaGExLkNvbnZlcnNhdGlvbkl0ZW0SCwoDc2VxGAMgASgEEhEKCXRydW5jYXRlZBgEIAEoCBISCgpmcm9tX2VudHJ5GAUgASgIEjAKDGV4dGVuc2lvbl91aRgGIAEoCzIaLnBpcmMudjFhbHBoYTEuRXh0ZW5zaW9uVWkiHgoIQWNjZXB0ZWQSEgoKcmVxdWVzdF9pZBgBIAEoCSLOAwoMU2Vzc2lvbkV2ZW50EgsKA3NlcRgBIAEoBBImCgJhdBgCIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASLwoEaXRlbRgDIAEoCzIfLnBpcmMudjFhbHBoYTEuQ29udmVyc2F0aW9uSXRlbUgAEjgKD2Fzc2lzdGFudF9kZWx0YRgEIAEoCzIdLnBpcmMudjFhbHBoYTEuQXNzaXN0YW50RGVsdGFIABI0Cg10b29sX3Byb2dyZXNzGAUgASgLMhsucGlyYy52MWFscGhhMS5Ub29sUHJvZ3Jlc3NIABI4Cg93b3JraW5nX2NoYW5nZWQYBiABKAsyHS5waXJjLnYxYWxwaGExLldvcmtpbmdDaGFuZ2VkSAASOgoMYW5ub3VuY2VtZW50GAcgASgLMiIucGlyYy52MWFscGhhMS5TZXNzaW9uQW5ub3VuY2VtZW50SAASNgoOYnJhbmNoX2NoYW5nZWQYCCABKAsyHC5waXJjLnYxYWxwaGExLkJyYW5jaENoYW5nZWRIABIyCgxleHRlbnNpb25fdWkYCSABKAsyGi5waXJjLnYxYWxwaGExLkV4dGVuc2lvblVpSABCBgoEYm9keSJeCgtFeHRlbnNpb25VaRImCgd3aWRnZXRzGAEgAygLMhUucGlyYy52MWFscGhhMS5XaWRnZXQSJwoIc3RhdHVzZXMYAiADKAsyFS5waXJjLnYxYWxwaGExLlN0YXR1cyI6CgZXaWRnZXQSCwoDa2V5GAEgASgJEg0KBWxpbmVzGAIgAygJEhQKDGJlbG93X2VkaXRvchgDIAEoCCIjCgZTdGF0dXMSCwoDa2V5GAEgASgJEgwKBHRleHQYAiABKAkikwQKEENvbnZlcnNhdGlvbkl0ZW0SEAoIZW50cnlfaWQYASABKAkSDwoHdHVybl9pZBgCIAEoCRImCgJhdBgDIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASMgoMdXNlcl9tZXNzYWdlGAQgASgLMhoucGlyYy52MWFscGhhMS5Vc2VyTWVzc2FnZUgAEjwKEWFzc2lzdGFudF9tZXNzYWdlGAUgASgLMh8ucGlyYy52MWFscGhhMS5Bc3Npc3RhbnRNZXNzYWdlSAASLAoJdG9vbF9jYWxsGAYgASgLMhcucGlyYy52MWFscGhhMS5Ub29sQ2FsbEgAEjAKC3Rvb2xfcmVzdWx0GAcgASgLMhkucGlyYy52MWFscGhhMS5Ub29sUmVzdWx0SAASLwoKY29tcGFjdGlvbhgIIAEoCzIZLnBpcmMudjFhbHBoYTEuQ29tcGFjdGlvbkgAEjYKDmJyYW5jaF9zdW1tYXJ5GAkgASgLMhwucGlyYy52MWFscGhhMS5CcmFuY2hTdW1tYXJ5SAASMwoMbm90aWZpY2F0aW9uGAogASgLMhsucGlyYy52MWFscGhhMS5Ob3RpZmljYXRpb25IABI8ChFleHRlbnNpb25fbWVzc2FnZRgLIAEoCzIfLnBpcmMudjFhbHBoYTEuRXh0ZW5zaW9uTWVzc2FnZUgAQgYKBGJvZHkiVAoQRXh0ZW5zaW9uTWVzc2FnZRIMCgR0eXBlGAEgASgJEgwKBHRleHQYAiABKAkSJAoGaW1hZ2VzGAMgAygLMhQucGlyYy52MWFscGhhMS5JbWFnZSJZCgxOb3RpZmljYXRpb24SCgoCaWQYASABKAkSLwoFbGV2ZWwYAiABKA4yIC5waXJjLnYxYWxwaGExLk5vdGlmaWNhdGlvbkxldmVsEgwKBHRleHQYAyABKAkihQEKC1VzZXJNZXNzYWdlEgwKBHRleHQYASABKAkSJAoGaW1hZ2VzGAIgAygLMhQucGlyYy52MWFscGhhMS5JbWFnZRISCgpyZXF1ZXN0X2lkGAMgASgJEi4KC2F0dGFjaG1lbnRzGAQgAygLMhkucGlyYy52MWFscGhhMS5BdHRhY2htZW50IuUBChBBc3Npc3RhbnRNZXNzYWdlEhIKCm1lc3NhZ2VfaWQYASABKAkSLAoHY29udGVudBgCIAMoCzIbLnBpcmMudjFhbHBoYTEuQ29udGVudEJsb2NrEiMKBXVzYWdlGAMgASgLMhQucGlyYy52MWFscGhhMS5Vc2FnZRIuCgtzdG9wX3JlYXNvbhgEIAEoDjIZLnBpcmMudjFhbHBoYTEuU3RvcFJlYXNvbhIjCgVtb2RlbBgFIAEoCzIULnBpcmMudjFhbHBoYTEuTW9kZWwSFQoNZXJyb3JfbWVzc2FnZRgGIAEoCSI6CgxDb250ZW50QmxvY2sSDgoEdGV4dBgBIAEoCUgAEhIKCHRoaW5raW5nGAIgASgJSABCBgoEYm9keSJ5CgVVc2FnZRIUCgxpbnB1dF90b2tlbnMYASABKAQSFQoNb3V0cHV0X3Rva2VucxgCIAEoBBIZChFjYWNoZV9yZWFkX3Rva2VucxgDIAEoBBIaChJjYWNoZV93cml0ZV90b2tlbnMYBCABKAQSDAoEY29zdBgFIAEoASJ2Cg5Bc3Npc3RhbnREZWx0YRISCgptZXNzYWdlX2lkGAEgASgJEg8KB3R1cm5faWQYAiABKAkSEwoLYmxvY2tfaW5kZXgYAyABKA0SDgoEdGV4dBgEIAEoCUgAEhIKCHRoaW5raW5nGAUgASgJSABCBgoEYm9keSJLCghUb29sQ2FsbBIUCgx0b29sX2NhbGxfaWQYASABKAkSEQoJdG9vbF9uYW1lGAIgASgJEhYKDmFyZ3VtZW50c19qc29uGAMgASgJIsYBCgpUb29sUmVzdWx0EhQKDHRvb2xfY2FsbF9pZBgBIAEoCRIQCghpc19lcnJvchgCIAEoCBIMCgR0ZXh0GAMgASgJEhgKC2R1cmF0aW9uX21zGAQgASgNSACIAQESFgoJZXhpdF9jb2RlGAUgASgFSAGIAQESDAoEZGlmZhgGIAEoCRIkCgZpbWFnZXMYByADKAsyFC5waXJjLnYxYWxwaGExLkltYWdlQg4KDF9kdXJhdGlvbl9tc0IMCgpfZXhpdF9jb2RlIkMKDFRvb2xQcm9ncmVzcxIUCgx0b29sX2NhbGxfaWQYASABKAkSDwoHdHVybl9pZBgCIAEoCRIMCgR0ZXh0GAMgASgJIiEKDldvcmtpbmdDaGFuZ2VkEg8KB3dvcmtpbmcYASABKAgiNAoKQ29tcGFjdGlvbhIPCgdzdW1tYXJ5GAEgASgJEhUKDXRva2Vuc19iZWZvcmUYAiABKAQiIAoNQnJhbmNoU3VtbWFyeRIPCgdzdW1tYXJ5GAEgASgJIiAKDUJyYW5jaENoYW5nZWQSDwoHbGVhZl9pZBgBIAEoCSp1CgpOb3RpY2VLaW5kEhsKF05PVElDRV9LSU5EX1VOU1BFQ0lGSUVEEAASGAoUTk9USUNFX0tJTkRfRklOSVNIRUQQARIWChJOT1RJQ0VfS0lORF9GQUlMRUQQAhIYChROT1RJQ0VfS0lORF9RVUVTVElPThADKtABCgxRdWVzdGlvbktpbmQSHQoZUVVFU1RJT05fS0lORF9VTlNQRUNJRklFRBAAEhgKFFFVRVNUSU9OX0tJTkRfU0VMRUNUEAESGQoVUVVFU1RJT05fS0lORF9DT05GSVJNEAISFwoTUVVFU1RJT05fS0lORF9JTlBVVBADEhgKFFFVRVNUSU9OX0tJTkRfRURJVE9SEAQSGAoUUVVFU1RJT05fS0lORF9DVVNUT00QBRIfChtRVUVTVElPTl9LSU5EX1FVRVNUSU9OTkFJUkUQBiqyAQoNU2Vzc2lvbk9yaWdpbhIeChpTRVNTSU9OX09SSUdJTl9VTlNQRUNJRklFRBAAEhoKFlNFU1NJT05fT1JJR0lOX1NUQVJUVVAQARIWChJTRVNTSU9OX09SSUdJTl9ORVcQAhIZChVTRVNTSU9OX09SSUdJTl9SRVNVTUUQAxIXChNTRVNTSU9OX09SSUdJTl9GT1JLEAQSGQoVU0VTU0lPTl9PUklHSU5fUkVMT0FEEAUq4QEKDVRoaW5raW5nTGV2ZWwSHgoaVEhJTktJTkdfTEVWRUxfVU5TUEVDSUZJRUQQABIWChJUSElOS0lOR19MRVZFTF9PRkYQARIaChZUSElOS0lOR19MRVZFTF9NSU5JTUFMEAISFgoSVEhJTktJTkdfTEVWRUxfTE9XEAMSGQoVVEhJTktJTkdfTEVWRUxfTUVESVVNEAQSFwoTVEhJTktJTkdfTEVWRUxfSElHSBAFEhgKFFRISU5LSU5HX0xFVkVMX1hISUdIEAYSFgoSVEhJTktJTkdfTEVWRUxfTUFYEAcqggEKDUNvbW1hbmRTb3VyY2USHgoaQ09NTUFORF9TT1VSQ0VfVU5TUEVDSUZJRUQQABIcChhDT01NQU5EX1NPVVJDRV9FWFRFTlNJT04QARIZChVDT01NQU5EX1NPVVJDRV9QUk9NUFQQAhIYChRDT01NQU5EX1NPVVJDRV9TS0lMTBADKlAKCERlbGl2ZXJ5EhgKFERFTElWRVJZX1VOU1BFQ0lGSUVEEAASEgoOREVMSVZFUllfU1RFRVIQARIWChJERUxJVkVSWV9GT0xMT1dfVVAQAiqSAQoRTm90aWZpY2F0aW9uTGV2ZWwSIgoeTk9USUZJQ0FUSU9OX0xFVkVMX1VOU1BFQ0lGSUVEEAASGwoXTk9USUZJQ0FUSU9OX0xFVkVMX0lORk8QARIeChpOT1RJRklDQVRJT05fTEVWRUxfV0FSTklORxACEhwKGE5PVElGSUNBVElPTl9MRVZFTF9FUlJPUhADKrsBCgpTdG9wUmVhc29uEhsKF1NUT1BfUkVBU09OX1VOU1BFQ0lGSUVEEAASFAoQU1RPUF9SRUFTT05fU1RPUBABEhYKElNUT1BfUkVBU09OX0xFTkdUSBACEhgKFFNUT1BfUkVBU09OX1RPT0xfVVNFEAMSFwoTU1RPUF9SRUFTT05fQUJPUlRFRBAEEhUKEVNUT1BfUkVBU09OX0VSUk9SEAUSGAoUU1RPUF9SRUFTT05fREVGRVJSRUQQBkKtAQoRY29tLnBpcmMudjFhbHBoYTFCDFNlc3Npb25Qcm90b1ABWjVwaXJjLmRldi9yZWxheS9pbnRlcm5hbC9wYi9waXJjL3YxYWxwaGExO3BpcmN2MWFscGhhMaICA1BYWKoCDVBpcmMuVjFhbHBoYTHKAg1QaXJjXFYxYWxwaGEx4gIZUGlyY1xWMWFscGhhMVxHUEJNZXRhZGF0YeoCDlBpcmM6OlYxYWxwaGExYgZwcm90bzM", [file_google_protobuf_timestamp, file_pirc_v1alpha1_common]);
 var SessionAnnouncementSchema = /* @__PURE__ */ messageDesc(file_pirc_v1alpha1_session, 0);
 var NoticeSchema = /* @__PURE__ */ messageDesc(file_pirc_v1alpha1_session, 1);
 var QuestionSchema = /* @__PURE__ */ messageDesc(file_pirc_v1alpha1_session, 2);
@@ -7302,9 +7304,9 @@ var RelayConnection = class {
     this.setState({ kind: "stopped" });
   }
   // Sends a frame if logged in; false when it could not be sent.
-  send(frame) {
+  send(frame2) {
     if (this.state.kind !== "ready" || this.ws?.readyState !== wrapper_default.OPEN) return false;
-    const bytes = toBinary(FrameSchema, frame);
+    const bytes = toBinary(FrameSchema, frame2);
     if (bytes.length > this.state.maxFrameBytes) return false;
     if (this.ws.bufferedAmount > 16 * this.state.maxFrameBytes) {
       this.retry("relay is not reading");
@@ -7372,7 +7374,7 @@ var RelayConnection = class {
     ws.binaryType = "nodebuffer";
     this.ws = ws;
     let phase = "hello";
-    let alive = true;
+    let alive2 = true;
     this.loginTimer = setTimeout(() => {
       if (this.ws === ws && phase !== "ready") this.retry("relay did not finish the login in time");
     }, this.opts.loginTimeoutMs ?? 15e3);
@@ -7392,16 +7394,16 @@ var RelayConnection = class {
         }
       }));
     });
-    ws.on("pong", () => alive = true);
+    ws.on("pong", () => alive2 = true);
     ws.on("message", (data, isBinary) => {
       if (!isBinary) return this.retry("relay sent a text frame");
-      let frame;
+      let frame2;
       try {
-        frame = fromBinary(FrameSchema, new Uint8Array(data));
+        frame2 = fromBinary(FrameSchema, new Uint8Array(data));
       } catch {
         return this.retry("relay sent an undecodable frame");
       }
-      const body = frame.body;
+      const body = frame2.body;
       if (phase !== "ready") {
         if (body.case === "error") {
           const { code, message } = body.value;
@@ -7431,8 +7433,8 @@ var RelayConnection = class {
           }
           const every = this.opts.pingIntervalMs ?? 25e3;
           this.pingTimer = setInterval(() => {
-            if (!alive) return this.retry("relay stopped answering");
-            alive = false;
+            if (!alive2) return this.retry("relay stopped answering");
+            alive2 = false;
             ws.ping();
           }, every);
           this.setState({ kind: "ready", maxFrameBytes: body.value.maxFrameBytes });
@@ -7440,7 +7442,7 @@ var RelayConnection = class {
         }
         return this.retry(`unexpected ${body.case ?? "empty frame"} during login`);
       }
-      this.call("onFrame", this.opts.onFrame, frame);
+      this.call("onFrame", this.opts.onFrame, frame2);
     });
     ws.on("close", (code, reason) => {
       if (this.ws !== ws) return;
@@ -7454,8 +7456,8 @@ var RelayConnection = class {
       this.retry(err.message);
     });
   }
-  write(ws, frame) {
-    if (ws.readyState === wrapper_default.OPEN) ws.send(toBinary(FrameSchema, frame));
+  write(ws, frame2) {
+    if (ws.readyState === wrapper_default.OPEN) ws.send(toBinary(FrameSchema, frame2));
   }
 };
 
@@ -7500,7 +7502,7 @@ function framedNumber(value) {
 }
 
 // protocol/gen/pirc/v1alpha2/relay_pb.ts
-var file_pirc_v1alpha2_relay = /* @__PURE__ */ fileDesc("ChlwaXJjL3YxYWxwaGEyL3JlbGF5LnByb3RvEg1waXJjLnYxYWxwaGEyIvYPCgVGcmFtZRIlCgVoZWxsbxgBIAEoCzIULnBpcmMudjFhbHBoYTIuSGVsbG9IABItCgljaGFsbGVuZ2UYAiABKAsyGC5waXJjLnYxYWxwaGEyLkNoYWxsZW5nZUgAEiMKBGF1dGgYAyABKAsyEy5waXJjLnYxYWxwaGEyLkF1dGhIABIpCgd3ZWxjb21lGAQgASgLMhYucGlyYy52MWFscGhhMi5XZWxjb21lSAASOgoQc2Vzc2lvbl9hbm5vdW5jZRgKIAEoCzIeLnBpcmMudjFhbHBoYTIuU2Vzc2lvbkFubm91bmNlSAASMAoLc2Vzc2lvbl9lbmQYCyABKAsyGS5waXJjLnYxYWxwaGEyLlNlc3Npb25FbmRIABI+ChJzdWJzY3JpYmVfc2Vzc2lvbnMYFCABKAsyIC5waXJjLnYxYWxwaGEyLlN1YnNjcmliZVNlc3Npb25zSAASNAoNd2F0Y2hfZGV2aWNlcxgXIAEoCzIbLnBpcmMudjFhbHBoYTIuV2F0Y2hEZXZpY2VzSAASMgoMc2Vzc2lvbl9saXN0GB4gASgLMhoucGlyYy52MWFscGhhMi5TZXNzaW9uTGlzdEgAEjgKD3Nlc3Npb25fdXBkYXRlZBgfIAEoCzIdLnBpcmMudjFhbHBoYTIuU2Vzc2lvblVwZGF0ZWRIABI0Cg1zZXNzaW9uX2VuZGVkGCAgASgLMhsucGlyYy52MWFscGhhMi5TZXNzaW9uRW5kZWRIABIpCgdkZXZpY2VzGCEgASgLMhYucGlyYy52MWFscGhhMi5EZXZpY2VzSAASMgoMcHVibGlzaF9saXN0GDwgASgLMhoucGlyYy52MWFscGhhMi5QdWJsaXNoTGlzdEgAEiMKBGxpc3QYPSABKAsyEy5waXJjLnYxYWxwaGEyLkxpc3RIABIyCgxvcGVuX2NoYW5uZWwYKSABKAsyGi5waXJjLnYxYWxwaGEyLk9wZW5DaGFubmVsSAASNgoOY2hhbm5lbF9vcGVuZWQYKiABKAsyHC5waXJjLnYxYWxwaGEyLkNoYW5uZWxPcGVuZWRIABI4Cg9jaGFubmVsX21lc3NhZ2UYKyABKAsyHS5waXJjLnYxYWxwaGEyLkNoYW5uZWxNZXNzYWdlSAASNAoNY2xvc2VfY2hhbm5lbBgsIAEoCzIbLnBpcmMudjFhbHBoYTIuQ2xvc2VDaGFubmVsSAASNAoNcHVibGlzaF9uYW1lcxg+IAEoCzIbLnBpcmMudjFhbHBoYTIuUHVibGlzaE5hbWVzSAASNAoNZmV0Y2hfbm90aWNlcxg/IAEoCzIbLnBpcmMudjFhbHBoYTIuRmV0Y2hOb3RpY2VzSAASKQoHbm90aWNlcxhAIAEoCzIWLnBpcmMudjFhbHBoYTIuTm90aWNlc0gAEiMKBGRvbmUYTyABKAsyEy5waXJjLnYxYWxwaGEyLkRvbmVIABIsCglqb2luX3dhaXQYUCABKAsyFy5waXJjLnYxYWxwaGEyLkpvaW5XYWl0SAASMAoLam9pbl9sb29rdXAYUSABKAsyGS5waXJjLnYxYWxwaGEyLkpvaW5Mb29rdXBIABIwCgtqb2luX3BhaXJlZBhSIAEoCzIZLnBpcmMudjFhbHBoYTIuSm9pblBhaXJlZEgAEjIKDGpvaW5fbWVzc2FnZRhTIAEoCzIaLnBpcmMudjFhbHBoYTIuSm9pbk1lc3NhZ2VIABIuCgpqb2luX2VuZGVkGFQgASgLMhgucGlyYy52MWFscGhhMi5Kb2luRW5kZWRIABIoCgdzaWduX3VwGFogASgLMhUucGlyYy52MWFscGhhMi5TaWduVXBIABIsCglzaWduZWRfdXAYWyABKAsyFy5waXJjLnYxYWxwaGEyLlNpZ25lZFVwSAASNgoOZGVsZXRlX2FjY291bnQYXCABKAsyHC5waXJjLnYxYWxwaGEyLkRlbGV0ZUFjY291bnRIABI0Cg1yZWdpc3Rlcl9wdXNoGF0gASgLMhsucGlyYy52MWFscGhhMi5SZWdpc3RlclB1c2hIABI4Cg91bnJlZ2lzdGVyX3B1c2gYXiABKAsyHS5waXJjLnYxYWxwaGEyLlVucmVnaXN0ZXJQdXNoSAASPgoScmVuZXdfc3Vic2NyaXB0aW9uGF8gASgLMiAucGlyYy52MWFscGhhMi5SZW5ld1N1YnNjcmlwdGlvbkgAEjIKDGNoZWNrX2ludml0ZRhgIAEoCzIaLnBpcmMudjFhbHBoYTIuQ2hlY2tJbnZpdGVIABI2Cg5pbnZpdGVfY2hlY2tlZBhhIAEoCzIcLnBpcmMudjFhbHBoYTIuSW52aXRlQ2hlY2tlZEgAEiUKBWVycm9yGDIgASgLMhQucGlyYy52MWFscGhhMS5FcnJvckgAQgYKBGJvZHlKBAgMEA1KBAgVEBZKBAgWEBdKBAgoEClKBAhGEE9SBmF0dGFjaFIGZGV0YWNoUgZyb3V0ZWRSDnB1Ymxpc2hfYnVuZGxlUg9wdWJsaXNoX3ZlcnNpb25SEnB1Ymxpc2hfd2l0aGRyYXdhbFIMZ2V0X3ZlcnNpb25zUgh2ZXJzaW9uc1IPcHVibGlzaF9wcmVfa2V5UghwcmVfa2V5c1IOcHVibGlzaF9sYWJlbHNSF3B1Ymxpc2hfbGFiZWxfa2V5X3dyYXBzUgtsYWJlbF9zdGF0ZSKUAQoFSGVsbG8SOAoQcHJvdG9jb2xfdmVyc2lvbhgBIAEoDjIeLnBpcmMudjFhbHBoYTIuUHJvdG9jb2xWZXJzaW9uEhIKCnB1YmxpY19rZXkYAiABKAwSEgoKYWNjb3VudF9pZBgDIAEoDBIUCgxsaXN0X2NvdW50ZXIYBCABKAQSEwoLaW5zdGFuY2VfaWQYBSABKAkiGgoJQ2hhbGxlbmdlEg0KBW5vbmNlGAEgASgMIhkKBEF1dGgSEQoJc2lnbmF0dXJlGAEgASgMIogCCgdXZWxjb21lEjgKEHByb3RvY29sX3ZlcnNpb24YASABKA4yHi5waXJjLnYxYWxwaGEyLlByb3RvY29sVmVyc2lvbhIXCg9tYXhfZnJhbWVfYnl0ZXMYAiABKA0SJwoEcm9sZRgDIAEoDjIZLnBpcmMudjFhbHBoYTIuRGV2aWNlUm9sZRIOCgZsb2NrZWQYBSABKAgSOQoNc3Vic2NyaXB0aW9ucxgGIAMoCzIiLnBpcmMudjFhbHBoYTIuQWNjb3VudFN1YnNjcmlwdGlvbhIUCgxsaXN0X2NvdW50ZXIYByABKAQSDAoEbGlzdBgIIAEoDEoECAQQBVIMbGlzdF92ZXJzaW9uIp8BChNBY2NvdW50U3Vic2NyaXB0aW9uEi8KBXN0b3JlGAEgASgOMiAucGlyYy52MWFscGhhMi5TdWJzY3JpcHRpb25TdG9yZRIoCgRlbmRzGAIgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIOCgZyZW5ld3MYAyABKAgSDQoFdHJpYWwYBCABKAgSDgoGbGFwc2VkGAUgASgIIjMKClNlYWxlZENvcHkSFQoNcmVjaXBpZW50X2tleRgBIAEoDBIOCgZzZWFsZWQYAiABKAwixAEKD1Nlc3Npb25Bbm5vdW5jZRIqCgdzZXNzaW9uGAEgASgLMhkucGlyYy52MWFscGhhMS5TZXNzaW9uUmVmEgwKBHB1c2gYBCABKAgSMAoNYW5ub3VuY2VtZW50cxgFIAMoCzIZLnBpcmMudjFhbHBoYTIuU2VhbGVkQ29weRIqCgdub3RpY2VzGAYgAygLMhkucGlyYy52MWFscGhhMi5TZWFsZWRDb3B5SgQIAhADSgQIAxAEUgRrZXlzUgdwYXlsb2FkIjgKClNlc3Npb25FbmQSKgoHc2Vzc2lvbhgBIAEoCzIZLnBpcmMudjFhbHBoYTEuU2Vzc2lvblJlZiITChFTdWJzY3JpYmVTZXNzaW9ucyKmAQoMU2Vzc2lvbkVudHJ5EioKB3Nlc3Npb24YASABKAsyGS5waXJjLnYxYWxwaGExLlNlc3Npb25SZWYSMAoMYW5ub3VuY2VkX2F0GAQgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIOCgZzZWFsZWQYBiABKAxKBAgCEANKBAgDEARKBAgFEAZSBGtleXNSB3BheWxvYWRSB2J1bmRsZXMiSgoLU2Vzc2lvbkxpc3QSLQoIc2Vzc2lvbnMYASADKAsyGy5waXJjLnYxYWxwaGEyLlNlc3Npb25FbnRyeRIMCgRtb3JlGAIgASgIIjwKDlNlc3Npb25VcGRhdGVkEioKBWVudHJ5GAEgASgLMhsucGlyYy52MWFscGhhMi5TZXNzaW9uRW50cnkiOgoMU2Vzc2lvbkVuZGVkEioKB3Nlc3Npb24YASABKAsyGS5waXJjLnYxYWxwaGExLlNlc3Npb25SZWYiDgoMV2F0Y2hEZXZpY2VzIm8KDERldmljZVN0YXR1cxISCgpwdWJsaWNfa2V5GAEgASgMEg4KBm9ubGluZRgCIAEoCBItCglsYXN0X3NlZW4YAyABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEgwKBHB1c2gYBCABKAgiRgoHRGV2aWNlcxIsCgdkZXZpY2VzGAEgAygLMhsucGlyYy52MWFscGhhMi5EZXZpY2VTdGF0dXMSDQoFbmFtZXMYAiABKAwiTQoMUHVibGlzaE5hbWVzEhIKCnJlcXVlc3RfaWQYASABKAkSKQoGY29waWVzGAIgAygLMhkucGlyYy52MWFscGhhMi5TZWFsZWRDb3B5IiIKDEZldGNoTm90aWNlcxISCgpyZXF1ZXN0X2lkGAEgASgJIlkKB05vdGljZXMSEgoKcmVxdWVzdF9pZBgBIAEoCRIsCgdub3RpY2VzGAIgAygLMhsucGlyYy52MWFscGhhMi5TdG9yZWROb3RpY2USDAoEbW9yZRgDIAEoCCJ5CgxTdG9yZWROb3RpY2USKgoHc2Vzc2lvbhgBIAEoCzIZLnBpcmMudjFhbHBoYTEuU2Vzc2lvblJlZhIOCgZzZWFsZWQYAiABKAwSLQoJc3RvcmVkX2F0GAMgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcCJtCgtPcGVuQ2hhbm5lbBISCgpyZXF1ZXN0X2lkGAEgASgJEhAKCGhvc3Rfa2V5GAIgASgMEhMKC2luc3RhbmNlX2lkGAMgASgJEg8KB21lc3NhZ2UYBCABKAwSEgoKY2hhbm5lbF9pZBgFIAEoBCI3Cg1DaGFubmVsT3BlbmVkEhIKCnJlcXVlc3RfaWQYASABKAkSEgoKY2hhbm5lbF9pZBgCIAEoBCI1Cg5DaGFubmVsTWVzc2FnZRISCgpjaGFubmVsX2lkGAEgASgEEg8KB21lc3NhZ2UYAiABKAwiSgoMQ2xvc2VDaGFubmVsEhIKCmNoYW5uZWxfaWQYASABKAQSJgoEY29kZRgCIAEoDjIYLnBpcmMudjFhbHBoYTEuRXJyb3JDb2RlIhoKBERvbmUSEgoKcmVxdWVzdF9pZBgBIAEoCSJLCghKb2luV2FpdBIOCgZsb29rdXAYASABKAkSLwoLYXR0ZXN0YXRpb24YAiABKAsyGi5waXJjLnYxYWxwaGEyLkF0dGVzdGF0aW9uIjAKCkpvaW5Mb29rdXASEgoKcmVxdWVzdF9pZBgBIAEoCRIOCgZsb29rdXAYAiABKAkiMQoKSm9pblBhaXJlZBISCgpyZXF1ZXN0X2lkGAEgASgJEg8KB2pvaW5faWQYAiABKAkiLAoLSm9pbk1lc3NhZ2USDwoHam9pbl9pZBgBIAEoCRIMCgRzdGVwGAIgASgMIhwKCUpvaW5FbmRlZBIPCgdqb2luX2lkGAEgASgJIn8KBlNpZ25VcBISCgpyZXF1ZXN0X2lkGAEgASgJEi8KC2F0dGVzdGF0aW9uGAMgASgLMhoucGlyYy52MWFscGhhMi5BdHRlc3RhdGlvbhITCgtpbnZpdGVfY29kZRgEIAEoCRIMCgRsaXN0GAUgASgMSgQIAhADUgd2ZXJzaW9uIjYKC0NoZWNrSW52aXRlEhIKCnJlcXVlc3RfaWQYASABKAkSEwoLaW52aXRlX2NvZGUYAiABKAkisgEKDUludml0ZUNoZWNrZWQSEgoKcmVxdWVzdF9pZBgBIAEoCRInCgRtb2RlGAIgASgOMhkucGlyYy52MWFscGhhMi5TaWduVXBNb2RlEg0KBXZhbGlkGAMgASgIEg4KBnJldmlldxgEIAEoCBIUCgxsYXVuY2hfb2ZmZXIYBSABKAgSGAoQYXBwbGVfb2ZmZXJfY29kZRgGIAEoCRIVCg1wbGF5X29mZmVyX2lkGAcgASgJInkKCFNpZ25lZFVwEhIKCnJlcXVlc3RfaWQYASABKAkSEgoKYWNjb3VudF9pZBgCIAEoDBIUCgxsYXVuY2hfb2ZmZXIYAyABKAgSGAoQYXBwbGVfb2ZmZXJfY29kZRgEIAEoCRIVCg1wbGF5X29mZmVyX2lkGAUgASgJIi8KC1B1Ymxpc2hMaXN0EhIKCnJlcXVlc3RfaWQYASABKAkSDAoEbGlzdBgCIAEoDCIUCgRMaXN0EgwKBGxpc3QYASABKAwiowEKC0F0dGVzdGF0aW9uEi4KCmFwcF9hdHRlc3QYASABKAsyGC5waXJjLnYxYWxwaGEyLkFwcEF0dGVzdEgAEjYKDnBsYXlfaW50ZWdyaXR5GAIgASgLMhwucGlyYy52MWFscGhhMi5QbGF5SW50ZWdyaXR5SAASDgoEdGVzdBgDIAEoDEgAEhQKDHN1YnNjcmlwdGlvbhgEIAEoCUIGCgRraW5kIjAKCUFwcEF0dGVzdBIOCgZrZXlfaWQYASABKAwSEwoLYXR0ZXN0YXRpb24YAiABKAwiHgoNUGxheUludGVncml0eRINCgV0b2tlbhgBIAEoCSJuChFSZW5ld1N1YnNjcmlwdGlvbhISCgpyZXF1ZXN0X2lkGAEgASgJEh8KFWFwcF9zdG9yZV90cmFuc2FjdGlvbhgCIAEoCUgAEhsKEWdvb2dsZV9wbGF5X3Rva2VuGAMgASgJSABCBwoFcHJvb2YiIwoNRGVsZXRlQWNjb3VudBISCgpyZXF1ZXN0X2lkGAEgASgJIjIKDFJlZ2lzdGVyUHVzaBISCgpyZXF1ZXN0X2lkGAEgASgJEg4KBmhhbmRsZRgCIAEoCSIkCg5VbnJlZ2lzdGVyUHVzaBISCgpyZXF1ZXN0X2lkGAEgASgJKlIKD1Byb3RvY29sVmVyc2lvbhIgChxQUk9UT0NPTF9WRVJTSU9OX1VOU1BFQ0lGSUVEEAASHQoZUFJPVE9DT0xfVkVSU0lPTl9WMUFMUEhBMhACKnIKCkRldmljZVJvbGUSGwoXREVWSUNFX1JPTEVfVU5TUEVDSUZJRUQQABIUChBERVZJQ0VfUk9MRV9IT1NUEAESFgoSREVWSUNFX1JPTEVfQ0xJRU5UEAISGQoVREVWSUNFX1JPTEVfUkVBRF9PTkxZEAMquQEKEVN1YnNjcmlwdGlvblN0b3JlEiIKHlNVQlNDUklQVElPTl9TVE9SRV9VTlNQRUNJRklFRBAAEiAKHFNVQlNDUklQVElPTl9TVE9SRV9BUFBfU1RPUkUQARIiCh5TVUJTQ1JJUFRJT05fU1RPUkVfR09PR0xFX1BMQVkQAhIbChdTVUJTQ1JJUFRJT05fU1RPUkVfVEVTVBADEh0KGVNVQlNDUklQVElPTl9TVE9SRV9SRVZJRVcQBCpzCgpTaWduVXBNb2RlEhwKGFNJR05fVVBfTU9ERV9VTlNQRUNJRklFRBAAEhUKEVNJR05fVVBfTU9ERV9PUEVOEAESFwoTU0lHTl9VUF9NT0RFX0lOVklURRACEhcKE1NJR05fVVBfTU9ERV9DTE9TRUQQA0KrAQoRY29tLnBpcmMudjFhbHBoYTJCClJlbGF5UHJvdG9QAVo1cGlyYy5kZXYvcmVsYXkvaW50ZXJuYWwvcGIvcGlyYy92MWFscGhhMjtwaXJjdjFhbHBoYTKiAgNQWFiqAg1QaXJjLlYxYWxwaGEyygINUGlyY1xWMWFscGhhMuICGVBpcmNcVjFhbHBoYTJcR1BCTWV0YWRhdGHqAg5QaXJjOjpWMWFscGhhMmIGcHJvdG8z", [file_google_protobuf_timestamp, file_pirc_v1alpha1_common]);
+var file_pirc_v1alpha2_relay = /* @__PURE__ */ fileDesc("ChlwaXJjL3YxYWxwaGEyL3JlbGF5LnByb3RvEg1waXJjLnYxYWxwaGEyIqwQCgVGcmFtZRIlCgVoZWxsbxgBIAEoCzIULnBpcmMudjFhbHBoYTIuSGVsbG9IABItCgljaGFsbGVuZ2UYAiABKAsyGC5waXJjLnYxYWxwaGEyLkNoYWxsZW5nZUgAEiMKBGF1dGgYAyABKAsyEy5waXJjLnYxYWxwaGEyLkF1dGhIABIpCgd3ZWxjb21lGAQgASgLMhYucGlyYy52MWFscGhhMi5XZWxjb21lSAASOgoQc2Vzc2lvbl9hbm5vdW5jZRgKIAEoCzIeLnBpcmMudjFhbHBoYTIuU2Vzc2lvbkFubm91bmNlSAASMAoLc2Vzc2lvbl9lbmQYCyABKAsyGS5waXJjLnYxYWxwaGEyLlNlc3Npb25FbmRIABI0Cg1pbnN0YW5jZV9nb25lGA0gASgLMhsucGlyYy52MWFscGhhMi5JbnN0YW5jZUdvbmVIABI+ChJzdWJzY3JpYmVfc2Vzc2lvbnMYFCABKAsyIC5waXJjLnYxYWxwaGEyLlN1YnNjcmliZVNlc3Npb25zSAASNAoNd2F0Y2hfZGV2aWNlcxgXIAEoCzIbLnBpcmMudjFhbHBoYTIuV2F0Y2hEZXZpY2VzSAASMgoMc2Vzc2lvbl9saXN0GB4gASgLMhoucGlyYy52MWFscGhhMi5TZXNzaW9uTGlzdEgAEjgKD3Nlc3Npb25fdXBkYXRlZBgfIAEoCzIdLnBpcmMudjFhbHBoYTIuU2Vzc2lvblVwZGF0ZWRIABI0Cg1zZXNzaW9uX2VuZGVkGCAgASgLMhsucGlyYy52MWFscGhhMi5TZXNzaW9uRW5kZWRIABIpCgdkZXZpY2VzGCEgASgLMhYucGlyYy52MWFscGhhMi5EZXZpY2VzSAASMgoMcHVibGlzaF9saXN0GDwgASgLMhoucGlyYy52MWFscGhhMi5QdWJsaXNoTGlzdEgAEiMKBGxpc3QYPSABKAsyEy5waXJjLnYxYWxwaGEyLkxpc3RIABIyCgxvcGVuX2NoYW5uZWwYKSABKAsyGi5waXJjLnYxYWxwaGEyLk9wZW5DaGFubmVsSAASNgoOY2hhbm5lbF9vcGVuZWQYKiABKAsyHC5waXJjLnYxYWxwaGEyLkNoYW5uZWxPcGVuZWRIABI4Cg9jaGFubmVsX21lc3NhZ2UYKyABKAsyHS5waXJjLnYxYWxwaGEyLkNoYW5uZWxNZXNzYWdlSAASNAoNY2xvc2VfY2hhbm5lbBgsIAEoCzIbLnBpcmMudjFhbHBoYTIuQ2xvc2VDaGFubmVsSAASNAoNcHVibGlzaF9uYW1lcxg+IAEoCzIbLnBpcmMudjFhbHBoYTIuUHVibGlzaE5hbWVzSAASNAoNZmV0Y2hfbm90aWNlcxg/IAEoCzIbLnBpcmMudjFhbHBoYTIuRmV0Y2hOb3RpY2VzSAASKQoHbm90aWNlcxhAIAEoCzIWLnBpcmMudjFhbHBoYTIuTm90aWNlc0gAEiMKBGRvbmUYTyABKAsyEy5waXJjLnYxYWxwaGEyLkRvbmVIABIsCglqb2luX3dhaXQYUCABKAsyFy5waXJjLnYxYWxwaGEyLkpvaW5XYWl0SAASMAoLam9pbl9sb29rdXAYUSABKAsyGS5waXJjLnYxYWxwaGEyLkpvaW5Mb29rdXBIABIwCgtqb2luX3BhaXJlZBhSIAEoCzIZLnBpcmMudjFhbHBoYTIuSm9pblBhaXJlZEgAEjIKDGpvaW5fbWVzc2FnZRhTIAEoCzIaLnBpcmMudjFhbHBoYTIuSm9pbk1lc3NhZ2VIABIuCgpqb2luX2VuZGVkGFQgASgLMhgucGlyYy52MWFscGhhMi5Kb2luRW5kZWRIABIoCgdzaWduX3VwGFogASgLMhUucGlyYy52MWFscGhhMi5TaWduVXBIABIsCglzaWduZWRfdXAYWyABKAsyFy5waXJjLnYxYWxwaGEyLlNpZ25lZFVwSAASNgoOZGVsZXRlX2FjY291bnQYXCABKAsyHC5waXJjLnYxYWxwaGEyLkRlbGV0ZUFjY291bnRIABI0Cg1yZWdpc3Rlcl9wdXNoGF0gASgLMhsucGlyYy52MWFscGhhMi5SZWdpc3RlclB1c2hIABI4Cg91bnJlZ2lzdGVyX3B1c2gYXiABKAsyHS5waXJjLnYxYWxwaGEyLlVucmVnaXN0ZXJQdXNoSAASPgoScmVuZXdfc3Vic2NyaXB0aW9uGF8gASgLMiAucGlyYy52MWFscGhhMi5SZW5ld1N1YnNjcmlwdGlvbkgAEjIKDGNoZWNrX2ludml0ZRhgIAEoCzIaLnBpcmMudjFhbHBoYTIuQ2hlY2tJbnZpdGVIABI2Cg5pbnZpdGVfY2hlY2tlZBhhIAEoCzIcLnBpcmMudjFhbHBoYTIuSW52aXRlQ2hlY2tlZEgAEiUKBWVycm9yGDIgASgLMhQucGlyYy52MWFscGhhMS5FcnJvckgAQgYKBGJvZHlKBAgMEA1KBAgVEBZKBAgWEBdKBAgoEClKBAhGEE9SBmF0dGFjaFIGZGV0YWNoUgZyb3V0ZWRSDnB1Ymxpc2hfYnVuZGxlUg9wdWJsaXNoX3ZlcnNpb25SEnB1Ymxpc2hfd2l0aGRyYXdhbFIMZ2V0X3ZlcnNpb25zUgh2ZXJzaW9uc1IPcHVibGlzaF9wcmVfa2V5UghwcmVfa2V5c1IOcHVibGlzaF9sYWJlbHNSF3B1Ymxpc2hfbGFiZWxfa2V5X3dyYXBzUgtsYWJlbF9zdGF0ZSKrAQoFSGVsbG8SOAoQcHJvdG9jb2xfdmVyc2lvbhgBIAEoDjIeLnBpcmMudjFhbHBoYTIuUHJvdG9jb2xWZXJzaW9uEhIKCnB1YmxpY19rZXkYAiABKAwSEgoKYWNjb3VudF9pZBgDIAEoDBIUCgxsaXN0X2NvdW50ZXIYBCABKAQSEwoLaW5zdGFuY2VfaWQYBSABKAkSFQoNaG9zdF9lbmRwb2ludBgGIAEoCCIaCglDaGFsbGVuZ2USDQoFbm9uY2UYASABKAwiGQoEQXV0aBIRCglzaWduYXR1cmUYASABKAwioAIKB1dlbGNvbWUSOAoQcHJvdG9jb2xfdmVyc2lvbhgBIAEoDjIeLnBpcmMudjFhbHBoYTIuUHJvdG9jb2xWZXJzaW9uEhcKD21heF9mcmFtZV9ieXRlcxgCIAEoDRInCgRyb2xlGAMgASgOMhkucGlyYy52MWFscGhhMi5EZXZpY2VSb2xlEg4KBmxvY2tlZBgFIAEoCBI5Cg1zdWJzY3JpcHRpb25zGAYgAygLMiIucGlyYy52MWFscGhhMi5BY2NvdW50U3Vic2NyaXB0aW9uEhQKDGxpc3RfY291bnRlchgHIAEoBBIMCgRsaXN0GAggASgMEhYKDmhvc3RfZW5kcG9pbnRzGAkgASgISgQIBBAFUgxsaXN0X3ZlcnNpb24inwEKE0FjY291bnRTdWJzY3JpcHRpb24SLwoFc3RvcmUYASABKA4yIC5waXJjLnYxYWxwaGEyLlN1YnNjcmlwdGlvblN0b3JlEigKBGVuZHMYAiABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEg4KBnJlbmV3cxgDIAEoCBINCgV0cmlhbBgEIAEoCBIOCgZsYXBzZWQYBSABKAgiMwoKU2VhbGVkQ29weRIVCg1yZWNpcGllbnRfa2V5GAEgASgMEg4KBnNlYWxlZBgCIAEoDCLEAQoPU2Vzc2lvbkFubm91bmNlEioKB3Nlc3Npb24YASABKAsyGS5waXJjLnYxYWxwaGExLlNlc3Npb25SZWYSDAoEcHVzaBgEIAEoCBIwCg1hbm5vdW5jZW1lbnRzGAUgAygLMhkucGlyYy52MWFscGhhMi5TZWFsZWRDb3B5EioKB25vdGljZXMYBiADKAsyGS5waXJjLnYxYWxwaGEyLlNlYWxlZENvcHlKBAgCEANKBAgDEARSBGtleXNSB3BheWxvYWQiOAoKU2Vzc2lvbkVuZBIqCgdzZXNzaW9uGAEgASgLMhkucGlyYy52MWFscGhhMS5TZXNzaW9uUmVmIiMKDEluc3RhbmNlR29uZRITCgtpbnN0YW5jZV9pZBgBIAEoCSITChFTdWJzY3JpYmVTZXNzaW9ucyLAAQoMU2Vzc2lvbkVudHJ5EioKB3Nlc3Npb24YASABKAsyGS5waXJjLnYxYWxwaGExLlNlc3Npb25SZWYSMAoMYW5ub3VuY2VkX2F0GAQgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIOCgZzZWFsZWQYBiABKAwSGAoQaG9zdF9pbnN0YW5jZV9pZBgHIAEoCUoECAIQA0oECAMQBEoECAUQBlIEa2V5c1IHcGF5bG9hZFIHYnVuZGxlcyJKCgtTZXNzaW9uTGlzdBItCghzZXNzaW9ucxgBIAMoCzIbLnBpcmMudjFhbHBoYTIuU2Vzc2lvbkVudHJ5EgwKBG1vcmUYAiABKAgiPAoOU2Vzc2lvblVwZGF0ZWQSKgoFZW50cnkYASABKAsyGy5waXJjLnYxYWxwaGEyLlNlc3Npb25FbnRyeSI6CgxTZXNzaW9uRW5kZWQSKgoHc2Vzc2lvbhgBIAEoCzIZLnBpcmMudjFhbHBoYTEuU2Vzc2lvblJlZiIOCgxXYXRjaERldmljZXMiigEKDERldmljZVN0YXR1cxISCgpwdWJsaWNfa2V5GAEgASgMEg4KBm9ubGluZRgCIAEoCBItCglsYXN0X3NlZW4YAyABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEgwKBHB1c2gYBCABKAgSGQoRaG9zdF9pbnN0YW5jZV9pZHMYBSADKAkiRgoHRGV2aWNlcxIsCgdkZXZpY2VzGAEgAygLMhsucGlyYy52MWFscGhhMi5EZXZpY2VTdGF0dXMSDQoFbmFtZXMYAiABKAwiTQoMUHVibGlzaE5hbWVzEhIKCnJlcXVlc3RfaWQYASABKAkSKQoGY29waWVzGAIgAygLMhkucGlyYy52MWFscGhhMi5TZWFsZWRDb3B5IiIKDEZldGNoTm90aWNlcxISCgpyZXF1ZXN0X2lkGAEgASgJIlkKB05vdGljZXMSEgoKcmVxdWVzdF9pZBgBIAEoCRIsCgdub3RpY2VzGAIgAygLMhsucGlyYy52MWFscGhhMi5TdG9yZWROb3RpY2USDAoEbW9yZRgDIAEoCCJ5CgxTdG9yZWROb3RpY2USKgoHc2Vzc2lvbhgBIAEoCzIZLnBpcmMudjFhbHBoYTEuU2Vzc2lvblJlZhIOCgZzZWFsZWQYAiABKAwSLQoJc3RvcmVkX2F0GAMgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcCKMAQoLT3BlbkNoYW5uZWwSEgoKcmVxdWVzdF9pZBgBIAEoCRIQCghob3N0X2tleRgCIAEoDBITCgtpbnN0YW5jZV9pZBgDIAEoCRIPCgdtZXNzYWdlGAQgASgMEhIKCmNoYW5uZWxfaWQYBSABKAQSHQoVcmVxdWVzdGVkX2luc3RhbmNlX2lkGAYgASgJIjcKDUNoYW5uZWxPcGVuZWQSEgoKcmVxdWVzdF9pZBgBIAEoCRISCgpjaGFubmVsX2lkGAIgASgEIjUKDkNoYW5uZWxNZXNzYWdlEhIKCmNoYW5uZWxfaWQYASABKAQSDwoHbWVzc2FnZRgCIAEoDCJKCgxDbG9zZUNoYW5uZWwSEgoKY2hhbm5lbF9pZBgBIAEoBBImCgRjb2RlGAIgASgOMhgucGlyYy52MWFscGhhMS5FcnJvckNvZGUiGgoERG9uZRISCgpyZXF1ZXN0X2lkGAEgASgJIksKCEpvaW5XYWl0Eg4KBmxvb2t1cBgBIAEoCRIvCgthdHRlc3RhdGlvbhgCIAEoCzIaLnBpcmMudjFhbHBoYTIuQXR0ZXN0YXRpb24iMAoKSm9pbkxvb2t1cBISCgpyZXF1ZXN0X2lkGAEgASgJEg4KBmxvb2t1cBgCIAEoCSIxCgpKb2luUGFpcmVkEhIKCnJlcXVlc3RfaWQYASABKAkSDwoHam9pbl9pZBgCIAEoCSIsCgtKb2luTWVzc2FnZRIPCgdqb2luX2lkGAEgASgJEgwKBHN0ZXAYAiABKAwiHAoJSm9pbkVuZGVkEg8KB2pvaW5faWQYASABKAkifwoGU2lnblVwEhIKCnJlcXVlc3RfaWQYASABKAkSLwoLYXR0ZXN0YXRpb24YAyABKAsyGi5waXJjLnYxYWxwaGEyLkF0dGVzdGF0aW9uEhMKC2ludml0ZV9jb2RlGAQgASgJEgwKBGxpc3QYBSABKAxKBAgCEANSB3ZlcnNpb24iNgoLQ2hlY2tJbnZpdGUSEgoKcmVxdWVzdF9pZBgBIAEoCRITCgtpbnZpdGVfY29kZRgCIAEoCSKyAQoNSW52aXRlQ2hlY2tlZBISCgpyZXF1ZXN0X2lkGAEgASgJEicKBG1vZGUYAiABKA4yGS5waXJjLnYxYWxwaGEyLlNpZ25VcE1vZGUSDQoFdmFsaWQYAyABKAgSDgoGcmV2aWV3GAQgASgIEhQKDGxhdW5jaF9vZmZlchgFIAEoCBIYChBhcHBsZV9vZmZlcl9jb2RlGAYgASgJEhUKDXBsYXlfb2ZmZXJfaWQYByABKAkieQoIU2lnbmVkVXASEgoKcmVxdWVzdF9pZBgBIAEoCRISCgphY2NvdW50X2lkGAIgASgMEhQKDGxhdW5jaF9vZmZlchgDIAEoCBIYChBhcHBsZV9vZmZlcl9jb2RlGAQgASgJEhUKDXBsYXlfb2ZmZXJfaWQYBSABKAkiLwoLUHVibGlzaExpc3QSEgoKcmVxdWVzdF9pZBgBIAEoCRIMCgRsaXN0GAIgASgMIhQKBExpc3QSDAoEbGlzdBgBIAEoDCKjAQoLQXR0ZXN0YXRpb24SLgoKYXBwX2F0dGVzdBgBIAEoCzIYLnBpcmMudjFhbHBoYTIuQXBwQXR0ZXN0SAASNgoOcGxheV9pbnRlZ3JpdHkYAiABKAsyHC5waXJjLnYxYWxwaGEyLlBsYXlJbnRlZ3JpdHlIABIOCgR0ZXN0GAMgASgMSAASFAoMc3Vic2NyaXB0aW9uGAQgASgJQgYKBGtpbmQiMAoJQXBwQXR0ZXN0Eg4KBmtleV9pZBgBIAEoDBITCgthdHRlc3RhdGlvbhgCIAEoDCIeCg1QbGF5SW50ZWdyaXR5Eg0KBXRva2VuGAEgASgJIm4KEVJlbmV3U3Vic2NyaXB0aW9uEhIKCnJlcXVlc3RfaWQYASABKAkSHwoVYXBwX3N0b3JlX3RyYW5zYWN0aW9uGAIgASgJSAASGwoRZ29vZ2xlX3BsYXlfdG9rZW4YAyABKAlIAEIHCgVwcm9vZiIjCg1EZWxldGVBY2NvdW50EhIKCnJlcXVlc3RfaWQYASABKAkiMgoMUmVnaXN0ZXJQdXNoEhIKCnJlcXVlc3RfaWQYASABKAkSDgoGaGFuZGxlGAIgASgJIiQKDlVucmVnaXN0ZXJQdXNoEhIKCnJlcXVlc3RfaWQYASABKAkqUgoPUHJvdG9jb2xWZXJzaW9uEiAKHFBST1RPQ09MX1ZFUlNJT05fVU5TUEVDSUZJRUQQABIdChlQUk9UT0NPTF9WRVJTSU9OX1YxQUxQSEEyEAIqcgoKRGV2aWNlUm9sZRIbChdERVZJQ0VfUk9MRV9VTlNQRUNJRklFRBAAEhQKEERFVklDRV9ST0xFX0hPU1QQARIWChJERVZJQ0VfUk9MRV9DTElFTlQQAhIZChVERVZJQ0VfUk9MRV9SRUFEX09OTFkQAyq5AQoRU3Vic2NyaXB0aW9uU3RvcmUSIgoeU1VCU0NSSVBUSU9OX1NUT1JFX1VOU1BFQ0lGSUVEEAASIAocU1VCU0NSSVBUSU9OX1NUT1JFX0FQUF9TVE9SRRABEiIKHlNVQlNDUklQVElPTl9TVE9SRV9HT09HTEVfUExBWRACEhsKF1NVQlNDUklQVElPTl9TVE9SRV9URVNUEAMSHQoZU1VCU0NSSVBUSU9OX1NUT1JFX1JFVklFVxAEKnMKClNpZ25VcE1vZGUSHAoYU0lHTl9VUF9NT0RFX1VOU1BFQ0lGSUVEEAASFQoRU0lHTl9VUF9NT0RFX09QRU4QARIXChNTSUdOX1VQX01PREVfSU5WSVRFEAISFwoTU0lHTl9VUF9NT0RFX0NMT1NFRBADQqsBChFjb20ucGlyYy52MWFscGhhMkIKUmVsYXlQcm90b1ABWjVwaXJjLmRldi9yZWxheS9pbnRlcm5hbC9wYi9waXJjL3YxYWxwaGEyO3BpcmN2MWFscGhhMqICA1BYWKoCDVBpcmMuVjFhbHBoYTLKAg1QaXJjXFYxYWxwaGEy4gIZUGlyY1xWMWFscGhhMlxHUEJNZXRhZGF0YeoCDlBpcmM6OlYxYWxwaGEyYgZwcm90bzM", [file_google_protobuf_timestamp, file_pirc_v1alpha1_common]);
 var FrameSchema2 = /* @__PURE__ */ messageDesc(file_pirc_v1alpha2_relay, 0);
 
 // protocol/gen/pirc/v1alpha2/account_pb.ts
@@ -7514,8 +7516,10 @@ var JoinOfferSchema = /* @__PURE__ */ messageDesc(file_pirc_v1alpha2_account, 6)
 var JoinAcceptSchema = /* @__PURE__ */ messageDesc(file_pirc_v1alpha2_account, 7);
 
 // protocol/gen/pirc/v1alpha2/channel_pb.ts
-var file_pirc_v1alpha2_channel = /* @__PURE__ */ fileDesc("ChtwaXJjL3YxYWxwaGEyL2NoYW5uZWwucHJvdG8SDXBpcmMudjFhbHBoYTIimgEKDENoYW5uZWxGcmFtZRIOCgRsaXN0GAEgASgMSAASLgoKbGlzdF9zdGF0ZRgCIAEoCzIYLnBpcmMudjFhbHBoYTIuTGlzdFN0YXRlSAASLgoHc2Vzc2lvbhgDIAEoCzIbLnBpcmMudjFhbHBoYTIuU2Vzc2lvbkZyYW1lSAASEgoIcmVjZWl2ZWQYBCABKARIAEIGCgRib2R5IioKCUxpc3RTdGF0ZRIPCgdjb3VudGVyGAEgASgEEgwKBGxpc3QYAiABKAwiVQoMU2Vzc2lvbkZyYW1lEhIKCnNlc3Npb25faWQYASABKAkSEQoHbWVzc2FnZRgCIAEoDEgAEhYKDGFubm91bmNlbWVudBgDIAEoDEgAQgYKBGJvZHlCrQEKEWNvbS5waXJjLnYxYWxwaGEyQgxDaGFubmVsUHJvdG9QAVo1cGlyYy5kZXYvcmVsYXkvaW50ZXJuYWwvcGIvcGlyYy92MWFscGhhMjtwaXJjdjFhbHBoYTKiAgNQWFiqAg1QaXJjLlYxYWxwaGEyygINUGlyY1xWMWFscGhhMuICGVBpcmNcVjFhbHBoYTJcR1BCTWV0YWRhdGHqAg5QaXJjOjpWMWFscGhhMmIGcHJvdG8z");
+var file_pirc_v1alpha2_channel = /* @__PURE__ */ fileDesc("ChtwaXJjL3YxYWxwaGEyL2NoYW5uZWwucHJvdG8SDXBpcmMudjFhbHBoYTIi6gEKDENoYW5uZWxGcmFtZRIOCgRsaXN0GAEgASgMSAASLgoKbGlzdF9zdGF0ZRgCIAEoCzIYLnBpcmMudjFhbHBoYTIuTGlzdFN0YXRlSAASLgoHc2Vzc2lvbhgDIAEoCzIbLnBpcmMudjFhbHBoYTIuU2Vzc2lvbkZyYW1lSAASEgoIcmVjZWl2ZWQYBCABKARIABIlCgV3YXRjaBgFIAEoCzIULnBpcmMudjFhbHBoYTIuV2F0Y2hIABInCgd1bndhdGNoGAYgASgLMhQucGlyYy52MWFscGhhMi5XYXRjaEgAQgYKBGJvZHkiMAoFV2F0Y2gSEwoLaW5zdGFuY2VfaWQYASABKAkSEgoKc2Vzc2lvbl9pZBgCIAEoCSIqCglMaXN0U3RhdGUSDwoHY291bnRlchgBIAEoBBIMCgRsaXN0GAIgASgMIpMBCgxTZXNzaW9uRnJhbWUSEgoKc2Vzc2lvbl9pZBgBIAEoCRITCgtpbnN0YW5jZV9pZBgEIAEoCRIRCgdtZXNzYWdlGAIgASgMSAASFgoMYW5ub3VuY2VtZW50GAMgASgMSAASJwoGcmVzeW5jGAUgASgLMhUucGlyYy52MWFscGhhMi5SZXN5bmNIAEIGCgRib2R5IggKBlJlc3luY0KtAQoRY29tLnBpcmMudjFhbHBoYTJCDENoYW5uZWxQcm90b1ABWjVwaXJjLmRldi9yZWxheS9pbnRlcm5hbC9wYi9waXJjL3YxYWxwaGEyO3BpcmN2MWFscGhhMqICA1BYWKoCDVBpcmMuVjFhbHBoYTLKAg1QaXJjXFYxYWxwaGEy4gIZUGlyY1xWMWFscGhhMlxHUEJNZXRhZGF0YeoCDlBpcmM6OlYxYWxwaGEyYgZwcm90bzM");
 var ChannelFrameSchema = /* @__PURE__ */ messageDesc(file_pirc_v1alpha2_channel, 0);
+var SessionFrameSchema = /* @__PURE__ */ messageDesc(file_pirc_v1alpha2_channel, 3);
+var ResyncSchema = /* @__PURE__ */ messageDesc(file_pirc_v1alpha2_channel, 4);
 
 // relay-client/hosted.ts
 var AUTH_CONTEXT2 = "pirc-auth-v1alpha2";
@@ -7571,10 +7575,10 @@ var HostedConnection = class {
     if (!this.stopped) this.connect();
   }
   /** Sends a frame if logged in; false when it could not be sent. */
-  send(frame) {
+  send(frame2) {
     const s2 = this.state;
     if (s2.kind !== "ready" || !this.socket) return false;
-    const bytes = toBinary(FrameSchema2, frame);
+    const bytes = toBinary(FrameSchema2, frame2);
     if (bytes.length > s2.welcome.maxFrameBytes) return false;
     if (this.socket.bufferedAmount > 16 * s2.welcome.maxFrameBytes) {
       this.retry("relay is not reading");
@@ -7622,7 +7626,7 @@ var HostedConnection = class {
     if (this.stopped) return;
     this.setState({ kind: "connecting" });
     let phase = "hello";
-    let alive = true;
+    let alive2 = true;
     const account = this.accountId;
     let socket = void 0;
     const mine = () => this.socket === socket && socket !== void 0;
@@ -7631,22 +7635,22 @@ var HostedConnection = class {
         if (!mine()) return;
         this.write(
           create(FrameSchema2, {
-            body: { case: "hello", value: { protocolVersion: 2 /* V1ALPHA2 */, publicKey: this.opts.signer.publicKey, accountId: account, listCounter: this.opts.listCounter?.() ?? 0n, instanceId: this.opts.instanceId ?? "" } }
+            body: { case: "hello", value: { protocolVersion: 2 /* V1ALPHA2 */, publicKey: this.opts.signer.publicKey, accountId: account, listCounter: this.opts.listCounter?.() ?? 0n, instanceId: this.opts.instanceId ?? "", hostEndpoint: this.opts.hostEndpoint ?? false } }
           })
         );
       },
-      pong: () => alive = true,
+      pong: () => alive2 = true,
       message: (data) => {
         if (!mine()) return;
-        let frame;
+        let frame2;
         try {
-          frame = fromBinary(FrameSchema2, data);
+          frame2 = fromBinary(FrameSchema2, data);
         } catch {
           return this.retry("relay sent an undecodable frame");
         }
-        const body = frame.body;
-        if (phase === "ready") return this.call("onFrame", this.opts.onFrame.bind(this.opts), frame);
-        if (phase === "auth" && body.case === "list") return this.call("onFrame", this.opts.onFrame.bind(this.opts), frame);
+        const body = frame2.body;
+        if (phase === "ready") return this.call("onFrame", this.opts.onFrame.bind(this.opts), frame2);
+        if (phase === "auth" && body.case === "list") return this.call("onFrame", this.opts.onFrame.bind(this.opts), frame2);
         if (body.case === "error") {
           const { code, message } = body.value;
           if (code === 3 /* VERSION_UNSUPPORTED */) {
@@ -7675,8 +7679,8 @@ var HostedConnection = class {
           const s2 = socket;
           if (s2.ping) {
             this.pingTimer = setInterval(() => {
-              if (!alive) return this.retry("relay stopped answering");
-              alive = false;
+              if (!alive2) return this.retry("relay stopped answering");
+              alive2 = false;
               s2.ping();
             }, this.opts.pingIntervalMs ?? 25e3);
           }
@@ -7703,92 +7707,19 @@ var HostedConnection = class {
       if (mine() && phase !== "ready") this.retry("relay did not finish the login in time");
     }, this.opts.loginTimeoutMs ?? 15e3);
   }
-  write(frame) {
+  write(frame2) {
     try {
-      this.socket?.send(toBinary(FrameSchema2, frame));
+      this.socket?.send(toBinary(FrameSchema2, frame2));
     } catch (e) {
       this.retry(e.message);
     }
   }
 };
 
-// extension/src/config.ts
-import { mkdirSync as mkdirSync2, readFileSync as readFileSync2, renameSync, writeFileSync as writeFileSync2 } from "node:fs";
-import { homedir, hostname } from "node:os";
+// extension/src/account.ts
+import { createHash, createPrivateKey as createPrivateKey2, createPublicKey as createPublicKey2, randomBytes as randomBytes2, sign as sign2 } from "node:crypto";
+import { closeSync, fsyncSync, linkSync as linkSync2, mkdirSync as mkdirSync2, openSync, readdirSync, readFileSync as readFileSync2, renameSync, rmSync, unlinkSync as unlinkSync2, writeSync } from "node:fs";
 import { dirname as dirname2, join } from "node:path";
-function configDir() {
-  return join(process.env.XDG_CONFIG_HOME || join(homedir(), ".config"), "pirc");
-}
-function configPath() {
-  return process.env.PIRC_CONFIG || join(configDir(), "host.json");
-}
-function readFile(path) {
-  try {
-    return JSON.parse(readFileSync2(path, "utf8"));
-  } catch (e) {
-    if (e.code === "ENOENT") return {};
-    throw new Error(`${path}: ${e.message}`);
-  }
-}
-function loadConfig() {
-  const path = configPath();
-  const f2 = readFile(path);
-  return {
-    relay: process.env.PIRC_RELAY || f2.relay,
-    keyFile: f2.keyFile || join(dirname2(path), "host.key"),
-    label: f2.label || hostname(),
-    token: process.env.PIRC_TOKEN || void 0,
-    removed: f2.removed,
-    path
-  };
-}
-function saveRelay(relay) {
-  const { removed: _2, ...f2 } = readFile(configPath());
-  write({ ...f2, relay });
-}
-var HOSTED_MARKER = "pirc-e2e:anchor";
-function saveRemoved(at2) {
-  write({ ...readFile(configPath()), removed: at2.toISOString() });
-}
-function write(f2) {
-  const path = configPath();
-  mkdirSync2(dirname2(path), { recursive: true, mode: 448 });
-  const tmp = `${path}.${process.pid}.tmp`;
-  writeFileSync2(tmp, JSON.stringify(f2, null, 2) + "\n", { mode: 384 });
-  renameSync(tmp, path);
-}
-
-// extension/src/copies.ts
-import { dirname as dirname3 } from "node:path";
-import { fileURLToPath } from "node:url";
-var COPY_EVENT = "pirc:copy";
-function packageRoot(moduleURL) {
-  return dirname3(fileURLToPath(new URL("./x", moduleURL)));
-}
-function installOf(root) {
-  const git = /\/git\/([^/]+\/.+)$/.exec(root);
-  if (git) return `git:${git[1]}`;
-  const npm = /\/node_modules\/((?:@[^/]+\/)?[^/]+)$/.exec(root);
-  if (npm) return `npm:${npm[1]}`;
-  return root;
-}
-function claimLoad(events, root) {
-  const claim = { root };
-  events.emit(COPY_EVENT, claim);
-  if (claim.owner === void 0 || claim.owner === root) {
-    events.on(COPY_EVENT, (data) => {
-      const other = data;
-      if (other && typeof other === "object" && other.owner === void 0) other.owner = root;
-    });
-    return void 0;
-  }
-  const [running, here] = [installOf(claim.owner), installOf(root)];
-  const remove = running.startsWith("git:") && !here.startsWith("git:") ? running : here;
-  return `pirc: PiRC is installed twice, as ${running} and ${here}, and only ${running} runs. Remove one: pi remove ${remove}, then /reload`;
-}
-
-// extension/src/host.ts
-import { appendFileSync } from "node:fs";
 
 // node_modules/.pnpm/libsodium-sumo@0.8.4/node_modules/libsodium-sumo/dist/modules-sumo-esm/libsodium-sumo.mjs
 async function A(A3 = {}) {
@@ -11528,15 +11459,15 @@ function openSealed(sodium, kind, input) {
   } catch {
     return refused("box");
   }
-  const start = prefix(kind, slot);
-  if (plaintext.length < start.length + 8 || !equal(plaintext.subarray(0, start.length), start)) return refused("prefix");
-  const ordering = new DataView(plaintext.buffer, plaintext.byteOffset + start.length, 8).getBigUint64(0);
+  const start2 = prefix(kind, slot);
+  if (plaintext.length < start2.length + 8 || !equal(plaintext.subarray(0, start2.length), start2)) return refused("prefix");
+  const ordering = new DataView(plaintext.buffer, plaintext.byteOffset + start2.length, 8).getBigUint64(0);
   if (ordering >= ORDERING_LIMIT) return refused("range");
   if (input.highest !== null && ordering <= input.highest) return refused("ordering");
   if (ordering > input.now + FUTURE_MS) return refused("future");
   let fields;
   try {
-    fields = fromBinary(SCHEMAS[kind], plaintext.subarray(start.length + 8));
+    fields = fromBinary(SCHEMAS[kind], plaintext.subarray(start2.length + 8));
   } catch {
     return refused("parse");
   }
@@ -11635,11 +11566,590 @@ function load() {
   return loaded;
 }
 
+// extension/src/account.ts
+var ACCOUNT_DIR = "account";
+var KEY_BYTES4 = 32;
+var ED25519_PKCS8_PREFIX = Buffer.from("302e020100300506032b657004220420", "hex");
+function accountDir(configPath2) {
+  return join(dirname2(configPath2), ACCOUNT_DIR);
+}
+function newSecrets() {
+  return { signing: new Uint8Array(randomBytes2(KEY_BYTES4)), channel: new Uint8Array(randomBytes2(KEY_BYTES4)), box: new Uint8Array(randomBytes2(KEY_BYTES4)) };
+}
+function keysOf(s2, scalarmultBase) {
+  const privateKey = signingPrivateKey(s2.signing);
+  return {
+    signingKey: signingKeyOf(privateKey),
+    sign: (m2) => new Uint8Array(sign2(null, m2, privateKey)),
+    channelSecret: s2.channel,
+    channelKey: scalarmultBase(s2.channel),
+    boxSecret: s2.box,
+    boxKey: scalarmultBase(s2.box)
+  };
+}
+function signingPrivateKey(seed) {
+  return createPrivateKey2({ key: Buffer.concat([ED25519_PKCS8_PREFIX, Buffer.from(seed)]), format: "der", type: "pkcs8" });
+}
+function signingKeyOf(seed) {
+  const key4 = seed instanceof Uint8Array ? signingPrivateKey(seed) : seed;
+  const jwk = createPublicKey2(key4).export({ format: "jwk" });
+  return new Uint8Array(Buffer.from(jwk.x, "base64url"));
+}
+function selfDevice(k2) {
+  return { role: ROLE_COMPUTER, signingKey: k2.signingKey, channelKey: k2.channelKey, boxKey: k2.boxKey, readOnlyKey: new Uint8Array(0), notificationKey: new Uint8Array(0) };
+}
+var b64 = (b2) => Buffer.from(b2).toString("base64url");
+function bytes32(v2, what) {
+  if (typeof v2 !== "string") throw new Error(`${what} is missing`);
+  const b2 = new Uint8Array(Buffer.from(v2, "base64url"));
+  if (b2.length !== KEY_BYTES4 || b64(b2) !== v2) throw new Error(`${what} is not 32 bytes of base64url`);
+  return b2;
+}
+function hasAccount(dir) {
+  try {
+    readdirSync(dir);
+    return true;
+  } catch (e) {
+    if (e.code === "ENOENT") return false;
+    throw e;
+  }
+}
+function readSecrets(dir) {
+  const f2 = JSON.parse(readFileSync2(join(dir, "keys"), "utf8"));
+  return { signing: bytes32(f2.signing, "keys: signing"), channel: bytes32(f2.channel, "keys: channel"), box: bytes32(f2.box, "keys: box") };
+}
+function readInfo(dir) {
+  const f2 = JSON.parse(readFileSync2(join(dir, "account.json"), "utf8"));
+  if (typeof f2.origin !== "string" || !f2.origin) throw new Error("account.json: origin is missing");
+  return { accountId: bytes32(f2.accountId, "account.json: accountId"), phoneKey: bytes32(f2.phoneKey, "account.json: phoneKey"), origin: f2.origin };
+}
+function flushFolder(dir) {
+  const fd = openSync(dir, "r");
+  try {
+    fsyncSync(fd);
+  } finally {
+    closeSync(fd);
+  }
+}
+function writeFlushed(path, data, mode) {
+  const fd = openSync(path, "wx", mode);
+  try {
+    writeSync(fd, typeof data === "string" ? Buffer.from(data) : data);
+    fsyncSync(fd);
+  } finally {
+    closeSync(fd);
+  }
+}
+function writeAccount(dir, s2, info, lists) {
+  const parent = dirname2(dir);
+  mkdirSync2(parent, { recursive: true, mode: 448 });
+  const tmp = join(parent, `.${ACCOUNT_DIR}-${process.pid}-${randomBytes2(4).toString("hex")}`);
+  mkdirSync2(join(tmp, "lists"), { recursive: true, mode: 448 });
+  writeFlushed(join(tmp, "keys"), JSON.stringify({ signing: b64(s2.signing), channel: b64(s2.channel), box: b64(s2.box) }) + "\n", 384);
+  writeFlushed(join(tmp, "account.json"), JSON.stringify({ accountId: b64(info.accountId), phoneKey: b64(info.phoneKey), origin: info.origin }, null, 2) + "\n", 384);
+  for (const l2 of lists) writeFlushed(join(tmp, "lists", String(l2.counter)), l2.bytes, 384);
+  flushFolder(join(tmp, "lists"));
+  flushFolder(tmp);
+  const old = `${tmp}.old`;
+  let moved = false;
+  try {
+    renameSync(dir, old);
+    moved = true;
+  } catch (e) {
+    if (e.code !== "ENOENT") throw e;
+  }
+  renameSync(tmp, dir);
+  flushFolder(parent);
+  if (moved) rmSync(old, { recursive: true, force: true });
+}
+function removeAccount(dir) {
+  const gone = `${dir}.${process.pid}-${randomBytes2(4).toString("hex")}.gone`;
+  try {
+    renameSync(dir, gone);
+  } catch (e) {
+    if (e.code === "ENOENT") return;
+    throw e;
+  }
+  flushFolder(dirname2(dir));
+  rmSync(gone, { recursive: true, force: true });
+}
+function folderIdentity(dir) {
+  try {
+    const h2 = createHash("sha256");
+    for (const f2 of ["keys", "account.json"]) {
+      const b2 = readFileSync2(join(dir, f2));
+      h2.update(String(b2.length)).update(":").update(b2);
+    }
+    return h2.digest("hex");
+  } catch (e) {
+    if (e.code === "ENOENT" || e.code === "ENOTDIR") return void 0;
+    throw e;
+  }
+}
+var sameBytes2 = (a2, b2) => a2.length === b2.length && a2.every((x2, i2) => x2 === b2[i2]);
+var ListFolder = class {
+  constructor(dir, e2e, info, report) {
+    this.dir = dir;
+    this.e2e = e2e;
+    this.info = info;
+    this.report = report;
+    this.identity = folderIdentity(dir);
+  }
+  dir;
+  e2e;
+  info;
+  report;
+  held;
+  // Files already found wanting, so each is reported once.
+  refused = /* @__PURE__ */ new Set();
+  identity;
+  left = false;
+  /** Whether the folder is still the account this one opened; once not, never again. */
+  ours() {
+    if (this.left) return false;
+    let now;
+    try {
+      now = folderIdentity(this.dir);
+    } catch (e) {
+      this.report(`account folder: ${e.message}`);
+      return true;
+    }
+    if (now !== void 0 && now === this.identity) return true;
+    this.left = true;
+    return false;
+  }
+  get newest() {
+    return this.held;
+  }
+  get lists() {
+    return join(this.dir, "lists");
+  }
+  check(bytes, counter) {
+    const r2 = this.e2e.checkList(
+      counter === 1n ? { bytes, phoneKey: this.info.phoneKey, mode: "first", accountId: this.info.accountId, highest: 0n } : { bytes, phoneKey: this.info.phoneKey, mode: "later", accountId: this.info.accountId, highest: 0n }
+    );
+    if (r2.result !== "accepted") return r2.result === "refused" || r2.result === "unsupported" ? `${r2.result} (${r2.reason})` : r2.result;
+    if (r2.counter !== counter) return `holds version ${r2.counter}`;
+    return { counter, bytes, body: r2.list };
+  }
+  // Whether these bytes are a version this account's phone signed, as `counter`.
+  signedHere(b2, counter) {
+    return typeof this.check(b2, counter) !== "string";
+  }
+  /** Reads the folder for a version newer than the one held; true if it found one. */
+  scan() {
+    if (!this.ours()) return false;
+    let names;
+    try {
+      names = readdirSync(this.lists);
+    } catch (e) {
+      this.report(`account lists: ${e.message}`);
+      return false;
+    }
+    const above = this.held?.counter ?? 0n;
+    const counters = names.filter((n2) => /^[1-9][0-9]{0,18}$/.test(n2)).map((n2) => BigInt(n2)).filter((c2) => c2 > above).sort((a2, b2) => a2 < b2 ? 1 : a2 > b2 ? -1 : 0);
+    for (const c2 of counters) {
+      const name = String(c2);
+      if (this.refused.has(name)) continue;
+      let got;
+      try {
+        got = this.check(new Uint8Array(readFileSync2(join(this.lists, name))), c2);
+      } catch (e) {
+        got = e.message;
+      }
+      if (typeof got === "string") {
+        this.refused.add(name);
+        this.report(`account list ${name} is not usable: ${got}`);
+        continue;
+      }
+      this.held = got;
+      return true;
+    }
+    return false;
+  }
+  /** A version from the relay or a client: stored and taken if newer. */
+  offer(bytes) {
+    if (!this.ours()) return { result: "gone" };
+    const r2 = this.e2e.checkList({ bytes, phoneKey: this.info.phoneKey, mode: "later", accountId: this.info.accountId, highest: this.held?.counter ?? 0n });
+    if (r2.result === "refused" || r2.result === "unsupported") return { result: "refused", reason: `${r2.result} (${r2.reason})` };
+    const path = join(this.lists, String(r2.counter));
+    if (r2.result === "old") {
+      let mine;
+      try {
+        mine = new Uint8Array(readFileSync2(path));
+      } catch {
+      }
+      if (mine && !sameBytes2(mine, bytes) && this.signedHere(mine, r2.counter)) return { result: "conflict", counter: r2.counter };
+      return { result: "old", counter: r2.counter };
+    }
+    const tmp = join(this.lists, `.tmp-${process.pid}-${randomBytes2(4).toString("hex")}`);
+    writeFlushed(tmp, bytes, 384);
+    try {
+      linkSync2(tmp, path);
+    } catch (e) {
+      if (e.code !== "EEXIST") throw e;
+      const there = new Uint8Array(readFileSync2(path));
+      if (!sameBytes2(there, bytes)) {
+        if (this.signedHere(there, r2.counter)) return { result: "conflict", counter: r2.counter };
+        renameSync(tmp, path);
+        this.report(`account list ${r2.counter} was not this account's; replaced`);
+        flushFolder(this.lists);
+        this.held = { counter: r2.counter, bytes, body: r2.list };
+        return { result: "newer", list: this.held };
+      }
+    } finally {
+      unlinkSafe(tmp);
+    }
+    flushFolder(this.lists);
+    this.held = { counter: r2.counter, bytes, body: r2.list };
+    return { result: "newer", list: this.held };
+  }
+};
+function unlinkSafe(p2) {
+  try {
+    unlinkSync2(p2);
+  } catch (e) {
+    if (e.code !== "ENOENT") throw e;
+  }
+}
+function listsSelf(list, self2) {
+  return list.devices.some(
+    (d2) => d2.role === ROLE_COMPUTER && sameBytes2(d2.signingKey, self2.signingKey) && sameBytes2(d2.channelKey, self2.channelKey) && sameBytes2(d2.boxKey, self2.boxKey)
+  );
+}
+function clientByChannelKey(list, channelKey) {
+  return list.devices.find((d2) => d2.role === ROLE_CLIENT && sameBytes2(d2.channelKey, channelKey));
+}
+
+// extension/src/config.ts
+import { mkdirSync as mkdirSync4, readFileSync as readFileSync4, renameSync as renameSync3, writeFileSync as writeFileSync3 } from "node:fs";
+import { homedir, hostname } from "node:os";
+import { dirname as dirname4, join as join3 } from "node:path";
+
+// extension/src/pircd/files.ts
+import { execFileSync } from "node:child_process";
+import { createHash as createHash2 } from "node:crypto";
+import { linkSync as linkSync3, lstatSync, mkdirSync as mkdirSync3, readFileSync as readFileSync3, realpathSync, renameSync as renameSync2, unlinkSync as unlinkSync3, writeFileSync as writeFileSync2 } from "node:fs";
+import { userInfo } from "node:os";
+import { dirname as dirname3, join as join2, resolve } from "node:path";
+var SOCKET_NAME = "pircd.sock";
+var PID_FILE = "pircd.pid";
+var LOCK_FILE = "start.lock";
+var LOG_FILE = "pircd.log";
+function thisPlatform() {
+  const u2 = userInfo();
+  return {
+    platform: process.platform,
+    uid: u2.uid,
+    home: u2.homedir,
+    darwinTemp: () => execFileSync("/usr/bin/getconf", ["DARWIN_USER_TEMP_DIR"], { encoding: "utf8" }).trim(),
+    ownsDir: (path, uid) => {
+      try {
+        const s2 = lstatSync(path);
+        return s2.isDirectory() && s2.uid === uid;
+      } catch {
+        return false;
+      }
+    }
+  };
+}
+function folderId(configPath2) {
+  const folder2 = resolve(dirname3(configPath2));
+  let real = folder2;
+  try {
+    real = realpathSync(folder2);
+  } catch {
+  }
+  return createHash2("sha256").update(real).digest("hex").slice(0, 12);
+}
+function pircdPaths(configPath2, settings = {}, p2 = thisPlatform()) {
+  const id = folderId(configPath2);
+  let socketBase;
+  if (settings.socketDir) socketBase = settings.socketDir;
+  else if (p2.platform === "darwin") socketBase = join2(p2.darwinTemp(), "pirc");
+  else {
+    const run2 = `/run/user/${p2.uid}`;
+    socketBase = p2.ownsDir(run2, p2.uid) ? join2(run2, "pirc") : `/tmp/pirc-${p2.uid}`;
+  }
+  let stateBase;
+  if (settings.stateDir) stateBase = settings.stateDir;
+  else if (p2.platform === "darwin") stateBase = join2(p2.home, "Library", "Application Support", "pirc", "pircd");
+  else stateBase = join2(p2.home, ".local", "state", "pirc", "pircd");
+  const socketDir = join2(socketBase, id);
+  return { id, socketDir, socket: join2(socketDir, SOCKET_NAME), stateDir: join2(stateBase, id) };
+}
+function privateDir(path, uid, checkParent = false) {
+  if (checkParent) privateDir(dirname3(path), uid);
+  else mkdirSync3(dirname3(path), { recursive: true, mode: 448 });
+  try {
+    mkdirSync3(path, { mode: 448 });
+  } catch (e) {
+    if (e.code !== "EEXIST") throw e;
+  }
+  const s2 = lstatSync(path);
+  if (!s2.isDirectory()) throw new Error(`${path} is not a folder`);
+  if (s2.uid !== uid) throw new Error(`${path} belongs to another user (uid ${s2.uid}); remove it, or set pircdSocketDir and pircdStateDir in host.json`);
+  if ((s2.mode & 63) !== 0) throw new Error(`${path} is open to other users (mode ${(s2.mode & 511).toString(8)}); chmod 700 it`);
+}
+function thisSystem(platform = process.platform) {
+  if (platform === "linux") {
+    return {
+      startOf(pid) {
+        try {
+          const stat = readFileSync3(`/proc/${pid}/stat`, "utf8");
+          const fields = stat.slice(stat.lastIndexOf(")") + 2).split(" ");
+          return fields[22 - 3];
+        } catch {
+          return void 0;
+        }
+      },
+      boot: () => readFileSync3("/proc/sys/kernel/random/boot_id", "utf8").trim()
+    };
+  }
+  return {
+    startOf(pid) {
+      try {
+        const out = execFileSync("/bin/ps", ["-o", "lstart=", "-p", String(pid)], { encoding: "utf8", env: { ...process.env, LC_ALL: "C", TZ: "UTC0" }, stdio: ["ignore", "pipe", "ignore"] }).trim();
+        return out || void 0;
+      } catch {
+        return void 0;
+      }
+    },
+    boot: () => execFileSync("/usr/sbin/sysctl", ["-n", "kern.bootsessionuuid"], { encoding: "utf8" }).trim()
+  };
+}
+function processId(pid, sys = thisSystem()) {
+  const start2 = sys.startOf(pid);
+  return start2 === void 0 ? void 0 : { pid, start: start2, boot: sys.boot() };
+}
+function alive(id, sys = thisSystem()) {
+  if (id.boot !== sys.boot()) return false;
+  return sys.startOf(id.pid) === id.start;
+}
+function createRecord(path, r2) {
+  const tmp = `${path}.${r2.pid}.${process.hrtime.bigint()}.tmp`;
+  writeFileSync2(tmp, JSON.stringify(r2) + "\n", { mode: 384 });
+  try {
+    linkSync3(tmp, path);
+    return true;
+  } catch (e) {
+    if (e.code === "EEXIST") return false;
+    throw e;
+  } finally {
+    unlinkSync3(tmp);
+  }
+}
+function readRecord(path) {
+  let text;
+  try {
+    text = readFileSync3(path, "utf8");
+  } catch (e) {
+    if (e.code === "ENOENT") return void 0;
+    throw e;
+  }
+  try {
+    const r2 = JSON.parse(text);
+    if (typeof r2.pid === "number" && typeof r2.start === "string" && typeof r2.boot === "string") return r2;
+  } catch {
+  }
+  return { pid: 0, start: "", boot: "" };
+}
+var same = (a2, b2) => a2.pid === b2.pid && a2.start === b2.start && a2.boot === b2.boot;
+function removeRecordOf(path, id) {
+  const r2 = readRecord(path);
+  if (!r2 || !same(r2, id)) return false;
+  try {
+    unlinkSync3(path);
+  } catch (e) {
+    if (e.code !== "ENOENT") throw e;
+  }
+  return true;
+}
+var GUARD_TRIES = 100;
+function clearStale(path, sys = thisSystem()) {
+  const r2 = readRecord(path);
+  if (!r2) return true;
+  if (r2.pid && alive(r2, sys)) return false;
+  const me2 = processId(process.pid, sys);
+  if (!me2) return false;
+  const guard = `${path}.clear`;
+  const nap2 = new Int32Array(new SharedArrayBuffer(4));
+  for (let i2 = 0; !createRecord(guard, me2); i2++) {
+    const g2 = readRecord(guard);
+    if (g2 && !(g2.pid && alive(g2, sys))) removeIfStale(guard, sys);
+    if (i2 >= GUARD_TRIES) return false;
+    Atomics.wait(nap2, 0, 0, 1);
+  }
+  try {
+    return removeIfStale(path, sys);
+  } finally {
+    removeRecordOf(guard, me2);
+  }
+}
+function removeIfStale(path, sys) {
+  const now = readRecord(path);
+  if (!now) return true;
+  if (now.pid && alive(now, sys)) return false;
+  const aside = `${path}.${process.pid}.${process.hrtime.bigint()}.aside`;
+  try {
+    renameSync2(path, aside);
+  } catch (e) {
+    if (e.code === "ENOENT") return true;
+    throw e;
+  }
+  const r2 = readRecord(aside);
+  if (r2 && r2.pid && alive(r2, sys)) {
+    try {
+      linkSync3(aside, path);
+    } catch {
+    }
+    unlinkSync3(aside);
+    return false;
+  }
+  unlinkSync3(aside);
+  return true;
+}
+async function takeLock(path, me2, o2 = {}) {
+  const sys = o2.sys ?? thisSystem();
+  const sleep2 = o2.sleep ?? ((ms) => new Promise((r2) => setTimeout(r2, ms)));
+  const deadline = Date.now() + (o2.timeoutMs ?? 2e4);
+  for (; ; ) {
+    if (createRecord(path, me2)) return () => void removeRecordOf(path, me2);
+    clearStale(path, sys);
+    if (Date.now() > deadline) throw new Error(`${path} is held by another process`);
+    await sleep2(50 + Math.random() * 100);
+  }
+}
+
+// extension/src/config.ts
+function configDir() {
+  return join3(process.env.XDG_CONFIG_HOME || join3(homedir(), ".config"), "pirc");
+}
+function configPath() {
+  return process.env.PIRC_CONFIG || join3(configDir(), "host.json");
+}
+var PIRCD_IDLE_MS = 6e4;
+function pircdSettings(path = configPath(), env = process.env) {
+  let f2 = {};
+  try {
+    f2 = readFile(path);
+  } catch {
+  }
+  const fromEnv = env.PIRC_PIRCD === "1" ? true : env.PIRC_PIRCD === "0" ? false : void 0;
+  const idle = typeof f2.pircdIdleSeconds === "number" && f2.pircdIdleSeconds >= 0 ? f2.pircdIdleSeconds * 1e3 : PIRCD_IDLE_MS;
+  const enabled2 = fromEnv ?? f2.pircd === true;
+  const svc = f2.launcherService;
+  return {
+    enabled: enabled2,
+    launcher: f2.launcher === true,
+    service: svc && typeof svc === "object" && typeof svc.path === "string" ? { pi: Array.isArray(svc.pi) && svc.pi.every((x2) => typeof x2 === "string") ? svc.pi : void 0, path: svc.path, env: svc.env && typeof svc.env === "object" ? svc.env : {}, source: typeof svc.source === "string" ? svc.source : "", autoUpdate: svc.autoUpdate === true, updatedAt: typeof svc.updatedAt === "number" ? svc.updatedAt : void 0 } : void 0,
+    launch: f2.launch,
+    idleMs: idle,
+    socketDir: typeof f2.pircdSocketDir === "string" && f2.pircdSocketDir ? f2.pircdSocketDir : void 0,
+    stateDir: typeof f2.pircdStateDir === "string" && f2.pircdStateDir ? f2.pircdStateDir : void 0
+  };
+}
+function readFile(path) {
+  try {
+    return JSON.parse(readFileSync4(path, "utf8"));
+  } catch (e) {
+    if (e.code === "ENOENT") return {};
+    throw new Error(`${path}: ${e.message}`);
+  }
+}
+function loadConfig() {
+  const path = configPath();
+  const f2 = readFile(path);
+  return {
+    relay: process.env.PIRC_RELAY || f2.relay,
+    keyFile: f2.keyFile || join3(dirname4(path), "host.key"),
+    label: f2.label || hostname(),
+    token: process.env.PIRC_TOKEN || void 0,
+    removed: f2.removed,
+    path
+  };
+}
+function saveRelay(relay) {
+  updateConfig(({ removed: _2, ...f2 }) => ({ ...f2, relay }), configPath(), true);
+}
+var HOSTED_MARKER = "pirc-e2e:anchor";
+function saveRemoved(at2) {
+  updateConfig((f2) => ({ ...f2, removed: at2.toISOString() }), configPath(), true);
+}
+var LOCK_WAIT_MS = 1e4;
+function updateConfig(change, path = configPath(), unlocked = false) {
+  let release = () => {
+  };
+  try {
+    release = lockConfig(path);
+  } catch (e) {
+    if (!unlocked) throw e;
+  }
+  try {
+    rewriteConfig(change, path);
+  } finally {
+    release();
+  }
+}
+function lockConfig(path = configPath()) {
+  mkdirSync4(dirname4(path), { recursive: true, mode: 448 });
+  const lock = `${path}.lock`;
+  const me2 = processId(process.pid);
+  if (!me2) throw new Error("cannot read this process's own start time");
+  const until = Date.now() + LOCK_WAIT_MS;
+  const nap2 = new Int32Array(new SharedArrayBuffer(4));
+  while (!createRecord(lock, me2)) {
+    clearStale(lock);
+    if (Date.now() > until) throw new Error(`${lock} is held by another process`);
+    Atomics.wait(nap2, 0, 0, 20 + Math.random() * 30);
+  }
+  return () => void removeRecordOf(lock, me2);
+}
+function rewriteConfig(change, path = configPath()) {
+  mkdirSync4(dirname4(path), { recursive: true, mode: 448 });
+  const next = change(readFile(path));
+  const tmp = `${path}.${process.pid}.tmp`;
+  writeFileSync3(tmp, JSON.stringify(next, null, 2) + "\n", { mode: 384 });
+  renameSync3(tmp, path);
+}
+
+// extension/src/copies.ts
+import { dirname as dirname5 } from "node:path";
+import { fileURLToPath } from "node:url";
+var COPY_EVENT = "pirc:copy";
+function packageRoot(moduleURL) {
+  return dirname5(fileURLToPath(new URL("./x", moduleURL)));
+}
+function installOf(root) {
+  const git = /\/git\/([^/]+\/.+)$/.exec(root);
+  if (git) return `git:${git[1]}`;
+  const npm = /\/node_modules\/((?:@[^/]+\/)?[^/]+)$/.exec(root);
+  if (npm) return `npm:${npm[1]}`;
+  return root;
+}
+function claimLoad(events, root) {
+  const claim = { root };
+  events.emit(COPY_EVENT, claim);
+  if (claim.owner === void 0 || claim.owner === root) {
+    events.on(COPY_EVENT, (data) => {
+      const other = data;
+      if (other && typeof other === "object" && other.owner === void 0) other.owner = root;
+    });
+    return void 0;
+  }
+  const [running, here] = [installOf(claim.owner), installOf(root)];
+  const remove2 = running.startsWith("git:") && !here.startsWith("git:") ? running : here;
+  return `pirc: PiRC is installed twice, as ${running} and ${here}, and only ${running} runs. Remove one: pi remove ${remove2}, then /reload`;
+}
+
+// extension/src/host.ts
+import { appendFileSync } from "node:fs";
+
 // e2e/noise-core.ts
 var MAX_MESSAGE = 65535;
 var TAG_BYTES = 16;
 var MAX_PLAINTEXT = MAX_MESSAGE - TAG_BYTES;
-var KEY_BYTES4 = 32;
+var KEY_BYTES5 = 32;
 var HASH_BYTES = 64;
 var NONCE_CAP = (1n << 63n) - 1n;
 var EMPTY = new Uint8Array(0);
@@ -11739,7 +12249,7 @@ var SymmetricState = class {
   }
   /** The first 32 bytes of a 64-byte output, the output zeroed. */
   cut(full) {
-    const k2 = full.slice(0, KEY_BYTES4);
+    const k2 = full.slice(0, KEY_BYTES5);
     this.sodium.memzero(full);
     return k2;
   }
@@ -11867,7 +12377,7 @@ var Transport = class {
   }
 };
 function checkKey(k2, what) {
-  if (!isBytes(k2) || k2.length !== KEY_BYTES4) throw new TypeError(`noise: ${what} is not ${KEY_BYTES4} bytes`);
+  if (!isBytes(k2) || k2.length !== KEY_BYTES5) throw new TypeError(`noise: ${what} is not ${KEY_BYTES5} bytes`);
   return new Uint8Array(k2);
 }
 var Handshake = class {
@@ -11954,7 +12464,7 @@ var Handshake = class {
    */
   fixedLength(tokens) {
     let n2 = TAG_BYTES;
-    for (const t2 of tokens) n2 += t2 === "e" ? KEY_BYTES4 : t2 === "s" ? KEY_BYTES4 + TAG_BYTES : 0;
+    for (const t2 of tokens) n2 += t2 === "e" ? KEY_BYTES5 : t2 === "s" ? KEY_BYTES5 + TAG_BYTES : 0;
     return n2;
   }
   /** The keys a DH token uses: whether the local one is the static key, and the remote one. */
@@ -11991,7 +12501,7 @@ var Handshake = class {
     }
     const out = isBytes(got) ? new Uint8Array(got) : null;
     if (isBytes(got)) got.fill(0);
-    if (this.dead || out === null || out.length !== KEY_BYTES4 || isZero(out)) {
+    if (this.dead || out === null || out.length !== KEY_BYTES5 || isZero(out)) {
       if (out !== null) this.sodium.memzero(out);
       return failure("dh");
     }
@@ -12000,7 +12510,7 @@ var Handshake = class {
     return null;
   }
   ephemeral() {
-    this.eSecret ??= this.sodium.randombytes_buf(KEY_BYTES4);
+    this.eSecret ??= this.sodium.randombytes_buf(KEY_BYTES5);
     return this.sodium.crypto_scalarmult_base(this.eSecret);
   }
   async write(given) {
@@ -12045,15 +12555,15 @@ var Handshake = class {
     let at2 = 0;
     for (const t2 of tokens) {
       if (t2 === "e") {
-        this.re = message.slice(at2, at2 + KEY_BYTES4);
-        at2 += KEY_BYTES4;
+        this.re = message.slice(at2, at2 + KEY_BYTES5);
+        at2 += KEY_BYTES5;
         s2.mixHash(this.re);
         if (this.pattern.psk) s2.mixKey(this.re);
       } else if (t2 === "s") {
-        const rs = s2.decryptAndHash(message.subarray(at2, at2 + KEY_BYTES4 + TAG_BYTES));
+        const rs = s2.decryptAndHash(message.subarray(at2, at2 + KEY_BYTES5 + TAG_BYTES));
         if (rs === null) return failure("decrypt");
         this.rs = rs;
-        at2 += KEY_BYTES4 + TAG_BYTES;
+        at2 += KEY_BYTES5 + TAG_BYTES;
       } else if (t2 === "psk") s2.mixKeyAndHash(this.psk);
       else {
         const { local, remote } = this.dhKeys(t2);
@@ -12088,10 +12598,10 @@ var Handshake = class {
     if (this.psk) this.sodium.memzero(this.psk);
   }
 };
-function once(start) {
+function once(start2) {
   let started;
   return () => {
-    started ??= start().catch((e) => {
+    started ??= start2().catch((e) => {
       started = void 0;
       throw e;
     });
@@ -12139,7 +12649,7 @@ function facade(core) {
   });
 }
 function sodiumStaticKey(secretKey) {
-  if (!isBytes(secretKey) || secretKey.length !== KEY_BYTES4) throw new TypeError(`noise: the secret key is not ${KEY_BYTES4} bytes`);
+  if (!isBytes(secretKey) || secretKey.length !== KEY_BYTES5) throw new TypeError(`noise: the secret key is not ${KEY_BYTES5} bytes`);
   const secret = new Uint8Array(secretKey);
   const publicKey = libsodium_wrappers_default.crypto_scalarmult_base(secret);
   let disposed = false;
@@ -12201,256 +12711,10 @@ var wsSocket = (url, on) => {
 // extension/src/host.ts
 import { randomBytes as randomBytes6 } from "node:crypto";
 
-// extension/src/account.ts
-import { createHash, createPrivateKey as createPrivateKey2, createPublicKey as createPublicKey2, randomBytes as randomBytes2, sign as sign2 } from "node:crypto";
-import { closeSync, fsyncSync, linkSync as linkSync2, mkdirSync as mkdirSync3, openSync, readdirSync, readFileSync as readFileSync3, renameSync as renameSync2, rmSync, unlinkSync as unlinkSync2, writeSync } from "node:fs";
-import { dirname as dirname4, join as join2 } from "node:path";
-var ACCOUNT_DIR = "account";
-var KEY_BYTES5 = 32;
-var ED25519_PKCS8_PREFIX = Buffer.from("302e020100300506032b657004220420", "hex");
-function accountDir(configPath2) {
-  return join2(dirname4(configPath2), ACCOUNT_DIR);
-}
-function newSecrets() {
-  return { signing: new Uint8Array(randomBytes2(KEY_BYTES5)), channel: new Uint8Array(randomBytes2(KEY_BYTES5)), box: new Uint8Array(randomBytes2(KEY_BYTES5)) };
-}
-function keysOf(s2, scalarmultBase) {
-  const privateKey = createPrivateKey2({ key: Buffer.concat([ED25519_PKCS8_PREFIX, Buffer.from(s2.signing)]), format: "der", type: "pkcs8" });
-  const jwk = createPublicKey2(privateKey).export({ format: "jwk" });
-  return {
-    signingKey: new Uint8Array(Buffer.from(jwk.x, "base64url")),
-    sign: (m2) => new Uint8Array(sign2(null, m2, privateKey)),
-    channelSecret: s2.channel,
-    channelKey: scalarmultBase(s2.channel),
-    boxSecret: s2.box,
-    boxKey: scalarmultBase(s2.box)
-  };
-}
-function selfDevice(k2) {
-  return { role: ROLE_COMPUTER, signingKey: k2.signingKey, channelKey: k2.channelKey, boxKey: k2.boxKey, readOnlyKey: new Uint8Array(0), notificationKey: new Uint8Array(0) };
-}
-var b64 = (b2) => Buffer.from(b2).toString("base64url");
-function bytes32(v2, what) {
-  if (typeof v2 !== "string") throw new Error(`${what} is missing`);
-  const b2 = new Uint8Array(Buffer.from(v2, "base64url"));
-  if (b2.length !== KEY_BYTES5 || b64(b2) !== v2) throw new Error(`${what} is not 32 bytes of base64url`);
-  return b2;
-}
-function hasAccount(dir) {
-  try {
-    readdirSync(dir);
-    return true;
-  } catch (e) {
-    if (e.code === "ENOENT") return false;
-    throw e;
-  }
-}
-function readSecrets(dir) {
-  const f2 = JSON.parse(readFileSync3(join2(dir, "keys"), "utf8"));
-  return { signing: bytes32(f2.signing, "keys: signing"), channel: bytes32(f2.channel, "keys: channel"), box: bytes32(f2.box, "keys: box") };
-}
-function readInfo(dir) {
-  const f2 = JSON.parse(readFileSync3(join2(dir, "account.json"), "utf8"));
-  if (typeof f2.origin !== "string" || !f2.origin) throw new Error("account.json: origin is missing");
-  return { accountId: bytes32(f2.accountId, "account.json: accountId"), phoneKey: bytes32(f2.phoneKey, "account.json: phoneKey"), origin: f2.origin };
-}
-function flushFolder(dir) {
-  const fd = openSync(dir, "r");
-  try {
-    fsyncSync(fd);
-  } finally {
-    closeSync(fd);
-  }
-}
-function writeFlushed(path, data, mode) {
-  const fd = openSync(path, "wx", mode);
-  try {
-    writeSync(fd, typeof data === "string" ? Buffer.from(data) : data);
-    fsyncSync(fd);
-  } finally {
-    closeSync(fd);
-  }
-}
-function writeAccount(dir, s2, info, lists) {
-  const parent = dirname4(dir);
-  mkdirSync3(parent, { recursive: true, mode: 448 });
-  const tmp = join2(parent, `.${ACCOUNT_DIR}-${process.pid}-${randomBytes2(4).toString("hex")}`);
-  mkdirSync3(join2(tmp, "lists"), { recursive: true, mode: 448 });
-  writeFlushed(join2(tmp, "keys"), JSON.stringify({ signing: b64(s2.signing), channel: b64(s2.channel), box: b64(s2.box) }) + "\n", 384);
-  writeFlushed(join2(tmp, "account.json"), JSON.stringify({ accountId: b64(info.accountId), phoneKey: b64(info.phoneKey), origin: info.origin }, null, 2) + "\n", 384);
-  for (const l2 of lists) writeFlushed(join2(tmp, "lists", String(l2.counter)), l2.bytes, 384);
-  flushFolder(join2(tmp, "lists"));
-  flushFolder(tmp);
-  const old = `${tmp}.old`;
-  let moved = false;
-  try {
-    renameSync2(dir, old);
-    moved = true;
-  } catch (e) {
-    if (e.code !== "ENOENT") throw e;
-  }
-  renameSync2(tmp, dir);
-  flushFolder(parent);
-  if (moved) rmSync(old, { recursive: true, force: true });
-}
-function removeAccount(dir) {
-  const gone = `${dir}.${process.pid}-${randomBytes2(4).toString("hex")}.gone`;
-  try {
-    renameSync2(dir, gone);
-  } catch (e) {
-    if (e.code === "ENOENT") return;
-    throw e;
-  }
-  flushFolder(dirname4(dir));
-  rmSync(gone, { recursive: true, force: true });
-}
-function folderIdentity(dir) {
-  try {
-    const h2 = createHash("sha256");
-    for (const f2 of ["keys", "account.json"]) {
-      const b2 = readFileSync3(join2(dir, f2));
-      h2.update(String(b2.length)).update(":").update(b2);
-    }
-    return h2.digest("hex");
-  } catch (e) {
-    if (e.code === "ENOENT" || e.code === "ENOTDIR") return void 0;
-    throw e;
-  }
-}
-var sameBytes2 = (a2, b2) => a2.length === b2.length && a2.every((x2, i2) => x2 === b2[i2]);
-var ListFolder = class {
-  constructor(dir, e2e, info, report) {
-    this.dir = dir;
-    this.e2e = e2e;
-    this.info = info;
-    this.report = report;
-    this.identity = folderIdentity(dir);
-  }
-  dir;
-  e2e;
-  info;
-  report;
-  held;
-  // Files already found wanting, so each is reported once.
-  refused = /* @__PURE__ */ new Set();
-  identity;
-  left = false;
-  /** Whether the folder is still the account this one opened; once not, never again. */
-  ours() {
-    if (this.left) return false;
-    let now;
-    try {
-      now = folderIdentity(this.dir);
-    } catch (e) {
-      this.report(`account folder: ${e.message}`);
-      return true;
-    }
-    if (now !== void 0 && now === this.identity) return true;
-    this.left = true;
-    return false;
-  }
-  get newest() {
-    return this.held;
-  }
-  get lists() {
-    return join2(this.dir, "lists");
-  }
-  check(bytes, counter) {
-    const r2 = this.e2e.checkList(
-      counter === 1n ? { bytes, phoneKey: this.info.phoneKey, mode: "first", accountId: this.info.accountId, highest: 0n } : { bytes, phoneKey: this.info.phoneKey, mode: "later", accountId: this.info.accountId, highest: 0n }
-    );
-    if (r2.result !== "accepted") return r2.result === "refused" || r2.result === "unsupported" ? `${r2.result} (${r2.reason})` : r2.result;
-    if (r2.counter !== counter) return `holds version ${r2.counter}`;
-    return { counter, bytes, body: r2.list };
-  }
-  // Whether these bytes are a version this account's phone signed, as `counter`.
-  signedHere(b2, counter) {
-    return typeof this.check(b2, counter) !== "string";
-  }
-  /** Reads the folder for a version newer than the one held; true if it found one. */
-  scan() {
-    if (!this.ours()) return false;
-    let names;
-    try {
-      names = readdirSync(this.lists);
-    } catch (e) {
-      this.report(`account lists: ${e.message}`);
-      return false;
-    }
-    const above = this.held?.counter ?? 0n;
-    const counters = names.filter((n2) => /^[1-9][0-9]{0,18}$/.test(n2)).map((n2) => BigInt(n2)).filter((c2) => c2 > above).sort((a2, b2) => a2 < b2 ? 1 : a2 > b2 ? -1 : 0);
-    for (const c2 of counters) {
-      const name = String(c2);
-      if (this.refused.has(name)) continue;
-      let got;
-      try {
-        got = this.check(new Uint8Array(readFileSync3(join2(this.lists, name))), c2);
-      } catch (e) {
-        got = e.message;
-      }
-      if (typeof got === "string") {
-        this.refused.add(name);
-        this.report(`account list ${name} is not usable: ${got}`);
-        continue;
-      }
-      this.held = got;
-      return true;
-    }
-    return false;
-  }
-  /** A version from the relay or a client: stored and taken if newer. */
-  offer(bytes) {
-    if (!this.ours()) return { result: "gone" };
-    const r2 = this.e2e.checkList({ bytes, phoneKey: this.info.phoneKey, mode: "later", accountId: this.info.accountId, highest: this.held?.counter ?? 0n });
-    if (r2.result === "refused" || r2.result === "unsupported") return { result: "refused", reason: `${r2.result} (${r2.reason})` };
-    const path = join2(this.lists, String(r2.counter));
-    if (r2.result === "old") {
-      let mine;
-      try {
-        mine = new Uint8Array(readFileSync3(path));
-      } catch {
-      }
-      if (mine && !sameBytes2(mine, bytes) && this.signedHere(mine, r2.counter)) return { result: "conflict", counter: r2.counter };
-      return { result: "old", counter: r2.counter };
-    }
-    const tmp = join2(this.lists, `.tmp-${process.pid}-${randomBytes2(4).toString("hex")}`);
-    writeFlushed(tmp, bytes, 384);
-    try {
-      linkSync2(tmp, path);
-    } catch (e) {
-      if (e.code !== "EEXIST") throw e;
-      const there = new Uint8Array(readFileSync3(path));
-      if (!sameBytes2(there, bytes)) {
-        if (this.signedHere(there, r2.counter)) return { result: "conflict", counter: r2.counter };
-        renameSync2(tmp, path);
-        this.report(`account list ${r2.counter} was not this account's; replaced`);
-        flushFolder(this.lists);
-        this.held = { counter: r2.counter, bytes, body: r2.list };
-        return { result: "newer", list: this.held };
-      }
-    } finally {
-      unlinkSafe(tmp);
-    }
-    flushFolder(this.lists);
-    this.held = { counter: r2.counter, bytes, body: r2.list };
-    return { result: "newer", list: this.held };
-  }
-};
-function unlinkSafe(p2) {
-  try {
-    unlinkSync2(p2);
-  } catch (e) {
-    if (e.code !== "ENOENT") throw e;
-  }
-}
-function listsSelf(list, self2) {
-  return list.devices.some(
-    (d2) => d2.role === ROLE_COMPUTER && sameBytes2(d2.signingKey, self2.signingKey) && sameBytes2(d2.channelKey, self2.channelKey) && sameBytes2(d2.boxKey, self2.boxKey)
-  );
-}
-function clientByChannelKey(list, channelKey) {
-  return list.devices.find((d2) => d2.role === ROLE_CLIENT && sameBytes2(d2.channelKey, channelKey));
-}
+// protocol/gen/pirc/local/v1alpha1/local_pb.ts
+var file_pirc_local_v1alpha1_local = /* @__PURE__ */ fileDesc("Ch9waXJjL2xvY2FsL3YxYWxwaGExL2xvY2FsLnByb3RvEhNwaXJjLmxvY2FsLnYxYWxwaGExIpAECgdQaUZyYW1lEi0KBWhlbGxvGAEgASgLMhwucGlyYy5sb2NhbC52MWFscGhhMS5QaUhlbGxvSAASKQoEcGluZxgCIAEoCzIZLnBpcmMubG9jYWwudjFhbHBoYTEuUGluZ0gAEikKBHBvbmcYAyABKAsyGS5waXJjLmxvY2FsLnYxYWxwaGExLlBvbmdIABI0CgZzdGF0dXMYBCABKAsyIi5waXJjLmxvY2FsLnYxYWxwaGExLlN0YXR1c1JlcXVlc3RIABIxCghhbm5vdW5jZRgFIAEoCzIdLnBpcmMubG9jYWwudjFhbHBoYTEuQW5ub3VuY2VIABI4CgxzZXNzaW9uX2dvbmUYBiABKAsyIC5waXJjLmxvY2FsLnYxYWxwaGExLlNlc3Npb25Hb25lSAASMwoJYnJvYWRjYXN0GAcgASgLMh4ucGlyYy5sb2NhbC52MWFscGhhMS5Ccm9hZGNhc3RIABIrCgVyZXBseRgIIAEoCzIaLnBpcmMubG9jYWwudjFhbHBoYTEuUmVwbHlIABI+Cg9hY2NvdW50X2NoYW5nZWQYCSABKAsyIy5waXJjLmxvY2FsLnYxYWxwaGExLkFjY291bnRDaGFuZ2VkSAASMwoGcmVwb3J0GAogASgLMiEucGlyYy5sb2NhbC52MWFscGhhMS5MYXVuY2hSZXBvcnRIAEIGCgRraW5kIsIDCgpQaXJjZEZyYW1lEjQKB3dlbGNvbWUYASABKAsyIS5waXJjLmxvY2FsLnYxYWxwaGExLlBpcmNkV2VsY29tZUgAEi8KB3JlZnVzZWQYAiABKAsyHC5waXJjLmxvY2FsLnYxYWxwaGExLlJlZnVzZWRIABIpCgRwaW5nGAMgASgLMhkucGlyYy5sb2NhbC52MWFscGhhMS5QaW5nSAASKQoEcG9uZxgEIAEoCzIZLnBpcmMubG9jYWwudjFhbHBoYTEuUG9uZ0gAEikKBHN0b3AYBSABKAsyGS5waXJjLmxvY2FsLnYxYWxwaGExLlN0b3BIABIyCgZzdGF0dXMYBiABKAsyIC5waXJjLmxvY2FsLnYxYWxwaGExLlBpcmNkU3RhdHVzSAASMAoFcmVsYXkYByABKAsyHy5waXJjLmxvY2FsLnYxYWxwaGExLlJlbGF5U3RhdGVIABIvCgdyZXF1ZXN0GAggASgLMhwucGlyYy5sb2NhbC52MWFscGhhMS5SZXF1ZXN0SAASLQoGcHVzaGVkGAkgASgLMhsucGlyYy5sb2NhbC52MWFscGhhMS5QdXNoZWRIAEIGCgRraW5kInAKB1BpSGVsbG8SEwoLbWluX3ZlcnNpb24YASABKA0SEwoLbWF4X3ZlcnNpb24YAiABKA0SEwoLaW5zdGFuY2VfaWQYAyABKAkSGQoRZXh0ZW5zaW9uX3ZlcnNpb24YBCABKAkSCwoDcGlkGAUgASgNIoEBCgxQaXJjZFdlbGNvbWUSDwoHdmVyc2lvbhgBIAEoDRISCgphY2NvdW50X2lkGAIgASgMEhMKC3NpZ25pbmdfa2V5GAMgASgMEhUKDXBpcmNkX3ZlcnNpb24YBCABKAkSEwoLaW5zdGFuY2VfaWQYBSABKAkSCwoDcGlkGAYgASgNIkMKB1JlZnVzZWQSEwoLbWluX3ZlcnNpb24YASABKA0SEwoLbWF4X3ZlcnNpb24YAiABKA0SDgoGcmVhc29uGAMgASgJIhIKBFBpbmcSCgoCaWQYASABKAQiEgoEUG9uZxIKCgJpZBgBIAEoBCJHCgRTdG9wEi8KBnJlYXNvbhgBIAEoDjIfLnBpcmMubG9jYWwudjFhbHBoYTEuU3RvcFJlYXNvbhIOCgZkZXRhaWwYAiABKAkiDwoNU3RhdHVzUmVxdWVzdCJeCgtQaXJjZFN0YXR1cxIPCgd2ZXJzaW9uGAEgASgJEhIKCnN0YXJ0ZWRfbXMYAiABKAQSCwoDcGlzGAMgASgNEhAKCGNoYW5uZWxzGAQgASgNEgsKA3BpZBgFIAEoDSJECghBbm5vdW5jZRISCgpzZXNzaW9uX2lkGAEgASgJEhQKDGFubm91bmNlbWVudBgCIAEoDBIOCgZwdXNoZWQYAyABKAQiIQoLU2Vzc2lvbkdvbmUSEgoKc2Vzc2lvbl9pZBgBIAEoCSIwCglCcm9hZGNhc3QSEgoKc2Vzc2lvbl9pZBgBIAEoCRIPCgdtZXNzYWdlGAIgASgMIk4KB1JlcXVlc3QSCgoCaWQYASABKAQSEgoKc2Vzc2lvbl9pZBgCIAEoCRISCgpjbGllbnRfa2V5GAMgASgMEg8KB21lc3NhZ2UYBCABKAwiJAoFUmVwbHkSCgoCaWQYASABKAQSDwoHbWVzc2FnZRgCIAEoDCIQCg5BY2NvdW50Q2hhbmdlZCJ/CgpSZWxheVN0YXRlEiwKBG1vZGUYASABKA4yHi5waXJjLmxvY2FsLnYxYWxwaGExLlJlbGF5TW9kZRINCgVzdGF0ZRgCIAEoCRIOCgZyZWFzb24YAyABKAkSDgoGb3JpZ2luGAQgASgJEhQKDGxpc3RfY291bnRlchgFIAEoBCIsCgZQdXNoZWQSEgoKc2Vzc2lvbl9pZBgBIAEoCRIOCgZudW1iZXIYAiABKAQikgIKDExhdW5jaFJlcG9ydBIrCgR0bXV4GAEgASgLMh0ucGlyYy5sb2NhbC52MWFscGhhMS5UbXV4UGFuZRItCgVoZXJkchgCIAEoCzIeLnBpcmMubG9jYWwudjFhbHBoYTEuSGVyZHJQYW5lEg8KB2NvbW1hbmQYAyADKAkSDAoEcGF0aBgEIAEoCRINCgVzaGVsbBgFIAEoCRI3CgNlbnYYBiADKAsyKi5waXJjLmxvY2FsLnYxYWxwaGExLkxhdW5jaFJlcG9ydC5FbnZFbnRyeRITCgt0bXV4X3RtcGRpchgHIAEoCRoqCghFbnZFbnRyeRILCgNrZXkYASABKAkSDQoFdmFsdWUYAiABKAk6AjgBIkkKCFRtdXhQYW5lEg4KBnNvY2tldBgBIAEoCRIMCgRwYW5lGAIgASgJEg8KB3Nlc3Npb24YAyABKAkSDgoGd2luZG93GAQgASgJIjwKCUhlcmRyUGFuZRIOCgZzb2NrZXQYASABKAkSDAoEcGFuZRgCIAEoCRIRCgl3b3Jrc3BhY2UYAyABKAkqcgoKU3RvcFJlYXNvbhIbChdTVE9QX1JFQVNPTl9VTlNQRUNJRklFRBAAEhkKFVNUT1BfUkVBU09OX1JFQ09OTkVDVBABEhQKEFNUT1BfUkVBU09OX1NUT1AQAhIWChJTVE9QX1JFQVNPTl9ESVJFQ1QQAypWCglSZWxheU1vZGUSGgoWUkVMQVlfTU9ERV9VTlNQRUNJRklFRBAAEhYKElJFTEFZX01PREVfQ0FSUklFRBABEhUKEVJFTEFZX01PREVfRElSRUNUEAJC0QEKF2NvbS5waXJjLmxvY2FsLnYxYWxwaGExQgpMb2NhbFByb3RvUAFaPHBpcmMuZGV2L3JlbGF5L2ludGVybmFsL3BiL3BpcmMvbG9jYWwvdjFhbHBoYTE7bG9jYWx2MWFscGhhMaICA1BMWKoCE1BpcmMuTG9jYWwuVjFhbHBoYTHKAhNQaXJjXExvY2FsXFYxYWxwaGEx4gIfUGlyY1xMb2NhbFxWMWFscGhhMVxHUEJNZXRhZGF0YeoCFVBpcmM6OkxvY2FsOjpWMWFscGhhMWIGcHJvdG8z");
+var PiFrameSchema = /* @__PURE__ */ messageDesc(file_pirc_local_v1alpha1_local, 0);
+var PircdFrameSchema = /* @__PURE__ */ messageDesc(file_pirc_local_v1alpha1_local, 1);
 
 // relay-client/join.ts
 var JOIN_MS = 10 * 6e4;
@@ -12466,7 +12730,7 @@ var DeviceJoin = class {
     this.secret = d2.random(SECRET_BYTES);
     this.lookup = newLookup(d2.random);
     this.text = joinText(this.lookup, this.secret);
-    this.done = new Promise((resolve, reject) => this.settle = { resolve, reject });
+    this.done = new Promise((resolve2, reject) => this.settle = { resolve: resolve2, reject });
     this.conn = new HostedConnection({
       origin: d2.origin,
       accountId: new Uint8Array(0),
@@ -13365,8 +13629,8 @@ function joinWidget(text, qr2) {
 
 // extension/src/hosted.ts
 import { randomBytes as randomBytes3 } from "node:crypto";
-import { writeFileSync as writeFileSync3 } from "node:fs";
-import { join as join3 } from "node:path";
+import { writeFileSync as writeFileSync4 } from "node:fs";
+import { join as join4 } from "node:path";
 
 // relay-client/channel.ts
 var PIECE_DATA_MAX = 65518;
@@ -13378,11 +13642,11 @@ var WINDOW_BYTES = 256 * 1024;
 var ACK_MESSAGES = 8;
 var ACK_BYTES = 128 * 1024;
 var QUEUE_BYTES = 4 << 20;
-function pieces(frame) {
+function pieces(frame2) {
   const out = [];
   for (let at2 = 0; ; at2 += PIECE_DATA_MAX) {
-    const data = frame.subarray(at2, at2 + PIECE_DATA_MAX);
-    const last = at2 + PIECE_DATA_MAX >= frame.length;
+    const data = frame2.subarray(at2, at2 + PIECE_DATA_MAX);
+    const last = at2 + PIECE_DATA_MAX >= frame2.length;
     const p2 = new Uint8Array(1 + data.length);
     p2[0] = last ? LAST : MORE;
     p2.set(data, 1);
@@ -13404,15 +13668,15 @@ var Joiner = class {
     if (this.size > FRAME_MAX) return "invalid";
     this.parts.push(data);
     if (piece[0] === MORE) return void 0;
-    const frame = new Uint8Array(this.size);
+    const frame2 = new Uint8Array(this.size);
     let at2 = 0;
     for (const p2 of this.parts) {
-      frame.set(p2, at2);
+      frame2.set(p2, at2);
       at2 += p2.length;
     }
     this.parts = [];
     this.size = 0;
-    return frame;
+    return frame2;
   }
 };
 
@@ -13421,28 +13685,51 @@ var MAX_WAITING = 16;
 var MAX_CHANNELS = 128;
 var WAIT_MS = 3e4;
 var IK_MESSAGE_1_BYTES = 96;
+var MAX_WATCHES = 8;
+var BROADCAST_BYTES = 4 * FRAME_MAX;
+var MAX_HELD_REQUESTS = 64;
+var RESYNC_WINDOW_MS = 6e4;
+var RESYNC_FIRST_WAIT_MS = 1e3;
+var RESYNC_MAX_WAIT_MS = 6e4;
+var keyOf = (instanceId, sessionId) => `${instanceId}
+${sessionId}`;
 var Channel = class {
-  constructor(id, host, onClosed) {
+  constructor(id, host, onClosed, scope) {
     this.id = id;
     this.host = host;
     this.onClosed = onClosed;
+    this.scope = scope;
   }
   id;
   host;
   onClosed;
+  scope;
   state = "handshake";
   /** The client, once its list checked out. */
   client;
+  // Watches, once the client sent a Watch or an Unwatch (a host endpoint's).
+  watching = false;
+  watches = /* @__PURE__ */ new Set();
   handshake;
   transport;
   joiner = new Joiner();
   // In order: incoming Noise messages wait for the handshake.
   chain = Promise.resolve();
   timer;
-  // Pieces waiting for the window; every message sent and not yet counted
-  // by the client, with its size, 0 for a count of ours.
-  queue = [];
+  // Each session's frames, and the sessions with frames, in turn; the
+  // pieces of the frame being sent, which no other frame's interleave.
+  queues = /* @__PURE__ */ new Map();
+  turns = [];
+  current = [];
   queued = 0;
+  // A pi's channel: one queue of pieces, in the order sent, as before
+  // pircd.
+  pieces = [];
+  otherBytes = 0;
+  // Requests waiting for room for their answers.
+  held = [];
+  // Every message sent and not yet counted by the client, with its size,
+  // 0 for a count of ours.
   inFlight = [];
   inFlightBytes = 0;
   inFlightMessages = 0;
@@ -13452,6 +13739,23 @@ var Channel = class {
   taken = 0n;
   sinceMessages = 0;
   sinceBytes = 0;
+  get endpoint() {
+    return this.host.hostEndpoint === true;
+  }
+  /** Whether the session's announcements go to this channel. */
+  shows(instanceId) {
+    return !this.endpoint || this.scope === void 0 || this.scope === instanceId;
+  }
+  /** Whether the session's broadcasts go to this channel. */
+  wants(instanceId, sessionId) {
+    if (!this.endpoint) return true;
+    if (this.watching) return this.watches.has(keyOf(instanceId, sessionId)) && this.shows(instanceId);
+    return this.scope !== void 0 && this.scope === instanceId;
+  }
+  /** The sessions watched, for status and tests. */
+  get watched() {
+    return this.watches.size;
+  }
   start(message1) {
     this.timer = setTimeout(() => this.close(9 /* TIMEOUT */), WAIT_MS);
     this.timer.unref?.();
@@ -13488,9 +13792,9 @@ var Channel = class {
       if (!r2.ok) return this.close(2 /* PERMISSION_DENIED */);
       this.taken++;
       const whole = this.joiner.empty && r2.plaintext[0] === LAST;
-      const frame = this.joiner.push(r2.plaintext);
-      if (frame === "invalid") return this.close(4 /* INVALID */);
-      const count2 = frame ? this.frame(frame) || !whole : true;
+      const frame2 = this.joiner.push(r2.plaintext);
+      if (frame2 === "invalid") return this.close(4 /* INVALID */);
+      const count2 = frame2 ? this.frame(frame2) || !whole : true;
       if (count2 && this.state === "ready") {
         this.sinceMessages++;
         this.sinceBytes += m2.length;
@@ -13533,13 +13837,64 @@ var Channel = class {
       return true;
     }
     if (this.state !== "ready") return true;
-    if (b2.case === "received") {
-      this.ack(b2.value);
-      return false;
+    switch (b2.case) {
+      case "received":
+        this.ack(b2.value);
+        return false;
+      case "session":
+        if (!b2.value.sessionId) break;
+        this.request(b2.value);
+        return true;
+      case "watch":
+      case "unwatch":
+        if (!this.endpoint) break;
+        this.watch(b2.case === "watch", b2.value.instanceId, b2.value.sessionId);
+        return true;
     }
-    if (b2.case === "session" && b2.value.sessionId) this.host.session(this, b2.value);
-    else this.close(4 /* INVALID */);
+    this.close(4 /* INVALID */);
     return true;
+  }
+  watch(on, instanceId, sessionId) {
+    if (!instanceId || !sessionId) return this.close(4 /* INVALID */);
+    this.watching = true;
+    const key4 = keyOf(instanceId, sessionId);
+    if (on) {
+      if (this.watches.has(key4)) return;
+      if (this.watches.size >= MAX_WATCHES) {
+        this.host.log(`channel ${this.id}: a ninth watch`);
+        return this.close(4 /* INVALID */);
+      }
+      this.watches.add(key4);
+      return;
+    }
+    if (!this.watches.delete(key4)) return;
+    const q2 = this.queues.get(key4);
+    if (q2) {
+      this.dropBroadcasts(key4, q2);
+      clearTimeout(q2.resyncTimer);
+      q2.resyncing = false;
+    }
+  }
+  // A client's request: on a pi's channel passed on at once, as before
+  // pircd; on a host endpoint's, once there is room for its answer. One
+  // naming no pi is for the channel's scope, else for the host endpoint's
+  // own session (an older client's, which never names one).
+  request(s2) {
+    if (!this.endpoint) return this.host.session(this, s2, "");
+    const instanceId = s2.instanceId || (this.scope ?? "");
+    this.held.push([s2, instanceId]);
+    if (this.held.length > MAX_HELD_REQUESTS) return this.close(11 /* RATE_LIMITED */);
+    this.release();
+  }
+  // Whether an answer of the largest size still fits the channel's queue.
+  room() {
+    return (this.watching ? this.otherBytes : this.queued) <= QUEUE_BYTES - FRAME_MAX;
+  }
+  release() {
+    while (this.state === "ready" && this.held.length && this.room()) {
+      const [s2, instanceId] = this.held.shift();
+      this.host.session(this, s2, instanceId);
+    }
   }
   ack(n2) {
     if (n2 < this.acked || n2 > this.sent) return this.close(4 /* INVALID */);
@@ -13551,13 +13906,41 @@ var Channel = class {
       }
     }
     this.pump();
+    this.release();
   }
-  /** Sends a frame to the client, when ready; false if the channel is over. */
-  send(f2) {
+  queue(key4) {
+    let q2 = this.queues.get(key4);
+    if (!q2) this.queues.set(key4, q2 = { items: [], broadcastBytes: 0, resyncing: false, lastResync: -Infinity, wait: 0 });
+    return q2;
+  }
+  // Puts a frame in its session's queue; false if the channel ended for it.
+  enqueue(key4, bytes, broadcast) {
     if (this.state !== "ready") return false;
-    const ps = pieces(toBinary(ChannelFrameSchema, f2));
-    for (const p2 of ps) {
-      this.queue.push(p2);
+    if (!this.endpoint) return this.enqueuePieces(bytes);
+    const q2 = this.queue(key4);
+    if (!q2.items.length) this.turns.push(key4);
+    q2.items.push({ bytes, broadcast });
+    this.queued += bytes.length;
+    if (broadcast) q2.broadcastBytes += bytes.length;
+    else this.otherBytes += bytes.length;
+    if (!this.watching) {
+      if (this.queued > QUEUE_BYTES) {
+        this.close(11 /* RATE_LIMITED */);
+        return false;
+      }
+    } else if (broadcast && q2.broadcastBytes > BROADCAST_BYTES) {
+      this.resync(key4, q2);
+    } else if (this.otherBytes > 2 * QUEUE_BYTES) {
+      this.close(11 /* RATE_LIMITED */);
+      return false;
+    }
+    this.pump();
+    return this.state === "ready";
+  }
+  // A pi's channel: every frame in the order sent, closed past the cap.
+  enqueuePieces(bytes) {
+    for (const p2 of pieces(bytes)) {
+      this.pieces.push(p2);
       this.queued += p2.length;
     }
     if (this.queued > QUEUE_BYTES) {
@@ -13567,13 +13950,99 @@ var Channel = class {
     this.pump();
     return this.state === "ready";
   }
+  dropBroadcasts(key4, q2) {
+    const kept = q2.items.filter((i2) => !i2.broadcast);
+    for (const i2 of q2.items) if (i2.broadcast) this.queued -= i2.bytes.length;
+    q2.items = kept;
+    q2.broadcastBytes = 0;
+    if (!kept.length) this.turns = this.turns.filter((k2) => k2 !== key4);
+  }
+  // The session's broadcasts not yet started are dropped, and the client
+  // told to resync it, at once, or after a wait that grows while it keeps
+  // happening.
+  resync(key4, q2) {
+    this.dropBroadcasts(key4, q2);
+    const now = Date.now();
+    q2.wait = now - q2.lastResync < RESYNC_WINDOW_MS ? Math.min(RESYNC_MAX_WAIT_MS, Math.max(RESYNC_FIRST_WAIT_MS, q2.wait * 2)) : 0;
+    q2.lastResync = now;
+    q2.resyncing = true;
+    const [instanceId, sessionId] = key4.split("\n");
+    this.host.log(`channel ${this.id}: session ${sessionId} dropped for a slow client; resync${q2.wait ? ` in ${q2.wait} ms` : ""}`);
+    const send = () => {
+      q2.resyncTimer = void 0;
+      if (this.state !== "ready" || !q2.resyncing) return;
+      q2.resyncing = false;
+      q2.lastResync = Date.now();
+      this.enqueue(key4, this.encode(instanceId, sessionId, { case: "resync", value: create(ResyncSchema) }), false);
+    };
+    clearTimeout(q2.resyncTimer);
+    if (q2.wait === 0) return send();
+    q2.resyncTimer = setTimeout(send, q2.wait);
+    q2.resyncTimer.unref?.();
+  }
+  encode(instanceId, sessionId, body) {
+    const s2 = create(SessionFrameSchema, { sessionId, instanceId: this.endpoint ? instanceId : "", body });
+    return toBinary(ChannelFrameSchema, create(ChannelFrameSchema, { body: { case: "session", value: s2 } }));
+  }
+  /** A session's whole announcement, to every channel that shows its pi. */
+  announce(instanceId, sessionId, announcement) {
+    if (!this.shows(instanceId)) return true;
+    return this.enqueue(keyOf(instanceId, sessionId), this.encode(instanceId, sessionId, { case: "announcement", value: announcement }), false);
+  }
+  /** A session's broadcast, to a channel that wants it. */
+  broadcast(instanceId, sessionId, message) {
+    if (!this.wants(instanceId, sessionId)) return true;
+    const key4 = keyOf(instanceId, sessionId);
+    if (this.queues.get(key4)?.resyncing) return true;
+    return this.enqueue(key4, this.encode(instanceId, sessionId, { case: "message", value: message }), true);
+  }
+  /** An answer to this client's own request, watching or not. */
+  answer(instanceId, sessionId, message) {
+    return this.enqueue(keyOf(instanceId, sessionId), this.encode(instanceId, sessionId, { case: "message", value: message }), false);
+  }
+  /** Sends a frame to the client, when ready; false if the channel is over. */
+  send(f2) {
+    return this.enqueue("", toBinary(ChannelFrameSchema, f2), false);
+  }
+  /** A session's frame, as an answer is sent: in its session's turn, never dropped. */
   sendSession(s2) {
-    return this.send(create(ChannelFrameSchema, { body: { case: "session", value: s2 } }));
+    return this.enqueue(keyOf(s2.instanceId, s2.sessionId), toBinary(ChannelFrameSchema, create(ChannelFrameSchema, { body: { case: "session", value: s2 } })), false);
+  }
+  // The next frame, from the sessions in turn.
+  next() {
+    let key4;
+    let q2;
+    do {
+      key4 = this.turns.shift();
+      if (key4 === void 0) return void 0;
+      q2 = this.queues.get(key4);
+    } while (!q2?.items.length);
+    const item = q2.items.shift();
+    if (item.broadcast) q2.broadcastBytes -= item.bytes.length;
+    else this.otherBytes -= item.bytes.length;
+    this.queued -= item.bytes.length;
+    if (q2.items.length) this.turns.push(key4);
+    else if (!q2.resyncing && Date.now() - q2.lastResync > RESYNC_WINDOW_MS) this.queues.delete(key4);
+    return item.bytes;
   }
   pump() {
-    while (this.state === "ready" && this.queue.length && this.inFlightMessages < WINDOW_MESSAGES && this.inFlightBytes + this.queue[0].length <= WINDOW_BYTES) {
-      const p2 = this.queue.shift();
-      this.queued -= p2.length;
+    if (!this.endpoint) {
+      while (this.state === "ready" && this.pieces.length && this.inFlightMessages < WINDOW_MESSAGES && this.inFlightBytes + this.pieces[0].length <= WINDOW_BYTES) {
+        const p2 = this.pieces.shift();
+        this.queued -= p2.length;
+        this.transmit(p2, true);
+      }
+      return;
+    }
+    while (this.state === "ready") {
+      if (!this.current.length) {
+        const f2 = this.next();
+        if (!f2) return;
+        this.current = pieces(f2);
+      }
+      const p2 = this.current[0];
+      if (this.inFlightMessages >= WINDOW_MESSAGES || this.inFlightBytes + p2.length > WINDOW_BYTES) return;
+      this.current.shift();
       this.transmit(p2, true);
     }
   }
@@ -13596,10 +14065,15 @@ var Channel = class {
     if (this.state === "closed") return;
     this.state = "closed";
     clearTimeout(this.timer);
+    for (const q2 of this.queues.values()) clearTimeout(q2.resyncTimer);
     this.transport?.close();
     this.transport = void 0;
     this.handshake = void 0;
-    this.queue = [];
+    this.queues.clear();
+    this.turns = [];
+    this.current = [];
+    this.pieces = [];
+    this.held = [];
     if (tell) this.host.sendFrame(create(FrameSchema2, { body: { case: "closeChannel", value: { channelId: this.id, code } } }));
     this.onClosed(this);
   }
@@ -13621,12 +14095,14 @@ var Channels = class {
   onFrame(f2) {
     const b2 = f2.body;
     if (b2.case === "openChannel") {
-      const { channelId, message } = b2.value;
+      const { channelId, message, requestedInstanceId } = b2.value;
       const refuse = (code) => this.host.sendFrame(create(FrameSchema2, { body: { case: "closeChannel", value: { channelId, code } } }));
       if (this.all.has(channelId)) return refuse(4 /* INVALID */), true;
       const waiting = [...this.all.values()].filter((c2) => c2.state !== "ready").length;
-      if (waiting >= MAX_WAITING || this.all.size >= MAX_CHANNELS) return refuse(11 /* RATE_LIMITED */), true;
-      const ch = new Channel(channelId, this.host, (c2) => this.all.delete(c2.id));
+      const maxWaiting = MAX_WAITING + (this.host.carried?.() ?? 0);
+      if (waiting >= maxWaiting || this.all.size >= MAX_CHANNELS) return refuse(11 /* RATE_LIMITED */), true;
+      const scope = this.host.hostEndpoint && requestedInstanceId ? requestedInstanceId : void 0;
+      const ch = new Channel(channelId, this.host, (c2) => this.all.delete(c2.id), scope);
       this.all.set(channelId, ch);
       ch.start(message);
       return true;
@@ -13654,6 +14130,10 @@ var Channels = class {
       const still = ch.client && clientByChannelKey(newest.body, ch.client.channelKey);
       if (!still || !sameKey(still.signingKey, ch.client.signingKey)) ch.close(2 /* PERMISSION_DENIED */);
     }
+  }
+  /** Closes the channels an older client opened to a pi that has gone. */
+  closeScoped(instanceId) {
+    for (const ch of [...this.all.values()]) if (ch.scope === instanceId) ch.close(7 /* SESSION_GONE */);
   }
   /** Every channel ends: the connection went (tell false) or the computer left. */
   closeAll(code, tell) {
@@ -13686,6 +14166,7 @@ var Hosted = class _Hosted {
       signer: { publicKey: keys.signingKey, sign: async (m2) => keys.sign(m2) },
       listCounter: () => this.lists.newest?.counter ?? 0n,
       instanceId: sink.instanceId,
+      hostEndpoint: sink.hostEndpoint,
       open: wsSocket,
       onFrame: (f2) => this.onFrame(f2),
       onState: (s2) => this.onState(s2),
@@ -13767,7 +14248,7 @@ var Hosted = class _Hosted {
     const end = !ours ? { kind: "left" } : conflict !== void 0 ? { kind: "conflict", counter: conflict } : { kind: "removed" };
     if (ours) {
       try {
-        writeFileSync3(join3(this.dir, ENDED_FILE), end.kind + "\n", { mode: 384 });
+        writeFileSync4(join4(this.dir, ENDED_FILE), end.kind + "\n", { mode: 384 });
       } catch {
       }
     }
@@ -13783,7 +14264,7 @@ var Hosted = class _Hosted {
         if (s2.welcome.list.length) this.take(this.lists.offer(s2.welcome.list), false);
         if (this.over) return;
         if (this.lists.newest && s2.welcome.listCounter < this.lists.newest.counter) this.publish(this.lists.newest.bytes);
-        this.setStatus({ kind: "ready" });
+        this.setStatus({ kind: "ready", hostEndpoints: s2.welcome.hostEndpoints });
         return;
       case "offline":
       case "refused":
@@ -13834,13 +14315,23 @@ var Hosted = class _Hosted {
   listed() {
     return !this.over;
   }
+  get hostEndpoint() {
+    return this.sink.hostEndpoint === true;
+  }
+  carried() {
+    return this.hostEndpoint ? this.sink.lives().length : 0;
+  }
+  /** The channels open, for status. */
+  get channelCount() {
+    return this.channels.size;
+  }
   sendFrame(f2) {
     return this.conn.send(f2);
   }
   ready(ch) {
     for (const live of this.sink.lives()) this.sendAnnouncement(ch, live);
   }
-  session(ch, s2) {
+  session(ch, s2, instanceId) {
     if (s2.body.case !== "message") return ch.close(4 /* INVALID */);
     let m2;
     try {
@@ -13849,21 +14340,26 @@ var Hosted = class _Hosted {
       return ch.close(4 /* INVALID */);
     }
     const client = ch.client;
-    this.sink.request(s2.sessionId, client.signingKey, m2, (reply) => {
+    const reply = (r2) => {
       const to = ch.state === "ready" ? ch : this.channels.newestFor(client.signingKey);
-      to?.sendSession({ $typeName: "pirc.v1alpha2.SessionFrame", sessionId: s2.sessionId, body: { case: "message", value: toBinary(SessionMessageSchema, reply) } });
-    });
+      to?.answer(instanceId, s2.sessionId, toBinary(SessionMessageSchema, r2));
+    };
+    this.sink.request(s2.sessionId, client.signingKey, m2, reply, instanceId);
   }
   log(msg) {
     this.sink.log(msg);
   }
   // --- Sessions ---------------------------------------------------------
-  sendAnnouncement(ch, live) {
-    ch.sendSession({ $typeName: "pirc.v1alpha2.SessionFrame", sessionId: live.sessionId, body: { case: "announcement", value: toBinary(SessionAnnouncementSchema, live.announcement()) } });
+  instanceOf(live) {
+    return live.instanceId ?? this.sink.instanceId;
   }
-  broadcast(sessionId, m2) {
-    const bytes = toBinary(SessionMessageSchema, m2);
-    for (const ch of this.channels.ready) ch.sendSession({ $typeName: "pirc.v1alpha2.SessionFrame", sessionId, body: { case: "message", value: bytes } });
+  sendAnnouncement(ch, live) {
+    ch.announce(this.instanceOf(live), live.sessionId, toBinary(SessionAnnouncementSchema, live.announcement()));
+  }
+  /** A session's message, to every channel that wants it. */
+  broadcast(sessionId, m2, instanceId = this.sink.instanceId) {
+    const bytes = m2 instanceof Uint8Array ? m2 : toBinary(SessionMessageSchema, m2);
+    for (const ch of this.channels.ready) ch.broadcast(instanceId, sessionId, bytes);
   }
   ordering() {
     const now = BigInt(Date.now());
@@ -13898,13 +14394,26 @@ var Hosted = class _Hosted {
       create(FrameSchema2, {
         body: {
           case: "sessionAnnounce",
-          value: { session: { hostKey: this.keys.signingKey, sessionId: live.sessionId, instanceId: this.sink.instanceId }, push, announcements: announcements.copies.map(copy), notices: notices.copies.map(copy) }
+          value: { session: { hostKey: this.keys.signingKey, sessionId: live.sessionId, instanceId: this.instanceOf(live) }, push, announcements: announcements.copies.map(copy), notices: notices.copies.map(copy) }
         }
       })
     );
   }
   end(live) {
-    this.conn.send(create(FrameSchema2, { body: { case: "sessionEnd", value: { session: { hostKey: this.keys.signingKey, sessionId: live.sessionId, instanceId: this.sink.instanceId } } } }));
+    this.conn.send(create(FrameSchema2, { body: { case: "sessionEnd", value: { session: { hostKey: this.keys.signingKey, sessionId: live.sessionId, instanceId: live.instanceId ?? this.sink.instanceId } } } }));
+  }
+  /**
+   * A pi this host endpoint carried has gone: its sessions end on the
+   * relay, and older clients' channels to it close.
+   */
+  instanceGone(instanceId) {
+    this.channels.closeScoped(instanceId);
+    this.conn.send(create(FrameSchema2, { body: { case: "instanceGone", value: { instanceId } } }));
+  }
+  /** Logs out: each session ended, then the connection closed, so the relay keeps none. */
+  logout() {
+    if (this.status.kind === "ready") for (const live of this.sink.lives()) this.end(live);
+    this.stop();
   }
 };
 function details(a2) {
@@ -13920,9 +14429,9 @@ import { existsSync as existsSync3 } from "node:fs";
 import { hostname as hostname2 } from "node:os";
 
 // extension/src/attachments.ts
-import { closeSync as closeSync2, existsSync, lstatSync, mkdirSync as mkdirSync4, openSync as openSync2, readdirSync as readdirSync2, renameSync as renameSync3, rmSync as rmSync2, writeSync as writeSync2 } from "node:fs";
+import { closeSync as closeSync2, existsSync, lstatSync as lstatSync2, mkdirSync as mkdirSync5, openSync as openSync2, readdirSync as readdirSync2, renameSync as renameSync4, rmSync as rmSync2, writeSync as writeSync2 } from "node:fs";
 import { tmpdir } from "node:os";
-import { basename, join as join4 } from "node:path";
+import { basename, join as join5 } from "node:path";
 var ATTACHMENTS_MAX = 10 * 1024 * 1024;
 var UPLOAD_IDLE_MS = 2 * 60 * 1e3;
 var SWEEP_AGE_MS = 24 * 60 * 60 * 1e3;
@@ -13932,9 +14441,9 @@ var MARK = "[pirc attachment]";
 var LINE = /^\[pirc attachment\] (.+) \(([^\s(),]+), (\d+) bytes\)$/;
 function attachmentsBase(root = tmpdir()) {
   const uid = process.getuid?.() ?? 0;
-  const base = join4(root, `pirc-attachments-${uid}`);
-  mkdirSync4(base, { recursive: true, mode: 448 });
-  const st2 = lstatSync(base);
+  const base = join5(root, `pirc-attachments-${uid}`);
+  mkdirSync5(base, { recursive: true, mode: 448 });
+  const st2 = lstatSync2(base);
   if (!st2.isDirectory() || st2.isSymbolicLink()) throw new Error(`${base} is not a directory`);
   if (process.getuid && st2.uid !== uid) throw new Error(`${base} belongs to another user`);
   if ((st2.mode & 63) !== 0) throw new Error(`${base} is open to other users`);
@@ -13995,10 +14504,10 @@ var Uploads = class {
   }
   // Whether the directory is there, without making it.
   exists() {
-    return this.base !== void 0 || existsSync(join4(this.root ?? tmpdir(), `pirc-attachments-${process.getuid?.() ?? 0}`));
+    return this.base !== void 0 || existsSync(join5(this.root ?? tmpdir(), `pirc-attachments-${process.getuid?.() ?? 0}`));
   }
   sessionDir(sessionId) {
-    return join4(this.baseDir(), safeName(sessionId));
+    return join5(this.baseDir(), safeName(sessionId));
   }
   key(sessionId, client, id) {
     return `${sessionId}/${client}/${id}`;
@@ -14019,9 +14528,9 @@ var Uploads = class {
     let u2 = this.uploads.get(k2);
     if (c2.offset === 0n) {
       if (u2) this.drop(k2);
-      const dir = join4(this.sessionDir(sessionId), `${safeName(client).slice(0, 16)}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`);
-      mkdirSync4(dir, { recursive: true, mode: 448 });
-      u2 = { dir, fd: openSync2(join4(dir, ".part"), "wx", 384), received: 0, timer: this.idleTimer(k2) };
+      const dir = join5(this.sessionDir(sessionId), `${safeName(client).slice(0, 16)}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`);
+      mkdirSync5(dir, { recursive: true, mode: 448 });
+      u2 = { dir, fd: openSync2(join5(dir, ".part"), "wx", 384), received: 0, timer: this.idleTimer(k2) };
       this.uploads.set(k2, u2);
     }
     if (!u2) {
@@ -14058,8 +14567,8 @@ var Uploads = class {
         if (BigInt(u2.received) !== a2.size) return { error: `${safeName(a2.name)} came incomplete` };
         closeSync2(u2.fd);
         u2.fd = void 0;
-        const path = join4(u2.dir, safeName(a2.name));
-        renameSync3(join4(u2.dir, ".part"), path);
+        const path = join5(u2.dir, safeName(a2.name));
+        renameSync4(join5(u2.dir, ".part"), path);
         files.push({ path, name: safeName(a2.name), mimeType: safeMime(a2.mimeType), size: u2.received });
       }
       for (const [i2, k2] of keys.entries()) {
@@ -14085,7 +14594,7 @@ var Uploads = class {
     if (!this.exists()) return;
     const base = this.baseDir();
     for (const session of readdirSync2(base)) {
-      const dir = join4(base, session);
+      const dir = join5(base, session);
       let uploads;
       try {
         uploads = readdirSync2(dir);
@@ -14093,10 +14602,10 @@ var Uploads = class {
         continue;
       }
       for (const u2 of uploads) {
-        const path = join4(dir, u2);
-        if (now - lstatSync(path).mtimeMs > SWEEP_AGE_MS) rmSync2(path, { recursive: true, force: true });
+        const path = join5(dir, u2);
+        if (now - lstatSync2(path).mtimeMs > SWEEP_AGE_MS) rmSync2(path, { recursive: true, force: true });
       }
-      if (readdirSync2(dir).length === 0 && now - lstatSync(dir).mtimeMs > SWEEP_AGE_MS) rmSync2(dir, { recursive: true, force: true });
+      if (readdirSync2(dir).length === 0 && now - lstatSync2(dir).mtimeMs > SWEEP_AGE_MS) rmSync2(dir, { recursive: true, force: true });
     }
   }
   // Every upload let go, as the extension unloads; files stay for their
@@ -14144,19 +14653,19 @@ var Uploads = class {
 };
 
 // extension/src/photos.ts
-import { readFileSync as readFileSync5 } from "node:fs";
-import { dirname as dirname6, join as join6 } from "node:path";
+import { readFileSync as readFileSync6 } from "node:fs";
+import { dirname as dirname7, join as join7 } from "node:path";
 import { pathToFileURL } from "node:url";
 
 // extension/src/pi.ts
-import { readFileSync as readFileSync4, realpathSync } from "node:fs";
-import { dirname as dirname5, join as join5 } from "node:path";
+import { readFileSync as readFileSync5, realpathSync as realpathSync2 } from "node:fs";
+import { dirname as dirname6, join as join6 } from "node:path";
 function piPackageDir() {
   try {
-    let dir = dirname5(realpathSync(process.argv[1]));
-    for (let i2 = 0; i2 < 5; i2++, dir = dirname5(dir)) {
+    let dir = dirname6(realpathSync2(process.argv[1]));
+    for (let i2 = 0; i2 < 5; i2++, dir = dirname6(dir)) {
       try {
-        const pkg = JSON.parse(readFileSync4(join5(dir, "package.json"), "utf8"));
+        const pkg = JSON.parse(readFileSync5(join6(dir, "package.json"), "utf8"));
         if (pkg.name === "@earendil-works/pi-coding-agent") return dir;
       } catch {
       }
@@ -14169,7 +14678,7 @@ function piVersion() {
   const dir = piPackageDir();
   if (!dir) return "unknown";
   try {
-    return String(JSON.parse(readFileSync4(join5(dir, "package.json"), "utf8")).version);
+    return String(JSON.parse(readFileSync5(join6(dir, "package.json"), "utf8")).version);
   } catch {
     return "unknown";
   }
@@ -14189,15 +14698,15 @@ var tui;
 var convertToPng;
 var loading;
 function tuiEntry(pi) {
-  const dirs = [join6(dirname6(pi), "tui")];
-  for (let d2 = pi; ; d2 = dirname6(d2)) {
-    dirs.push(join6(d2, "node_modules", "@earendil-works", "pi-tui"));
-    if (dirname6(d2) === d2) break;
+  const dirs = [join7(dirname7(pi), "tui")];
+  for (let d2 = pi; ; d2 = dirname7(d2)) {
+    dirs.push(join7(d2, "node_modules", "@earendil-works", "pi-tui"));
+    if (dirname7(d2) === d2) break;
   }
   for (const dir of dirs) {
     try {
-      const pkg = JSON.parse(readFileSync5(join6(dir, "package.json"), "utf8"));
-      return join6(dir, pkg.exports?.["."]?.import ?? pkg.main ?? "dist/index.js");
+      const pkg = JSON.parse(readFileSync6(join7(dir, "package.json"), "utf8"));
+      return join7(dir, pkg.exports?.["."]?.import ?? pkg.main ?? "dist/index.js");
     } catch {
     }
   }
@@ -14221,12 +14730,12 @@ function loadPhotos(given = {}, pi = piPackageDir()) {
   loading ??= (async () => {
     const from = [];
     let problem;
-    const named = isTui(given.tui) ? void 0 : await byName("@earendil-works/pi-tui");
+    const named2 = isTui(given.tui) ? void 0 : await byName("@earendil-works/pi-tui");
     if (isTui(given.tui)) {
       tui = given.tui;
       from.push("pi-tui from pi's loader");
-    } else if (isTui(named)) {
-      tui = named;
+    } else if (isTui(named2)) {
+      tui = named2;
       from.push("pi-tui by name");
     } else {
       const entry = pi && tuiEntry(pi);
@@ -14242,12 +14751,12 @@ function loadPhotos(given = {}, pi = piPackageDir()) {
       convertToPng = given.convertToPng;
       from.push("conversion from pi's loader");
     } else {
-      const named2 = await byName("@earendil-works/pi-coding-agent");
-      const got = typeof named2?.convertToPng === "function" || !pi ? { module: named2 } : await byPath(join6(pi, "dist", "utils", "image-convert.js"));
+      const named3 = await byName("@earendil-works/pi-coding-agent");
+      const got = typeof named3?.convertToPng === "function" || !pi ? { module: named3 } : await byPath(join7(pi, "dist", "utils", "image-convert.js"));
       const fn = got.module?.convertToPng;
       if (typeof fn === "function") {
         convertToPng = fn;
-        from.push(named2 === got.module ? "conversion by name" : "conversion from pi's install");
+        from.push(named3 === got.module ? "conversion by name" : "conversion from pi's install");
       } else if (!problem) {
         problem = `pi's conversion to PNG did not load (${got.error ?? "no convertToPng"}), so in terminals that speak kitty's protocol a photo shows as a line of text`;
       }
@@ -14256,12 +14765,12 @@ function loadPhotos(given = {}, pi = piPackageDir()) {
       resize = given.resizeImage;
       from.push("resizing from pi's loader");
     } else {
-      const named2 = await byName("@earendil-works/pi-coding-agent");
-      const got = typeof named2?.resizeImage === "function" || !pi ? { module: named2 } : await byPath(join6(pi, "dist", "utils", "image-resize.js"));
+      const named3 = await byName("@earendil-works/pi-coding-agent");
+      const got = typeof named3?.resizeImage === "function" || !pi ? { module: named3 } : await byPath(join7(pi, "dist", "utils", "image-resize.js"));
       const fn = got.module?.resizeImage;
       if (typeof fn === "function") {
         resize = fn;
-        from.push(named2 === got.module ? "resizing by name" : "resizing from pi's install");
+        from.push(named3 === got.module ? "resizing by name" : "resizing from pi's install");
       } else if (!problem) {
         problem = `pi's image resizing did not load (${got.error ?? "no resizeImage"}), so a tool's large images reach the apps as placeholders`;
       }
@@ -14784,7 +15293,7 @@ function questionNotice(q2, number) {
 import { execFile as execFile2 } from "node:child_process";
 import { accessSync, constants, existsSync as existsSync2, statSync } from "node:fs";
 import { homedir as homedir2 } from "node:os";
-import { basename as basename2, join as join7 } from "node:path";
+import { basename as basename2, join as join8 } from "node:path";
 
 // extension/src/place.ts
 import { execFile } from "node:child_process";
@@ -14817,8 +15326,8 @@ function parseGiven(data) {
   return place(data);
 }
 function run(cmd, args, env) {
-  return new Promise((resolve, reject) => {
-    execFile(cmd, args, { env, timeout: DETECT_MS, encoding: "utf8" }, (err, out) => err ? reject(err) : resolve(out));
+  return new Promise((resolve2, reject) => {
+    execFile(cmd, args, { env, timeout: DETECT_MS, encoding: "utf8" }, (err, out) => err ? reject(err) : resolve2(out));
   });
 }
 async function tmuxPlace(env) {
@@ -14835,7 +15344,7 @@ function herdrSession(path) {
   return {
     ask(method, params) {
       const id = `pirc-${++n2}`;
-      return new Promise((resolve, reject) => {
+      return new Promise((resolve2, reject) => {
         if (closed) return reject(new Error("herdr did not answer in time"));
         const socket = createConnection(path);
         open.add(socket);
@@ -14847,7 +15356,7 @@ function herdrSession(path) {
           open.delete(socket);
           socket.destroy();
           if (err) reject(err);
-          else resolve(result);
+          else resolve2(result);
         };
         socket.setEncoding("utf8");
         socket.on("data", (d2) => {
@@ -14993,18 +15502,18 @@ function piCommand(argv = process.argv, execPath = process.execPath) {
 }
 function runsPi(command, env) {
   return new Promise(
-    (resolve) => execFile2(
+    (resolve2) => execFile2(
       command[0],
       [...command.slice(1), "--version"],
       { env, timeout: LAUNCH_MS, encoding: "utf8" },
-      (err, _out, stderr) => resolve(err ? (stderr.trim().split("\n")[0] || err.message).slice(0, 300) : void 0)
+      (err, _out, stderr) => resolve2(err ? (stderr.trim().split("\n")[0] || err.message).slice(0, 300) : void 0)
     )
   );
 }
 function onPath(name, path = "") {
   for (const dir of path.split(":")) {
     if (!dir.startsWith("/")) continue;
-    const file = join7(dir, name);
+    const file = join8(dir, name);
     try {
       accessSync(file, constants.X_OK);
       if (statSync(file).isFile()) return file;
@@ -15017,8 +15526,8 @@ async function runnable(command, env = process.env, check = runsPi) {
   const [runtime, entry, ...rest] = command;
   const tries = [command];
   if (runtime && entry && !rest.length) {
-    const named = onPath(basename2(runtime), env.PATH);
-    if (named && named !== runtime) tries.push([named, entry]);
+    const named2 = onPath(basename2(runtime), env.PATH);
+    if (named2 && named2 !== runtime) tries.push([named2, entry]);
     tries.push([entry]);
   }
   const pi = onPath("pi", env.PATH);
@@ -15047,7 +15556,7 @@ function launchEnv(env, launchId) {
 function launchFolder(cwd, home = homedir2()) {
   const given = cwd.trim();
   if (!given) return { problem: "no folder given" };
-  const path = given === "~" ? home : given.startsWith("~/") ? join7(home, given.slice(2)) : given;
+  const path = given === "~" ? home : given.startsWith("~/") ? join8(home, given.slice(2)) : given;
   if (!path.startsWith("/")) return { problem: `not a full path: ${given}` };
   try {
     if (!statSync(path).isDirectory()) return { problem: `not a folder: ${path}` };
@@ -15074,14 +15583,15 @@ function tmuxLauncher(env, exec2 = run, wait = (ms) => new Promise((r2) => setTi
     async launch({ cwd, command, env: extra, name }) {
       const window2 = (await exec2("tmux", ["display-message", "-p", "-t", pane, "#{window_id}"], env)).trim();
       if (!window2) throw new Error("tmux did not say which window pi is in");
-      const vars = Object.entries(extra).flatMap(([k2, v2]) => ["-e", `${k2}=${v2}`]);
-      const named = name ? ["-n", name.replaceAll("#", "##")] : [];
-      const opened = (await exec2("tmux", ["new-window", "-d", "-a", "-P", "-F", "#{pane_id}", "-t", window2, ...named, "-c", cwd, ...vars, "--", ...command], env)).trim();
+      const vars2 = Object.entries(extra).flatMap(([k2, v2]) => ["-e", `${k2}=${v2}`]);
+      const named2 = name ? ["-n", name.replaceAll("#", "##")] : [];
+      const opened = (await exec2("tmux", ["new-window", "-d", "-a", "-P", "-F", "#{pane_id}", "-t", window2, ...named2, "-c", cwd.replaceAll("#", "##"), ...vars2, "--", ...command], env)).trim();
       if (!opened) return;
       await wait(STARTED_MS);
       let dead;
       try {
-        dead = (await exec2("tmux", ["display-message", "-p", "-t", opened, "#{pane_dead} #{pane_dead_status}"], env)).trim();
+        const [id, ...rest] = (await exec2("tmux", ["display-message", "-p", "-t", opened, "#{pane_id} #{pane_dead} #{pane_dead_status}"], env)).trim().split(" ");
+        dead = id === opened ? rest.join(" ") : "1";
       } catch {
         dead = "1";
       }
@@ -15092,14 +15602,14 @@ function tmuxLauncher(env, exec2 = run, wait = (ms) => new Promise((r2) => setTi
     }
   };
 }
-function herdrLauncher(env, connect = herdrSession) {
+function herdrLauncher(env, connect2 = herdrSession) {
   const at2 = herdrPane(env);
   if (!at2) return void 0;
   return {
     name: "herdr",
     label: "new herdr tab",
     async launch({ cwd, command, env: extra, name }) {
-      const h2 = connect(at2.socket);
+      const h2 = connect2(at2.socket);
       const timer = setTimeout(() => h2.close(), LAUNCH_MS);
       try {
         const { pane } = await h2.ask("pane.current", { caller_pane_id: at2.paneId });
@@ -15438,9 +15948,10 @@ var Live = class {
       firstPrompt: this.firstPrompt,
       requests: (this.sink.startsAgents ? LAUNCHER_REQUESTS : Object.keys(REQUESTS)).map(requestName),
       startsAgents: this.sink.startsAgents,
-      launcher: launcher?.name ?? "",
-      launcherLabel: launcher ? launcher.label ?? launcher.name : "",
-      launcherDescription: launcher ? launcherDescription(launcher, place2) : "",
+      launcher: launcher && !launcher.unavailable ? launcher.name : "",
+      launcherLabel: launcher && !launcher.unavailable ? launcher.label ?? launcher.name : "",
+      launcherDescription: launcher && !launcher.unavailable ? launcherDescription(launcher, place2) : "",
+      launcherUnavailable: launcher?.unavailable ?? "",
       updateAvailable: this.sink.updateAvailable(),
       notificationsMuted: this.muted(),
       launchId: this.sink.launchId,
@@ -15687,11 +16198,11 @@ var Live = class {
   }
   onToolEnd(toolCallId) {
     this.catchUp();
-    const start = this.toolStarts.get(toolCallId);
+    const start2 = this.toolStarts.get(toolCallId);
     this.toolStarts.delete(toolCallId);
-    if (start !== void 0) {
+    if (start2 !== void 0) {
       if (this.toolTook.size > 100) this.toolTook.clear();
-      this.toolTook.set(toolCallId, Date.now() - start);
+      this.toolTook.set(toolCallId, Date.now() - start2);
     }
     const p2 = this.progress.get(toolCallId);
     if (p2) clearTimeout(p2.timer);
@@ -16071,16 +16582,17 @@ var Live = class {
       }
       case "checkFolder": {
         const { requestId } = body.value;
-        const folder = launchFolder(body.value.path);
-        return respond("problem" in folder ? errorReply(requestId, 4 /* INVALID */, folder.problem) : accepted(requestId));
+        const folder2 = launchFolder(body.value.path);
+        return respond("problem" in folder2 ? errorReply(requestId, 4 /* INVALID */, folder2.problem) : accepted(requestId));
       }
       case "launch": {
         const { requestId } = body.value;
         const launcher = this.sink.launcher();
         if (!launcher) return respond(errorReply(requestId, 4 /* INVALID */, "this pi cannot open another: it runs in neither tmux nor herdr, and no extension gives a launcher"));
-        const folder = launchFolder(body.value.cwd);
-        if ("problem" in folder) return respond(errorReply(requestId, 4 /* INVALID */, folder.problem));
-        return this.whenSettled(requestId, "launch", this.sink.piCommand().then((command) => launcher.launch({ cwd: folder.path, command, env: launchEnv(process.env, requestId), name: launchName(body.value.name) })), respond, () => respond(accepted(requestId)));
+        if (launcher.unavailable) return respond(errorReply(requestId, 4 /* INVALID */, launcher.unavailable));
+        const folder2 = launchFolder(body.value.cwd);
+        if ("problem" in folder2) return respond(errorReply(requestId, 4 /* INVALID */, folder2.problem));
+        return this.whenSettled(requestId, "launch", this.sink.piCommand().then((command) => launcher.launch({ cwd: folder2.path, command, env: launchEnv(process.env, requestId), name: launchName(body.value.name) })), respond, () => respond(accepted(requestId)));
       }
       case "answer": {
         const { requestId, value } = body.value;
@@ -16127,21 +16639,7 @@ var Live = class {
   }
   // The saved sessions but this one, newest first, within one frame.
   pastSessions(requestId, all) {
-    const budget = this.sink.maxPayloadBytes() - 1024;
-    const current = this.ctx.sessionManager.getSessionFile();
-    const shown2 = all.filter((s2) => s2.path !== current).map((s2) => ({
-      path: s2.path,
-      sessionId: s2.id,
-      cwd: s2.cwd,
-      name: s2.name ?? "",
-      firstPrompt: firstLine(promptText(s2.firstMessage)),
-      createdAt: timestampFromDate(s2.created),
-      modifiedAt: timestampFromDate(s2.modified),
-      messageCount: s2.messageCount
-    }));
-    return fitting(shown2.slice().reverse(), budget, (kept) => create(SessionMessageSchema, {
-      body: { case: "pastSessions", value: { requestId, sessions: kept.slice().reverse(), truncated: kept.length < shown2.length } }
-    }));
+    return pastSessionsReply(requestId, all, this.ctx.sessionManager.getSessionFile(), this.sink.maxPayloadBytes() - 1024);
   }
   // The conversation on the current branch, newest last, within one frame.
   history(requestId, limit, afterEntryId = "") {
@@ -16167,6 +16665,21 @@ var Live = class {
     return fitting(items, budget, (kept) => create(SessionMessageSchema, { body: { case: "history", value: create(HistorySchema, { requestId, items: kept, seq: this.seq, truncated: kept.length < all.length, extensionUi }) } }));
   }
 };
+function pastSessionsReply(requestId, all, current, budget) {
+  const shown2 = all.filter((s2) => s2.path !== current).map((s2) => ({
+    path: s2.path,
+    sessionId: s2.id,
+    cwd: s2.cwd,
+    name: s2.name ?? "",
+    firstPrompt: firstLine(promptText(s2.firstMessage)),
+    createdAt: timestampFromDate(s2.created),
+    modifiedAt: timestampFromDate(s2.modified),
+    messageCount: s2.messageCount
+  }));
+  return fitting(shown2.slice().reverse(), budget, (kept) => create(SessionMessageSchema, {
+    body: { case: "pastSessions", value: { requestId, sessions: kept.slice().reverse(), truncated: kept.length < shown2.length } }
+  }));
+}
 function fitting(items, budget, build) {
   let kept = items;
   let m2 = build(kept);
@@ -16184,12 +16697,288 @@ function withRequestId(m2, requestId) {
   return m2;
 }
 
+// extension/src/launching.ts
+import { execFile as execFile3, spawn as spawnChild } from "node:child_process";
+import { userInfo as userInfo2 } from "node:os";
+var BACKGROUND_SESSION = "pirc";
+var COMMAND_TIMEOUT_MS = 5e3;
+var TMUX_MS = 5e3;
+function parseLaunch(v2) {
+  if (v2 === void 0 || v2 === null || v2 === "auto") return { kind: "auto" };
+  if (v2 === "tmux" || v2 === "herdr") return { kind: v2 };
+  const argv = (a2) => Array.isArray(a2) && a2.length > 0 && a2.every((x2) => typeof x2 === "string") && a2[0].length > 0 ? a2 : void 0;
+  const text = (t2, max) => typeof t2 === "string" ? t2.replace(/[\p{Cc}\s]+/gu, " ").trim().slice(0, max) : "";
+  const direct = argv(v2);
+  if (direct) return { kind: "command", command: direct, label: "command", description: "", timeoutMs: COMMAND_TIMEOUT_MS, requests: ["launch"] };
+  if (typeof v2 === "object" && !Array.isArray(v2)) {
+    const o2 = v2;
+    const command = argv(o2.command);
+    if (!command) return { problem: 'host.json "launch": "command" must be a list of strings, the program first' };
+    const timeout = typeof o2.timeout === "number" && o2.timeout > 0 ? o2.timeout * 1e3 : COMMAND_TIMEOUT_MS;
+    const requests = Array.isArray(o2.requests) ? o2.requests.filter((r2) => typeof r2 === "string") : ["launch"];
+    return { kind: "command", command, label: text(o2.label, 64) || "command", description: text(o2.description, 120), timeoutMs: timeout, requests };
+  }
+  return { problem: 'host.json "launch" must be "auto", "tmux", "herdr", a command, or {"command": [...]}' };
+}
+var runTool = (cmd, args, env) => new Promise(
+  (resolve2, reject) => execFile3(cmd, args, { env, timeout: TMUX_MS, encoding: "utf8" }, (err, out, stderr) => err ? reject(new Error((stderr || err.message).trim().split("\n")[0])) : resolve2(out))
+);
+var Launching = class {
+  constructor(o2 = {}) {
+    this.o = o2;
+    this.home = o2.home ?? userInfo2().homedir;
+  }
+  o;
+  queue = Promise.resolve();
+  toldBackground = false;
+  home;
+  find(name, path) {
+    return (this.o.find ?? onPath)(name, path);
+  }
+  method(s2, r2) {
+    if (s2.kind === "command") return s2.requests.includes("launch") ? { kind: "command" } : { kind: "none", why: 'the command in host.json "launch" takes no launch request' };
+    if (s2.kind !== "tmux" && r2?.herdr) return { kind: "herdr-beside", herdr: r2.herdr };
+    if (s2.kind === "herdr") return { kind: "none", why: 'no pi here runs in herdr, which host.json "launch" names' };
+    if (r2?.tmux) return { kind: "tmux-beside", tmux: r2.tmux };
+    const tmux = this.find("tmux", r2?.path || process.env.PATH || "");
+    if (!tmux) return { kind: "none", why: 'tmux is not installed: install it, or set "launch" in host.json' };
+    return { kind: "background", tmux };
+  }
+  /** How a new agent beside this report's pi opens; groupName is its group as the place names it. */
+  describe(s2, r2, groupName = "") {
+    if ("problem" in s2) return { name: "", label: "", description: "", unavailable: s2.problem };
+    const m2 = this.method(s2, r2);
+    switch (m2.kind) {
+      case "command":
+        return { name: "command", label: s2.kind === "command" ? s2.label : "command", description: s2.kind === "command" ? s2.description : "" };
+      case "herdr-beside":
+        return { name: "herdr", label: "new herdr tab", description: groupName ? `a tab in herdr workspace ${groupName}` : "" };
+      case "tmux-beside":
+        return { name: "tmux", label: "new tmux window", description: `a window in tmux session ${groupName || m2.tmux.session}` };
+      case "background":
+        return { name: "tmux", label: "new tmux session", description: `a window in tmux session ${BACKGROUND_SESSION}` };
+      case "none":
+        return { name: "", label: "", description: "", unavailable: m2.why };
+    }
+  }
+  /** What the new pi gets on top of a bare environment (the command's "env"). */
+  env(r2, launchId) {
+    const out = {};
+    if (r2.path) out.PATH = r2.path;
+    if (r2.shell) out.SHELL = r2.shell;
+    out.HOME = this.home;
+    const lang = this.o.lang ?? process.env.LANG;
+    if (lang) out.LANG = lang;
+    for (const [k2, v2] of Object.entries(r2.env)) if (/^(PI|PIRC)_/.test(k2) && k2 !== "PIRC_TOKEN" && k2 !== LAUNCH_ENV && k2 !== "PI_CODING_AGENT") out[k2] = v2;
+    out[LAUNCH_ENV] = launchId;
+    return out;
+  }
+  /**
+   * Opens a new pi, one launch at a time; resolves once it has opened, or
+   * rejects with why not, in words for the person.
+   */
+  launch(s2, r2, req) {
+    const next = this.queue.then(() => this.launchNow(s2, r2, req));
+    this.queue = next.catch(() => {
+    });
+    return next;
+  }
+  async launchNow(s2, r2, req) {
+    if ("problem" in s2) throw new Error(s2.problem);
+    const folder2 = launchFolder(req.cwd, this.home);
+    if ("problem" in folder2) throw new Error(folder2.problem);
+    if (!r2.command.length) throw new Error("no pi here has said how to run pi: start one, or /reload one");
+    const m2 = this.method(s2, r2);
+    const env = this.env(r2, req.launchId);
+    switch (m2.kind) {
+      case "none":
+        throw new Error(m2.why);
+      case "command":
+        return this.command(s2, r2, { cwd: folder2.path, name: req.name, env });
+      case "herdr-beside":
+        return this.herdr(m2.herdr, folder2.path, r2.command, env, req.name);
+      case "tmux-beside":
+        return this.tmux(["-S", m2.tmux.socket], m2.tmux.pane, folder2.path, r2.command, env, req.name, r2);
+      case "background":
+        return this.background(m2.tmux, folder2.path, r2.command, env, req.name, r2);
+    }
+  }
+  // The tools' own environment: the pi's PATH, never a $TMUX of pircd's.
+  toolEnv(r2) {
+    const e = { PATH: r2.path || process.env.PATH || "/usr/bin:/bin", HOME: this.home };
+    if (r2.tmuxTmpdir) e.TMUX_TMPDIR = r2.tmuxTmpdir;
+    else if (process.env.TMUX_TMPDIR) e.TMUX_TMPDIR = process.env.TMUX_TMPDIR;
+    return e;
+  }
+  // A new window after the pi's, in its tmux session and server.
+  async tmux(server, pane, cwd, command, env, name, r2) {
+    const run2 = this.o.run ?? runTool;
+    const e = this.toolEnv(r2);
+    const tmux = this.find("tmux", e.PATH) ?? "tmux";
+    const window2 = (await run2(tmux, [...server, "display-message", "-p", "-t", pane, "#{window_id}"], e)).trim();
+    if (!window2) throw new Error("tmux did not say which window pi is in");
+    const opened = (await run2(tmux, [...server, "new-window", "-d", "-a", "-P", "-F", "#{pane_id}", "-t", window2, ...named(name), ...folder(cwd), ...vars(env), "--", ...command], e)).trim();
+    await this.started(tmux, server, opened, e);
+  }
+  // A window in the background session "pirc" on the person's default
+  // tmux server, made if missing.
+  async background(tmux, cwd, command, env, name, r2) {
+    const run2 = this.o.run ?? runTool;
+    const e = this.toolEnv(r2);
+    const target = `=${BACKGROUND_SESSION}`;
+    let exists = true;
+    try {
+      await run2(tmux, ["has-session", "-t", target], e);
+    } catch {
+      exists = false;
+    }
+    const opened = exists ? (await run2(tmux, ["new-window", "-d", "-P", "-F", "#{pane_id}", "-t", `${target}:`, ...named(name), ...folder(cwd), ...vars(env), "--", ...command], e)).trim() : (await run2(tmux, ["new-session", "-d", "-P", "-F", "#{pane_id}", "-s", BACKGROUND_SESSION, ...named(name), ...folder(cwd), ...vars(env), "--", ...command], e)).trim();
+    if (!this.toldBackground) {
+      this.toldBackground = true;
+      this.o.log?.(`new agents open in tmux session ${BACKGROUND_SESSION}: tmux attach -t ${BACKGROUND_SESSION} shows them`);
+    }
+    await this.started(tmux, [], opened, e);
+  }
+  // A pi that does not start closes its window, or leaves it dead.
+  async started(tmux, server, pane, e) {
+    if (!pane) return;
+    const run2 = this.o.run ?? runTool;
+    await (this.o.wait ?? sleep)(STARTED_MS);
+    let dead;
+    try {
+      const [id, ...rest] = (await run2(tmux, [...server, "display-message", "-p", "-t", pane, "#{pane_id} #{pane_dead} #{pane_dead_status}"], e)).trim().split(" ");
+      dead = id === pane ? rest.join(" ") : "1";
+    } catch {
+      dead = "1";
+    }
+    if (dead.startsWith("1")) {
+      const status = dead.split(" ")[1];
+      throw new Error(`pi closed as soon as it started${status ? `, with status ${status}` : ""}; start pi by hand in that folder to see why`);
+    }
+  }
+  // A new tab in the pi's herdr workspace, not focused.
+  async herdr(at2, cwd, command, env, name) {
+    const h2 = herdrSession(at2.socket);
+    const timer = setTimeout(() => h2.close(), TMUX_MS);
+    try {
+      const { pane } = await h2.ask("pane.current", { caller_pane_id: at2.pane });
+      const workspace = pane?.workspace_id || at2.workspace;
+      if (!workspace) throw new Error("herdr did not say which workspace pi is in");
+      await h2.ask("layout.apply", { workspace_id: workspace, ...name ? { tab_label: name } : {}, focus: false, root: { type: "pane", cwd, command, env } });
+    } finally {
+      clearTimeout(timer);
+      h2.close();
+    }
+  }
+  // The person's own command: the request's name as its first argument,
+  // the request as JSON on standard input, in a process group of its own,
+  // judged by its exit.
+  command(s2, r2, req) {
+    const group = r2.tmux ? { kind: "tmux", socket: r2.tmux.socket, session: r2.tmux.session, window: r2.tmux.window } : r2.herdr ? { kind: "herdr", socket: r2.herdr.socket, workspace: r2.herdr.workspace } : null;
+    const input = JSON.stringify({ v: 1, cwd: req.cwd, command: r2.command, env: req.env, name: req.name, group }) + "\n";
+    const spawn = this.o.spawn ?? spawnChild;
+    const env = { PATH: r2.path || process.env.PATH || "/usr/bin:/bin", HOME: this.home };
+    for (const k2 of ["USER", "LANG", "TMPDIR", "PIRC_CONFIG"]) if (process.env[k2]) env[k2] = process.env[k2];
+    return new Promise((resolve2, reject) => {
+      let child;
+      try {
+        child = spawn(s2.command[0], ["launch", ...s2.command.slice(1)], { cwd: this.home, env, detached: true, stdio: ["pipe", "ignore", "pipe"] });
+      } catch (e) {
+        return reject(new Error(`the launch command could not be run: ${e.message}`));
+      }
+      let err = "";
+      let done = false;
+      let kill;
+      const finish = (e) => {
+        if (done) return;
+        done = true;
+        clearTimeout(timer);
+        child.stderr?.destroy();
+        if (e) reject(e);
+        else resolve2();
+      };
+      child.stderr?.setEncoding("utf8");
+      child.stderr?.on("data", (d2) => {
+        if (err.length < 4096) err += d2;
+      });
+      child.stdin?.on("error", () => {
+      });
+      child.stdin?.end(input);
+      child.on("error", (e) => finish(new Error(`the launch command could not be run: ${e.message}`)));
+      child.on("exit", (code, signal) => {
+        clearTimeout(kill);
+        if (code === 0) return finish();
+        if (code === 126 || code === 127) return finish(new Error(`the launch command could not be run (status ${code})`));
+        const line = err.trim().split("\n")[0]?.trim();
+        finish(new Error(line ? line.slice(0, 300) : signal ? `the launch command was ended by ${signal}` : `the launch command failed with status ${code}`));
+      });
+      const timer = setTimeout(() => {
+        signalGroup(child, "SIGTERM");
+        kill = setTimeout(() => signalGroup(child, "SIGKILL"), 1e3);
+        kill.unref();
+        finish(new Error("the launch command did not finish"));
+      }, s2.timeoutMs);
+    });
+  }
+};
+function signalGroup(child, sig) {
+  try {
+    if (child.pid) process.kill(-child.pid, sig);
+  } catch {
+  }
+}
+function named(name) {
+  return name ? ["-n", name.replaceAll("#", "##")] : [];
+}
+function folder(cwd) {
+  return ["-c", cwd.replaceAll("#", "##")];
+}
+function vars(env) {
+  return Object.entries(env).flatMap(([k2, v2]) => ["-e", `${k2}=${v2}`]);
+}
+var sleep = (ms) => new Promise((r2) => setTimeout(r2, ms));
+async function ownReport(env, command, tmuxAt2, herdrWorkspace) {
+  const r2 = envReport(env, command);
+  if (r2.herdr) r2.herdr.workspace = await herdrWorkspace().catch(() => void 0) ?? "";
+  else if (r2.tmux) {
+    const at2 = await tmuxAt2().catch(() => void 0);
+    r2.tmux.session = at2?.session ?? "";
+    r2.tmux.window = at2?.window ?? "";
+  }
+  return r2;
+}
+function envReport(env, command = []) {
+  const r2 = { command, path: env.PATH ?? "", shell: env.SHELL ?? "", env: {} };
+  for (const [k2, v2] of Object.entries(env)) if (v2 !== void 0 && /^(PI|PIRC)_/.test(k2) && k2 !== "PIRC_TOKEN" && k2 !== LAUNCH_ENV && k2 !== "PI_CODING_AGENT") r2.env[k2] = v2;
+  if (env.TMUX_TMPDIR) r2.tmuxTmpdir = env.TMUX_TMPDIR;
+  if (env.HERDR_ENV === "1" && env.HERDR_SOCKET_PATH && env.HERDR_PANE_ID) r2.herdr = { socket: env.HERDR_SOCKET_PATH, pane: env.HERDR_PANE_ID, workspace: "" };
+  else if (env.TMUX && env.TMUX_PANE) r2.tmux = { socket: env.TMUX.split(",")[0], pane: env.TMUX_PANE, session: "", window: "" };
+  return r2;
+}
+async function tmuxAt(env, run2 = runTool) {
+  if (!env.TMUX || !env.TMUX_PANE) return void 0;
+  const [session = "", window2 = ""] = (await run2("tmux", ["display-message", "-p", "-t", env.TMUX_PANE, "#{session_name}	#{window_name}"], env)).replace(/\n$/, "").split("	");
+  return { session, window: window2 };
+}
+async function herdrAt(env) {
+  if (env.HERDR_ENV !== "1" || !env.HERDR_SOCKET_PATH || !env.HERDR_PANE_ID) return void 0;
+  const h2 = herdrSession(env.HERDR_SOCKET_PATH);
+  const timer = setTimeout(() => h2.close(), TMUX_MS);
+  try {
+    const { pane } = await h2.ask("pane.current", { caller_pane_id: env.HERDR_PANE_ID });
+    return pane?.workspace_id;
+  } finally {
+    clearTimeout(timer);
+    h2.close();
+  }
+}
+
 // extension/src/questions.ts
 import { randomBytes as randomBytes5 } from "node:crypto";
 
 // extension/src/tuikit.ts
-import { existsSync as existsSync4, readFileSync as readFileSync6, statSync as statSync2 } from "node:fs";
-import { dirname as dirname7, join as join8 } from "node:path";
+import { existsSync as existsSync4, readFileSync as readFileSync7, statSync as statSync2 } from "node:fs";
+import { dirname as dirname8, join as join9 } from "node:path";
 var KIT = "@narumitw/pi-tui-kit";
 var KIT_TESTED = /^0\.75\./;
 var isRecord = (v2) => typeof v2 === "object" && v2 !== null && !Array.isArray(v2);
@@ -16211,14 +17000,14 @@ var KIT_TOOLS = {
 };
 function kitVersion(path) {
   try {
-    let dir = statSync2(path).isDirectory() ? path : dirname7(path);
+    let dir = statSync2(path).isDirectory() ? path : dirname8(path);
     for (; ; ) {
-      const pkg = join8(dir, "node_modules", KIT, "package.json");
+      const pkg = join9(dir, "node_modules", KIT, "package.json");
       if (existsSync4(pkg)) {
-        const p2 = JSON.parse(readFileSync6(pkg, "utf8"));
+        const p2 = JSON.parse(readFileSync7(pkg, "utf8"));
         return p2.name === KIT ? str(p2.version) : "";
       }
-      const up = dirname7(dir);
+      const up = dirname8(dir);
       if (up === dir) return "";
       dir = up;
     }
@@ -16576,7 +17365,7 @@ var Questions = class {
     if (given?.aborted) closing.abort();
     given?.addEventListener("abort", () => closing.abort(), { once: true });
     const p2 = this.add(q2, true);
-    return new Promise((resolve, reject) => {
+    return new Promise((resolve2, reject) => {
       let settled = false;
       const settle = (f2) => {
         if (settled) return;
@@ -16585,10 +17374,10 @@ var Questions = class {
         f2();
       };
       p2.answer = (value) => {
-        settle(() => resolve(value));
+        settle(() => resolve2(value));
         closing.abort();
       };
-      run2({ ...opts, signal: closing.signal }).then((v2) => settle(() => resolve(v2)), (e) => settle(() => reject(e)));
+      run2({ ...opts, signal: closing.signal }).then((v2) => settle(() => resolve2(v2)), (e) => settle(() => reject(e)));
     });
   }
   // Shown to clients until the terminal answers it.
@@ -16915,6 +17704,13 @@ var Host = class _Host {
   // In a hosted account (account.ts) instead of conn.
   hosted;
   hostedStatus;
+  // With pircd on: how this pi reaches the relay, and pircd's relay
+  // connection as it last said.
+  pircd;
+  pircdRelay;
+  // Called when this pi joined or left an account, for the link to pircd
+  // to be made again and pircd told.
+  onAccountChanged;
   joining;
   // Each connect() counts, so a hosted account still opening is dropped
   // when another connect() came since.
@@ -16943,6 +17739,8 @@ var Host = class _Host {
     },
     (e) => this.fail("place", e)
   );
+  // Launching with pircd on (launching.ts).
+  launching = new Launching({ log: (line) => this.log(line) });
   // What opens a new pi beside this one; another extension can change it.
   launchers = new LauncherChoice(() => {
     if (this.state.kind === "ready") this.live?.onAnnouncementChanged();
@@ -17051,12 +17849,12 @@ var Host = class _Host {
     } else {
       if (this.suspended) this.endSession(this.suspended);
       if (this.live) this.endSession(this.live);
-      this.live = new Live(pi, ctx, this, () => this.hosted?.signingKey ?? this.key?.publicKey ?? new Uint8Array(), this.instanceId, ev.reason, this.previousSessionId, this.versions, this.seqs.get(id), this.notices.get(id));
+      this.live = new Live(pi, ctx, this, () => this.hosted?.signingKey ?? this.carrier?.signingKey ?? this.key?.publicKey ?? new Uint8Array(), this.instanceId, ev.reason, this.previousSessionId, this.versions, this.seqs.get(id), this.notices.get(id));
     }
     this.suspended = void 0;
     this.log(`session ${id} (${ev.reason})`);
     void this.places.refresh();
-    if (!this.conn && !this.hosted) this.connect();
+    if (!this.conn && !this.hosted && !this.pircd) this.connect();
     else if (this.state.kind === "ready") this.announce(this.live);
     this.showStatus();
   }
@@ -17088,7 +17886,8 @@ var Host = class _Host {
     } catch (e) {
       this.fail("attachments", e);
     }
-    if (this.hosted) this.hosted.end(live);
+    if (this.carrier) this.carrier.send({ case: "sessionGone", value: { sessionId: live.sessionId } });
+    else if (this.hosted) this.hosted.end(live);
     else this.conn?.send(create(FrameSchema, { body: { case: "sessionEnd", value: { session: live.ref } } }));
   }
   // (Re)connects with the current configuration; token, when given, is a
@@ -17100,6 +17899,7 @@ var Host = class _Host {
     this.hosted?.stop();
     this.hosted = void 0;
     this.hostedStatus = void 0;
+    const carried = this.carrier;
     this.state = { kind: "stopped" };
     let config;
     try {
@@ -17116,7 +17916,16 @@ var Host = class _Host {
       this.fail("account", e);
       return this.showStatus();
     }
-    if (joined) return this.connectHosted(n2, config);
+    if (joined) {
+      if (pircdSettings(configPath()).enabled && this.pircd?.kind !== "direct") {
+        if (!this.pircd || this.pircd.kind === "stopped") this.pircd = { kind: "waiting" };
+        if (carried) return this.usePircd(this.pircd);
+        this.hostedStatus = { kind: "connecting" };
+        return this.showStatus();
+      }
+      return this.connectHosted(n2, config);
+    }
+    this.pircd = void 0;
     if (config.relay?.startsWith("pirc-e2e:")) return this.showStatus();
     if (!config.relay || config.removed) return this.showStatus();
     try {
@@ -17168,7 +17977,9 @@ var Host = class _Host {
         const joined = await j2.start();
         saveRelay(HOSTED_MARKER);
         writeAccount(accountDir(configPath()), joined.secrets, joined.info, joined.lists);
+        if (this.pircd?.kind === "stopped") this.pircd = void 0;
         this.connect();
+        this.onAccountChanged?.();
         ui.notify(`pirc: joined the account, approved by '${joined.phoneName || "the account's phone"}'. If your phone does not show this computer now, run /pirc leave.`, "info");
       } catch (e) {
         if (this.joining === j2) ui.notify(`pirc: not joined: ${e.message}`, "error");
@@ -17197,6 +18008,7 @@ var Host = class _Host {
     this.hosted = void 0;
     removeAccount(dir);
     this.connect();
+    this.onAccountChanged?.();
     return "pirc: left the account. Remove this computer on the account's phone too.";
   }
   // A computer in a hosted account: never the relay host.json names, and
@@ -17232,6 +18044,84 @@ var Host = class _Host {
       }
     );
     this.showStatus();
+  }
+  get carrier() {
+    return this.pircd?.kind === "carried" ? this.pircd : void 0;
+  }
+  /**
+   * How this pi now reaches the relay, as the link to pircd says: carried
+   * (its own connection, if any, is closed, and the relay keeps its
+   * sessions until pircd announces them), direct (its own connection),
+   * waiting (pircd restarting: nothing, as the relay keeps the sessions),
+   * or stopped.
+   */
+  usePircd(u2) {
+    if (u2.kind === "stopped" && !this.inAccount()) {
+      this.pircd = void 0;
+      return this.showStatus();
+    }
+    const was = this.pircd;
+    this.pircd = u2;
+    if (u2.kind === "carried") {
+      this.hosted?.stop();
+      this.hosted = void 0;
+      this.state = { kind: "ready", maxFrameBytes: HOSTED_PAYLOAD_BYTES + 512 };
+      this.hostedStatus = this.relayStatus();
+      if (this.live) this.announce(this.live);
+      if (this.suspended) this.announce(this.suspended);
+      void this.places.refresh();
+      return this.showStatus();
+    }
+    if (u2.kind === "direct") {
+      if (!this.hosted && this.inAccount()) this.connectHosted(++this.connects, this.config ?? loadConfig());
+      return this.showStatus();
+    }
+    if (was?.kind === "carried" || u2.kind === "stopped") this.state = { kind: "connecting" };
+    if (u2.kind === "stopped") {
+      this.hosted?.stop();
+      this.hosted = void 0;
+      this.state = { kind: "stopped" };
+      this.hostedStatus = { kind: "left" };
+    } else if (!this.hosted) this.hostedStatus = { kind: "connecting" };
+    this.showStatus();
+  }
+  /** pircd's relay connection, as it says it. */
+  pircdRelayState(r2) {
+    this.pircdRelay = r2;
+    if (this.carrier) {
+      this.hostedStatus = this.relayStatus();
+      this.showStatus();
+    }
+  }
+  relayStatus() {
+    const r2 = this.pircdRelay;
+    if (!r2 || r2.mode === 2 /* DIRECT */) return { kind: "connecting" };
+    if (r2.state === "ready") return { kind: "ready" };
+    if (r2.state === "connecting" || r2.state === "stopped") return { kind: "connecting" };
+    return { kind: "offline", reason: r2.reason || r2.state };
+  }
+  /** A client's request through pircd; the reply goes back the same way. */
+  carriedRequest(id, sessionId, clientKey, message) {
+    const c2 = this.carrier;
+    if (!c2) return;
+    let m2;
+    try {
+      m2 = fromBinary(SessionMessageSchema, message);
+    } catch {
+      c2.send({ case: "reply", value: { id, message: toBinary(SessionMessageSchema, errorReply("", 4 /* INVALID */, "undecodable message")) } });
+      return;
+    }
+    this.request(sessionId, clientKey, m2, (reply) => {
+      this.carrier?.send({ case: "reply", value: { id, message: toBinary(SessionMessageSchema, reply) } });
+    });
+  }
+  /** pircd pushed a session's notice: it is not pushed again. */
+  pushed(sessionId, number) {
+    for (const live of [this.live, this.suspended]) {
+      if (live?.sessionId === sessionId && number > live.notice.pushed) live.notice = { ...live.notice, pushed: number };
+    }
+    const kept = this.notices.get(sessionId);
+    if (kept && number > kept.pushed) this.notices.set(sessionId, { ...kept, pushed: number });
   }
   onHostedStatus(s2) {
     this.hostedStatus = s2;
@@ -17309,6 +18199,8 @@ var Host = class _Host {
     if (this.hostedStatus) {
       lines.push(`account ${accountDir(configPath())}`);
       if (h2) lines.push(`relay ${h2.info.origin}`, `key ${Buffer.from(h2.signingKey).toString("base64url")}`, `list version ${h2.listCounter}`);
+      else if (this.carrier && this.pircdRelay) lines.push(`relay ${this.pircdRelay.origin}, through pircd`, `key ${Buffer.from(this.carrier.signingKey).toString("base64url")}`, `list version ${this.pircdRelay.listCounter}`);
+      else if (this.pircd?.kind === "waiting") lines.push("waiting for pircd");
       if ("reason" in this.hostedStatus) lines.push(`relay said: ${this.hostedStatus.reason}`);
     } else if (c2) {
       lines.push(`config ${c2.path}`);
@@ -17364,7 +18256,8 @@ var Host = class _Host {
   }
   broadcast(live, m2) {
     if (live !== this.live) return;
-    if (this.hosted) this.hosted.broadcast(live.sessionId, m2);
+    if (this.carrier) this.carrier.send({ case: "broadcast", value: { sessionId: live.sessionId, message: toBinary(SessionMessageSchema, m2) } });
+    else if (this.hosted) this.hosted.broadcast(live.sessionId, m2);
     else this.routed(live.ref, new Uint8Array(), m2);
   }
   reply(live, clientKey, m2) {
@@ -17376,6 +18269,15 @@ var Host = class _Host {
   // as pushed so that unmuting wakes no phone for them.
   announce(live) {
     if (this.state.kind !== "ready") return;
+    const c2 = this.carrier;
+    if (c2) {
+      try {
+        if (c2.send({ case: "announce", value: { sessionId: live.sessionId, announcement: live.announcementBytes(), pushed: live.notice.pushed } })) this.announced();
+      } catch (e) {
+        this.fail("announce", e);
+      }
+      return;
+    }
     const number = live.notice.notice?.number;
     const fresh = number !== void 0 && number > live.notice.pushed;
     const muted = fresh && live.muted();
@@ -17405,8 +18307,27 @@ var Host = class _Host {
   updateAvailable() {
     return this.newerRelease;
   }
+  // With pircd on, the "launch" setting rather than the pirc:launcher
+  // event: pircd launches for a pi it carries, and this one launches for
+  // itself, with the same code, when connected directly.
   launcher() {
-    return this.launchers.current;
+    let s2;
+    try {
+      s2 = pircdSettings(configPath());
+    } catch {
+      return this.launchers.current;
+    }
+    if (!s2.enabled) return this.launchers.current;
+    const setting = parseLaunch(s2.launch);
+    const report = envReport(process.env);
+    const d2 = this.launching.describe(setting, report, this.places.current?.group ?? "");
+    return {
+      name: d2.name,
+      label: d2.label,
+      description: d2.description,
+      unavailable: d2.unavailable,
+      launch: ({ cwd, command, env, name }) => this.launching.launch(setting, { ...report, command, env }, { cwd, name, launchId: env[LAUNCH_ENV] ?? "" })
+    };
   }
   piCommand() {
     return runnable(piCommand());
@@ -17429,7 +18350,7 @@ var Host = class _Host {
     return this.dialogs.answer(a2, giving);
   }
   maxPayloadBytes() {
-    if (this.hosted) return HOSTED_PAYLOAD_BYTES;
+    if (this.hosted || this.carrier) return HOSTED_PAYLOAD_BYTES;
     return this.state.kind === "ready" ? this.state.maxFrameBytes - 512 : 1 << 20;
   }
   // --- Frames from the relay ------------------------------------------
@@ -17550,10 +18471,10 @@ function watchMessages(manager, listener) {
 }
 
 // extension/src/launcher.ts
-import { execFile as execFile3 } from "node:child_process";
-import { existsSync as existsSync5, mkdirSync as mkdirSync5, readFileSync as readFileSync7, rmSync as rmSync3, writeFileSync as writeFileSync4 } from "node:fs";
+import { execFile as execFile4 } from "node:child_process";
+import { existsSync as existsSync5, mkdirSync as mkdirSync6, readFileSync as readFileSync8, rmSync as rmSync3, writeFileSync as writeFileSync5 } from "node:fs";
 import { homedir as homedir3 } from "node:os";
-import { dirname as dirname8, join as join9 } from "node:path";
+import { dirname as dirname9, join as join10 } from "node:path";
 var LAUNCHER_FLAG = "pirc-launcher";
 var TMUX_SESSION = "pirc";
 var LAUNCHER_WINDOW = "launcher";
@@ -17562,22 +18483,22 @@ var RELEASE_CHECK_MS = 6 * 60 * 60 * 1e3;
 var DAY_MS = 24 * 60 * 60 * 1e3;
 var LABEL = "dev.pirc.launcher";
 var UNIT = "pirc-launcher.service";
-var exec = (cmd, args, env = process.env) => new Promise((resolve, reject) => {
-  execFile3(cmd, args, { env, timeout: 12e4, encoding: "utf8" }, (err, out, stderr) => err ? reject(new Error(`${cmd} ${args[0] ?? ""}: ${(stderr || err.message).trim()}`)) : resolve(out));
+var exec = (cmd, args, env = process.env) => new Promise((resolve2, reject) => {
+  execFile4(cmd, args, { env, timeout: 12e4, encoding: "utf8" }, (err, out, stderr) => err ? reject(new Error(`${cmd} ${args[0] ?? ""}: ${(stderr || err.message).trim()}`)) : resolve2(out));
 });
 function settingsPath(config) {
-  return join9(dirname8(config), "launcher.json");
+  return join10(dirname9(config), "launcher.json");
 }
 function readSettings(config) {
   try {
-    return JSON.parse(readFileSync7(settingsPath(config), "utf8"));
+    return JSON.parse(readFileSync8(settingsPath(config), "utf8"));
   } catch {
     return void 0;
   }
 }
 function writeSettings(config, s2) {
-  mkdirSync5(dirname8(config), { recursive: true, mode: 448 });
-  writeFileSync4(settingsPath(config), `${JSON.stringify(s2, null, 2)}
+  mkdirSync6(dirname9(config), { recursive: true, mode: 448 });
+  writeFileSync5(settingsPath(config), `${JSON.stringify(s2, null, 2)}
 `, { mode: 384 });
 }
 function keptEnv(env) {
@@ -17589,22 +18510,22 @@ function keptEnv(env) {
 }
 function installedVersion(root) {
   try {
-    const v2 = JSON.parse(readFileSync7(join9(root, "package.json"), "utf8")).version;
+    const v2 = JSON.parse(readFileSync8(join10(root, "package.json"), "utf8")).version;
     return typeof v2 === "string" ? v2 : void 0;
   } catch {
     return void 0;
   }
 }
-function newerInstalled(loaded2, installed) {
-  return loaded2 !== "dev" && installed !== void 0 && installed !== loaded2;
+function newerInstalled(loaded3, installed2) {
+  return loaded3 !== "dev" && installed2 !== void 0 && installed2 !== loaded3;
 }
-function newerRelease(latest, loaded2) {
+function newerRelease(latest, loaded3) {
   const parse = (v2) => {
     const m2 = /^(\d+)\.(\d+)\.(\d+)(-[^+]*)?(\+.*)?$/.exec(v2.trim());
     return m2 ? { n: [Number(m2[1]), Number(m2[2]), Number(m2[3])], pre: m2[4] !== void 0 } : void 0;
   };
   const a2 = parse(latest);
-  const b2 = parse(loaded2);
+  const b2 = parse(loaded3);
   if (!a2 || !b2 || a2.pre) return false;
   for (let i2 = 0; i2 < 3; i2++) if (a2.n[i2] !== b2.n[i2]) return a2.n[i2] > b2.n[i2];
   return b2.pre;
@@ -17670,12 +18591,12 @@ WantedBy=default.target
 `;
 }
 function serviceFile(platform = process.platform, home = homedir3()) {
-  return platform === "darwin" ? join9(home, "Library", "LaunchAgents", `${LABEL}.plist`) : join9(home, ".config", "systemd", "user", UNIT);
+  return platform === "darwin" ? join10(home, "Library", "LaunchAgents", `${LABEL}.plist`) : join10(home, ".config", "systemd", "user", UNIT);
 }
 function superviseCommand(root, node = process.execPath) {
-  const bundle = join9(root, "launcher.js");
+  const bundle = join10(root, "launcher.js");
   if (existsSync5(bundle)) return [node, bundle, "run"];
-  return [node, "--experimental-transform-types", "--no-warnings", join9(root, "launcher-cli.ts"), "run"];
+  return [node, "--experimental-transform-types", "--no-warnings", join10(root, "launcher-cli.ts"), "run"];
 }
 async function enable(o2) {
   const run2 = o2.run ?? exec;
@@ -17684,16 +18605,16 @@ async function enable(o2) {
   writeSettings(o2.config, o2.settings);
   const command = superviseCommand(o2.root);
   const file = serviceFile(platform, home);
-  mkdirSync5(dirname8(file), { recursive: true });
+  mkdirSync6(dirname9(file), { recursive: true });
   const updates = o2.settings.autoUpdate ? "PiRC updates itself daily" : "you update it with pi update";
   if (platform === "darwin") {
     const domain = `gui/${o2.uid ?? process.getuid?.() ?? 0}`;
     await run2("launchctl", ["bootout", `${domain}/${LABEL}`]).catch(() => "");
-    writeFileSync4(file, launchdPlist(command, { PATH: o2.settings.path, ...o2.settings.env }, join9(home, "Library", "Logs", "pirc-launcher.log")));
+    writeFileSync5(file, launchdPlist(command, { PATH: o2.settings.path, ...o2.settings.env }, join10(home, "Library", "Logs", "pirc-launcher.log")));
     await run2("launchctl", ["bootstrap", domain, file]);
     return `pirc: this computer now starts agents for your devices, in tmux session "${TMUX_SESSION}" (${updates}); /pirc launcher off stops it`;
   }
-  writeFileSync4(file, systemdUnit(command, { PATH: o2.settings.path, ...o2.settings.env }));
+  writeFileSync5(file, systemdUnit(command, { PATH: o2.settings.path, ...o2.settings.env }));
   await run2("systemctl", ["--user", "daemon-reload"]);
   await run2("systemctl", ["--user", "enable", UNIT]);
   await run2("systemctl", ["--user", "restart", UNIT]);
@@ -17721,13 +18642,785 @@ function enabled(config, platform = process.platform, home = homedir3()) {
   return existsSync5(serviceFile(platform, home)) && readSettings(config) !== void 0;
 }
 
+// extension/src/service.ts
+import { existsSync as existsSync7, mkdirSync as mkdirSync7, rmSync as rmSync4, writeFileSync as writeFileSync6 } from "node:fs";
+import { homedir as homedir4 } from "node:os";
+import { dirname as dirname10, join as join12 } from "node:path";
+
+// extension/src/pircd/link.ts
+import { spawn as spawnChild2 } from "node:child_process";
+import { closeSync as closeSync3, existsSync as existsSync6, openSync as openSync3 } from "node:fs";
+import { connect } from "node:net";
+import { join as join11 } from "node:path";
+import { performance } from "node:perf_hooks";
+
+// extension/src/pircd/wire.ts
+var LOCAL_MIN_VERSION = 1;
+var LOCAL_MAX_VERSION = 3;
+var FRAME_LIMIT = 16 * 1024 * 1024;
+function encodePi(kind) {
+  return frame(toBinary(PiFrameSchema, create(PiFrameSchema, { kind })));
+}
+function frame(body) {
+  const out = Buffer.allocUnsafe(4 + body.length);
+  out.writeUInt32BE(body.length, 0);
+  out.set(body, 4);
+  return out;
+}
+function readFrames(socket, decode, on, bad) {
+  let buf = Buffer.alloc(0);
+  socket.on("data", (chunk) => {
+    buf = buf.length ? Buffer.concat([buf, chunk]) : chunk;
+    while (buf.length >= 4) {
+      const n2 = buf.readUInt32BE(0);
+      if (n2 > FRAME_LIMIT) {
+        bad(`a frame of ${n2} bytes`);
+        socket.destroy();
+        return;
+      }
+      if (buf.length < 4 + n2) break;
+      const body = buf.subarray(4, 4 + n2);
+      buf = buf.subarray(4 + n2);
+      let f2;
+      try {
+        f2 = decode(body);
+      } catch (e) {
+        bad(`a frame that does not decode: ${e.message}`);
+        socket.destroy();
+        return;
+      }
+      on(f2);
+      if (socket.destroyed) return;
+    }
+  });
+}
+var decodePircd = (b2) => fromBinary(PircdFrameSchema, b2);
+
+// extension/src/pircd/link.ts
+var PI_PING_MS = 3e3;
+var PI_MISSED = 3;
+var LISTEN_WAIT_MS = 15e3;
+var RETRY_MS = 6e4;
+var SETTING_CHECK_MS = 1e4;
+var FAILED_STARTS = 3;
+var WELCOME_MS = 5e3;
+var PircdLink = class {
+  constructor(o2) {
+    this.o = o2;
+    this.sys = o2.sys ?? thisSystem();
+  }
+  o;
+  state = { kind: "connecting" };
+  socket;
+  failures = 0;
+  timers = /* @__PURE__ */ new Set();
+  pinger;
+  missed = 0;
+  lastTick = 0;
+  pingId = 0n;
+  stopReason;
+  running = false;
+  closed = false;
+  statusWaiters = [];
+  sys;
+  get pidPath() {
+    return join11(this.o.paths.stateDir, PID_FILE);
+  }
+  setState(s2) {
+    this.state = s2;
+    this.o.onState?.(s2);
+  }
+  start() {
+    void this.run();
+  }
+  close() {
+    this.closed = true;
+    for (const t2 of this.timers) clearTimeout(t2);
+    this.timers.clear();
+    clearInterval(this.pinger);
+    this.socket?.destroy();
+    this.setState({ kind: "closed" });
+  }
+  later(ms, fn) {
+    const t2 = setTimeout(() => {
+      this.timers.delete(t2);
+      if (!this.closed) fn();
+    }, ms);
+    t2.unref();
+    this.timers.add(t2);
+  }
+  /** Connects, starting pircd if needed; on failure counts it and tries again. */
+  async run() {
+    if (this.running || this.closed) return;
+    this.running = true;
+    try {
+      if (!this.o.enabled()) {
+        this.setState({ kind: "direct", why: "pircd is turned off" });
+        this.watchSetting();
+        return;
+      }
+      this.setState({ kind: "connecting" });
+      let socket;
+      try {
+        socket = await this.ensure();
+      } catch (e) {
+        this.o.log(`pircd: ${e.message}`);
+      }
+      if (this.closed) return void socket?.destroy();
+      const welcome = socket && await this.greet(socket);
+      if (this.closed) return void socket?.destroy();
+      if (!socket || !welcome) return this.failed(socket ? "pircd did not answer" : "pircd did not start");
+      this.failures = 0;
+      this.serve(socket, welcome);
+    } finally {
+      this.running = false;
+    }
+  }
+  failed(why) {
+    this.failures++;
+    this.o.log(`pircd: ${why} (${this.failures} in a row)`);
+    if (this.failures >= FAILED_STARTS) {
+      if (this.state.kind !== "direct") this.o.say(`pirc: pircd failed to start ${this.failures} times; this pi connects directly and tries pircd again every minute (log: ${join11(this.o.paths.stateDir, LOG_FILE)})`, "warning");
+      this.setState({ kind: "direct", why: `pircd failed to start: ${why}` });
+      this.later(RETRY_MS, () => void this.run());
+      return;
+    }
+    this.later(1e3 + (this.o.random ?? Math.random)() * 1e3, () => void this.run());
+  }
+  // While pircd is off, or this pi went direct because it was told to,
+  // it looks for the setting to come back.
+  watchSetting() {
+    this.later(SETTING_CHECK_MS, () => {
+      if (this.o.enabled()) void this.run();
+      else this.watchSetting();
+    });
+  }
+  connectOnce() {
+    const path = readRecord(this.pidPath)?.socket || this.o.paths.socket;
+    return new Promise((resolve2) => {
+      const s2 = connect(path);
+      s2.once("connect", () => {
+        s2.removeAllListeners("error");
+        resolve2(s2);
+      });
+      s2.once("error", () => resolve2(void 0));
+    });
+  }
+  async waitConnect(ms) {
+    const until = Date.now() + ms;
+    for (; ; ) {
+      const s2 = await this.connectOnce();
+      if (s2 || Date.now() > until || this.closed) return s2;
+      await new Promise((r2) => setTimeout(r2, 100));
+    }
+  }
+  me() {
+    const id = processId(this.o.pid ?? process.pid, this.sys);
+    if (!id) throw new Error("cannot read this process's own start time");
+    return id;
+  }
+  /** A socket to a listening pircd, started by this pi if none runs. */
+  async ensure() {
+    const first = await this.connectOnce();
+    if (first) return first;
+    privateDir(this.o.paths.stateDir, this.o.uid);
+    const release = await takeLock(join11(this.o.paths.stateDir, LOCK_FILE), this.me(), { timeoutMs: 2 * LISTEN_WAIT_MS + 5e3, sys: this.sys });
+    try {
+      const again = await this.connectOnce();
+      if (again) return again;
+      const rec = readRecord(this.pidPath);
+      if (rec && rec.pid && alive(rec, this.sys)) {
+        const s2 = await this.waitConnect(LISTEN_WAIT_MS);
+        if (s2) return s2;
+        await this.kill(rec);
+      } else {
+        clearStale(this.pidPath, this.sys);
+      }
+      await this.begin();
+      return await this.waitConnect(LISTEN_WAIT_MS);
+    } finally {
+      release();
+    }
+  }
+  /** Kills a pircd if pircd.pid still names it, and clears its record. */
+  async kill(rec) {
+    const now = readRecord(this.pidPath);
+    if (!now || now.pid !== rec.pid || now.start !== rec.start || !alive(rec, this.sys)) return;
+    this.o.log(`pircd ${rec.pid} is hung; replacing it`);
+    try {
+      process.kill(rec.pid, "SIGTERM");
+    } catch {
+    }
+    await new Promise((r2) => setTimeout(r2, 2e3));
+    if (alive(rec, this.sys)) {
+      try {
+        process.kill(rec.pid, "SIGKILL");
+      } catch {
+      }
+    }
+    removeRecordOf(this.pidPath, rec);
+  }
+  // The service, with the launcher on; else pircd, started here.
+  async begin() {
+    try {
+      if (await this.o.startService?.()) {
+        this.o.log("pircd: started the launcher's service");
+        return;
+      }
+    } catch (e) {
+      this.o.log(`pircd: the launcher's service did not start: ${e.message}`);
+    }
+    this.spawn();
+  }
+  spawn() {
+    const cmd = this.o.command();
+    const log = openSync3(join11(this.o.paths.stateDir, LOG_FILE), "a", 384);
+    const spawn = this.o.spawn ?? spawnChild2;
+    const opts = { detached: true, stdio: ["ignore", log, log], env: this.o.env, cwd: this.o.cwd };
+    const plain2 = () => {
+      const c2 = spawn(cmd[0], cmd.slice(1), opts);
+      c2.on("error", (e) => this.o.log(`pircd: ${e.message}`));
+      c2.unref();
+    };
+    try {
+      if (this.o.systemd) {
+        const c2 = spawn("systemd-run", ["--user", "--scope", "--quiet", "--collect", "--", ...cmd], { ...opts, env: { ...this.o.env, XDG_RUNTIME_DIR: `/run/user/${this.o.uid}` } });
+        const began = Date.now();
+        c2.on("error", () => plain2());
+        c2.on("exit", (code) => {
+          if (code !== 0 && Date.now() - began < 2e3) plain2();
+        });
+        c2.unref();
+      } else plain2();
+      this.o.log(`pircd: started ${cmd.join(" ")}`);
+    } finally {
+      closeSync3(log);
+    }
+  }
+  greet(socket) {
+    return new Promise((resolve2) => {
+      const t2 = setTimeout(() => {
+        socket.destroy();
+        resolve2(void 0);
+      }, WELCOME_MS);
+      const done = (w2) => {
+        clearTimeout(t2);
+        socket.removeAllListeners("data");
+        socket.removeAllListeners("close");
+        resolve2(w2);
+      };
+      socket.on("error", () => {
+      });
+      socket.on("close", () => done(void 0));
+      readFrames(socket, decodePircd, (f2) => {
+        if (f2.kind.case === "welcome") return done(f2.kind.value);
+        if (f2.kind.case === "refused") {
+          this.o.say(`pirc: pircd refused this pi: ${f2.kind.value.reason}`, "warning");
+          socket.destroy();
+        }
+        done(void 0);
+      }, () => done(void 0));
+      this.send(socket, { case: "hello", value: { minVersion: LOCAL_MIN_VERSION, maxVersion: LOCAL_MAX_VERSION, instanceId: this.o.instanceId, extensionVersion: this.o.version, pid: this.o.pid ?? process.pid } });
+    });
+  }
+  send(socket, kind) {
+    if (!socket.destroyed) socket.write(encodePi(kind));
+  }
+  /** Sends a frame to pircd; false if not connected. */
+  sendFrame(kind) {
+    const s2 = this.socket;
+    if (!s2 || s2.destroyed) return false;
+    s2.write(encodePi(kind));
+    return true;
+  }
+  serve(socket, welcome) {
+    const want = this.o.expected();
+    if (!want || !same2(want.accountId, welcome.accountId) || !same2(want.signingKey, welcome.signingKey)) {
+      socket.destroy();
+      this.o.say("pirc: the pircd running serves another account or key than this pi's account files; this pi connects directly (/pirc pircd restart replaces it)", "warning");
+      this.setState({ kind: "direct", why: "pircd serves another account" });
+      this.later(RETRY_MS, () => void this.run());
+      return;
+    }
+    this.socket = socket;
+    this.stopReason = void 0;
+    this.setState({ kind: "connected", welcome });
+    this.o.log(`pircd: connected to ${welcome.pircdVersion}, pid ${welcome.pid}, local version ${welcome.version}`);
+    readFrames(socket, decodePircd, (f2) => this.frame(socket, f2), (why) => this.o.log(`pircd sent ${why}`));
+    socket.on("close", () => this.lost(socket, welcome));
+    this.missed = 0;
+    this.lastTick = performance.now();
+    clearInterval(this.pinger);
+    this.pinger = setInterval(() => this.tick(socket, welcome), PI_PING_MS);
+    this.pinger.unref();
+  }
+  frame(socket, f2) {
+    const k2 = f2.kind;
+    switch (k2.case) {
+      case "ping":
+        return this.send(socket, { case: "pong", value: { id: k2.value.id } });
+      case "pong":
+        this.missed = 0;
+        return;
+      case "stop":
+        this.stopReason = k2.value.reason;
+        this.o.log(`pircd: stopping: ${k2.value.detail}`);
+        return;
+      case "status": {
+        const w2 = this.statusWaiters.shift();
+        w2?.(k2.value);
+        return;
+      }
+      default:
+        this.o.onFrame?.(f2);
+    }
+  }
+  // Pings in monotonic time: a computer waking from sleep is not silence.
+  tick(socket, welcome) {
+    const now = performance.now();
+    const slept = now - this.lastTick > 3 * PI_PING_MS;
+    this.lastTick = now;
+    if (slept) this.missed = 0;
+    if (this.missed >= PI_MISSED) {
+      clearInterval(this.pinger);
+      this.o.log(`pircd ${welcome.pid} answers no pings`);
+      socket.removeAllListeners("close");
+      socket.destroy();
+      this.socket = void 0;
+      void this.replaceHung(welcome);
+      return;
+    }
+    this.missed++;
+    this.send(socket, { case: "ping", value: { id: ++this.pingId } });
+  }
+  async replaceHung(welcome) {
+    try {
+      privateDir(this.o.paths.stateDir, this.o.uid);
+      const release = await takeLock(join11(this.o.paths.stateDir, LOCK_FILE), this.me(), { timeoutMs: 2 * LISTEN_WAIT_MS + 5e3, sys: this.sys });
+      try {
+        const rec = readRecord(this.pidPath);
+        if (rec && rec.pid === welcome.pid) await this.kill(rec);
+      } finally {
+        release();
+      }
+    } catch (e) {
+      this.o.log(`pircd: ${e.message}`);
+    }
+    void this.run();
+  }
+  lost(socket, _welcome) {
+    if (this.socket !== socket) return;
+    this.socket = void 0;
+    clearInterval(this.pinger);
+    for (const w2 of this.statusWaiters.splice(0)) w2(void 0);
+    if (this.closed) return;
+    const reason = this.stopReason;
+    if (reason === 2 /* STOP */) {
+      this.setState({ kind: "stopped", why: "pircd stopped: this computer left its account" });
+      return;
+    }
+    if (reason === 3 /* DIRECT */) {
+      if (this.o.enabled()) {
+        this.setState({ kind: "direct", why: "pircd could not start; tried again in a minute" });
+        this.later(RETRY_MS, () => void this.run());
+        return;
+      }
+      this.setState({ kind: "direct", why: "pircd is turned off" });
+      this.watchSetting();
+      return;
+    }
+    this.setState({ kind: "connecting" });
+    this.later((this.o.random ?? Math.random)() * 500, () => void this.run());
+  }
+  /** pircd's own account of itself, or undefined if not connected. */
+  status(timeoutMs = 2e3) {
+    const s2 = this.socket;
+    if (!s2) return Promise.resolve(void 0);
+    return new Promise((resolve2) => {
+      const t2 = setTimeout(() => {
+        const i2 = this.statusWaiters.indexOf(w2);
+        if (i2 >= 0) this.statusWaiters.splice(i2, 1);
+        resolve2(void 0);
+      }, timeoutMs);
+      const w2 = (st2) => {
+        clearTimeout(t2);
+        resolve2(st2);
+      };
+      this.statusWaiters.push(w2);
+      this.send(s2, { case: "status", value: {} });
+    });
+  }
+  /**
+   * Stops the running pircd and starts one from this pi's own install:
+   * the way to move between installs, or to replace one that serves
+   * another account.
+   */
+  async restart() {
+    privateDir(this.o.paths.stateDir, this.o.uid);
+    const release = await takeLock(join11(this.o.paths.stateDir, LOCK_FILE), this.me(), { timeoutMs: 2 * LISTEN_WAIT_MS + 5e3, sys: this.sys });
+    try {
+      const rec = readRecord(this.pidPath);
+      if (rec && rec.pid && alive(rec, this.sys)) {
+        try {
+          process.kill(rec.pid, "SIGTERM");
+        } catch {
+        }
+        const until = Date.now() + 5e3;
+        while (alive(rec, this.sys) && Date.now() < until) await new Promise((r2) => setTimeout(r2, 100));
+        if (alive(rec, this.sys)) process.kill(rec.pid, "SIGKILL");
+        removeRecordOf(this.pidPath, rec);
+      } else clearStale(this.pidPath, this.sys);
+      this.spawn();
+    } finally {
+      release();
+    }
+    this.failures = 0;
+    if (!this.socket && !this.running) void this.run();
+  }
+  /** A line for /pirc status. */
+  describe() {
+    const s2 = this.state;
+    switch (s2.kind) {
+      case "connecting":
+        return "pircd: connecting";
+      case "connected":
+        return `pircd: connected, ${s2.welcome.pircdVersion}, pid ${s2.welcome.pid}`;
+      case "direct":
+        return `pircd: not used (${s2.why}); connected directly`;
+      case "stopped":
+        return `pircd: ${s2.why}`;
+      case "closed":
+        return "pircd: closed";
+    }
+  }
+};
+function same2(a2, b2) {
+  return a2.length === b2.length && a2.every((x2, i2) => x2 === b2[i2]);
+}
+function cleanEnv(env) {
+  const out = {};
+  for (const k2 of ["PATH", "HOME", "USER", "LANG", "TMPDIR", "PIRC_CONFIG", "PIRC_PIRCD"]) {
+    const v2 = env[k2];
+    if (v2) out[k2] = v2;
+  }
+  return out;
+}
+function pircdCommand(root, node) {
+  const bundle = join11(root, "pircd.js");
+  if (existsSync6(bundle)) return [node, bundle];
+  return [node, "--experimental-transform-types", "--no-warnings", join11(root, "pircd-cli.ts")];
+}
+
+// extension/src/service.ts
+var label = (id) => `dev.pirc.pircd.${id}`;
+var unit = (id) => `pirc-pircd-${id}.service`;
+var SERVICE_ENV = "PIRC_PIRCD_SERVICE";
+function managed(env = process.env) {
+  return env.PIRC_SERVICE_MANAGER !== "none";
+}
+function serviceFile2(id, platform = process.platform, home = homedir4()) {
+  return platform === "darwin" ? join12(home, "Library", "LaunchAgents", `${label(id)}.plist`) : join12(home, ".config", "systemd", "user", unit(id));
+}
+function installed(id, platform = process.platform, home = homedir4()) {
+  return existsSync7(serviceFile2(id, platform, home));
+}
+function serviceCommand(root) {
+  return ["/usr/bin/env", ...pircdCommand(root, "node")];
+}
+function serviceEnv(o2) {
+  const env = { PATH: o2.service.path, PIRC_CONFIG: o2.config, [SERVICE_ENV]: "1" };
+  for (const k2 of ["PIRC_PIRCD", "TMUX_TMPDIR"]) if (o2.service.env[k2]) env[k2] = o2.service.env[k2];
+  return env;
+}
+var xml = (v2) => v2.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+function launchdPlist2(id, command, env, log) {
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>${label(id)}</string>
+  <key>ProgramArguments</key>
+  <array>
+${command.map((a2) => `    <string>${xml(a2)}</string>`).join("\n")}
+  </array>
+  <key>EnvironmentVariables</key>
+  <dict>
+${Object.entries(env).map(([k2, v2]) => `    <key>${xml(k2)}</key>
+    <string>${xml(v2)}</string>`).join("\n")}
+  </dict>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>KeepAlive</key>
+  <dict>
+    <key>SuccessfulExit</key>
+    <false/>
+  </dict>
+  <key>ThrottleInterval</key>
+  <integer>1</integer>
+  <key>AbandonProcessGroup</key>
+  <true/>
+  <key>StandardOutPath</key>
+  <string>${xml(log)}</string>
+  <key>StandardErrorPath</key>
+  <string>${xml(log)}</string>
+</dict>
+</plist>
+`;
+}
+function systemdUnit2(command, env, steps) {
+  const q2 = (v2) => `"${v2.replaceAll("\\", "\\\\").replaceAll('"', '\\"').replaceAll("%", "%%")}"`;
+  return `[Unit]
+Description=PiRC: pircd, this computer's endpoint, starting agents for your devices
+StartLimitIntervalSec=0
+
+[Service]
+ExecStart=${command.map(q2).join(" ")}
+${Object.entries(env).map(([k2, v2]) => `Environment=${q2(`${k2}=${v2}`)}`).join("\n")}
+Restart=on-failure
+RestartSec=1
+${steps ? "RestartSteps=10\nRestartMaxDelaySec=60\n" : ""}KillMode=process
+
+[Install]
+WantedBy=default.target
+`;
+}
+async function systemdSteps(run2) {
+  try {
+    const m2 = /systemd (\d+)/.exec(await run2("systemctl", ["--version"]));
+    return m2 !== null && Number(m2[1]) >= 254;
+  } catch {
+    return false;
+  }
+}
+var BOOTOUT_WAIT_MS = 5e3;
+var BOOTSTRAP_TRIES = 5;
+var LAUNCHD_NAP_MS = 200;
+var nap = (ms) => new Promise((r2) => setTimeout(r2, ms));
+async function loaded2(run2, target) {
+  try {
+    await run2("launchctl", ["print", target]);
+    return true;
+  } catch {
+    return false;
+  }
+}
+async function bootstrap(run2, domain, file, sleep2) {
+  for (let i2 = 1; ; i2++) {
+    try {
+      await run2("launchctl", ["bootstrap", domain, file]);
+      return;
+    } catch (e) {
+      if (i2 >= BOOTSTRAP_TRIES) throw e;
+      await sleep2(LAUNCHD_NAP_MS * i2);
+    }
+  }
+}
+async function install(o2) {
+  const run2 = o2.run ?? exec;
+  const platform = o2.platform ?? process.platform;
+  const file = serviceFile2(o2.id, platform, o2.home);
+  mkdirSync7(dirname10(file), { recursive: true });
+  const command = serviceCommand(o2.root);
+  const env = serviceEnv(o2);
+  if (platform === "darwin") {
+    const domain = `gui/${o2.uid ?? process.getuid?.() ?? 0}`;
+    const target = `${domain}/${label(o2.id)}`;
+    const sleep2 = o2.sleep ?? nap;
+    await run2("launchctl", ["bootout", target]).catch(() => "");
+    for (const until = Date.now() + BOOTOUT_WAIT_MS; Date.now() < until && await loaded2(run2, target); ) await sleep2(LAUNCHD_NAP_MS);
+    writeFileSync6(file, launchdPlist2(o2.id, command, env, o2.log));
+    await bootstrap(run2, domain, file, sleep2);
+    return;
+  }
+  writeFileSync6(file, systemdUnit2(command, env, await systemdSteps(run2)));
+  await run2("systemctl", ["--user", "daemon-reload"]);
+  await run2("systemctl", ["--user", "enable", unit(o2.id)]);
+  if (o2.restart) await run2("systemctl", ["--user", "restart", unit(o2.id)]);
+  else await start(o2);
+}
+async function remove(o2) {
+  const run2 = o2.run ?? exec;
+  const platform = o2.platform ?? process.platform;
+  const file = serviceFile2(o2.id, platform, o2.home);
+  if (!existsSync7(file)) return;
+  if (platform === "darwin") await run2("launchctl", ["bootout", `gui/${o2.uid ?? process.getuid?.() ?? 0}/${label(o2.id)}`]).catch(() => "");
+  else await run2("systemctl", ["--user", "disable", "--now", unit(o2.id)]).catch(() => "");
+  rmSync4(file, { force: true });
+  if (platform !== "darwin") await run2("systemctl", ["--user", "daemon-reload"]).catch(() => "");
+}
+async function start(o2) {
+  const run2 = o2.run ?? exec;
+  const platform = o2.platform ?? process.platform;
+  if (platform === "darwin") {
+    const domain = `gui/${o2.uid ?? process.getuid?.() ?? 0}`;
+    try {
+      await run2("launchctl", ["kickstart", `${domain}/${label(o2.id)}`]);
+    } catch (e) {
+      const file = serviceFile2(o2.id, platform, o2.home);
+      if (!existsSync7(file)) throw e;
+      await bootstrap(run2, domain, file, o2.sleep ?? nap);
+    }
+    return;
+  }
+  await run2("systemctl", ["--user", "reset-failed", unit(o2.id)]).catch(() => "");
+  await run2("systemctl", ["--user", "start", unit(o2.id)]);
+}
+function oldInstalled(platform = process.platform, home = homedir4()) {
+  return existsSync7(serviceFile(platform, home));
+}
+async function lockService(config) {
+  const me2 = processId(process.pid);
+  if (!me2) throw new Error("cannot read this process's own start time");
+  return takeLock(`${config}.service.lock`, me2, { timeoutMs: 6e4 });
+}
+async function migrate(o2) {
+  const platform = o2.platform ?? process.platform;
+  const old = readSettings(o2.config);
+  if (!old || !oldInstalled(platform, o2.home)) return void 0;
+  const service = { ...o2.settings(old.autoUpdate), ...old.updatedAt !== void 0 ? { updatedAt: old.updatedAt } : {} };
+  await install({ ...o2, service });
+  updateConfig((f2) => ({ ...f2, launcher: true, launcherService: service }), o2.config);
+  await disable({ config: o2.config, run: o2.run, platform, home: o2.home, uid: o2.uid });
+  return "pirc: the launcher now runs inside pircd; the old launcher's service and window were removed";
+}
+
 // extension/src/index.ts
-var EXTENSION_VERSION = true ? "0.4.2" : "dev";
-var LOAD = true ? "0.4.2" : `dev ${randomBytes7(4).toString("hex")}`;
+var EXTENSION_VERSION = true ? "0.5.0" : "dev";
+var LOAD = true ? "0.5.0" : `dev ${randomBytes7(4).toString("hex")}`;
 var KEY = /* @__PURE__ */ Symbol.for("pirc.extension");
 var proc = globalThis[KEY] ??= {};
-var USAGE = "usage: /pirc [status | enrol <relay-url> [token] | join [relay-origin] | leave | reconnect | launcher [on | off | status]]";
+var USAGE = "usage: /pirc [status | enrol <relay-url> [token] | join [relay-origin] | leave | reconnect | launcher [on | off | status] | pircd restart]";
 var HOSTED_ORIGIN = "wss://relay.pirc.dev";
+async function reportTo(link) {
+  try {
+    const command = await runnable(piCommand()).catch(() => piCommand());
+    const r2 = await ownReport(process.env, command, () => tmuxAt(process.env), () => herdrAt(process.env));
+    const sent = link.sendFrame({ case: "report", value: { tmux: r2.tmux, herdr: r2.herdr, command: r2.command, path: r2.path, shell: r2.shell, env: r2.env, tmuxTmpdir: r2.tmuxTmpdir ?? "" } });
+    proc.host.log(`pircd: ${sent ? "reported" : "could not report"} what launching beside this pi needs`);
+  } catch (err) {
+    proc.host.fail("launch report", err);
+  }
+}
+async function checkService(root, say) {
+  if (!managed()) return;
+  const config = configPath();
+  const settings = pircdSettings(config);
+  const paths = pircdPaths(config, settings);
+  const log = `${paths.stateDir}/pircd.log`;
+  const work = (s2) => s2.enabled && oldInstalled() || s2.launcher !== installed(paths.id);
+  if (!work(settings)) return;
+  const release = await lockService(config);
+  try {
+    if (settings.enabled) {
+      const moved = await migrate({ id: paths.id, config, root, log, settings: (autoUpdate) => serviceSettings(root, autoUpdate) });
+      if (moved) say(moved, "info");
+    }
+    const now = pircdSettings(config);
+    const there = installed(paths.id);
+    if (now.launcher && !there) {
+      if (!now.service) return say('pirc: "launcher" is on in host.json but its settings are missing: /pirc launcher on', "warning");
+      await install({ id: paths.id, config, root, service: now.service, log });
+      proc.host.log("pircd: installed the launcher's service");
+    } else if (!now.launcher && there) {
+      await remove({ id: paths.id });
+      proc.host.log("pircd: removed the launcher's service");
+    }
+  } finally {
+    release();
+  }
+}
+function serviceSettings(root, autoUpdate) {
+  const env = keptEnv(process.env);
+  for (const k2 of ["SHELL", "TMUX_TMPDIR"]) if (process.env[k2]) env[k2] = process.env[k2];
+  return { pi: piCommand(), path: process.env.PATH ?? "/usr/bin:/bin", env, source: installOf(root), autoUpdate };
+}
+function linkPircd(root, again = false) {
+  const config = configPath();
+  const settings = pircdSettings(config);
+  const dir = accountDir(config);
+  if (proc.pircd && proc.pircdLoad === LOAD && !again) return;
+  proc.pircd?.close();
+  proc.pircd = void 0;
+  if (!settings.enabled || !hasAccount(dir)) return;
+  let mode = 0 /* UNSPECIFIED */;
+  let version = 0;
+  const carried = (welcome) => ({ kind: "carried", send: (k2) => link.sendFrame(k2), signingKey: welcome.signingKey });
+  const uid = userInfo3().uid;
+  const node = existsSync8(process.execPath) ? process.execPath : onPath("node", process.env.PATH) ?? "node";
+  const link = new PircdLink({
+    paths: pircdPaths(config, settings),
+    uid,
+    instanceId: proc.host.instanceId,
+    version: EXTENSION_VERSION,
+    expected: () => {
+      try {
+        return { accountId: readInfo(dir).accountId, signingKey: signingKeyOf(readSecrets(dir).signing) };
+      } catch {
+        return void 0;
+      }
+    },
+    enabled: () => pircdSettings(config).enabled && hasAccount(dir),
+    command: () => pircdCommand(root, node),
+    env: cleanEnv(process.env),
+    cwd: userInfo3().homedir,
+    systemd: process.platform === "linux" && existsSync8(`/run/user/${uid}/systemd/private`),
+    startService: async () => {
+      const id = pircdPaths(config, pircdSettings(config)).id;
+      if (!managed() || !pircdSettings(config).launcher || !installed(id)) return false;
+      await start({ id });
+      return true;
+    },
+    log: (line) => proc.host.log(line),
+    say: (text, level) => proc.host.notify(text, level),
+    onState: (st2) => {
+      if (proc.pircd !== link) return;
+      switch (st2.kind) {
+        case "connected":
+          version = st2.welcome.version;
+          mode = 0 /* UNSPECIFIED */;
+          if (version >= 3) void reportTo(link);
+          return proc.host.usePircd(version >= 2 ? carried(st2.welcome) : { kind: "direct" });
+        case "connecting":
+          return proc.host.usePircd({ kind: "waiting" });
+        case "direct":
+          return proc.host.usePircd({ kind: "direct" });
+        case "stopped":
+          return proc.host.usePircd({ kind: "stopped", why: st2.why });
+      }
+    },
+    onFrame: (f2) => {
+      if (proc.pircd !== link) return;
+      const k2 = f2.kind;
+      switch (k2.case) {
+        case "relay": {
+          proc.host.pircdRelayState(k2.value);
+          if (k2.value.mode === mode || link.state.kind !== "connected") return;
+          mode = k2.value.mode;
+          return proc.host.usePircd(mode === 2 /* DIRECT */ ? { kind: "direct" } : carried(link.state.welcome));
+        }
+        case "request":
+          return proc.host.carriedRequest(k2.value.id, k2.value.sessionId, k2.value.clientKey, k2.value.message);
+        case "pushed":
+          return proc.host.pushed(k2.value.sessionId, k2.value.number);
+      }
+    }
+  });
+  proc.pircd = link;
+  proc.pircdLoad = LOAD;
+  link.start();
+}
+async function pircdReport() {
+  const link = proc.pircd;
+  if (!link) return pircdSettings(configPath()).enabled ? "pircd: on, but this computer has joined no hosted account" : "";
+  const lines = [link.describe()];
+  const st2 = await link.status();
+  if (st2) {
+    const up = Math.round((Date.now() - Number(st2.startedMs)) / 6e4);
+    lines.push(`pircd up ${up} min, ${st2.pis} pi${st2.pis === 1 ? "" : "s"} connected, ${st2.channels} channel${st2.channels === 1 ? "" : "s"} open`);
+  }
+  return lines.join("\n");
+}
 async function index_default(pi) {
   const twice = claimLoad(pi.events, packageRoot(import.meta.url));
   if (twice) {
@@ -17770,13 +19463,13 @@ async function index_default(pi) {
       proc.host.startsAgents = pi.getFlag(LAUNCHER_FLAG) === true;
       if (proc.host.startsAgents) ctx.ui.notify("pirc: this pi only starts agents for your devices; /pirc launcher off turns that off", "info");
       if (proc.host.startsAgents && !proc.updateWatch) {
-        const root = packageRoot(import.meta.url);
+        const root2 = packageRoot(import.meta.url);
         proc.updateWatch = setInterval(() => {
-          if (newerInstalled(EXTENSION_VERSION, installedVersion(root))) ctx.shutdown();
+          if (newerInstalled(EXTENSION_VERSION, installedVersion(root2))) ctx.shutdown();
         }, UPDATE_CHECK_MS);
         proc.updateWatch.unref();
         const look = async () => {
-          const latest = await latestOnNpm(installOf(root));
+          const latest = await latestOnNpm(installOf(root2));
           const newer = latest !== void 0 && newerRelease(latest, EXTENSION_VERSION) ? latest : "";
           if (newer !== proc.host.newerRelease) {
             proc.host.newerRelease = newer;
@@ -17795,8 +19488,28 @@ async function index_default(pi) {
       proc.host.dialogs.install(ctx.ui, () => proc.host.dialogs);
       proc.host.widgets.install(ctx.ui, () => proc.host.widgets);
       proc.host.messagesProblem = watchMessages(ctx.sessionManager, (m2) => proc.host.extensionMessage(m2));
+      const root = packageRoot(import.meta.url);
+      proc.host.onAccountChanged = () => {
+        if (proc.pircd?.sendFrame({ case: "accountChanged", value: {} })) return;
+        try {
+          linkPircd(root, true);
+        } catch (err) {
+          proc.host.fail("pircd", err);
+          proc.host.usePircd({ kind: "direct" });
+        }
+      };
       proc.host.bind(pi, ctx, e);
       proc.host.log(`photos: ${photos.from}`);
+      if (!proc.serviceChecked) {
+        proc.serviceChecked = true;
+        void checkService(root, (text, level) => ctx.ui.notify(text, level)).catch((err) => proc.host.fail("launcher service", err));
+      }
+      try {
+        linkPircd(root);
+      } catch (err) {
+        proc.host.fail("pircd", err);
+        proc.host.usePircd({ kind: "direct" });
+      }
       proc.host.redraw();
     } catch (err) {
       proc.host.fail("session_start", err);
@@ -17903,9 +19616,35 @@ async function index_default(pi) {
     handler: async (args, ctx) => {
       const [sub = "status", ...rest] = args.trim().split(/\s+/).filter(Boolean);
       switch (sub) {
-        case "status":
-          ctx.ui.notify(proc.host.statusReport(), "info");
+        case "status": {
+          const p2 = await pircdReport();
+          ctx.ui.notify(p2 ? `${proc.host.statusReport()}
+${p2}` : proc.host.statusReport(), "info");
           return;
+        }
+        case "pircd": {
+          if (rest.length !== 1 || rest[0] !== "restart") return ctx.ui.notify(USAGE, "error");
+          if (!proc.pircd) return ctx.ui.notify('pirc: pircd is off here; "pircd": true in host.json turns it on', "error");
+          try {
+            const config = configPath();
+            const s2 = pircdSettings(config);
+            if (s2.launcher && s2.service && managed()) {
+              const paths = pircdPaths(config, s2);
+              const release = await lockService(config);
+              try {
+                await install({ id: paths.id, config, root: packageRoot(import.meta.url), service: s2.service, log: `${paths.stateDir}/pircd.log`, restart: true });
+              } finally {
+                release();
+              }
+              return ctx.ui.notify("pirc: pircd restarted from this pi's PiRC, by the launcher's service", "info");
+            }
+            await proc.pircd.restart();
+            ctx.ui.notify("pirc: pircd restarted from this pi's PiRC", "info");
+          } catch (err) {
+            ctx.ui.notify(`pirc: ${err.message}`, "error");
+          }
+          return;
+        }
         case "enrol":
         case "enroll": {
           const [url, token] = rest;
@@ -17947,6 +19686,25 @@ async function index_default(pi) {
         case "launcher": {
           const [what = "status"] = rest;
           if (rest.length > 1 || !["on", "off", "status"].includes(what)) return ctx.ui.notify(USAGE, "error");
+          const ps = pircdSettings(configPath());
+          if (ps.enabled || ps.launcher) {
+            if (what === "status") return ctx.ui.notify(ps.launcher ? "pirc: this computer starts agents for your devices with no pi running (pircd runs from login); /pirc launcher off stops it" : "pirc: this computer starts agents only while a pi runs; /pirc launcher on lets your devices start one with none running", "info");
+            if (!ctx.hasUI) return ctx.ui.notify("pirc: /pirc launcher runs only in pi's terminal", "error");
+            try {
+              const root = packageRoot(import.meta.url);
+              if (what === "off") {
+                updateConfig((f2) => ({ ...f2, launcher: false }));
+                await checkService(root, (text, level) => ctx.ui.notify(text, level));
+                return ctx.ui.notify("pirc: this computer no longer starts agents with no pi running; the agents it started go on", "info");
+              }
+              const autoUpdate = await ctx.ui.confirm("PiRC launcher", "Keep PiRC up to date automatically? It would run pi update for PiRC only, once a day. No leaves updates to you.");
+              updateConfig((f2) => ({ ...f2, launcher: true, launcherService: serviceSettings(root, autoUpdate) }));
+              await checkService(root, (text, level) => ctx.ui.notify(text, level));
+              return ctx.ui.notify(`pirc: this computer now starts agents for your devices with no pi running: pircd runs from login (${autoUpdate ? "PiRC updates itself daily" : "you update it with pi update"}); /pirc launcher off stops it`, "info");
+            } catch (err) {
+              return ctx.ui.notify(`pirc: ${err.message}`, "error");
+            }
+          }
           if (what === "status") {
             return ctx.ui.notify(enabled(configPath()) ? `pirc: this computer starts agents for your devices (tmux session "${TMUX_SESSION}"); /pirc launcher off stops it` : "pirc: this computer starts agents only beside a running pi; /pirc launcher on lets your devices start one with none running", "info");
           }

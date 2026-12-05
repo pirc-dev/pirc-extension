@@ -1,4 +1,4 @@
-// PiRC extension-join 0.4.2. Third-party code in this file: @bufbuild/protobuf@2.16.0, libsodium-sumo@0.8.4, libsodium-wrappers-sumo@0.8.4, uqr@0.1.3, ws@8.22.0; see NOTICE.
+// PiRC extension-join 0.5.0. Third-party code in this file: @bufbuild/protobuf@2.16.0, libsodium-sumo@0.8.4, libsodium-wrappers-sumo@0.8.4, uqr@0.1.3, ws@8.22.0; see NOTICE.
 import { createRequire as __pircCreateRequire } from "node:module";
 const require = __pircCreateRequire(import.meta.url);
 var __create = Object.create;
@@ -10536,7 +10536,7 @@ function writeTypeOfScalar(type) {
 var file_pirc_v1alpha1_common = /* @__PURE__ */ fileDesc("ChpwaXJjL3YxYWxwaGExL2NvbW1vbi5wcm90bxINcGlyYy52MWFscGhhMSJHCgpTZXNzaW9uUmVmEhAKCGhvc3Rfa2V5GAEgASgMEhIKCnNlc3Npb25faWQYAiABKAkSEwoLaW5zdGFuY2VfaWQYAyABKAkiVAoFRXJyb3ISJgoEY29kZRgBIAEoDjIYLnBpcmMudjFhbHBoYTEuRXJyb3JDb2RlEg8KB21lc3NhZ2UYAiABKAkSEgoKcmVxdWVzdF9pZBgDIAEoCSrTAwoJRXJyb3JDb2RlEhoKFkVSUk9SX0NPREVfVU5TUEVDSUZJRUQQABIeChpFUlJPUl9DT0RFX1VOQVVUSEVOVElDQVRFRBABEiAKHEVSUk9SX0NPREVfUEVSTUlTU0lPTl9ERU5JRUQQAhIiCh5FUlJPUl9DT0RFX1ZFUlNJT05fVU5TVVBQT1JURUQQAxIWChJFUlJPUl9DT0RFX0lOVkFMSUQQBBIYChRFUlJPUl9DT0RFX1RPT19MQVJHRRAFEiAKHEVSUk9SX0NPREVfU0VTU0lPTl9OT1RfRk9VTkQQBhIbChdFUlJPUl9DT0RFX1NFU1NJT05fR09ORRAHEhMKD0VSUk9SX0NPREVfQlVTWRAIEhYKEkVSUk9SX0NPREVfVElNRU9VVBAJEhwKGEVSUk9SX0NPREVfVE9LRU5fSU5WQUxJRBAKEhsKF0VSUk9SX0NPREVfUkFURV9MSU1JVEVEEAsSFwoTRVJST1JfQ09ERV9JTlRFUk5BTBAMEhgKFEVSUk9SX0NPREVfUElfRkFJTEVEEA0SHwobRVJST1JfQ09ERV9BUFBST1ZBTF9QRU5ESU5HEA4SFwoTRVJST1JfQ09ERV9DT05GTElDVBAPQqwBChFjb20ucGlyYy52MWFscGhhMUILQ29tbW9uUHJvdG9QAVo1cGlyYy5kZXYvcmVsYXkvaW50ZXJuYWwvcGIvcGlyYy92MWFscGhhMTtwaXJjdjFhbHBoYTGiAgNQWFiqAg1QaXJjLlYxYWxwaGExygINUGlyY1xWMWFscGhhMeICGVBpcmNcVjFhbHBoYTFcR1BCTWV0YWRhdGHqAg5QaXJjOjpWMWFscGhhMWIGcHJvdG8z");
 
 // protocol/gen/pirc/v1alpha2/relay_pb.ts
-var file_pirc_v1alpha2_relay = /* @__PURE__ */ fileDesc("ChlwaXJjL3YxYWxwaGEyL3JlbGF5LnByb3RvEg1waXJjLnYxYWxwaGEyIvYPCgVGcmFtZRIlCgVoZWxsbxgBIAEoCzIULnBpcmMudjFhbHBoYTIuSGVsbG9IABItCgljaGFsbGVuZ2UYAiABKAsyGC5waXJjLnYxYWxwaGEyLkNoYWxsZW5nZUgAEiMKBGF1dGgYAyABKAsyEy5waXJjLnYxYWxwaGEyLkF1dGhIABIpCgd3ZWxjb21lGAQgASgLMhYucGlyYy52MWFscGhhMi5XZWxjb21lSAASOgoQc2Vzc2lvbl9hbm5vdW5jZRgKIAEoCzIeLnBpcmMudjFhbHBoYTIuU2Vzc2lvbkFubm91bmNlSAASMAoLc2Vzc2lvbl9lbmQYCyABKAsyGS5waXJjLnYxYWxwaGEyLlNlc3Npb25FbmRIABI+ChJzdWJzY3JpYmVfc2Vzc2lvbnMYFCABKAsyIC5waXJjLnYxYWxwaGEyLlN1YnNjcmliZVNlc3Npb25zSAASNAoNd2F0Y2hfZGV2aWNlcxgXIAEoCzIbLnBpcmMudjFhbHBoYTIuV2F0Y2hEZXZpY2VzSAASMgoMc2Vzc2lvbl9saXN0GB4gASgLMhoucGlyYy52MWFscGhhMi5TZXNzaW9uTGlzdEgAEjgKD3Nlc3Npb25fdXBkYXRlZBgfIAEoCzIdLnBpcmMudjFhbHBoYTIuU2Vzc2lvblVwZGF0ZWRIABI0Cg1zZXNzaW9uX2VuZGVkGCAgASgLMhsucGlyYy52MWFscGhhMi5TZXNzaW9uRW5kZWRIABIpCgdkZXZpY2VzGCEgASgLMhYucGlyYy52MWFscGhhMi5EZXZpY2VzSAASMgoMcHVibGlzaF9saXN0GDwgASgLMhoucGlyYy52MWFscGhhMi5QdWJsaXNoTGlzdEgAEiMKBGxpc3QYPSABKAsyEy5waXJjLnYxYWxwaGEyLkxpc3RIABIyCgxvcGVuX2NoYW5uZWwYKSABKAsyGi5waXJjLnYxYWxwaGEyLk9wZW5DaGFubmVsSAASNgoOY2hhbm5lbF9vcGVuZWQYKiABKAsyHC5waXJjLnYxYWxwaGEyLkNoYW5uZWxPcGVuZWRIABI4Cg9jaGFubmVsX21lc3NhZ2UYKyABKAsyHS5waXJjLnYxYWxwaGEyLkNoYW5uZWxNZXNzYWdlSAASNAoNY2xvc2VfY2hhbm5lbBgsIAEoCzIbLnBpcmMudjFhbHBoYTIuQ2xvc2VDaGFubmVsSAASNAoNcHVibGlzaF9uYW1lcxg+IAEoCzIbLnBpcmMudjFhbHBoYTIuUHVibGlzaE5hbWVzSAASNAoNZmV0Y2hfbm90aWNlcxg/IAEoCzIbLnBpcmMudjFhbHBoYTIuRmV0Y2hOb3RpY2VzSAASKQoHbm90aWNlcxhAIAEoCzIWLnBpcmMudjFhbHBoYTIuTm90aWNlc0gAEiMKBGRvbmUYTyABKAsyEy5waXJjLnYxYWxwaGEyLkRvbmVIABIsCglqb2luX3dhaXQYUCABKAsyFy5waXJjLnYxYWxwaGEyLkpvaW5XYWl0SAASMAoLam9pbl9sb29rdXAYUSABKAsyGS5waXJjLnYxYWxwaGEyLkpvaW5Mb29rdXBIABIwCgtqb2luX3BhaXJlZBhSIAEoCzIZLnBpcmMudjFhbHBoYTIuSm9pblBhaXJlZEgAEjIKDGpvaW5fbWVzc2FnZRhTIAEoCzIaLnBpcmMudjFhbHBoYTIuSm9pbk1lc3NhZ2VIABIuCgpqb2luX2VuZGVkGFQgASgLMhgucGlyYy52MWFscGhhMi5Kb2luRW5kZWRIABIoCgdzaWduX3VwGFogASgLMhUucGlyYy52MWFscGhhMi5TaWduVXBIABIsCglzaWduZWRfdXAYWyABKAsyFy5waXJjLnYxYWxwaGEyLlNpZ25lZFVwSAASNgoOZGVsZXRlX2FjY291bnQYXCABKAsyHC5waXJjLnYxYWxwaGEyLkRlbGV0ZUFjY291bnRIABI0Cg1yZWdpc3Rlcl9wdXNoGF0gASgLMhsucGlyYy52MWFscGhhMi5SZWdpc3RlclB1c2hIABI4Cg91bnJlZ2lzdGVyX3B1c2gYXiABKAsyHS5waXJjLnYxYWxwaGEyLlVucmVnaXN0ZXJQdXNoSAASPgoScmVuZXdfc3Vic2NyaXB0aW9uGF8gASgLMiAucGlyYy52MWFscGhhMi5SZW5ld1N1YnNjcmlwdGlvbkgAEjIKDGNoZWNrX2ludml0ZRhgIAEoCzIaLnBpcmMudjFhbHBoYTIuQ2hlY2tJbnZpdGVIABI2Cg5pbnZpdGVfY2hlY2tlZBhhIAEoCzIcLnBpcmMudjFhbHBoYTIuSW52aXRlQ2hlY2tlZEgAEiUKBWVycm9yGDIgASgLMhQucGlyYy52MWFscGhhMS5FcnJvckgAQgYKBGJvZHlKBAgMEA1KBAgVEBZKBAgWEBdKBAgoEClKBAhGEE9SBmF0dGFjaFIGZGV0YWNoUgZyb3V0ZWRSDnB1Ymxpc2hfYnVuZGxlUg9wdWJsaXNoX3ZlcnNpb25SEnB1Ymxpc2hfd2l0aGRyYXdhbFIMZ2V0X3ZlcnNpb25zUgh2ZXJzaW9uc1IPcHVibGlzaF9wcmVfa2V5UghwcmVfa2V5c1IOcHVibGlzaF9sYWJlbHNSF3B1Ymxpc2hfbGFiZWxfa2V5X3dyYXBzUgtsYWJlbF9zdGF0ZSKUAQoFSGVsbG8SOAoQcHJvdG9jb2xfdmVyc2lvbhgBIAEoDjIeLnBpcmMudjFhbHBoYTIuUHJvdG9jb2xWZXJzaW9uEhIKCnB1YmxpY19rZXkYAiABKAwSEgoKYWNjb3VudF9pZBgDIAEoDBIUCgxsaXN0X2NvdW50ZXIYBCABKAQSEwoLaW5zdGFuY2VfaWQYBSABKAkiGgoJQ2hhbGxlbmdlEg0KBW5vbmNlGAEgASgMIhkKBEF1dGgSEQoJc2lnbmF0dXJlGAEgASgMIogCCgdXZWxjb21lEjgKEHByb3RvY29sX3ZlcnNpb24YASABKA4yHi5waXJjLnYxYWxwaGEyLlByb3RvY29sVmVyc2lvbhIXCg9tYXhfZnJhbWVfYnl0ZXMYAiABKA0SJwoEcm9sZRgDIAEoDjIZLnBpcmMudjFhbHBoYTIuRGV2aWNlUm9sZRIOCgZsb2NrZWQYBSABKAgSOQoNc3Vic2NyaXB0aW9ucxgGIAMoCzIiLnBpcmMudjFhbHBoYTIuQWNjb3VudFN1YnNjcmlwdGlvbhIUCgxsaXN0X2NvdW50ZXIYByABKAQSDAoEbGlzdBgIIAEoDEoECAQQBVIMbGlzdF92ZXJzaW9uIp8BChNBY2NvdW50U3Vic2NyaXB0aW9uEi8KBXN0b3JlGAEgASgOMiAucGlyYy52MWFscGhhMi5TdWJzY3JpcHRpb25TdG9yZRIoCgRlbmRzGAIgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIOCgZyZW5ld3MYAyABKAgSDQoFdHJpYWwYBCABKAgSDgoGbGFwc2VkGAUgASgIIjMKClNlYWxlZENvcHkSFQoNcmVjaXBpZW50X2tleRgBIAEoDBIOCgZzZWFsZWQYAiABKAwixAEKD1Nlc3Npb25Bbm5vdW5jZRIqCgdzZXNzaW9uGAEgASgLMhkucGlyYy52MWFscGhhMS5TZXNzaW9uUmVmEgwKBHB1c2gYBCABKAgSMAoNYW5ub3VuY2VtZW50cxgFIAMoCzIZLnBpcmMudjFhbHBoYTIuU2VhbGVkQ29weRIqCgdub3RpY2VzGAYgAygLMhkucGlyYy52MWFscGhhMi5TZWFsZWRDb3B5SgQIAhADSgQIAxAEUgRrZXlzUgdwYXlsb2FkIjgKClNlc3Npb25FbmQSKgoHc2Vzc2lvbhgBIAEoCzIZLnBpcmMudjFhbHBoYTEuU2Vzc2lvblJlZiITChFTdWJzY3JpYmVTZXNzaW9ucyKmAQoMU2Vzc2lvbkVudHJ5EioKB3Nlc3Npb24YASABKAsyGS5waXJjLnYxYWxwaGExLlNlc3Npb25SZWYSMAoMYW5ub3VuY2VkX2F0GAQgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIOCgZzZWFsZWQYBiABKAxKBAgCEANKBAgDEARKBAgFEAZSBGtleXNSB3BheWxvYWRSB2J1bmRsZXMiSgoLU2Vzc2lvbkxpc3QSLQoIc2Vzc2lvbnMYASADKAsyGy5waXJjLnYxYWxwaGEyLlNlc3Npb25FbnRyeRIMCgRtb3JlGAIgASgIIjwKDlNlc3Npb25VcGRhdGVkEioKBWVudHJ5GAEgASgLMhsucGlyYy52MWFscGhhMi5TZXNzaW9uRW50cnkiOgoMU2Vzc2lvbkVuZGVkEioKB3Nlc3Npb24YASABKAsyGS5waXJjLnYxYWxwaGExLlNlc3Npb25SZWYiDgoMV2F0Y2hEZXZpY2VzIm8KDERldmljZVN0YXR1cxISCgpwdWJsaWNfa2V5GAEgASgMEg4KBm9ubGluZRgCIAEoCBItCglsYXN0X3NlZW4YAyABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEgwKBHB1c2gYBCABKAgiRgoHRGV2aWNlcxIsCgdkZXZpY2VzGAEgAygLMhsucGlyYy52MWFscGhhMi5EZXZpY2VTdGF0dXMSDQoFbmFtZXMYAiABKAwiTQoMUHVibGlzaE5hbWVzEhIKCnJlcXVlc3RfaWQYASABKAkSKQoGY29waWVzGAIgAygLMhkucGlyYy52MWFscGhhMi5TZWFsZWRDb3B5IiIKDEZldGNoTm90aWNlcxISCgpyZXF1ZXN0X2lkGAEgASgJIlkKB05vdGljZXMSEgoKcmVxdWVzdF9pZBgBIAEoCRIsCgdub3RpY2VzGAIgAygLMhsucGlyYy52MWFscGhhMi5TdG9yZWROb3RpY2USDAoEbW9yZRgDIAEoCCJ5CgxTdG9yZWROb3RpY2USKgoHc2Vzc2lvbhgBIAEoCzIZLnBpcmMudjFhbHBoYTEuU2Vzc2lvblJlZhIOCgZzZWFsZWQYAiABKAwSLQoJc3RvcmVkX2F0GAMgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcCJtCgtPcGVuQ2hhbm5lbBISCgpyZXF1ZXN0X2lkGAEgASgJEhAKCGhvc3Rfa2V5GAIgASgMEhMKC2luc3RhbmNlX2lkGAMgASgJEg8KB21lc3NhZ2UYBCABKAwSEgoKY2hhbm5lbF9pZBgFIAEoBCI3Cg1DaGFubmVsT3BlbmVkEhIKCnJlcXVlc3RfaWQYASABKAkSEgoKY2hhbm5lbF9pZBgCIAEoBCI1Cg5DaGFubmVsTWVzc2FnZRISCgpjaGFubmVsX2lkGAEgASgEEg8KB21lc3NhZ2UYAiABKAwiSgoMQ2xvc2VDaGFubmVsEhIKCmNoYW5uZWxfaWQYASABKAQSJgoEY29kZRgCIAEoDjIYLnBpcmMudjFhbHBoYTEuRXJyb3JDb2RlIhoKBERvbmUSEgoKcmVxdWVzdF9pZBgBIAEoCSJLCghKb2luV2FpdBIOCgZsb29rdXAYASABKAkSLwoLYXR0ZXN0YXRpb24YAiABKAsyGi5waXJjLnYxYWxwaGEyLkF0dGVzdGF0aW9uIjAKCkpvaW5Mb29rdXASEgoKcmVxdWVzdF9pZBgBIAEoCRIOCgZsb29rdXAYAiABKAkiMQoKSm9pblBhaXJlZBISCgpyZXF1ZXN0X2lkGAEgASgJEg8KB2pvaW5faWQYAiABKAkiLAoLSm9pbk1lc3NhZ2USDwoHam9pbl9pZBgBIAEoCRIMCgRzdGVwGAIgASgMIhwKCUpvaW5FbmRlZBIPCgdqb2luX2lkGAEgASgJIn8KBlNpZ25VcBISCgpyZXF1ZXN0X2lkGAEgASgJEi8KC2F0dGVzdGF0aW9uGAMgASgLMhoucGlyYy52MWFscGhhMi5BdHRlc3RhdGlvbhITCgtpbnZpdGVfY29kZRgEIAEoCRIMCgRsaXN0GAUgASgMSgQIAhADUgd2ZXJzaW9uIjYKC0NoZWNrSW52aXRlEhIKCnJlcXVlc3RfaWQYASABKAkSEwoLaW52aXRlX2NvZGUYAiABKAkisgEKDUludml0ZUNoZWNrZWQSEgoKcmVxdWVzdF9pZBgBIAEoCRInCgRtb2RlGAIgASgOMhkucGlyYy52MWFscGhhMi5TaWduVXBNb2RlEg0KBXZhbGlkGAMgASgIEg4KBnJldmlldxgEIAEoCBIUCgxsYXVuY2hfb2ZmZXIYBSABKAgSGAoQYXBwbGVfb2ZmZXJfY29kZRgGIAEoCRIVCg1wbGF5X29mZmVyX2lkGAcgASgJInkKCFNpZ25lZFVwEhIKCnJlcXVlc3RfaWQYASABKAkSEgoKYWNjb3VudF9pZBgCIAEoDBIUCgxsYXVuY2hfb2ZmZXIYAyABKAgSGAoQYXBwbGVfb2ZmZXJfY29kZRgEIAEoCRIVCg1wbGF5X29mZmVyX2lkGAUgASgJIi8KC1B1Ymxpc2hMaXN0EhIKCnJlcXVlc3RfaWQYASABKAkSDAoEbGlzdBgCIAEoDCIUCgRMaXN0EgwKBGxpc3QYASABKAwiowEKC0F0dGVzdGF0aW9uEi4KCmFwcF9hdHRlc3QYASABKAsyGC5waXJjLnYxYWxwaGEyLkFwcEF0dGVzdEgAEjYKDnBsYXlfaW50ZWdyaXR5GAIgASgLMhwucGlyYy52MWFscGhhMi5QbGF5SW50ZWdyaXR5SAASDgoEdGVzdBgDIAEoDEgAEhQKDHN1YnNjcmlwdGlvbhgEIAEoCUIGCgRraW5kIjAKCUFwcEF0dGVzdBIOCgZrZXlfaWQYASABKAwSEwoLYXR0ZXN0YXRpb24YAiABKAwiHgoNUGxheUludGVncml0eRINCgV0b2tlbhgBIAEoCSJuChFSZW5ld1N1YnNjcmlwdGlvbhISCgpyZXF1ZXN0X2lkGAEgASgJEh8KFWFwcF9zdG9yZV90cmFuc2FjdGlvbhgCIAEoCUgAEhsKEWdvb2dsZV9wbGF5X3Rva2VuGAMgASgJSABCBwoFcHJvb2YiIwoNRGVsZXRlQWNjb3VudBISCgpyZXF1ZXN0X2lkGAEgASgJIjIKDFJlZ2lzdGVyUHVzaBISCgpyZXF1ZXN0X2lkGAEgASgJEg4KBmhhbmRsZRgCIAEoCSIkCg5VbnJlZ2lzdGVyUHVzaBISCgpyZXF1ZXN0X2lkGAEgASgJKlIKD1Byb3RvY29sVmVyc2lvbhIgChxQUk9UT0NPTF9WRVJTSU9OX1VOU1BFQ0lGSUVEEAASHQoZUFJPVE9DT0xfVkVSU0lPTl9WMUFMUEhBMhACKnIKCkRldmljZVJvbGUSGwoXREVWSUNFX1JPTEVfVU5TUEVDSUZJRUQQABIUChBERVZJQ0VfUk9MRV9IT1NUEAESFgoSREVWSUNFX1JPTEVfQ0xJRU5UEAISGQoVREVWSUNFX1JPTEVfUkVBRF9PTkxZEAMquQEKEVN1YnNjcmlwdGlvblN0b3JlEiIKHlNVQlNDUklQVElPTl9TVE9SRV9VTlNQRUNJRklFRBAAEiAKHFNVQlNDUklQVElPTl9TVE9SRV9BUFBfU1RPUkUQARIiCh5TVUJTQ1JJUFRJT05fU1RPUkVfR09PR0xFX1BMQVkQAhIbChdTVUJTQ1JJUFRJT05fU1RPUkVfVEVTVBADEh0KGVNVQlNDUklQVElPTl9TVE9SRV9SRVZJRVcQBCpzCgpTaWduVXBNb2RlEhwKGFNJR05fVVBfTU9ERV9VTlNQRUNJRklFRBAAEhUKEVNJR05fVVBfTU9ERV9PUEVOEAESFwoTU0lHTl9VUF9NT0RFX0lOVklURRACEhcKE1NJR05fVVBfTU9ERV9DTE9TRUQQA0KrAQoRY29tLnBpcmMudjFhbHBoYTJCClJlbGF5UHJvdG9QAVo1cGlyYy5kZXYvcmVsYXkvaW50ZXJuYWwvcGIvcGlyYy92MWFscGhhMjtwaXJjdjFhbHBoYTKiAgNQWFiqAg1QaXJjLlYxYWxwaGEyygINUGlyY1xWMWFscGhhMuICGVBpcmNcVjFhbHBoYTJcR1BCTWV0YWRhdGHqAg5QaXJjOjpWMWFscGhhMmIGcHJvdG8z", [file_google_protobuf_timestamp, file_pirc_v1alpha1_common]);
+var file_pirc_v1alpha2_relay = /* @__PURE__ */ fileDesc("ChlwaXJjL3YxYWxwaGEyL3JlbGF5LnByb3RvEg1waXJjLnYxYWxwaGEyIqwQCgVGcmFtZRIlCgVoZWxsbxgBIAEoCzIULnBpcmMudjFhbHBoYTIuSGVsbG9IABItCgljaGFsbGVuZ2UYAiABKAsyGC5waXJjLnYxYWxwaGEyLkNoYWxsZW5nZUgAEiMKBGF1dGgYAyABKAsyEy5waXJjLnYxYWxwaGEyLkF1dGhIABIpCgd3ZWxjb21lGAQgASgLMhYucGlyYy52MWFscGhhMi5XZWxjb21lSAASOgoQc2Vzc2lvbl9hbm5vdW5jZRgKIAEoCzIeLnBpcmMudjFhbHBoYTIuU2Vzc2lvbkFubm91bmNlSAASMAoLc2Vzc2lvbl9lbmQYCyABKAsyGS5waXJjLnYxYWxwaGEyLlNlc3Npb25FbmRIABI0Cg1pbnN0YW5jZV9nb25lGA0gASgLMhsucGlyYy52MWFscGhhMi5JbnN0YW5jZUdvbmVIABI+ChJzdWJzY3JpYmVfc2Vzc2lvbnMYFCABKAsyIC5waXJjLnYxYWxwaGEyLlN1YnNjcmliZVNlc3Npb25zSAASNAoNd2F0Y2hfZGV2aWNlcxgXIAEoCzIbLnBpcmMudjFhbHBoYTIuV2F0Y2hEZXZpY2VzSAASMgoMc2Vzc2lvbl9saXN0GB4gASgLMhoucGlyYy52MWFscGhhMi5TZXNzaW9uTGlzdEgAEjgKD3Nlc3Npb25fdXBkYXRlZBgfIAEoCzIdLnBpcmMudjFhbHBoYTIuU2Vzc2lvblVwZGF0ZWRIABI0Cg1zZXNzaW9uX2VuZGVkGCAgASgLMhsucGlyYy52MWFscGhhMi5TZXNzaW9uRW5kZWRIABIpCgdkZXZpY2VzGCEgASgLMhYucGlyYy52MWFscGhhMi5EZXZpY2VzSAASMgoMcHVibGlzaF9saXN0GDwgASgLMhoucGlyYy52MWFscGhhMi5QdWJsaXNoTGlzdEgAEiMKBGxpc3QYPSABKAsyEy5waXJjLnYxYWxwaGEyLkxpc3RIABIyCgxvcGVuX2NoYW5uZWwYKSABKAsyGi5waXJjLnYxYWxwaGEyLk9wZW5DaGFubmVsSAASNgoOY2hhbm5lbF9vcGVuZWQYKiABKAsyHC5waXJjLnYxYWxwaGEyLkNoYW5uZWxPcGVuZWRIABI4Cg9jaGFubmVsX21lc3NhZ2UYKyABKAsyHS5waXJjLnYxYWxwaGEyLkNoYW5uZWxNZXNzYWdlSAASNAoNY2xvc2VfY2hhbm5lbBgsIAEoCzIbLnBpcmMudjFhbHBoYTIuQ2xvc2VDaGFubmVsSAASNAoNcHVibGlzaF9uYW1lcxg+IAEoCzIbLnBpcmMudjFhbHBoYTIuUHVibGlzaE5hbWVzSAASNAoNZmV0Y2hfbm90aWNlcxg/IAEoCzIbLnBpcmMudjFhbHBoYTIuRmV0Y2hOb3RpY2VzSAASKQoHbm90aWNlcxhAIAEoCzIWLnBpcmMudjFhbHBoYTIuTm90aWNlc0gAEiMKBGRvbmUYTyABKAsyEy5waXJjLnYxYWxwaGEyLkRvbmVIABIsCglqb2luX3dhaXQYUCABKAsyFy5waXJjLnYxYWxwaGEyLkpvaW5XYWl0SAASMAoLam9pbl9sb29rdXAYUSABKAsyGS5waXJjLnYxYWxwaGEyLkpvaW5Mb29rdXBIABIwCgtqb2luX3BhaXJlZBhSIAEoCzIZLnBpcmMudjFhbHBoYTIuSm9pblBhaXJlZEgAEjIKDGpvaW5fbWVzc2FnZRhTIAEoCzIaLnBpcmMudjFhbHBoYTIuSm9pbk1lc3NhZ2VIABIuCgpqb2luX2VuZGVkGFQgASgLMhgucGlyYy52MWFscGhhMi5Kb2luRW5kZWRIABIoCgdzaWduX3VwGFogASgLMhUucGlyYy52MWFscGhhMi5TaWduVXBIABIsCglzaWduZWRfdXAYWyABKAsyFy5waXJjLnYxYWxwaGEyLlNpZ25lZFVwSAASNgoOZGVsZXRlX2FjY291bnQYXCABKAsyHC5waXJjLnYxYWxwaGEyLkRlbGV0ZUFjY291bnRIABI0Cg1yZWdpc3Rlcl9wdXNoGF0gASgLMhsucGlyYy52MWFscGhhMi5SZWdpc3RlclB1c2hIABI4Cg91bnJlZ2lzdGVyX3B1c2gYXiABKAsyHS5waXJjLnYxYWxwaGEyLlVucmVnaXN0ZXJQdXNoSAASPgoScmVuZXdfc3Vic2NyaXB0aW9uGF8gASgLMiAucGlyYy52MWFscGhhMi5SZW5ld1N1YnNjcmlwdGlvbkgAEjIKDGNoZWNrX2ludml0ZRhgIAEoCzIaLnBpcmMudjFhbHBoYTIuQ2hlY2tJbnZpdGVIABI2Cg5pbnZpdGVfY2hlY2tlZBhhIAEoCzIcLnBpcmMudjFhbHBoYTIuSW52aXRlQ2hlY2tlZEgAEiUKBWVycm9yGDIgASgLMhQucGlyYy52MWFscGhhMS5FcnJvckgAQgYKBGJvZHlKBAgMEA1KBAgVEBZKBAgWEBdKBAgoEClKBAhGEE9SBmF0dGFjaFIGZGV0YWNoUgZyb3V0ZWRSDnB1Ymxpc2hfYnVuZGxlUg9wdWJsaXNoX3ZlcnNpb25SEnB1Ymxpc2hfd2l0aGRyYXdhbFIMZ2V0X3ZlcnNpb25zUgh2ZXJzaW9uc1IPcHVibGlzaF9wcmVfa2V5UghwcmVfa2V5c1IOcHVibGlzaF9sYWJlbHNSF3B1Ymxpc2hfbGFiZWxfa2V5X3dyYXBzUgtsYWJlbF9zdGF0ZSKrAQoFSGVsbG8SOAoQcHJvdG9jb2xfdmVyc2lvbhgBIAEoDjIeLnBpcmMudjFhbHBoYTIuUHJvdG9jb2xWZXJzaW9uEhIKCnB1YmxpY19rZXkYAiABKAwSEgoKYWNjb3VudF9pZBgDIAEoDBIUCgxsaXN0X2NvdW50ZXIYBCABKAQSEwoLaW5zdGFuY2VfaWQYBSABKAkSFQoNaG9zdF9lbmRwb2ludBgGIAEoCCIaCglDaGFsbGVuZ2USDQoFbm9uY2UYASABKAwiGQoEQXV0aBIRCglzaWduYXR1cmUYASABKAwioAIKB1dlbGNvbWUSOAoQcHJvdG9jb2xfdmVyc2lvbhgBIAEoDjIeLnBpcmMudjFhbHBoYTIuUHJvdG9jb2xWZXJzaW9uEhcKD21heF9mcmFtZV9ieXRlcxgCIAEoDRInCgRyb2xlGAMgASgOMhkucGlyYy52MWFscGhhMi5EZXZpY2VSb2xlEg4KBmxvY2tlZBgFIAEoCBI5Cg1zdWJzY3JpcHRpb25zGAYgAygLMiIucGlyYy52MWFscGhhMi5BY2NvdW50U3Vic2NyaXB0aW9uEhQKDGxpc3RfY291bnRlchgHIAEoBBIMCgRsaXN0GAggASgMEhYKDmhvc3RfZW5kcG9pbnRzGAkgASgISgQIBBAFUgxsaXN0X3ZlcnNpb24inwEKE0FjY291bnRTdWJzY3JpcHRpb24SLwoFc3RvcmUYASABKA4yIC5waXJjLnYxYWxwaGEyLlN1YnNjcmlwdGlvblN0b3JlEigKBGVuZHMYAiABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEg4KBnJlbmV3cxgDIAEoCBINCgV0cmlhbBgEIAEoCBIOCgZsYXBzZWQYBSABKAgiMwoKU2VhbGVkQ29weRIVCg1yZWNpcGllbnRfa2V5GAEgASgMEg4KBnNlYWxlZBgCIAEoDCLEAQoPU2Vzc2lvbkFubm91bmNlEioKB3Nlc3Npb24YASABKAsyGS5waXJjLnYxYWxwaGExLlNlc3Npb25SZWYSDAoEcHVzaBgEIAEoCBIwCg1hbm5vdW5jZW1lbnRzGAUgAygLMhkucGlyYy52MWFscGhhMi5TZWFsZWRDb3B5EioKB25vdGljZXMYBiADKAsyGS5waXJjLnYxYWxwaGEyLlNlYWxlZENvcHlKBAgCEANKBAgDEARSBGtleXNSB3BheWxvYWQiOAoKU2Vzc2lvbkVuZBIqCgdzZXNzaW9uGAEgASgLMhkucGlyYy52MWFscGhhMS5TZXNzaW9uUmVmIiMKDEluc3RhbmNlR29uZRITCgtpbnN0YW5jZV9pZBgBIAEoCSITChFTdWJzY3JpYmVTZXNzaW9ucyLAAQoMU2Vzc2lvbkVudHJ5EioKB3Nlc3Npb24YASABKAsyGS5waXJjLnYxYWxwaGExLlNlc3Npb25SZWYSMAoMYW5ub3VuY2VkX2F0GAQgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIOCgZzZWFsZWQYBiABKAwSGAoQaG9zdF9pbnN0YW5jZV9pZBgHIAEoCUoECAIQA0oECAMQBEoECAUQBlIEa2V5c1IHcGF5bG9hZFIHYnVuZGxlcyJKCgtTZXNzaW9uTGlzdBItCghzZXNzaW9ucxgBIAMoCzIbLnBpcmMudjFhbHBoYTIuU2Vzc2lvbkVudHJ5EgwKBG1vcmUYAiABKAgiPAoOU2Vzc2lvblVwZGF0ZWQSKgoFZW50cnkYASABKAsyGy5waXJjLnYxYWxwaGEyLlNlc3Npb25FbnRyeSI6CgxTZXNzaW9uRW5kZWQSKgoHc2Vzc2lvbhgBIAEoCzIZLnBpcmMudjFhbHBoYTEuU2Vzc2lvblJlZiIOCgxXYXRjaERldmljZXMiigEKDERldmljZVN0YXR1cxISCgpwdWJsaWNfa2V5GAEgASgMEg4KBm9ubGluZRgCIAEoCBItCglsYXN0X3NlZW4YAyABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEgwKBHB1c2gYBCABKAgSGQoRaG9zdF9pbnN0YW5jZV9pZHMYBSADKAkiRgoHRGV2aWNlcxIsCgdkZXZpY2VzGAEgAygLMhsucGlyYy52MWFscGhhMi5EZXZpY2VTdGF0dXMSDQoFbmFtZXMYAiABKAwiTQoMUHVibGlzaE5hbWVzEhIKCnJlcXVlc3RfaWQYASABKAkSKQoGY29waWVzGAIgAygLMhkucGlyYy52MWFscGhhMi5TZWFsZWRDb3B5IiIKDEZldGNoTm90aWNlcxISCgpyZXF1ZXN0X2lkGAEgASgJIlkKB05vdGljZXMSEgoKcmVxdWVzdF9pZBgBIAEoCRIsCgdub3RpY2VzGAIgAygLMhsucGlyYy52MWFscGhhMi5TdG9yZWROb3RpY2USDAoEbW9yZRgDIAEoCCJ5CgxTdG9yZWROb3RpY2USKgoHc2Vzc2lvbhgBIAEoCzIZLnBpcmMudjFhbHBoYTEuU2Vzc2lvblJlZhIOCgZzZWFsZWQYAiABKAwSLQoJc3RvcmVkX2F0GAMgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcCKMAQoLT3BlbkNoYW5uZWwSEgoKcmVxdWVzdF9pZBgBIAEoCRIQCghob3N0X2tleRgCIAEoDBITCgtpbnN0YW5jZV9pZBgDIAEoCRIPCgdtZXNzYWdlGAQgASgMEhIKCmNoYW5uZWxfaWQYBSABKAQSHQoVcmVxdWVzdGVkX2luc3RhbmNlX2lkGAYgASgJIjcKDUNoYW5uZWxPcGVuZWQSEgoKcmVxdWVzdF9pZBgBIAEoCRISCgpjaGFubmVsX2lkGAIgASgEIjUKDkNoYW5uZWxNZXNzYWdlEhIKCmNoYW5uZWxfaWQYASABKAQSDwoHbWVzc2FnZRgCIAEoDCJKCgxDbG9zZUNoYW5uZWwSEgoKY2hhbm5lbF9pZBgBIAEoBBImCgRjb2RlGAIgASgOMhgucGlyYy52MWFscGhhMS5FcnJvckNvZGUiGgoERG9uZRISCgpyZXF1ZXN0X2lkGAEgASgJIksKCEpvaW5XYWl0Eg4KBmxvb2t1cBgBIAEoCRIvCgthdHRlc3RhdGlvbhgCIAEoCzIaLnBpcmMudjFhbHBoYTIuQXR0ZXN0YXRpb24iMAoKSm9pbkxvb2t1cBISCgpyZXF1ZXN0X2lkGAEgASgJEg4KBmxvb2t1cBgCIAEoCSIxCgpKb2luUGFpcmVkEhIKCnJlcXVlc3RfaWQYASABKAkSDwoHam9pbl9pZBgCIAEoCSIsCgtKb2luTWVzc2FnZRIPCgdqb2luX2lkGAEgASgJEgwKBHN0ZXAYAiABKAwiHAoJSm9pbkVuZGVkEg8KB2pvaW5faWQYASABKAkifwoGU2lnblVwEhIKCnJlcXVlc3RfaWQYASABKAkSLwoLYXR0ZXN0YXRpb24YAyABKAsyGi5waXJjLnYxYWxwaGEyLkF0dGVzdGF0aW9uEhMKC2ludml0ZV9jb2RlGAQgASgJEgwKBGxpc3QYBSABKAxKBAgCEANSB3ZlcnNpb24iNgoLQ2hlY2tJbnZpdGUSEgoKcmVxdWVzdF9pZBgBIAEoCRITCgtpbnZpdGVfY29kZRgCIAEoCSKyAQoNSW52aXRlQ2hlY2tlZBISCgpyZXF1ZXN0X2lkGAEgASgJEicKBG1vZGUYAiABKA4yGS5waXJjLnYxYWxwaGEyLlNpZ25VcE1vZGUSDQoFdmFsaWQYAyABKAgSDgoGcmV2aWV3GAQgASgIEhQKDGxhdW5jaF9vZmZlchgFIAEoCBIYChBhcHBsZV9vZmZlcl9jb2RlGAYgASgJEhUKDXBsYXlfb2ZmZXJfaWQYByABKAkieQoIU2lnbmVkVXASEgoKcmVxdWVzdF9pZBgBIAEoCRISCgphY2NvdW50X2lkGAIgASgMEhQKDGxhdW5jaF9vZmZlchgDIAEoCBIYChBhcHBsZV9vZmZlcl9jb2RlGAQgASgJEhUKDXBsYXlfb2ZmZXJfaWQYBSABKAkiLwoLUHVibGlzaExpc3QSEgoKcmVxdWVzdF9pZBgBIAEoCRIMCgRsaXN0GAIgASgMIhQKBExpc3QSDAoEbGlzdBgBIAEoDCKjAQoLQXR0ZXN0YXRpb24SLgoKYXBwX2F0dGVzdBgBIAEoCzIYLnBpcmMudjFhbHBoYTIuQXBwQXR0ZXN0SAASNgoOcGxheV9pbnRlZ3JpdHkYAiABKAsyHC5waXJjLnYxYWxwaGEyLlBsYXlJbnRlZ3JpdHlIABIOCgR0ZXN0GAMgASgMSAASFAoMc3Vic2NyaXB0aW9uGAQgASgJQgYKBGtpbmQiMAoJQXBwQXR0ZXN0Eg4KBmtleV9pZBgBIAEoDBITCgthdHRlc3RhdGlvbhgCIAEoDCIeCg1QbGF5SW50ZWdyaXR5Eg0KBXRva2VuGAEgASgJIm4KEVJlbmV3U3Vic2NyaXB0aW9uEhIKCnJlcXVlc3RfaWQYASABKAkSHwoVYXBwX3N0b3JlX3RyYW5zYWN0aW9uGAIgASgJSAASGwoRZ29vZ2xlX3BsYXlfdG9rZW4YAyABKAlIAEIHCgVwcm9vZiIjCg1EZWxldGVBY2NvdW50EhIKCnJlcXVlc3RfaWQYASABKAkiMgoMUmVnaXN0ZXJQdXNoEhIKCnJlcXVlc3RfaWQYASABKAkSDgoGaGFuZGxlGAIgASgJIiQKDlVucmVnaXN0ZXJQdXNoEhIKCnJlcXVlc3RfaWQYASABKAkqUgoPUHJvdG9jb2xWZXJzaW9uEiAKHFBST1RPQ09MX1ZFUlNJT05fVU5TUEVDSUZJRUQQABIdChlQUk9UT0NPTF9WRVJTSU9OX1YxQUxQSEEyEAIqcgoKRGV2aWNlUm9sZRIbChdERVZJQ0VfUk9MRV9VTlNQRUNJRklFRBAAEhQKEERFVklDRV9ST0xFX0hPU1QQARIWChJERVZJQ0VfUk9MRV9DTElFTlQQAhIZChVERVZJQ0VfUk9MRV9SRUFEX09OTFkQAyq5AQoRU3Vic2NyaXB0aW9uU3RvcmUSIgoeU1VCU0NSSVBUSU9OX1NUT1JFX1VOU1BFQ0lGSUVEEAASIAocU1VCU0NSSVBUSU9OX1NUT1JFX0FQUF9TVE9SRRABEiIKHlNVQlNDUklQVElPTl9TVE9SRV9HT09HTEVfUExBWRACEhsKF1NVQlNDUklQVElPTl9TVE9SRV9URVNUEAMSHQoZU1VCU0NSSVBUSU9OX1NUT1JFX1JFVklFVxAEKnMKClNpZ25VcE1vZGUSHAoYU0lHTl9VUF9NT0RFX1VOU1BFQ0lGSUVEEAASFQoRU0lHTl9VUF9NT0RFX09QRU4QARIXChNTSUdOX1VQX01PREVfSU5WSVRFEAISFwoTU0lHTl9VUF9NT0RFX0NMT1NFRBADQqsBChFjb20ucGlyYy52MWFscGhhMkIKUmVsYXlQcm90b1ABWjVwaXJjLmRldi9yZWxheS9pbnRlcm5hbC9wYi9waXJjL3YxYWxwaGEyO3BpcmN2MWFscGhhMqICA1BYWKoCDVBpcmMuVjFhbHBoYTLKAg1QaXJjXFYxYWxwaGEy4gIZUGlyY1xWMWFscGhhMlxHUEJNZXRhZGF0YeoCDlBpcmM6OlYxYWxwaGEyYgZwcm90bzM", [file_google_protobuf_timestamp, file_pirc_v1alpha1_common]);
 var FrameSchema = /* @__PURE__ */ messageDesc(file_pirc_v1alpha2_relay, 0);
 
 // protocol/gen/pirc/v1alpha2/account_pb.ts
@@ -11660,7 +11660,7 @@ var HostedConnection = class {
     if (this.stopped) return;
     this.setState({ kind: "connecting" });
     let phase = "hello";
-    let alive = true;
+    let alive2 = true;
     const account = this.accountId;
     let socket = void 0;
     const mine = () => this.socket === socket && socket !== void 0;
@@ -11669,11 +11669,11 @@ var HostedConnection = class {
         if (!mine()) return;
         this.write(
           create(FrameSchema, {
-            body: { case: "hello", value: { protocolVersion: 2 /* V1ALPHA2 */, publicKey: this.opts.signer.publicKey, accountId: account, listCounter: this.opts.listCounter?.() ?? 0n, instanceId: this.opts.instanceId ?? "" } }
+            body: { case: "hello", value: { protocolVersion: 2 /* V1ALPHA2 */, publicKey: this.opts.signer.publicKey, accountId: account, listCounter: this.opts.listCounter?.() ?? 0n, instanceId: this.opts.instanceId ?? "", hostEndpoint: this.opts.hostEndpoint ?? false } }
           })
         );
       },
-      pong: () => alive = true,
+      pong: () => alive2 = true,
       message: (data) => {
         if (!mine()) return;
         let frame;
@@ -11713,8 +11713,8 @@ var HostedConnection = class {
           const s2 = socket;
           if (s2.ping) {
             this.pingTimer = setInterval(() => {
-              if (!alive) return this.retry("relay stopped answering");
-              alive = false;
+              if (!alive2) return this.retry("relay stopped answering");
+              alive2 = false;
               s2.ping();
             }, this.opts.pingIntervalMs ?? 25e3);
           }
@@ -11802,16 +11802,23 @@ function newSecrets() {
   return { signing: new Uint8Array(randomBytes(KEY_BYTES5)), channel: new Uint8Array(randomBytes(KEY_BYTES5)), box: new Uint8Array(randomBytes(KEY_BYTES5)) };
 }
 function keysOf(s2, scalarmultBase) {
-  const privateKey = createPrivateKey({ key: Buffer.concat([ED25519_PKCS8_PREFIX, Buffer.from(s2.signing)]), format: "der", type: "pkcs8" });
-  const jwk = createPublicKey(privateKey).export({ format: "jwk" });
+  const privateKey = signingPrivateKey(s2.signing);
   return {
-    signingKey: new Uint8Array(Buffer.from(jwk.x, "base64url")),
+    signingKey: signingKeyOf(privateKey),
     sign: (m2) => new Uint8Array(sign(null, m2, privateKey)),
     channelSecret: s2.channel,
     channelKey: scalarmultBase(s2.channel),
     boxSecret: s2.box,
     boxKey: scalarmultBase(s2.box)
   };
+}
+function signingPrivateKey(seed) {
+  return createPrivateKey({ key: Buffer.concat([ED25519_PKCS8_PREFIX, Buffer.from(seed)]), format: "der", type: "pkcs8" });
+}
+function signingKeyOf(seed) {
+  const key2 = seed instanceof Uint8Array ? signingPrivateKey(seed) : seed;
+  const jwk = createPublicKey(key2).export({ format: "jwk" });
+  return new Uint8Array(Buffer.from(jwk.x, "base64url"));
 }
 function selfDevice(k2) {
   return { role: ROLE_COMPUTER, signingKey: k2.signingKey, channelKey: k2.channelKey, boxKey: k2.boxKey, readOnlyKey: new Uint8Array(0), notificationKey: new Uint8Array(0) };
@@ -11867,9 +11874,133 @@ function writeAccount(dir, s2, info, lists) {
 }
 
 // extension/src/config.ts
-import { mkdirSync as mkdirSync2, readFileSync as readFileSync2, renameSync as renameSync2, writeFileSync } from "node:fs";
+import { mkdirSync as mkdirSync3, readFileSync as readFileSync3, renameSync as renameSync3, writeFileSync as writeFileSync2 } from "node:fs";
 import { homedir, hostname } from "node:os";
 import { dirname as dirname2, join as join2 } from "node:path";
+
+// extension/src/pircd/files.ts
+import { execFileSync } from "node:child_process";
+import { linkSync as linkSync2, lstatSync, mkdirSync as mkdirSync2, readFileSync as readFileSync2, realpathSync, renameSync as renameSync2, unlinkSync as unlinkSync2, writeFileSync } from "node:fs";
+function thisSystem(platform = process.platform) {
+  if (platform === "linux") {
+    return {
+      startOf(pid) {
+        try {
+          const stat = readFileSync2(`/proc/${pid}/stat`, "utf8");
+          const fields = stat.slice(stat.lastIndexOf(")") + 2).split(" ");
+          return fields[22 - 3];
+        } catch {
+          return void 0;
+        }
+      },
+      boot: () => readFileSync2("/proc/sys/kernel/random/boot_id", "utf8").trim()
+    };
+  }
+  return {
+    startOf(pid) {
+      try {
+        const out = execFileSync("/bin/ps", ["-o", "lstart=", "-p", String(pid)], { encoding: "utf8", env: { ...process.env, LC_ALL: "C", TZ: "UTC0" }, stdio: ["ignore", "pipe", "ignore"] }).trim();
+        return out || void 0;
+      } catch {
+        return void 0;
+      }
+    },
+    boot: () => execFileSync("/usr/sbin/sysctl", ["-n", "kern.bootsessionuuid"], { encoding: "utf8" }).trim()
+  };
+}
+function processId(pid, sys = thisSystem()) {
+  const start = sys.startOf(pid);
+  return start === void 0 ? void 0 : { pid, start, boot: sys.boot() };
+}
+function alive(id, sys = thisSystem()) {
+  if (id.boot !== sys.boot()) return false;
+  return sys.startOf(id.pid) === id.start;
+}
+function createRecord(path, r2) {
+  const tmp = `${path}.${r2.pid}.${process.hrtime.bigint()}.tmp`;
+  writeFileSync(tmp, JSON.stringify(r2) + "\n", { mode: 384 });
+  try {
+    linkSync2(tmp, path);
+    return true;
+  } catch (e) {
+    if (e.code === "EEXIST") return false;
+    throw e;
+  } finally {
+    unlinkSync2(tmp);
+  }
+}
+function readRecord(path) {
+  let text;
+  try {
+    text = readFileSync2(path, "utf8");
+  } catch (e) {
+    if (e.code === "ENOENT") return void 0;
+    throw e;
+  }
+  try {
+    const r2 = JSON.parse(text);
+    if (typeof r2.pid === "number" && typeof r2.start === "string" && typeof r2.boot === "string") return r2;
+  } catch {
+  }
+  return { pid: 0, start: "", boot: "" };
+}
+var same = (a2, b2) => a2.pid === b2.pid && a2.start === b2.start && a2.boot === b2.boot;
+function removeRecordOf(path, id) {
+  const r2 = readRecord(path);
+  if (!r2 || !same(r2, id)) return false;
+  try {
+    unlinkSync2(path);
+  } catch (e) {
+    if (e.code !== "ENOENT") throw e;
+  }
+  return true;
+}
+var GUARD_TRIES = 100;
+function clearStale(path, sys = thisSystem()) {
+  const r2 = readRecord(path);
+  if (!r2) return true;
+  if (r2.pid && alive(r2, sys)) return false;
+  const me2 = processId(process.pid, sys);
+  if (!me2) return false;
+  const guard = `${path}.clear`;
+  const nap = new Int32Array(new SharedArrayBuffer(4));
+  for (let i2 = 0; !createRecord(guard, me2); i2++) {
+    const g2 = readRecord(guard);
+    if (g2 && !(g2.pid && alive(g2, sys))) removeIfStale(guard, sys);
+    if (i2 >= GUARD_TRIES) return false;
+    Atomics.wait(nap, 0, 0, 1);
+  }
+  try {
+    return removeIfStale(path, sys);
+  } finally {
+    removeRecordOf(guard, me2);
+  }
+}
+function removeIfStale(path, sys) {
+  const now = readRecord(path);
+  if (!now) return true;
+  if (now.pid && alive(now, sys)) return false;
+  const aside = `${path}.${process.pid}.${process.hrtime.bigint()}.aside`;
+  try {
+    renameSync2(path, aside);
+  } catch (e) {
+    if (e.code === "ENOENT") return true;
+    throw e;
+  }
+  const r2 = readRecord(aside);
+  if (r2 && r2.pid && alive(r2, sys)) {
+    try {
+      linkSync2(aside, path);
+    } catch {
+    }
+    unlinkSync2(aside);
+    return false;
+  }
+  unlinkSync2(aside);
+  return true;
+}
+
+// extension/src/config.ts
 function configDir() {
   return join2(process.env.XDG_CONFIG_HOME || join2(homedir(), ".config"), "pirc");
 }
@@ -11878,23 +12009,51 @@ function configPath() {
 }
 function readFile(path) {
   try {
-    return JSON.parse(readFileSync2(path, "utf8"));
+    return JSON.parse(readFileSync3(path, "utf8"));
   } catch (e) {
     if (e.code === "ENOENT") return {};
     throw new Error(`${path}: ${e.message}`);
   }
 }
 function saveRelay(relay) {
-  const { removed: _2, ...f2 } = readFile(configPath());
-  write({ ...f2, relay });
+  updateConfig(({ removed: _2, ...f2 }) => ({ ...f2, relay }), configPath(), true);
 }
 var HOSTED_MARKER = "pirc-e2e:anchor";
-function write(f2) {
-  const path = configPath();
-  mkdirSync2(dirname2(path), { recursive: true, mode: 448 });
+var LOCK_WAIT_MS = 1e4;
+function updateConfig(change, path = configPath(), unlocked = false) {
+  let release = () => {
+  };
+  try {
+    release = lockConfig(path);
+  } catch (e) {
+    if (!unlocked) throw e;
+  }
+  try {
+    rewriteConfig(change, path);
+  } finally {
+    release();
+  }
+}
+function lockConfig(path = configPath()) {
+  mkdirSync3(dirname2(path), { recursive: true, mode: 448 });
+  const lock = `${path}.lock`;
+  const me2 = processId(process.pid);
+  if (!me2) throw new Error("cannot read this process's own start time");
+  const until = Date.now() + LOCK_WAIT_MS;
+  const nap = new Int32Array(new SharedArrayBuffer(4));
+  while (!createRecord(lock, me2)) {
+    clearStale(lock);
+    if (Date.now() > until) throw new Error(`${lock} is held by another process`);
+    Atomics.wait(nap, 0, 0, 20 + Math.random() * 30);
+  }
+  return () => void removeRecordOf(lock, me2);
+}
+function rewriteConfig(change, path = configPath()) {
+  mkdirSync3(dirname2(path), { recursive: true, mode: 448 });
+  const next = change(readFile(path));
   const tmp = `${path}.${process.pid}.tmp`;
-  writeFileSync(tmp, JSON.stringify(f2, null, 2) + "\n", { mode: 384 });
-  renameSync2(tmp, path);
+  writeFileSync2(tmp, JSON.stringify(next, null, 2) + "\n", { mode: 384 });
+  renameSync3(tmp, path);
 }
 
 // relay-client/join.ts
