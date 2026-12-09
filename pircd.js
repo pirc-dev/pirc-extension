@@ -1,4 +1,4 @@
-// PiRC extension-pircd 0.5.2. Third-party code in this file: @bufbuild/protobuf@2.16.0, libsodium-sumo@0.8.4, libsodium-wrappers-sumo@0.8.4, uqr@0.1.3, ws@8.22.0; see NOTICE.
+// PiRC extension-pircd 0.5.3. Third-party code in this file: @bufbuild/protobuf@2.16.0, libsodium-sumo@0.8.4, libsodium-wrappers-sumo@0.8.4, uqr@0.1.3, ws@8.22.0; see NOTICE.
 import { createRequire as __pircCreateRequire } from "node:module";
 const require = __pircCreateRequire(import.meta.url);
 var __create = Object.create;
@@ -11417,7 +11417,7 @@ function pircdSettings(path = configPath(), env = process.env) {
   }
   const fromEnv = env.PIRC_PIRCD === "1" ? true : env.PIRC_PIRCD === "0" ? false : void 0;
   const idle = typeof f2.pircdIdleSeconds === "number" && f2.pircdIdleSeconds >= 0 ? f2.pircdIdleSeconds * 1e3 : PIRCD_IDLE_MS;
-  const enabled = fromEnv ?? f2.pircd === true;
+  const enabled = fromEnv ?? f2.pircd !== false;
   const svc = f2.launcherService;
   return {
     enabled,
@@ -12793,6 +12793,7 @@ var Channels = class {
 // extension/src/hosted.ts
 var ENDED_FILE = "ended";
 var RESCAN_MS = 1e4;
+var LATE_LOG_MS = 1e3;
 var HOSTED_PAYLOAD_BYTES = FRAME_MAX - 4096;
 var utf83 = new TextEncoder();
 var Hosted = class _Hosted {
@@ -12839,6 +12840,9 @@ var Hosted = class _Hosted {
   rescan;
   lastOrdering = 0n;
   over = false;
+  // Late channel messages counted, and the timer that logs them.
+  late = 0;
+  lateTimer;
   /** The account in `dir`, read and checked; throws, saying what is wrong. */
   static async open(dir, sink, opts = {}) {
     const [e2e, noise2] = await Promise.all([load(), load2()]);
@@ -12875,6 +12879,7 @@ var Hosted = class _Hosted {
   }
   stop() {
     clearInterval(this.rescan);
+    clearTimeout(this.lateTimer);
     this.channels.closeAll(7 /* SESSION_GONE */, true);
     this.conn.stop();
     this.staticKey.dispose();
@@ -12928,7 +12933,25 @@ var Hosted = class _Hosted {
     if (this.channels.onFrame(f2)) return;
     const b2 = f2.body;
     if (b2.case === "list") return void this.take(this.lists.offer(b2.value.list), false);
-    if (b2.case === "error") return this.sink.log(`relay: ${b2.value.message}`);
+    if (b2.case === "error") {
+      if (b2.value.code === 6 /* SESSION_NOT_FOUND */ && b2.value.message === "no such channel") return this.lateMessage();
+      return this.sink.log(`relay: ${b2.value.message}`);
+    }
+  }
+  // The relay closed a channel (its client went, or it timed out) while
+  // messages of ours on it were on their way: it answers each with "no
+  // such channel", naming no channel, and tells us of the close. Nothing
+  // is lost that anyone waits for: they are counted and logged as one line.
+  lateMessage() {
+    this.late++;
+    if (this.lateTimer) return;
+    this.lateTimer = setTimeout(() => {
+      this.lateTimer = void 0;
+      const n2 = this.late;
+      this.late = 0;
+      this.sink.log(`relay: ${n2} message${n2 === 1 ? "" : "s"} of ours reached a channel already closed, as when its client goes (no such channel)`);
+    }, LATE_LOG_MS);
+    this.lateTimer.unref?.();
   }
   // A version offered by the relay or a client, after the folder's check.
   take(o2, fromClient) {
@@ -14969,7 +14992,7 @@ var EXIT_RESTART = 75;
 
 // extension/src/pircd-cli.ts
 var DAY_MS2 = 24 * 60 * 60 * 1e3;
-var VERSION = true ? "0.5.2" : "dev";
+var VERSION = true ? "0.5.3" : "dev";
 function main() {
   process.umask(63);
   const config = configPath();
