@@ -1,6 +1,6 @@
 {
   "name": "pirc-extension",
-  "version": "0.5.1",
+  "version": "0.5.2",
   "description": "PiRC: remote control for pi, the coding agent: every session on every machine, on your phone or in a browser",
   "license": "MIT",
   "homepage": "https://pirc.dev",
@@ -11,7 +11,16 @@
   },
   "type": "module",
   "keywords": [
-    "pi-package"
+    "pi-package",
+    "pi",
+    "pi-coding-agent",
+    "coding-agent",
+    "remote-control",
+    "mobile",
+    "notifications",
+    "ios",
+    "android",
+    "end-to-end-encryption"
   ],
   "pi": {
     "extensions": [

@@ -1,4 +1,4 @@
-// PiRC extension-join 0.5.1. Third-party code in this file: @bufbuild/protobuf@2.16.0, libsodium-sumo@0.8.4, libsodium-wrappers-sumo@0.8.4, uqr@0.1.3, ws@8.22.0; see NOTICE.
+// PiRC extension-join 0.5.2. Third-party code in this file: @bufbuild/protobuf@2.16.0, libsodium-sumo@0.8.4, libsodium-wrappers-sumo@0.8.4, uqr@0.1.3, ws@8.22.0; see NOTICE.
 import { createRequire as __pircCreateRequire } from "node:module";
 const require = __pircCreateRequire(import.meta.url);
 var __create = Object.create;
@@ -12081,7 +12081,6 @@ var DeviceJoin = class {
         if (this.over || this.expired()) return;
         if (s2.kind === "refused") this.fail(`the relay refused: ${s2.reason}`);
         else if (s2.kind === "ready") {
-          if (this.joinId) return this.fail("the connection to the relay was lost; start the join again");
           this.send({ case: "joinWait", value: { lookup: this.lookup } });
           d2.onWaiting?.();
         } else if (s2.kind === "unsupported") this.fail(`the relay: ${s2.reason}`);
@@ -12099,6 +12098,10 @@ var DeviceJoin = class {
   handshake;
   transport;
   step = 0;
+  // The last step sent and received: sent again on coming back, as it may
+  // have been lost with the connection; the relay drops it if not.
+  lastSent;
+  lastReceived;
   timer;
   settle;
   chain = Promise.resolve();
@@ -12128,6 +12131,10 @@ var DeviceJoin = class {
   send(body) {
     this.conn.send(create(FrameSchema, { body }));
   }
+  sendStep(step) {
+    this.lastSent = step;
+    this.send({ case: "joinMessage", value: { joinId: this.joinId, step } });
+  }
   finish() {
     this.over = true;
     clearTimeout(this.timer);
@@ -12147,6 +12154,10 @@ var DeviceJoin = class {
       case "error":
         return this.fail(`the relay: ${b2.value.message || "refused the join"}`);
       case "joinPaired":
+        if (this.joinId === b2.value.joinId) {
+          if (this.lastSent) this.send({ case: "joinMessage", value: { joinId: this.joinId, step: this.lastSent } });
+          return;
+        }
         if (this.joinId) return this.fail("the relay paired the join twice");
         this.joinId = b2.value.joinId;
         this.handshake = this.d.noise.xxpsk3Responder({ staticKey: this.d.staticKey, prologue: joinPrologue(this.lookup), psk: this.secret });
@@ -12154,6 +12165,8 @@ var DeviceJoin = class {
         return;
       case "joinMessage":
         if (b2.value.joinId !== this.joinId || !this.joinId) return this.fail("a step of another join");
+        if (this.lastReceived && sameBytes(this.lastReceived, b2.value.step)) return;
+        this.lastReceived = b2.value.step;
         this.chain = this.chain.then(() => this.onStep(b2.value.step)).catch((e) => this.fail(e.message));
         return;
       case "joinEnded":
@@ -12169,7 +12182,7 @@ var DeviceJoin = class {
       if (!r1.ok) return this.fail("the phone's first message did not check out");
       const r2 = await this.handshake.writeMessage();
       if (!r2.ok) return this.fail("the handshake failed");
-      return this.send({ case: "joinMessage", value: { joinId: this.joinId, step: r2.message } });
+      return this.sendStep(r2.message);
     }
     if (n2 === 1) {
       const r3 = await this.handshake.readMessage(step);
@@ -12181,7 +12194,7 @@ var DeviceJoin = class {
       if (this.over) return;
       const sent = transport.send(makeOffer(this.d.self, transport.handshakeHash, () => signature));
       if (!sent.ok) return this.fail("the handshake failed");
-      return this.send({ case: "joinMessage", value: { joinId: this.joinId, step: sent.message } });
+      return this.sendStep(sent.message);
     }
     if (n2 === 2) {
       const r2 = this.transport.receive(step);
@@ -12222,6 +12235,9 @@ var DeviceJoin = class {
     };
   }
 };
+function sameBytes(a2, b2) {
+  return a2.length === b2.length && a2.every((v2, i2) => v2 === b2[i2]);
+}
 
 // node_modules/.pnpm/uqr@0.1.3/node_modules/uqr/dist/index.mjs
 var QrCodeDataType = /* @__PURE__ */ ((QrCodeDataType2) => {
