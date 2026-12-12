@@ -1,4 +1,4 @@
-// PiRC extension 0.5.3. Third-party code in this file: @bufbuild/protobuf@2.16.0, libsodium-sumo@0.8.4, libsodium-wrappers-sumo@0.8.4, uqr@0.1.3, ws@8.22.0; see NOTICE.
+// PiRC extension 0.6.0. Third-party code in this file: @bufbuild/protobuf@2.16.0, libsodium-sumo@0.8.4, libsodium-wrappers-sumo@0.8.4, uqr@0.1.3, ws@8.22.0; see NOTICE.
 import { createRequire as __pircCreateRequire } from "node:module";
 const require = __pircCreateRequire(import.meta.url);
 var __create = Object.create;
@@ -313,30 +313,30 @@ var require_permessage_deflate = __commonJS({
        */
       acceptAsServer(offers) {
         const opts = this._options;
-        const accepted2 = offers.find((params) => {
+        const accepted3 = offers.find((params) => {
           if (opts.serverNoContextTakeover === false && params.server_no_context_takeover || params.server_max_window_bits && (opts.serverMaxWindowBits === false || typeof opts.serverMaxWindowBits === "number" && opts.serverMaxWindowBits > params.server_max_window_bits) || typeof opts.clientMaxWindowBits === "number" && (typeof params.client_max_window_bits === "number" ? opts.clientMaxWindowBits > params.client_max_window_bits : !params.client_max_window_bits)) {
             return false;
           }
           return true;
         });
-        if (!accepted2) {
+        if (!accepted3) {
           throw new Error("None of the extension offers can be accepted");
         }
         if (opts.serverNoContextTakeover) {
-          accepted2.server_no_context_takeover = true;
+          accepted3.server_no_context_takeover = true;
         }
         if (opts.clientNoContextTakeover) {
-          accepted2.client_no_context_takeover = true;
+          accepted3.client_no_context_takeover = true;
         }
         if (typeof opts.serverMaxWindowBits === "number") {
-          accepted2.server_max_window_bits = opts.serverMaxWindowBits;
+          accepted3.server_max_window_bits = opts.serverMaxWindowBits;
         }
         if (typeof opts.clientMaxWindowBits === "number") {
-          accepted2.client_max_window_bits = opts.clientMaxWindowBits;
-        } else if (accepted2.client_max_window_bits === true || opts.clientMaxWindowBits === false) {
-          delete accepted2.client_max_window_bits;
+          accepted3.client_max_window_bits = opts.clientMaxWindowBits;
+        } else if (accepted3.client_max_window_bits === true || opts.clientMaxWindowBits === false) {
+          delete accepted3.client_max_window_bits;
         }
-        return accepted2;
+        return accepted3;
       }
       /**
        * Accept the extension negotiation response.
@@ -2123,7 +2123,7 @@ var require_extension = __commonJS({
       if (dest[name] === void 0) dest[name] = [elem];
       else dest[name].push(elem);
     }
-    function parse(header) {
+    function parse2(header) {
       const offers = /* @__PURE__ */ Object.create(null);
       let params = /* @__PURE__ */ Object.create(null);
       let mustUnescape = false;
@@ -2263,7 +2263,7 @@ var require_extension = __commonJS({
         }).join(", ");
       }).join(", ");
     }
-    module.exports = { format, parse };
+    module.exports = { format, parse: parse2 };
   }
 });
 
@@ -2297,7 +2297,7 @@ var require_websocket = __commonJS({
     var {
       EventTarget: { addEventListener, removeEventListener }
     } = require_event_target();
-    var { format, parse } = require_extension();
+    var { format, parse: parse2 } = require_extension();
     var { toBuffer } = require_buffer_util();
     var kAborted = /* @__PURE__ */ Symbol("kAborted");
     var protocolVersions = [8, 13];
@@ -2828,7 +2828,7 @@ var require_websocket = __commonJS({
       }
       const defaultPort = isSecure ? 443 : 80;
       const key4 = randomBytes8(16).toString("base64");
-      const request = isSecure ? https.request : http.request;
+      const request2 = isSecure ? https.request : http.request;
       const protocolSet = /* @__PURE__ */ new Set();
       let perMessageDeflate;
       opts.createConnection = opts.createConnection || (isSecure ? tlsConnect : netConnect);
@@ -2905,12 +2905,12 @@ var require_websocket = __commonJS({
         if (opts.auth && !options.headers.authorization) {
           options.headers.authorization = "Basic " + Buffer.from(opts.auth).toString("base64");
         }
-        req = websocket._req = request(opts);
+        req = websocket._req = request2(opts);
         if (websocket._redirects) {
           websocket.emit("redirect", websocket.url, req);
         }
       } else {
-        req = websocket._req = request(opts);
+        req = websocket._req = request2(opts);
       }
       if (opts.timeout) {
         req.on("timeout", () => {
@@ -2987,7 +2987,7 @@ var require_websocket = __commonJS({
           }
           let extensions;
           try {
-            extensions = parse(secWebSocketExtensions);
+            extensions = parse2(secWebSocketExtensions);
           } catch (err) {
             const message = "Invalid Sec-WebSocket-Extensions header";
             abortHandshake(websocket, socket, message);
@@ -3279,7 +3279,7 @@ var require_subprotocol = __commonJS({
   "node_modules/.pnpm/ws@8.22.0/node_modules/ws/lib/subprotocol.js"(exports, module) {
     "use strict";
     var { tokenChars } = require_validation();
-    function parse(header) {
+    function parse2(header) {
       const protocols = /* @__PURE__ */ new Set();
       let start2 = -1;
       let end = -1;
@@ -3315,7 +3315,7 @@ var require_subprotocol = __commonJS({
       protocols.add(protocol);
       return protocols;
     }
-    module.exports = { parse };
+    module.exports = { parse: parse2 };
   }
 });
 
@@ -3508,8 +3508,8 @@ var require_websocket_server = __commonJS({
        */
       shouldHandle(req) {
         if (this.options.path) {
-          const index = req.url.indexOf("?");
-          const pathname = index !== -1 ? req.url.slice(0, index) : req.url;
+          const index2 = req.url.indexOf("?");
+          const pathname = index2 !== -1 ? req.url.slice(0, index2) : req.url;
           if (pathname !== this.options.path) return false;
         }
         return true;
@@ -3720,11 +3720,6 @@ var require_websocket_server = __commonJS({
   }
 });
 
-// extension/src/index.ts
-import { randomBytes as randomBytes7 } from "node:crypto";
-import { existsSync as existsSync8 } from "node:fs";
-import { userInfo as userInfo3 } from "node:os";
-
 // node_modules/.pnpm/@bufbuild+protobuf@2.16.0/node_modules/@bufbuild/protobuf/dist/esm/is-message.js
 function isMessage(arg, schema) {
   const isMessage2 = arg !== null && typeof arg == "object" && "$typeName" in arg && typeof arg.$typeName == "string";
@@ -3871,23 +3866,23 @@ var decimalFrom1e7WithLeadingZeros = (digit1e7) => {
   const partial = String(digit1e7);
   return "0000000".slice(partial.length) + partial;
 };
-function varint32write(value, bytes) {
+function varint32write(value, bytes2) {
   if (value >>> 0 < 128) {
-    bytes.push(value);
+    bytes2.push(value);
     return;
   }
   if (value >= 0) {
     while (value > 127) {
-      bytes.push(value & 127 | 128);
+      bytes2.push(value & 127 | 128);
       value = value >>> 7;
     }
-    bytes.push(value);
+    bytes2.push(value);
   } else {
     for (let i2 = 0; i2 < 9; i2++) {
-      bytes.push(value & 127 | 128);
+      bytes2.push(value & 127 | 128);
       value = value >> 7;
     }
-    bytes.push(1);
+    bytes2.push(1);
   }
 }
 function varint32read() {
@@ -4029,6 +4024,34 @@ function assertUInt64String(value) {
 }
 
 // node_modules/.pnpm/@bufbuild+protobuf@2.16.0/node_modules/@bufbuild/protobuf/dist/esm/reflect/scalar.js
+function scalarEquals(type, a2, b2) {
+  if (a2 === b2) {
+    return true;
+  }
+  if (type == ScalarType.BYTES) {
+    if (!(a2 instanceof Uint8Array) || !(b2 instanceof Uint8Array)) {
+      return false;
+    }
+    if (a2.length !== b2.length) {
+      return false;
+    }
+    for (let i2 = 0; i2 < a2.length; i2++) {
+      if (a2[i2] !== b2[i2]) {
+        return false;
+      }
+    }
+    return true;
+  }
+  switch (type) {
+    case ScalarType.UINT64:
+    case ScalarType.FIXED64:
+    case ScalarType.INT64:
+    case ScalarType.SFIXED64:
+    case ScalarType.SINT64:
+      return a2 == b2;
+  }
+  return false;
+}
 function scalarZeroValue(type, longAsString) {
   switch (type) {
     case ScalarType.STRING:
@@ -4050,10 +4073,74 @@ function scalarZeroValue(type, longAsString) {
       return 0;
   }
 }
+function isScalarZeroValue(type, value) {
+  switch (type) {
+    case ScalarType.BOOL:
+      return value === false;
+    case ScalarType.STRING:
+      return value === "";
+    case ScalarType.BYTES:
+      return value instanceof Uint8Array && !value.byteLength;
+    case ScalarType.DOUBLE:
+    case ScalarType.FLOAT:
+      return Object.is(value, 0);
+    default:
+      return value == 0;
+  }
+}
 
 // node_modules/.pnpm/@bufbuild+protobuf@2.16.0/node_modules/@bufbuild/protobuf/dist/esm/reflect/unsafe.js
+var IMPLICIT = 2;
+var unsafeLocal = /* @__PURE__ */ Symbol.for("reflect unsafe local");
+function unsafeOneofCase(target, oneof) {
+  const c2 = target[oneof.localName].case;
+  if (c2 === void 0) {
+    return c2;
+  }
+  return oneof.fields.find((f2) => f2.localName === c2);
+}
+function unsafeIsSet(target, field) {
+  const name = field.localName;
+  if (field.oneof) {
+    return target[field.oneof.localName].case === name;
+  }
+  if (field.presence != IMPLICIT) {
+    return target[name] !== void 0 && Object.prototype.hasOwnProperty.call(target, name);
+  }
+  switch (field.fieldKind) {
+    case "list":
+      return target[name].length > 0;
+    case "map":
+      return Object.keys(target[name]).length > 0;
+    case "scalar":
+      return !isScalarZeroValue(field.scalar, target[name]);
+    case "enum":
+      return target[name] !== field.enum.values[0].number;
+  }
+  throw new Error("message field with implicit presence");
+}
 function unsafeIsSetExplicit(target, localName) {
   return Object.prototype.hasOwnProperty.call(target, localName) && target[localName] !== void 0;
+}
+function unsafeGet(target, field) {
+  if (field.oneof) {
+    const oneof = target[field.oneof.localName];
+    if (oneof.case === field.localName) {
+      return oneof.value;
+    }
+    return void 0;
+  }
+  return target[field.localName];
+}
+function unsafeSet(target, field, value) {
+  if (field.oneof) {
+    target[field.oneof.localName] = {
+      case: field.localName,
+      value
+    };
+  } else {
+    target[field.localName] = value;
+  }
 }
 function setOwn(obj, key4, value) {
   if (key4 === "__proto__") {
@@ -4067,13 +4154,71 @@ function setOwn(obj, key4, value) {
     obj[key4] = value;
   }
 }
+function getOwn(obj, key4) {
+  return Object.prototype.hasOwnProperty.call(obj, key4) ? obj[key4] : void 0;
+}
+function unsafeClear(target, field) {
+  const name = field.localName;
+  if (field.oneof) {
+    const oneofLocalName = field.oneof.localName;
+    if (target[oneofLocalName].case === name) {
+      target[oneofLocalName] = { case: void 0 };
+    }
+  } else if (field.presence != IMPLICIT) {
+    delete target[name];
+  } else {
+    switch (field.fieldKind) {
+      case "map":
+        target[name] = {};
+        break;
+      case "list":
+        target[name] = [];
+        break;
+      case "enum":
+        target[name] = field.enum.values[0].number;
+        break;
+      case "scalar":
+        target[name] = scalarZeroValue(field.scalar, field.longAsString);
+        break;
+    }
+  }
+}
 
 // node_modules/.pnpm/@bufbuild+protobuf@2.16.0/node_modules/@bufbuild/protobuf/dist/esm/reflect/guard.js
 function isObject(arg) {
   return arg !== null && typeof arg == "object" && !Array.isArray(arg);
 }
+function isReflectList(arg, field) {
+  var _a2, _b, _c, _d;
+  if (isObject(arg) && unsafeLocal in arg && "add" in arg && "field" in arg && typeof arg.field == "function") {
+    if (field !== void 0) {
+      const a2 = field;
+      const b2 = arg.field();
+      return a2.listKind == b2.listKind && a2.scalar === b2.scalar && ((_a2 = a2.message) === null || _a2 === void 0 ? void 0 : _a2.typeName) === ((_b = b2.message) === null || _b === void 0 ? void 0 : _b.typeName) && ((_c = a2.enum) === null || _c === void 0 ? void 0 : _c.typeName) === ((_d = b2.enum) === null || _d === void 0 ? void 0 : _d.typeName);
+    }
+    return true;
+  }
+  return false;
+}
+function isReflectMap(arg, field) {
+  var _a2, _b, _c, _d;
+  if (isObject(arg) && unsafeLocal in arg && "has" in arg && "field" in arg && typeof arg.field == "function") {
+    if (field !== void 0) {
+      const a2 = field, b2 = arg.field();
+      return a2.mapKey === b2.mapKey && a2.mapKind == b2.mapKind && a2.scalar === b2.scalar && ((_a2 = a2.message) === null || _a2 === void 0 ? void 0 : _a2.typeName) === ((_b = b2.message) === null || _b === void 0 ? void 0 : _b.typeName) && ((_c = a2.enum) === null || _c === void 0 ? void 0 : _c.typeName) === ((_d = b2.enum) === null || _d === void 0 ? void 0 : _d.typeName);
+    }
+    return true;
+  }
+  return false;
+}
+function isReflectMessage(arg, messageDesc2) {
+  return isObject(arg) && unsafeLocal in arg && "desc" in arg && isObject(arg.desc) && arg.desc.kind === "message" && (messageDesc2 === void 0 || arg.desc.typeName == messageDesc2.typeName);
+}
 
 // node_modules/.pnpm/@bufbuild+protobuf@2.16.0/node_modules/@bufbuild/protobuf/dist/esm/wkt/wrappers.js
+function isWrapper(arg) {
+  return isWrapperTypeName(arg.$typeName);
+}
 function isWrapperDesc(messageDesc2) {
   const f2 = messageDesc2.fields[0];
   return isWrapperTypeName(messageDesc2.typeName) && f2 !== void 0 && f2.fieldKind == "scalar" && f2.name == "value" && f2.number == 1;
@@ -4096,7 +4241,7 @@ function isWrapperTypeName(name) {
 // node_modules/.pnpm/@bufbuild+protobuf@2.16.0/node_modules/@bufbuild/protobuf/dist/esm/create.js
 var EDITION_PROTO3 = 999;
 var EDITION_PROTO2 = 998;
-var IMPLICIT = 2;
+var IMPLICIT2 = 2;
 function create(schema, init) {
   if (isMessage(init, schema)) {
     return init;
@@ -4223,7 +4368,7 @@ function compileInitMessage(desc) {
         properties.push({
           name,
           kind: INIT_SINGULAR,
-          constant: member.presence == IMPLICIT ? zeroValue : void 0,
+          constant: member.presence == IMPLICIT2 ? zeroValue : void 0,
           convert: member.fieldKind == "scalar" && member.scalar == ScalarType.BYTES ? toU8Arr : void 0
         });
         if (usePrototype) {
@@ -4278,7 +4423,7 @@ function needsPrototypeChain(desc) {
     case EDITION_PROTO2:
       return true;
     default:
-      return desc.fields.some((f2) => f2.presence != IMPLICIT && f2.fieldKind != "message" && !f2.oneof);
+      return desc.fields.some((f2) => f2.presence != IMPLICIT2 && f2.fieldKind != "message" && !f2.oneof);
   }
 }
 function createZeroValue(field) {
@@ -4317,16 +4462,16 @@ function getTextEncoding() {
       encodeUtf8(text) {
         return textEncoder.encode(text);
       },
-      decodeUtf8(bytes, strict) {
+      decodeUtf8(bytes2, strict) {
         if (strict) {
           if (!textDecoderStrict) {
             textDecoderStrict = new globals.TextDecoder("utf-8", {
               fatal: true
             });
           }
-          return textDecoderStrict.decode(bytes);
+          return textDecoderStrict.decode(bytes2);
         }
-        return textDecoder.decode(bytes);
+        return textDecoder.decode(bytes2);
       },
       checkUtf8(text) {
         try {
@@ -4352,9 +4497,9 @@ function getTextEncoding() {
 }
 function emulateEncodeInto(encodeUtf8) {
   return (text, dest) => {
-    const bytes = encodeUtf8(text);
-    dest.set(bytes);
-    return { written: bytes.byteLength };
+    const bytes2 = encodeUtf8(text);
+    dest.set(bytes2);
+    return { written: bytes2.byteLength };
   };
 }
 
@@ -4396,11 +4541,11 @@ var BinaryWriter = class {
    * was last used.
    */
   view() {
-    const bytes = this.buffer;
+    const bytes2 = this.buffer;
     const view = this.viewCache;
-    if (view.byteLength === bytes.byteLength)
+    if (view.byteLength === bytes2.byteLength)
       return view;
-    const newView = new DataView(bytes.buffer);
+    const newView = new DataView(bytes2.buffer);
     this.viewCache = newView;
     return newView;
   }
@@ -4881,20 +5026,20 @@ var BinaryReader = class {
    * `strict` is true, throw on invalid UTF-8 instead of substituting U+FFFD.
    */
   string(strict) {
-    const bytes = this.bytes();
-    const len = bytes.length;
+    const bytes2 = this.bytes();
+    const len = bytes2.length;
     if (len <= ASCII_MAX_LENGTH) {
       const codes = new Array(len);
       for (let i2 = 0; i2 < len; i2++) {
-        const byte = bytes[i2];
+        const byte = bytes2[i2];
         if (byte > 127) {
-          return this.decodeUtf8(bytes, strict);
+          return this.decodeUtf8(bytes2, strict);
         }
         codes[i2] = byte;
       }
       return String.fromCharCode.apply(String, codes);
     }
-    return this.decodeUtf8(bytes, strict);
+    return this.decodeUtf8(bytes2, strict);
   }
 };
 function assertInt32(arg) {
@@ -4927,6 +5072,232 @@ function assertFloat32(arg) {
   }
   if (!Number.isFinite(Math.fround(arg)) && Number.isFinite(arg)) {
     throw new Error("invalid float32: " + arg);
+  }
+}
+
+// node_modules/.pnpm/@bufbuild+protobuf@2.16.0/node_modules/@bufbuild/protobuf/dist/esm/reflect/reflect-check.js
+function checkField(field, value) {
+  const check = field.fieldKind == "list" ? isReflectList(value, field) : field.fieldKind == "map" ? isReflectMap(value, field) : checkSingular(field, value);
+  if (check === true) {
+    return void 0;
+  }
+  let reason;
+  switch (field.fieldKind) {
+    case "list":
+      reason = `expected ${formatReflectList(field)}, got ${formatVal(value)}`;
+      break;
+    case "map":
+      reason = `expected ${formatReflectMap(field)}, got ${formatVal(value)}`;
+      break;
+    default: {
+      reason = reasonSingular(field, value, check);
+    }
+  }
+  return new FieldError(field, reason);
+}
+function checkListItem(field, index2, value) {
+  const check = checkSingular(field, value);
+  if (check !== true) {
+    return new FieldError(field, `list item #${index2 + 1}: ${reasonSingular(field, value, check)}`);
+  }
+  return void 0;
+}
+function checkMapEntry(field, key4, value) {
+  const checkKey2 = checkScalarValue(field.mapKey)(key4);
+  if (checkKey2 !== true) {
+    return new FieldError(field, `invalid map key: ${reasonSingular({ scalar: field.mapKey }, key4, checkKey2)}`);
+  }
+  const checkVal = checkSingular(field, value);
+  if (checkVal !== true) {
+    return new FieldError(field, `map entry ${formatVal(key4)}: ${reasonSingular(field, value, checkVal)}`);
+  }
+  return void 0;
+}
+function checkSingular(field, value) {
+  if (field.scalar !== void 0) {
+    return checkScalarValue(field.scalar)(value);
+  }
+  if (field.enum !== void 0) {
+    if (field.enum.open) {
+      return checkScalarValue(ScalarType.INT32)(value);
+    }
+    return field.enum.values.some((v2) => v2.number === value);
+  }
+  return isReflectMessage(value, field.message);
+}
+function checkScalarValue(scalar) {
+  switch (scalar) {
+    case ScalarType.DOUBLE:
+      return (value) => typeof value == "number";
+    case ScalarType.FLOAT:
+      return (value) => {
+        if (typeof value != "number") {
+          return false;
+        }
+        if (!Number.isFinite(Math.fround(value)) && Number.isFinite(value)) {
+          return `${value.toFixed()} out of range`;
+        }
+        return true;
+      };
+    case ScalarType.INT32:
+    case ScalarType.SFIXED32:
+    case ScalarType.SINT32:
+      return (value) => {
+        if (typeof value !== "number" || !Number.isInteger(value)) {
+          return false;
+        }
+        if (value > INT32_MAX || value < INT32_MIN) {
+          return `${value.toFixed()} out of range`;
+        }
+        return true;
+      };
+    case ScalarType.FIXED32:
+    case ScalarType.UINT32:
+      return (value) => {
+        if (typeof value !== "number" || !Number.isInteger(value)) {
+          return false;
+        }
+        if (value > UINT32_MAX || value < 0) {
+          return `${value.toFixed()} out of range`;
+        }
+        return true;
+      };
+    case ScalarType.BOOL:
+      return (value) => typeof value == "boolean";
+    case ScalarType.STRING:
+      return (value) => {
+        if (typeof value != "string") {
+          return false;
+        }
+        return getTextEncoding().checkUtf8(value) || "invalid UTF8";
+      };
+    case ScalarType.BYTES:
+      return (value) => value instanceof Uint8Array;
+    case ScalarType.INT64:
+    case ScalarType.SFIXED64:
+    case ScalarType.SINT64:
+      return (value) => {
+        if (typeof value == "bigint" || typeof value == "number" || typeof value == "string" && value.length > 0) {
+          try {
+            protoInt64.parse(value);
+            return true;
+          } catch (_2) {
+            return `${value} out of range`;
+          }
+        }
+        return false;
+      };
+    case ScalarType.FIXED64:
+    case ScalarType.UINT64:
+      return (value) => {
+        if (typeof value == "bigint" || typeof value == "number" || typeof value == "string" && value.length > 0) {
+          try {
+            protoInt64.uParse(value);
+            return true;
+          } catch (_2) {
+            return `${value} out of range`;
+          }
+        }
+        return false;
+      };
+  }
+}
+function reasonSingular(field, val, details2) {
+  details2 = typeof details2 == "string" ? `: ${details2}` : `, got ${formatVal(val)}`;
+  if (field.scalar !== void 0) {
+    return `expected ${scalarTypeDescription(field.scalar)}` + details2;
+  }
+  if (field.enum !== void 0) {
+    return `expected ${field.enum.toString()}` + details2;
+  }
+  return `expected ${formatReflectMessage(field.message)}` + details2;
+}
+function formatVal(val) {
+  switch (typeof val) {
+    case "object":
+      if (val === null) {
+        return "null";
+      }
+      if (val instanceof Uint8Array) {
+        return `Uint8Array(${val.length})`;
+      }
+      if (Array.isArray(val)) {
+        return `Array(${val.length})`;
+      }
+      if (isReflectList(val)) {
+        return formatReflectList(val.field());
+      }
+      if (isReflectMap(val)) {
+        return formatReflectMap(val.field());
+      }
+      if (isReflectMessage(val)) {
+        return formatReflectMessage(val.desc);
+      }
+      if (isMessage(val)) {
+        return `message ${val.$typeName}`;
+      }
+      return "object";
+    case "string":
+      return val.length > 30 ? "string" : `"${val.split('"').join('\\"')}"`;
+    case "boolean":
+      return String(val);
+    case "number":
+      return String(val);
+    case "bigint":
+      return String(val) + "n";
+    default:
+      return typeof val;
+  }
+}
+function formatReflectMessage(desc) {
+  return `ReflectMessage (${desc.typeName})`;
+}
+function formatReflectList(field) {
+  switch (field.listKind) {
+    case "message":
+      return `ReflectList (${field.message.toString()})`;
+    case "enum":
+      return `ReflectList (${field.enum.toString()})`;
+    case "scalar":
+      return `ReflectList (${ScalarType[field.scalar]})`;
+  }
+}
+function formatReflectMap(field) {
+  switch (field.mapKind) {
+    case "message":
+      return `ReflectMap (${ScalarType[field.mapKey]}, ${field.message.toString()})`;
+    case "enum":
+      return `ReflectMap (${ScalarType[field.mapKey]}, ${field.enum.toString()})`;
+    case "scalar":
+      return `ReflectMap (${ScalarType[field.mapKey]}, ${ScalarType[field.scalar]})`;
+  }
+}
+function scalarTypeDescription(scalar) {
+  switch (scalar) {
+    case ScalarType.STRING:
+      return "string";
+    case ScalarType.BOOL:
+      return "boolean";
+    case ScalarType.INT64:
+    case ScalarType.SINT64:
+    case ScalarType.SFIXED64:
+      return "bigint (int64)";
+    case ScalarType.UINT64:
+    case ScalarType.FIXED64:
+      return "bigint (uint64)";
+    case ScalarType.BYTES:
+      return "Uint8Array";
+    case ScalarType.DOUBLE:
+      return "number (float64)";
+    case ScalarType.FLOAT:
+      return "number (float32)";
+    case ScalarType.FIXED32:
+    case ScalarType.UINT32:
+      return "number (uint32)";
+    case ScalarType.INT32:
+    case ScalarType.SFIXED32:
+    case ScalarType.SINT32:
+      return "number (int32)";
   }
 }
 
@@ -5037,6 +5408,418 @@ function wktValueToReflect(json2) {
   return value;
 }
 
+// node_modules/.pnpm/@bufbuild+protobuf@2.16.0/node_modules/@bufbuild/protobuf/dist/esm/reflect/reflect.js
+function reflect(messageDesc2, message, check = true) {
+  return new ReflectMessageImpl(messageDesc2, message, check);
+}
+var messageSortedFields = /* @__PURE__ */ new WeakMap();
+var ReflectMessageImpl = class {
+  get sortedFields() {
+    const cached = messageSortedFields.get(this.desc);
+    if (cached) {
+      return cached;
+    }
+    const sortedFields = this.desc.fields.concat().sort((a2, b2) => a2.number - b2.number);
+    messageSortedFields.set(this.desc, sortedFields);
+    return sortedFields;
+  }
+  constructor(messageDesc2, message, check = true) {
+    this.lists = /* @__PURE__ */ new Map();
+    this.maps = /* @__PURE__ */ new Map();
+    this.check = check;
+    this.desc = messageDesc2;
+    this.message = this[unsafeLocal] = message !== null && message !== void 0 ? message : create(messageDesc2);
+    this.fields = messageDesc2.fields;
+    this.oneofs = messageDesc2.oneofs;
+    this.members = messageDesc2.members;
+  }
+  findNumber(number) {
+    if (!this._fieldsByNumber) {
+      this._fieldsByNumber = new Map(this.desc.fields.map((f2) => [f2.number, f2]));
+    }
+    return this._fieldsByNumber.get(number);
+  }
+  oneofCase(oneof) {
+    assertOwn(this.message, oneof);
+    return unsafeOneofCase(this.message, oneof);
+  }
+  isSet(field) {
+    assertOwn(this.message, field);
+    return unsafeIsSet(this.message, field);
+  }
+  clear(field) {
+    assertOwn(this.message, field);
+    unsafeClear(this.message, field);
+  }
+  get(field) {
+    assertOwn(this.message, field);
+    const value = unsafeGet(this.message, field);
+    switch (field.fieldKind) {
+      case "list":
+        let list = this.lists.get(field);
+        if (!list || list[unsafeLocal] !== value) {
+          this.lists.set(
+            field,
+            // biome-ignore lint/suspicious/noAssignInExpressions: no
+            list = new ReflectListImpl(field, value, this.check)
+          );
+        }
+        return list;
+      case "map":
+        let map = this.maps.get(field);
+        if (!map || map[unsafeLocal] !== value) {
+          this.maps.set(
+            field,
+            // biome-ignore lint/suspicious/noAssignInExpressions: no
+            map = new ReflectMapImpl(field, value, this.check)
+          );
+        }
+        return map;
+      case "message":
+        return messageToReflect(field, value, this.check);
+      case "scalar":
+        return value === void 0 ? scalarZeroValue(field.scalar, false) : longToReflect(field, value);
+      case "enum":
+        return value !== null && value !== void 0 ? value : field.enum.values[0].number;
+    }
+  }
+  set(field, value) {
+    assertOwn(this.message, field);
+    if (this.check) {
+      const err = checkField(field, value);
+      if (err) {
+        throw err;
+      }
+    }
+    let local;
+    if (field.fieldKind == "message") {
+      local = messageToLocal(field, value);
+    } else if (isReflectMap(value) || isReflectList(value)) {
+      local = value[unsafeLocal];
+    } else {
+      local = longToLocal(field, value);
+    }
+    unsafeSet(this.message, field, local);
+  }
+  getUnknown() {
+    return this.message.$unknown;
+  }
+  setUnknown(value) {
+    this.message.$unknown = value;
+  }
+};
+function assertOwn(owner, member) {
+  if (member.parent.typeName !== owner.$typeName) {
+    throw new FieldError(member, `cannot use ${member.toString()} with message ${owner.$typeName}`, "ForeignFieldError");
+  }
+}
+var ReflectListImpl = class {
+  field() {
+    return this._field;
+  }
+  get size() {
+    return this._arr.length;
+  }
+  constructor(field, unsafeInput, check) {
+    this._field = field;
+    this._arr = this[unsafeLocal] = unsafeInput;
+    this.check = check;
+  }
+  get(index2) {
+    const item = this._arr[index2];
+    return item === void 0 ? void 0 : listItemToReflect(this._field, item, this.check);
+  }
+  set(index2, item) {
+    if (index2 < 0 || index2 >= this._arr.length) {
+      throw new FieldError(this._field, `list item #${index2 + 1}: out of range`);
+    }
+    if (this.check) {
+      const err = checkListItem(this._field, index2, item);
+      if (err) {
+        throw err;
+      }
+    }
+    this._arr[index2] = listItemToLocal(this._field, item);
+  }
+  add(item) {
+    if (this.check) {
+      const err = checkListItem(this._field, this._arr.length, item);
+      if (err) {
+        throw err;
+      }
+    }
+    this._arr.push(listItemToLocal(this._field, item));
+    return void 0;
+  }
+  clear() {
+    this._arr.splice(0, this._arr.length);
+  }
+  [Symbol.iterator]() {
+    return this.values();
+  }
+  keys() {
+    return this._arr.keys();
+  }
+  *values() {
+    for (const item of this._arr) {
+      yield listItemToReflect(this._field, item, this.check);
+    }
+  }
+  *entries() {
+    for (let i2 = 0; i2 < this._arr.length; i2++) {
+      yield [i2, listItemToReflect(this._field, this._arr[i2], this.check)];
+    }
+  }
+};
+var ReflectMapImpl = class {
+  constructor(field, unsafeInput, check = true) {
+    this.obj = this[unsafeLocal] = unsafeInput !== null && unsafeInput !== void 0 ? unsafeInput : {};
+    this.check = check;
+    this._field = field;
+  }
+  field() {
+    return this._field;
+  }
+  set(key4, value) {
+    if (this.check) {
+      const err = checkMapEntry(this._field, key4, value);
+      if (err) {
+        throw err;
+      }
+    }
+    setOwn(this.obj, mapKeyToLocal(key4), mapValueToLocal(this._field, value));
+    return this;
+  }
+  delete(key4) {
+    const k2 = mapKeyToLocal(key4);
+    const has = Object.prototype.hasOwnProperty.call(this.obj, k2);
+    if (has) {
+      delete this.obj[k2];
+    }
+    return has;
+  }
+  clear() {
+    for (const key4 of Object.keys(this.obj)) {
+      delete this.obj[key4];
+    }
+  }
+  get(key4) {
+    let val = getOwn(this.obj, mapKeyToLocal(key4));
+    if (val !== void 0) {
+      val = mapValueToReflect(this._field, val, this.check);
+    }
+    return val;
+  }
+  has(key4) {
+    return Object.prototype.hasOwnProperty.call(this.obj, mapKeyToLocal(key4));
+  }
+  *keys() {
+    for (const objKey of Object.keys(this.obj)) {
+      yield mapKeyToReflect(objKey, this._field.mapKey);
+    }
+  }
+  *entries() {
+    for (const objEntry of Object.entries(this.obj)) {
+      yield [
+        mapKeyToReflect(objEntry[0], this._field.mapKey),
+        mapValueToReflect(this._field, objEntry[1], this.check)
+      ];
+    }
+  }
+  [Symbol.iterator]() {
+    return this.entries();
+  }
+  get size() {
+    return Object.keys(this.obj).length;
+  }
+  *values() {
+    for (const val of Object.values(this.obj)) {
+      yield mapValueToReflect(this._field, val, this.check);
+    }
+  }
+  forEach(callbackfn, thisArg) {
+    for (const mapEntry of this.entries()) {
+      callbackfn.call(thisArg, mapEntry[1], mapEntry[0], this);
+    }
+  }
+};
+function messageToLocal(field, value) {
+  if (!isReflectMessage(value)) {
+    return value;
+  }
+  if (isWrapper(value.message) && !field.oneof && field.fieldKind == "message") {
+    return value.message.value;
+  }
+  if (value.desc.typeName == "google.protobuf.Struct" && field.parent.typeName != "google.protobuf.Value") {
+    return wktStructToLocal(value.message);
+  }
+  return value.message;
+}
+function messageToReflect(field, value, check) {
+  if (value !== void 0) {
+    if (isWrapperDesc(field.message) && !field.oneof && field.fieldKind == "message") {
+      value = {
+        $typeName: field.message.typeName,
+        value: longToReflect(field.message.fields[0], value)
+      };
+    } else if (field.message.typeName == "google.protobuf.Struct" && field.parent.typeName != "google.protobuf.Value" && isObject(value)) {
+      value = wktStructToReflect(value);
+    }
+  }
+  return new ReflectMessageImpl(field.message, value, check);
+}
+function listItemToLocal(field, value) {
+  if (field.listKind == "message") {
+    return messageToLocal(field, value);
+  }
+  return longToLocal(field, value);
+}
+function listItemToReflect(field, value, check) {
+  if (field.listKind == "message") {
+    return messageToReflect(field, value, check);
+  }
+  return longToReflect(field, value);
+}
+function mapValueToLocal(field, value) {
+  if (field.mapKind == "message") {
+    return messageToLocal(field, value);
+  }
+  return longToLocal(field, value);
+}
+function mapValueToReflect(field, value, check) {
+  if (field.mapKind == "message") {
+    return messageToReflect(field, value, check);
+  }
+  return value;
+}
+function mapKeyToLocal(key4) {
+  return typeof key4 == "string" || typeof key4 == "number" ? key4 : String(key4);
+}
+function mapKeyToReflect(key4, type) {
+  switch (type) {
+    case ScalarType.STRING:
+      return key4;
+    case ScalarType.INT32:
+    case ScalarType.FIXED32:
+    case ScalarType.UINT32:
+    case ScalarType.SFIXED32:
+    case ScalarType.SINT32: {
+      const n2 = Number.parseInt(key4);
+      if (Number.isFinite(n2)) {
+        return n2;
+      }
+      break;
+    }
+    case ScalarType.BOOL:
+      switch (key4) {
+        case "true":
+          return true;
+        case "false":
+          return false;
+      }
+      break;
+    case ScalarType.UINT64:
+    case ScalarType.FIXED64:
+      try {
+        return protoInt64.uParse(key4);
+      } catch (_a2) {
+      }
+      break;
+    default:
+      try {
+        return protoInt64.parse(key4);
+      } catch (_b) {
+      }
+      break;
+  }
+  return key4;
+}
+function longToReflect(field, value) {
+  switch (field.scalar) {
+    case ScalarType.INT64:
+    case ScalarType.SFIXED64:
+    case ScalarType.SINT64:
+      if ("longAsString" in field && field.longAsString && typeof value == "string") {
+        value = protoInt64.parse(value);
+      }
+      break;
+    case ScalarType.FIXED64:
+    case ScalarType.UINT64:
+      if ("longAsString" in field && field.longAsString && typeof value == "string") {
+        value = protoInt64.uParse(value);
+      }
+      break;
+  }
+  return value;
+}
+function longToLocal(field, value) {
+  switch (field.scalar) {
+    case ScalarType.INT64:
+    case ScalarType.SFIXED64:
+    case ScalarType.SINT64:
+      if ("longAsString" in field && field.longAsString) {
+        value = String(value);
+      } else if (typeof value == "string" || typeof value == "number") {
+        value = protoInt64.parse(value);
+      }
+      break;
+    case ScalarType.FIXED64:
+    case ScalarType.UINT64:
+      if ("longAsString" in field && field.longAsString) {
+        value = String(value);
+      } else if (typeof value == "string" || typeof value == "number") {
+        value = protoInt64.uParse(value);
+      }
+      break;
+  }
+  return value;
+}
+
+// node_modules/.pnpm/@bufbuild+protobuf@2.16.0/node_modules/@bufbuild/protobuf/dist/esm/clone.js
+function clone(schema, message) {
+  return cloneReflect(reflect(schema, message)).message;
+}
+function cloneReflect(i2) {
+  const o2 = reflect(i2.desc);
+  for (const f2 of i2.fields) {
+    if (!i2.isSet(f2)) {
+      continue;
+    }
+    switch (f2.fieldKind) {
+      case "list":
+        const list = o2.get(f2);
+        for (const item of i2.get(f2)) {
+          list.add(cloneSingular(f2, item));
+        }
+        break;
+      case "map":
+        const map = o2.get(f2);
+        for (const entry of i2.get(f2).entries()) {
+          map.set(entry[0], cloneSingular(f2, entry[1]));
+        }
+        break;
+      default: {
+        o2.set(f2, cloneSingular(f2, i2.get(f2)));
+        break;
+      }
+    }
+  }
+  const unknown = i2.getUnknown();
+  if (unknown && unknown.length > 0) {
+    o2.setUnknown([...unknown]);
+  }
+  return o2;
+}
+function cloneSingular(field, value) {
+  if (field.message !== void 0 && isReflectMessage(value)) {
+    return cloneReflect(value);
+  }
+  if (field.scalar == ScalarType.BYTES && value instanceof Uint8Array) {
+    return value.slice();
+  }
+  return value;
+}
+
 // node_modules/.pnpm/@bufbuild+protobuf@2.16.0/node_modules/@bufbuild/protobuf/dist/esm/wire/base64-encoding.js
 var nativeSetFromBase64 = Uint8Array.prototype.setFromBase64;
 function base64Decode(base64Str) {
@@ -5045,11 +5828,11 @@ function base64Decode(base64Str) {
   if ((len & 3) == 0 && base64Str[len - 1] == "=") {
     size -= base64Str[len - 2] == "=" ? 2 : 1;
   }
-  const bytes = new Uint8Array(size);
+  const bytes2 = new Uint8Array(size);
   let written = -1;
   if (nativeSetFromBase64) {
     try {
-      const result = nativeSetFromBase64.call(bytes, base64Str);
+      const result = nativeSetFromBase64.call(bytes2, base64Str);
       if (result.read == len) {
         written = result.written;
       }
@@ -5057,11 +5840,11 @@ function base64Decode(base64Str) {
     }
   }
   if (written < 0) {
-    written = setFromBase64(bytes, base64Str);
+    written = setFromBase64(bytes2, base64Str);
   }
-  return written == size ? bytes : bytes.subarray(0, written);
+  return written == size ? bytes2 : bytes2.subarray(0, written);
 }
-function setFromBase64(bytes, base64Str) {
+function setFromBase64(bytes2, base64Str) {
   const table = getDecodeTable();
   let bytePos = 0, groupPos = 0, b2, p2 = 0;
   for (let i2 = 0; i2 < base64Str.length; i2++) {
@@ -5088,17 +5871,17 @@ function setFromBase64(bytes, base64Str) {
         groupPos = 1;
         break;
       case 1:
-        bytes[bytePos++] = p2 << 2 | (b2 & 48) >> 4;
+        bytes2[bytePos++] = p2 << 2 | (b2 & 48) >> 4;
         p2 = b2;
         groupPos = 2;
         break;
       case 2:
-        bytes[bytePos++] = (p2 & 15) << 4 | (b2 & 60) >> 2;
+        bytes2[bytePos++] = (p2 & 15) << 4 | (b2 & 60) >> 2;
         p2 = b2;
         groupPos = 3;
         break;
       case 3:
-        bytes[bytePos++] = (p2 & 3) << 6 | b2;
+        bytes2[bytePos++] = (p2 & 3) << 6 | b2;
         groupPos = 0;
         break;
     }
@@ -5512,7 +6295,7 @@ var LABEL_REQUIRED = 2;
 var JS_STRING = 1;
 var IDEMPOTENCY_UNKNOWN = 0;
 var EXPLICIT = 1;
-var IMPLICIT2 = 2;
+var IMPLICIT3 = 2;
 var LEGACY_REQUIRED = 3;
 var PACKED = 1;
 var DELIMITED = 2;
@@ -6085,7 +6868,7 @@ function getFieldPresence(proto, oneof, isExtension, parent) {
     return LEGACY_REQUIRED;
   }
   if (proto.label == LABEL_REPEATED) {
-    return IMPLICIT2;
+    return IMPLICIT3;
   }
   if (!!oneof || proto.proto3Optional) {
     return EXPLICIT;
@@ -6094,7 +6877,7 @@ function getFieldPresence(proto, oneof, isExtension, parent) {
     return EXPLICIT;
   }
   const resolved = resolveFeature("fieldPresence", { proto, parent });
-  if (resolved == IMPLICIT2 && (proto.type == TYPE_MESSAGE || proto.type == TYPE_GROUP)) {
+  if (resolved == IMPLICIT3 && (proto.type == TYPE_MESSAGE || proto.type == TYPE_GROUP)) {
     return EXPLICIT;
   }
   return resolved;
@@ -6247,8 +7030,8 @@ function bootEnumDescriptorProto(init) {
 }
 
 // node_modules/.pnpm/@bufbuild+protobuf@2.16.0/node_modules/@bufbuild/protobuf/dist/esm/codegenv2/message.js
-function messageDesc(file, path, ...paths) {
-  return paths.reduce((acc, cur) => acc.nestedMessages[cur], file.messages[path]);
+function messageDesc(file, path2, ...paths) {
+  return paths.reduce((acc, cur) => acc.nestedMessages[cur], file.messages[path2]);
 }
 
 // node_modules/.pnpm/@bufbuild+protobuf@2.16.0/node_modules/@bufbuild/protobuf/dist/esm/wkt/google/protobuf/descriptor_pb.js
@@ -6421,9 +7204,9 @@ var SymbolVisibility;
 function makeReadContext(options) {
   return Object.assign(Object.assign({ readUnknownFields: true, recursionLimit: 100 }, options), { depth: 0 });
 }
-function fromBinary(schema, bytes, options) {
+function fromBinary(schema, bytes2, options) {
   const message = create(schema);
-  compiledReader(schema).read(message, new BinaryReader(bytes), makeReadContext(options), bytes.byteLength);
+  compiledReader(schema).read(message, new BinaryReader(bytes2), makeReadContext(options), bytes2.byteLength);
   return message;
 }
 var compiledReaders = /* @__PURE__ */ new WeakMap();
@@ -6506,6 +7289,9 @@ function compileGroupReader(descString, fieldReaders) {
     ctx.depth--;
   };
 }
+function readField(message, reader, field, wireType, ctx) {
+  compileFieldReader(field)(message[unsafeLocal], reader, ctx, wireType);
+}
 function compileFieldReader(field) {
   switch (field.fieldKind) {
     case "scalar":
@@ -6562,13 +7348,13 @@ function compileEnumFieldReader(field) {
         message[localName] = val;
       }
     } else if (ctx.readUnknownFields) {
-      const bytes = [];
-      varint32write(val, bytes);
+      const bytes2 = [];
+      varint32write(val, bytes2);
       const unknownFields = (_a3 = message.$unknown) !== null && _a3 !== void 0 ? _a3 : [];
       unknownFields.push({
         no: fieldNo,
         wireType,
-        data: new Uint8Array(bytes)
+        data: new Uint8Array(bytes2)
       });
       message.$unknown = unknownFields;
     }
@@ -6774,7 +7560,7 @@ function timestampMs(timestamp) {
 var file_google_protobuf_duration = /* @__PURE__ */ fileDesc("Ch5nb29nbGUvcHJvdG9idWYvZHVyYXRpb24ucHJvdG8SD2dvb2dsZS5wcm90b2J1ZiIqCghEdXJhdGlvbhIPCgdzZWNvbmRzGAEgASgDEg0KBW5hbm9zGAIgASgFQoMBChNjb20uZ29vZ2xlLnByb3RvYnVmQg1EdXJhdGlvblByb3RvUAFaMWdvb2dsZS5nb2xhbmcub3JnL3Byb3RvYnVmL3R5cGVzL2tub3duL2R1cmF0aW9ucGL4AQGiAgNHUEKqAh5Hb29nbGUuUHJvdG9idWYuV2VsbEtub3duVHlwZXNiBnByb3RvMw");
 
 // node_modules/.pnpm/@bufbuild+protobuf@2.16.0/node_modules/@bufbuild/protobuf/dist/esm/to-binary.js
-var IMPLICIT3 = 2;
+var IMPLICIT4 = 2;
 var LEGACY_REQUIRED2 = 3;
 var writeDefaults = {
   writeUnknownFields: true
@@ -6845,7 +7631,7 @@ function compileSingularField(field) {
       }
     };
   }
-  if (field.presence != IMPLICIT3) {
+  if (field.presence != IMPLICIT4) {
     const requiredError = field.presence == LEGACY_REQUIRED2 ? `cannot encode ${field} to binary: required field not set` : void 0;
     return (writer, opts, message) => {
       const value = message[localName];
@@ -7127,6 +7913,262 @@ function writeTypeOfScalar(type) {
   }
 }
 
+// node_modules/.pnpm/@bufbuild+protobuf@2.16.0/node_modules/@bufbuild/protobuf/dist/esm/wkt/any.js
+function anyIs(any, descOrTypeName) {
+  if (any.typeUrl === "") {
+    return false;
+  }
+  const want = typeof descOrTypeName == "string" ? descOrTypeName : descOrTypeName.typeName;
+  const got = typeUrlToName(any.typeUrl);
+  return want === got;
+}
+function anyUnpack(any, registryOrMessageDesc) {
+  if (any.typeUrl === "") {
+    return void 0;
+  }
+  const desc = registryOrMessageDesc.kind == "message" ? registryOrMessageDesc : registryOrMessageDesc.getMessage(typeUrlToName(any.typeUrl));
+  if (!desc || !anyIs(any, desc)) {
+    return void 0;
+  }
+  return fromBinary(desc, any.value);
+}
+function typeUrlToName(url) {
+  const slash = url.lastIndexOf("/");
+  const name = slash >= 0 ? url.substring(slash + 1) : url;
+  if (!name.length) {
+    throw new Error(`invalid type url: ${url}`);
+  }
+  return name;
+}
+
+// node_modules/.pnpm/@bufbuild+protobuf@2.16.0/node_modules/@bufbuild/protobuf/dist/esm/extensions.js
+function getExtension(message, extension2, options) {
+  assertExtendee(extension2, message);
+  const ufs = filterUnknownFields(message.$unknown, extension2);
+  const [container, field, get] = createExtensionContainer(extension2);
+  const ctx = makeReadContext(options);
+  for (const uf of ufs) {
+    readField(container, new BinaryReader(uf.data), field, uf.wireType, ctx);
+  }
+  return get();
+}
+function filterUnknownFields(unknownFields, extension2) {
+  if (unknownFields === void 0)
+    return [];
+  if (extension2.fieldKind === "enum" || extension2.fieldKind === "scalar") {
+    for (let i2 = unknownFields.length - 1; i2 >= 0; --i2) {
+      if (unknownFields[i2].no == extension2.number) {
+        return [unknownFields[i2]];
+      }
+    }
+    return [];
+  }
+  return unknownFields.filter((uf) => uf.no === extension2.number);
+}
+function createExtensionContainer(extension2, value) {
+  const localName = extension2.typeName;
+  const field = Object.assign(Object.assign({}, extension2), { kind: "field", parent: extension2.extendee, localName });
+  const desc = Object.assign(Object.assign({}, extension2.extendee), { fields: [field], members: [field], oneofs: [] });
+  const container = create(desc, value !== void 0 ? { [localName]: value } : void 0);
+  return [
+    reflect(desc, container),
+    field,
+    () => {
+      const value2 = container[localName];
+      if (value2 === void 0) {
+        const desc2 = extension2.message;
+        if (isWrapperDesc(desc2)) {
+          return scalarZeroValue(desc2.fields[0].scalar, desc2.fields[0].longAsString);
+        }
+        return create(desc2);
+      }
+      return value2;
+    }
+  ];
+}
+function assertExtendee(extension2, message) {
+  if (extension2.extendee.typeName != message.$typeName) {
+    throw new Error(`extension ${extension2.typeName} can only be applied to message ${extension2.extendee.typeName}`);
+  }
+}
+
+// node_modules/.pnpm/@bufbuild+protobuf@2.16.0/node_modules/@bufbuild/protobuf/dist/esm/equals.js
+function equals(schema, a2, b2, options) {
+  if (a2.$typeName != schema.typeName || b2.$typeName != schema.typeName) {
+    return false;
+  }
+  if (a2 === b2) {
+    return true;
+  }
+  return reflectEquals(reflect(schema, a2), reflect(schema, b2), options);
+}
+function reflectEquals(a2, b2, opts) {
+  if (a2.desc.typeName === "google.protobuf.Any" && (opts === null || opts === void 0 ? void 0 : opts.unpackAny) == true) {
+    return anyUnpackedEquals(a2.message, b2.message, opts);
+  }
+  for (const f2 of a2.fields) {
+    if (!fieldEquals(f2, a2, b2, opts)) {
+      return false;
+    }
+  }
+  if ((opts === null || opts === void 0 ? void 0 : opts.unknown) == true && !unknownEquals(a2, b2, opts.registry)) {
+    return false;
+  }
+  if ((opts === null || opts === void 0 ? void 0 : opts.extensions) == true && !extensionsEquals(a2, b2, opts)) {
+    return false;
+  }
+  return true;
+}
+function fieldEquals(f2, a2, b2, opts) {
+  if (!a2.isSet(f2) && !b2.isSet(f2)) {
+    return true;
+  }
+  if (!a2.isSet(f2) || !b2.isSet(f2)) {
+    return false;
+  }
+  switch (f2.fieldKind) {
+    case "scalar":
+      return scalarEquals(f2.scalar, a2.get(f2), b2.get(f2));
+    case "enum":
+      return a2.get(f2) === b2.get(f2);
+    case "message":
+      return reflectEquals(a2.get(f2), b2.get(f2), opts);
+    case "map": {
+      const mapA = a2.get(f2);
+      const mapB = b2.get(f2);
+      const keys = [];
+      for (const k2 of mapA.keys()) {
+        if (!mapB.has(k2)) {
+          return false;
+        }
+        keys.push(k2);
+      }
+      for (const k2 of mapB.keys()) {
+        if (!mapA.has(k2)) {
+          return false;
+        }
+      }
+      for (const key4 of keys) {
+        const va2 = mapA.get(key4);
+        const vb = mapB.get(key4);
+        if (va2 === vb) {
+          continue;
+        }
+        switch (f2.mapKind) {
+          case "enum":
+            return false;
+          case "message":
+            if (!reflectEquals(va2, vb, opts)) {
+              return false;
+            }
+            break;
+          case "scalar":
+            if (!scalarEquals(f2.scalar, va2, vb)) {
+              return false;
+            }
+            break;
+        }
+      }
+      break;
+    }
+    case "list": {
+      const listA = a2.get(f2);
+      const listB = b2.get(f2);
+      if (listA.size != listB.size) {
+        return false;
+      }
+      for (let i2 = 0; i2 < listA.size; i2++) {
+        const va2 = listA.get(i2);
+        const vb = listB.get(i2);
+        if (va2 === vb) {
+          continue;
+        }
+        switch (f2.listKind) {
+          case "enum":
+            return false;
+          case "message":
+            if (!reflectEquals(va2, vb, opts)) {
+              return false;
+            }
+            break;
+          case "scalar":
+            if (!scalarEquals(f2.scalar, va2, vb)) {
+              return false;
+            }
+            break;
+        }
+      }
+      break;
+    }
+  }
+  return true;
+}
+function anyUnpackedEquals(a2, b2, opts) {
+  if (a2.typeUrl !== b2.typeUrl) {
+    return false;
+  }
+  const unpackedA = anyUnpack(a2, opts.registry);
+  const unpackedB = anyUnpack(b2, opts.registry);
+  if (unpackedA && unpackedB) {
+    const schema = opts.registry.getMessage(unpackedA.$typeName);
+    if (schema) {
+      return equals(schema, unpackedA, unpackedB, opts);
+    }
+  }
+  return scalarEquals(ScalarType.BYTES, a2.value, b2.value);
+}
+function unknownEquals(a2, b2, registry) {
+  function getTrulyUnknown(msg, registry2) {
+    var _a2;
+    const u2 = (_a2 = msg.getUnknown()) !== null && _a2 !== void 0 ? _a2 : [];
+    return registry2 ? u2.filter((uf) => !registry2.getExtensionFor(msg.desc, uf.no)) : u2;
+  }
+  const unknownA = getTrulyUnknown(a2, registry);
+  const unknownB = getTrulyUnknown(b2, registry);
+  if (unknownA.length != unknownB.length) {
+    return false;
+  }
+  for (let i2 = 0; i2 < unknownA.length; i2++) {
+    const a3 = unknownA[i2];
+    const b3 = unknownB[i2];
+    if (a3.no != b3.no) {
+      return false;
+    }
+    if (a3.wireType != b3.wireType) {
+      return false;
+    }
+    if (!scalarEquals(ScalarType.BYTES, a3.data, b3.data)) {
+      return false;
+    }
+  }
+  return true;
+}
+function extensionsEquals(a2, b2, opts) {
+  function getSetExtensions(msg, registry) {
+    var _a2;
+    return ((_a2 = msg.getUnknown()) !== null && _a2 !== void 0 ? _a2 : []).map((uf) => registry.getExtensionFor(msg.desc, uf.no)).filter((e) => e != void 0).filter((e, index2, arr) => arr.indexOf(e) === index2);
+  }
+  const extensionsA = getSetExtensions(a2, opts.registry);
+  const extensionsB = getSetExtensions(b2, opts.registry);
+  if (extensionsA.length != extensionsB.length || extensionsA.some((e) => !extensionsB.includes(e))) {
+    return false;
+  }
+  for (const extension2 of extensionsA) {
+    const [containerA, field] = createExtensionContainer(extension2, getExtension(a2.message, extension2));
+    const [containerB] = createExtensionContainer(extension2, getExtension(b2.message, extension2));
+    if (!fieldEquals(field, containerA, containerB, opts)) {
+      return false;
+    }
+  }
+  return true;
+}
+
+// extension/src/index.ts
+import { randomBytes as randomBytes7 } from "node:crypto";
+import { existsSync as existsSync9 } from "node:fs";
+import { userInfo as userInfo3 } from "node:os";
+import { join as join15 } from "node:path";
+
 // node_modules/.pnpm/ws@8.22.0/node_modules/ws/wrapper.mjs
 var import_stream = __toESM(require_stream(), 1);
 var import_extension = __toESM(require_extension(), 1);
@@ -7146,7 +8188,7 @@ var file_pirc_v1alpha1_relay = /* @__PURE__ */ fileDesc("ChlwaXJjL3YxYWxwaGExL3J
 var FrameSchema = /* @__PURE__ */ messageDesc(file_pirc_v1alpha1_relay, 0);
 
 // protocol/gen/pirc/v1alpha1/session_pb.ts
-var file_pirc_v1alpha1_session = /* @__PURE__ */ fileDesc("ChtwaXJjL3YxYWxwaGExL3Nlc3Npb24ucHJvdG8SDXBpcmMudjFhbHBoYTEi7QYKE1Nlc3Npb25Bbm5vdW5jZW1lbnQSDAoEbmFtZRgBIAEoCRILCgNjd2QYAiABKAkSEAoIaG9zdG5hbWUYAyABKAkSIwoFbW9kZWwYBCABKAsyFC5waXJjLnYxYWxwaGExLk1vZGVsEjQKDnRoaW5raW5nX2xldmVsGAUgASgOMhwucGlyYy52MWFscGhhMS5UaGlua2luZ0xldmVsEg8KB3dvcmtpbmcYBiABKAgSLgoKc3RhcnRlZF9hdBgHIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASGwoTcmVwbGFjZXNfc2Vzc2lvbl9pZBgIIAEoCRIsCgZvcmlnaW4YCSABKA4yHC5waXJjLnYxYWxwaGExLlNlc3Npb25PcmlnaW4SEgoKcGlfdmVyc2lvbhgKIAEoCRIZChFleHRlbnNpb25fdmVyc2lvbhgLIAEoCRISCgpjb21wYWN0aW5nGAwgASgIEiMKBXBsYWNlGA0gASgLMhQucGlyYy52MWFscGhhMS5QbGFjZRIUCgxmaXJzdF9wcm9tcHQYDiABKAkSEAoIcmVxdWVzdHMYDyADKAkSEAoIbGF1bmNoZXIYECABKAkSEQoJbGF1bmNoX2lkGBEgASgJEioKCXF1ZXN0aW9ucxgSIAMoCzIXLnBpcmMudjFhbHBoYTEuUXVlc3Rpb24SJQoGbm90aWNlGBMgASgLMhUucGlyYy52MWFscGhhMS5Ob3RpY2USEQoEY29zdBgUIAEoAUgAiAEBEhsKDmNvbnRleHRfdG9rZW5zGBUgASgESAGIAQESFgoOY29udGV4dF93aW5kb3cYFiABKAQSFQoNc3RhcnRzX2FnZW50cxgXIAEoCBIWCg5sYXVuY2hlcl9sYWJlbBgYIAEoCRIcChRsYXVuY2hlcl9kZXNjcmlwdGlvbhgZIAEoCRIYChB1cGRhdGVfYXZhaWxhYmxlGBogASgJEhsKE25vdGlmaWNhdGlvbnNfbXV0ZWQYGyABKAgSHAoUbGF1bmNoZXJfdW5hdmFpbGFibGUYHCABKAkSNAoObGF0ZXN0X21lc3NhZ2UYHSABKAsyHC5waXJjLnYxYWxwaGExLkxhdGVzdE1lc3NhZ2VCBwoFX2Nvc3RCEQoPX2NvbnRleHRfdG9rZW5zIlgKDUxhdGVzdE1lc3NhZ2USEQoJZnJvbV91c2VyGAEgASgIEgwKBHRleHQYAiABKAkSJgoCYXQYAyABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wIk8KBk5vdGljZRIOCgZudW1iZXIYASABKAQSJwoEa2luZBgCIAEoDjIZLnBpcmMudjFhbHBoYTEuTm90aWNlS2luZBIMCgR0ZXh0GAMgASgJIvoBCghRdWVzdGlvbhIKCgJpZBgBIAEoCRIpCgRraW5kGAIgASgOMhsucGlyYy52MWFscGhhMS5RdWVzdGlvbktpbmQSDQoFdGl0bGUYAyABKAkSDwoHbWVzc2FnZRgEIAEoCRIPCgdvcHRpb25zGAUgAygJEhMKC3BsYWNlaG9sZGVyGAYgASgJEhIKCmFuc3dlcmFibGUYByABKAgSLAoIYXNrZWRfYXQYCCABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEi8KBWl0ZW1zGAkgAygLMiAucGlyYy52MWFscGhhMS5RdWVzdGlvbm5haXJlSXRlbSKAAQoRUXVlc3Rpb25uYWlyZUl0ZW0SDgoGaGVhZGVyGAEgASgJEhAKCHF1ZXN0aW9uGAIgASgJEjMKB29wdGlvbnMYAyADKAsyIi5waXJjLnYxYWxwaGExLlF1ZXN0aW9ubmFpcmVPcHRpb24SFAoMbXVsdGlfc2VsZWN0GAQgASgIIjkKE1F1ZXN0aW9ubmFpcmVPcHRpb24SDQoFbGFiZWwYASABKAkSEwoLZGVzY3JpcHRpb24YAiABKAkirQEKBVBsYWNlEgwKBGtpbmQYASABKAkSDQoFZ3JvdXAYAiABKAkSGQoMZ3JvdXBfbnVtYmVyGAMgASgNSACIAQESDgoGd2luZG93GAQgASgJEhoKDXdpbmRvd19udW1iZXIYBSABKA1IAYgBARIMCgRwYW5lGAYgASgJEg8KB2Rpc3BsYXkYByABKAlCDwoNX2dyb3VwX251bWJlckIQCg5fd2luZG93X251bWJlciIzCgVNb2RlbBIQCghwcm92aWRlchgBIAEoCRIKCgJpZBgCIAEoCRIMCgRuYW1lGAMgASgJIqIMCg5TZXNzaW9uTWVzc2FnZRISCgpyZXF1ZXN0X2lkGDIgASgJEicKBnByb21wdBgBIAEoCzIVLnBpcmMudjFhbHBoYTEuUHJvbXB0SAASJQoFYWJvcnQYAiABKAsyFC5waXJjLnYxYWxwaGExLkFib3J0SAASOAoPaGlzdG9yeV9yZXF1ZXN0GAMgASgLMh0ucGlyYy52MWFscGhhMS5IaXN0b3J5UmVxdWVzdEgAEjAKC2xpc3RfbW9kZWxzGAQgASgLMhkucGlyYy52MWFscGhhMS5MaXN0TW9kZWxzSAASLAoJc2V0X21vZGVsGAUgASgLMhcucGlyYy52MWFscGhhMS5TZXRNb2RlbEgAEj0KEnNldF90aGlua2luZ19sZXZlbBgGIAEoCzIfLnBpcmMudjFhbHBoYTEuU2V0VGhpbmtpbmdMZXZlbEgAEikKB2NvbXBhY3QYByABKAsyFi5waXJjLnYxYWxwaGExLkNvbXBhY3RIABIwCgtuZXdfc2Vzc2lvbhgIIAEoCzIZLnBpcmMudjFhbHBoYTEuTmV3U2Vzc2lvbkgAEicKBnJlbmFtZRgJIAEoCzIVLnBpcmMudjFhbHBoYTEuUmVuYW1lSAASNAoNc3RhdHNfcmVxdWVzdBgRIAEoCzIbLnBpcmMudjFhbHBoYTEuU3RhdHNSZXF1ZXN0SAASNAoNbGlzdF9jb21tYW5kcxgSIAEoCzIbLnBpcmMudjFhbHBoYTEuTGlzdENvbW1hbmRzSAASIwoEZm9yaxgTIAEoCzITLnBpcmMudjFhbHBoYTEuRm9ya0gAEiUKBWNsb25lGBQgASgLMhQucGlyYy52MWFscGhhMS5DbG9uZUgAEj0KEmxpc3RfcGFzdF9zZXNzaW9ucxgVIAEoCzIfLnBpcmMudjFhbHBoYTEuTGlzdFBhc3RTZXNzaW9uc0gAEicKBnJlc3VtZRgWIAEoCzIVLnBpcmMudjFhbHBoYTEuUmVzdW1lSAASJwoGcmVsb2FkGBggASgLMhUucGlyYy52MWFscGhhMS5SZWxvYWRIABI0Cg1uYXZpZ2F0ZV90cmVlGBkgASgLMhsucGlyYy52MWFscGhhMS5OYXZpZ2F0ZVRyZWVIABIsCglsaXN0X3RyZWUYGiABKAsyFy5waXJjLnYxYWxwaGExLkxpc3RUcmVlSAASIwoEc3RvcBgcIAEoCzITLnBpcmMudjFhbHBoYTEuU3RvcEgAEicKBmxhdW5jaBgdIAEoCzIVLnBpcmMudjFhbHBoYTEuTGF1bmNoSAASJwoGYW5zd2VyGB4gASgLMhUucGlyYy52MWFscGhhMS5BbnN3ZXJIABI6ChBhdHRhY2htZW50X2NodW5rGB8gASgLMh4ucGlyYy52MWFscGhhMS5BdHRhY2htZW50Q2h1bmtIABIyCgxjaGVja19mb2xkZXIYICABKAsyGi5waXJjLnYxYWxwaGExLkNoZWNrRm9sZGVySAASLAoJc2V0X211dGVkGCEgASgLMhcucGlyYy52MWFscGhhMS5TZXRNdXRlZEgAEiwKBWV2ZW50GAogASgLMhsucGlyYy52MWFscGhhMS5TZXNzaW9uRXZlbnRIABIpCgdoaXN0b3J5GAsgASgLMhYucGlyYy52MWFscGhhMS5IaXN0b3J5SAASKwoIYWNjZXB0ZWQYDCABKAsyFy5waXJjLnYxYWxwaGExLkFjY2VwdGVkSAASJQoFZXJyb3IYDSABKAsyFC5waXJjLnYxYWxwaGExLkVycm9ySAASJwoGbW9kZWxzGA4gASgLMhUucGlyYy52MWFscGhhMS5Nb2RlbHNIABIlCgVzdGF0cxgPIAEoCzIULnBpcmMudjFhbHBoYTEuU3RhdHNIABIrCghjb21tYW5kcxgQIAEoCzIXLnBpcmMudjFhbHBoYTEuQ29tbWFuZHNIABI0Cg1wYXN0X3Nlc3Npb25zGBcgASgLMhsucGlyYy52MWFscGhhMS5QYXN0U2Vzc2lvbnNIABIjCgR0cmVlGBsgASgLMhMucGlyYy52MWFscGhhMS5UcmVlSABCBgoEYm9keSIgCgpMaXN0TW9kZWxzEhIKCnJlcXVlc3RfaWQYASABKAkicQoGTW9kZWxzEhIKCnJlcXVlc3RfaWQYASABKAkSKAoGbW9kZWxzGAIgAygLMhgucGlyYy52MWFscGhhMS5Nb2RlbEluZm8SKQoHY3VycmVudBgDIAEoCzIYLnBpcmMudjFhbHBoYTEuTW9kZWxJbmZvImsKCU1vZGVsSW5mbxIjCgVtb2RlbBgBIAEoCzIULnBpcmMudjFhbHBoYTEuTW9kZWwSEQoJcmVhc29uaW5nGAIgASgIEhYKDmNvbnRleHRfd2luZG93GAMgASgEEg4KBmltYWdlcxgEIAEoCCJDCghTZXRNb2RlbBISCgpyZXF1ZXN0X2lkGAEgASgJEiMKBW1vZGVsGAIgASgLMhQucGlyYy52MWFscGhhMS5Nb2RlbCJTChBTZXRUaGlua2luZ0xldmVsEhIKCnJlcXVlc3RfaWQYASABKAkSKwoFbGV2ZWwYAiABKA4yHC5waXJjLnYxYWxwaGExLlRoaW5raW5nTGV2ZWwiMwoHQ29tcGFjdBISCgpyZXF1ZXN0X2lkGAEgASgJEhQKDGluc3RydWN0aW9ucxgCIAEoCSIgCgpOZXdTZXNzaW9uEhIKCnJlcXVlc3RfaWQYASABKAkiLAoERm9yaxISCgpyZXF1ZXN0X2lkGAEgASgJEhAKCGVudHJ5X2lkGAIgASgJIhsKBUNsb25lEhIKCnJlcXVlc3RfaWQYASABKAkiOwoQTGlzdFBhc3RTZXNzaW9ucxISCgpyZXF1ZXN0X2lkGAEgASgJEhMKC2FsbF9mb2xkZXJzGAIgASgIImMKDFBhc3RTZXNzaW9ucxISCgpyZXF1ZXN0X2lkGAEgASgJEiwKCHNlc3Npb25zGAIgAygLMhoucGlyYy52MWFscGhhMS5QYXN0U2Vzc2lvbhIRCgl0cnVuY2F0ZWQYAyABKAgi2AEKC1Bhc3RTZXNzaW9uEgwKBHBhdGgYASABKAkSEgoKc2Vzc2lvbl9pZBgCIAEoCRILCgNjd2QYAyABKAkSDAoEbmFtZRgEIAEoCRIUCgxmaXJzdF9wcm9tcHQYBSABKAkSLgoKY3JlYXRlZF9hdBgGIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASLwoLbW9kaWZpZWRfYXQYByABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEhUKDW1lc3NhZ2VfY291bnQYCCABKA0iKgoGUmVzdW1lEhIKCnJlcXVlc3RfaWQYASABKAkSDAoEcGF0aBgCIAEoCSIcCgZSZWxvYWQSEgoKcmVxdWVzdF9pZBgBIAEoCSIaCgRTdG9wEhIKCnJlcXVlc3RfaWQYASABKAkiLwoLQ2hlY2tGb2xkZXISEgoKcmVxdWVzdF9pZBgBIAEoCRIMCgRwYXRoGAIgASgJIi0KCFNldE11dGVkEhIKCnJlcXVlc3RfaWQYASABKAkSDQoFbXV0ZWQYAiABKAgiNwoGTGF1bmNoEhIKCnJlcXVlc3RfaWQYASABKAkSCwoDY3dkGAIgASgJEgwKBG5hbWUYAyABKAki0QEKBkFuc3dlchISCgpyZXF1ZXN0X2lkGAEgASgJEhMKC3F1ZXN0aW9uX2lkGAIgASgJEhAKBm9wdGlvbhgDIAEoDUgAEhMKCWNvbmZpcm1lZBgEIAEoCEgAEg4KBHRleHQYBSABKAlIABITCglkaXNtaXNzZWQYBiABKAhIABI7Cg1xdWVzdGlvbm5haXJlGAggASgLMiIucGlyYy52MWFscGhhMS5RdWVzdGlvbm5haXJlQW5zd2VySAASDAoEbm90ZRgHIAEoCUIHCgV2YWx1ZSJJChNRdWVzdGlvbm5haXJlQW5zd2VyEjIKB3JlcGxpZXMYASADKAsyIS5waXJjLnYxYWxwaGExLlF1ZXN0aW9ubmFpcmVSZXBseSJBChJRdWVzdGlvbm5haXJlUmVwbHkSDwoHb3B0aW9ucxgBIAMoDRIMCgR0ZXh0GAIgASgJEgwKBG5vdGUYAyABKAkiRwoMTmF2aWdhdGVUcmVlEhIKCnJlcXVlc3RfaWQYASABKAkSEAoIZW50cnlfaWQYAiABKAkSEQoJc3VtbWFyaXplGAMgASgIIh4KCExpc3RUcmVlEhIKCnJlcXVlc3RfaWQYASABKAkiVgoEVHJlZRISCgpyZXF1ZXN0X2lkGAEgASgJEicKCGJyYW5jaGVzGAIgAygLMhUucGlyYy52MWFscGhhMS5CcmFuY2gSEQoJdHJ1bmNhdGVkGAMgASgIIpABCgZCcmFuY2gSDwoHbGVhZl9pZBgBIAEoCRIPCgdjdXJyZW50GAIgASgIEg4KBnByb21wdBgDIAEoCRIMCgRsYXN0GAQgASgJEi8KC21vZGlmaWVkX2F0GAUgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIVCg1tZXNzYWdlX2NvdW50GAYgASgNIioKBlJlbmFtZRISCgpyZXF1ZXN0X2lkGAEgASgJEgwKBG5hbWUYAiABKAkiIgoMU3RhdHNSZXF1ZXN0EhIKCnJlcXVlc3RfaWQYASABKAkiiAEKBVN0YXRzEhIKCnJlcXVlc3RfaWQYASABKAkSIwoFdG90YWwYAiABKAsyFC5waXJjLnYxYWxwaGExLlVzYWdlEhsKDmNvbnRleHRfdG9rZW5zGAMgASgESACIAQESFgoOY29udGV4dF93aW5kb3cYBCABKARCEQoPX2NvbnRleHRfdG9rZW5zIiIKDExpc3RDb21tYW5kcxISCgpyZXF1ZXN0X2lkGAEgASgJIkwKCENvbW1hbmRzEhIKCnJlcXVlc3RfaWQYASABKAkSLAoIY29tbWFuZHMYAiADKAsyGi5waXJjLnYxYWxwaGExLkNvbW1hbmRJbmZvIl4KC0NvbW1hbmRJbmZvEgwKBG5hbWUYASABKAkSEwoLZGVzY3JpcHRpb24YAiABKAkSLAoGc291cmNlGAMgASgOMhwucGlyYy52MWFscGhhMS5Db21tYW5kU291cmNlIqsBCgZQcm9tcHQSEgoKcmVxdWVzdF9pZBgBIAEoCRIMCgR0ZXh0GAIgASgJEiQKBmltYWdlcxgDIAMoCzIULnBpcmMudjFhbHBoYTEuSW1hZ2USKQoIZGVsaXZlcnkYBCABKA4yFy5waXJjLnYxYWxwaGExLkRlbGl2ZXJ5Ei4KC2F0dGFjaG1lbnRzGAUgAygLMhkucGlyYy52MWFscGhhMS5BdHRhY2htZW50IkcKCkF0dGFjaG1lbnQSCgoCaWQYASABKAkSDAoEbmFtZRgCIAEoCRIRCgltaW1lX3R5cGUYAyABKAkSDAoEc2l6ZRgEIAEoBCI7Cg9BdHRhY2htZW50Q2h1bmsSCgoCaWQYASABKAkSDgoGb2Zmc2V0GAIgASgEEgwKBGRhdGEYAyABKAwiKAoFSW1hZ2USEQoJbWltZV90eXBlGAEgASgJEgwKBGRhdGEYAiABKAwiGwoFQWJvcnQSEgoKcmVxdWVzdF9pZBgBIAEoCSJLCg5IaXN0b3J5UmVxdWVzdBISCgpyZXF1ZXN0X2lkGAEgASgJEg0KBWxpbWl0GAIgASgNEhYKDmFmdGVyX2VudHJ5X2lkGAMgASgJIrMBCgdIaXN0b3J5EhIKCnJlcXVlc3RfaWQYASABKAkSLgoFaXRlbXMYAiADKAsyHy5waXJjLnYxYWxwaGExLkNvbnZlcnNhdGlvbkl0ZW0SCwoDc2VxGAMgASgEEhEKCXRydW5jYXRlZBgEIAEoCBISCgpmcm9tX2VudHJ5GAUgASgIEjAKDGV4dGVuc2lvbl91aRgGIAEoCzIaLnBpcmMudjFhbHBoYTEuRXh0ZW5zaW9uVWkiHgoIQWNjZXB0ZWQSEgoKcmVxdWVzdF9pZBgBIAEoCSLOAwoMU2Vzc2lvbkV2ZW50EgsKA3NlcRgBIAEoBBImCgJhdBgCIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASLwoEaXRlbRgDIAEoCzIfLnBpcmMudjFhbHBoYTEuQ29udmVyc2F0aW9uSXRlbUgAEjgKD2Fzc2lzdGFudF9kZWx0YRgEIAEoCzIdLnBpcmMudjFhbHBoYTEuQXNzaXN0YW50RGVsdGFIABI0Cg10b29sX3Byb2dyZXNzGAUgASgLMhsucGlyYy52MWFscGhhMS5Ub29sUHJvZ3Jlc3NIABI4Cg93b3JraW5nX2NoYW5nZWQYBiABKAsyHS5waXJjLnYxYWxwaGExLldvcmtpbmdDaGFuZ2VkSAASOgoMYW5ub3VuY2VtZW50GAcgASgLMiIucGlyYy52MWFscGhhMS5TZXNzaW9uQW5ub3VuY2VtZW50SAASNgoOYnJhbmNoX2NoYW5nZWQYCCABKAsyHC5waXJjLnYxYWxwaGExLkJyYW5jaENoYW5nZWRIABIyCgxleHRlbnNpb25fdWkYCSABKAsyGi5waXJjLnYxYWxwaGExLkV4dGVuc2lvblVpSABCBgoEYm9keSJeCgtFeHRlbnNpb25VaRImCgd3aWRnZXRzGAEgAygLMhUucGlyYy52MWFscGhhMS5XaWRnZXQSJwoIc3RhdHVzZXMYAiADKAsyFS5waXJjLnYxYWxwaGExLlN0YXR1cyI6CgZXaWRnZXQSCwoDa2V5GAEgASgJEg0KBWxpbmVzGAIgAygJEhQKDGJlbG93X2VkaXRvchgDIAEoCCIjCgZTdGF0dXMSCwoDa2V5GAEgASgJEgwKBHRleHQYAiABKAkikwQKEENvbnZlcnNhdGlvbkl0ZW0SEAoIZW50cnlfaWQYASABKAkSDwoHdHVybl9pZBgCIAEoCRImCgJhdBgDIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASMgoMdXNlcl9tZXNzYWdlGAQgASgLMhoucGlyYy52MWFscGhhMS5Vc2VyTWVzc2FnZUgAEjwKEWFzc2lzdGFudF9tZXNzYWdlGAUgASgLMh8ucGlyYy52MWFscGhhMS5Bc3Npc3RhbnRNZXNzYWdlSAASLAoJdG9vbF9jYWxsGAYgASgLMhcucGlyYy52MWFscGhhMS5Ub29sQ2FsbEgAEjAKC3Rvb2xfcmVzdWx0GAcgASgLMhkucGlyYy52MWFscGhhMS5Ub29sUmVzdWx0SAASLwoKY29tcGFjdGlvbhgIIAEoCzIZLnBpcmMudjFhbHBoYTEuQ29tcGFjdGlvbkgAEjYKDmJyYW5jaF9zdW1tYXJ5GAkgASgLMhwucGlyYy52MWFscGhhMS5CcmFuY2hTdW1tYXJ5SAASMwoMbm90aWZpY2F0aW9uGAogASgLMhsucGlyYy52MWFscGhhMS5Ob3RpZmljYXRpb25IABI8ChFleHRlbnNpb25fbWVzc2FnZRgLIAEoCzIfLnBpcmMudjFhbHBoYTEuRXh0ZW5zaW9uTWVzc2FnZUgAQgYKBGJvZHkiVAoQRXh0ZW5zaW9uTWVzc2FnZRIMCgR0eXBlGAEgASgJEgwKBHRleHQYAiABKAkSJAoGaW1hZ2VzGAMgAygLMhQucGlyYy52MWFscGhhMS5JbWFnZSJZCgxOb3RpZmljYXRpb24SCgoCaWQYASABKAkSLwoFbGV2ZWwYAiABKA4yIC5waXJjLnYxYWxwaGExLk5vdGlmaWNhdGlvbkxldmVsEgwKBHRleHQYAyABKAkihQEKC1VzZXJNZXNzYWdlEgwKBHRleHQYASABKAkSJAoGaW1hZ2VzGAIgAygLMhQucGlyYy52MWFscGhhMS5JbWFnZRISCgpyZXF1ZXN0X2lkGAMgASgJEi4KC2F0dGFjaG1lbnRzGAQgAygLMhkucGlyYy52MWFscGhhMS5BdHRhY2htZW50IuUBChBBc3Npc3RhbnRNZXNzYWdlEhIKCm1lc3NhZ2VfaWQYASABKAkSLAoHY29udGVudBgCIAMoCzIbLnBpcmMudjFhbHBoYTEuQ29udGVudEJsb2NrEiMKBXVzYWdlGAMgASgLMhQucGlyYy52MWFscGhhMS5Vc2FnZRIuCgtzdG9wX3JlYXNvbhgEIAEoDjIZLnBpcmMudjFhbHBoYTEuU3RvcFJlYXNvbhIjCgVtb2RlbBgFIAEoCzIULnBpcmMudjFhbHBoYTEuTW9kZWwSFQoNZXJyb3JfbWVzc2FnZRgGIAEoCSI6CgxDb250ZW50QmxvY2sSDgoEdGV4dBgBIAEoCUgAEhIKCHRoaW5raW5nGAIgASgJSABCBgoEYm9keSJ5CgVVc2FnZRIUCgxpbnB1dF90b2tlbnMYASABKAQSFQoNb3V0cHV0X3Rva2VucxgCIAEoBBIZChFjYWNoZV9yZWFkX3Rva2VucxgDIAEoBBIaChJjYWNoZV93cml0ZV90b2tlbnMYBCABKAQSDAoEY29zdBgFIAEoASJ2Cg5Bc3Npc3RhbnREZWx0YRISCgptZXNzYWdlX2lkGAEgASgJEg8KB3R1cm5faWQYAiABKAkSEwoLYmxvY2tfaW5kZXgYAyABKA0SDgoEdGV4dBgEIAEoCUgAEhIKCHRoaW5raW5nGAUgASgJSABCBgoEYm9keSJLCghUb29sQ2FsbBIUCgx0b29sX2NhbGxfaWQYASABKAkSEQoJdG9vbF9uYW1lGAIgASgJEhYKDmFyZ3VtZW50c19qc29uGAMgASgJIsYBCgpUb29sUmVzdWx0EhQKDHRvb2xfY2FsbF9pZBgBIAEoCRIQCghpc19lcnJvchgCIAEoCBIMCgR0ZXh0GAMgASgJEhgKC2R1cmF0aW9uX21zGAQgASgNSACIAQESFgoJZXhpdF9jb2RlGAUgASgFSAGIAQESDAoEZGlmZhgGIAEoCRIkCgZpbWFnZXMYByADKAsyFC5waXJjLnYxYWxwaGExLkltYWdlQg4KDF9kdXJhdGlvbl9tc0IMCgpfZXhpdF9jb2RlIkMKDFRvb2xQcm9ncmVzcxIUCgx0b29sX2NhbGxfaWQYASABKAkSDwoHdHVybl9pZBgCIAEoCRIMCgR0ZXh0GAMgASgJIiEKDldvcmtpbmdDaGFuZ2VkEg8KB3dvcmtpbmcYASABKAgiNAoKQ29tcGFjdGlvbhIPCgdzdW1tYXJ5GAEgASgJEhUKDXRva2Vuc19iZWZvcmUYAiABKAQiIAoNQnJhbmNoU3VtbWFyeRIPCgdzdW1tYXJ5GAEgASgJIiAKDUJyYW5jaENoYW5nZWQSDwoHbGVhZl9pZBgBIAEoCSp1CgpOb3RpY2VLaW5kEhsKF05PVElDRV9LSU5EX1VOU1BFQ0lGSUVEEAASGAoUTk9USUNFX0tJTkRfRklOSVNIRUQQARIWChJOT1RJQ0VfS0lORF9GQUlMRUQQAhIYChROT1RJQ0VfS0lORF9RVUVTVElPThADKtABCgxRdWVzdGlvbktpbmQSHQoZUVVFU1RJT05fS0lORF9VTlNQRUNJRklFRBAAEhgKFFFVRVNUSU9OX0tJTkRfU0VMRUNUEAESGQoVUVVFU1RJT05fS0lORF9DT05GSVJNEAISFwoTUVVFU1RJT05fS0lORF9JTlBVVBADEhgKFFFVRVNUSU9OX0tJTkRfRURJVE9SEAQSGAoUUVVFU1RJT05fS0lORF9DVVNUT00QBRIfChtRVUVTVElPTl9LSU5EX1FVRVNUSU9OTkFJUkUQBiqyAQoNU2Vzc2lvbk9yaWdpbhIeChpTRVNTSU9OX09SSUdJTl9VTlNQRUNJRklFRBAAEhoKFlNFU1NJT05fT1JJR0lOX1NUQVJUVVAQARIWChJTRVNTSU9OX09SSUdJTl9ORVcQAhIZChVTRVNTSU9OX09SSUdJTl9SRVNVTUUQAxIXChNTRVNTSU9OX09SSUdJTl9GT1JLEAQSGQoVU0VTU0lPTl9PUklHSU5fUkVMT0FEEAUq4QEKDVRoaW5raW5nTGV2ZWwSHgoaVEhJTktJTkdfTEVWRUxfVU5TUEVDSUZJRUQQABIWChJUSElOS0lOR19MRVZFTF9PRkYQARIaChZUSElOS0lOR19MRVZFTF9NSU5JTUFMEAISFgoSVEhJTktJTkdfTEVWRUxfTE9XEAMSGQoVVEhJTktJTkdfTEVWRUxfTUVESVVNEAQSFwoTVEhJTktJTkdfTEVWRUxfSElHSBAFEhgKFFRISU5LSU5HX0xFVkVMX1hISUdIEAYSFgoSVEhJTktJTkdfTEVWRUxfTUFYEAcqggEKDUNvbW1hbmRTb3VyY2USHgoaQ09NTUFORF9TT1VSQ0VfVU5TUEVDSUZJRUQQABIcChhDT01NQU5EX1NPVVJDRV9FWFRFTlNJT04QARIZChVDT01NQU5EX1NPVVJDRV9QUk9NUFQQAhIYChRDT01NQU5EX1NPVVJDRV9TS0lMTBADKlAKCERlbGl2ZXJ5EhgKFERFTElWRVJZX1VOU1BFQ0lGSUVEEAASEgoOREVMSVZFUllfU1RFRVIQARIWChJERUxJVkVSWV9GT0xMT1dfVVAQAiqSAQoRTm90aWZpY2F0aW9uTGV2ZWwSIgoeTk9USUZJQ0FUSU9OX0xFVkVMX1VOU1BFQ0lGSUVEEAASGwoXTk9USUZJQ0FUSU9OX0xFVkVMX0lORk8QARIeChpOT1RJRklDQVRJT05fTEVWRUxfV0FSTklORxACEhwKGE5PVElGSUNBVElPTl9MRVZFTF9FUlJPUhADKrsBCgpTdG9wUmVhc29uEhsKF1NUT1BfUkVBU09OX1VOU1BFQ0lGSUVEEAASFAoQU1RPUF9SRUFTT05fU1RPUBABEhYKElNUT1BfUkVBU09OX0xFTkdUSBACEhgKFFNUT1BfUkVBU09OX1RPT0xfVVNFEAMSFwoTU1RPUF9SRUFTT05fQUJPUlRFRBAEEhUKEVNUT1BfUkVBU09OX0VSUk9SEAUSGAoUU1RPUF9SRUFTT05fREVGRVJSRUQQBkKtAQoRY29tLnBpcmMudjFhbHBoYTFCDFNlc3Npb25Qcm90b1ABWjVwaXJjLmRldi9yZWxheS9pbnRlcm5hbC9wYi9waXJjL3YxYWxwaGExO3BpcmN2MWFscGhhMaICA1BYWKoCDVBpcmMuVjFhbHBoYTHKAg1QaXJjXFYxYWxwaGEx4gIZUGlyY1xWMWFscGhhMVxHUEJNZXRhZGF0YeoCDlBpcmM6OlYxYWxwaGExYgZwcm90bzM", [file_google_protobuf_timestamp, file_pirc_v1alpha1_common]);
+var file_pirc_v1alpha1_session = /* @__PURE__ */ fileDesc("ChtwaXJjL3YxYWxwaGExL3Nlc3Npb24ucHJvdG8SDXBpcmMudjFhbHBoYTEi/QYKE1Nlc3Npb25Bbm5vdW5jZW1lbnQSDAoEbmFtZRgBIAEoCRILCgNjd2QYAiABKAkSEAoIaG9zdG5hbWUYAyABKAkSIwoFbW9kZWwYBCABKAsyFC5waXJjLnYxYWxwaGExLk1vZGVsEjQKDnRoaW5raW5nX2xldmVsGAUgASgOMhwucGlyYy52MWFscGhhMS5UaGlua2luZ0xldmVsEg8KB3dvcmtpbmcYBiABKAgSLgoKc3RhcnRlZF9hdBgHIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASGwoTcmVwbGFjZXNfc2Vzc2lvbl9pZBgIIAEoCRIsCgZvcmlnaW4YCSABKA4yHC5waXJjLnYxYWxwaGExLlNlc3Npb25PcmlnaW4SEgoKcGlfdmVyc2lvbhgKIAEoCRIZChFleHRlbnNpb25fdmVyc2lvbhgLIAEoCRISCgpjb21wYWN0aW5nGAwgASgIEiMKBXBsYWNlGA0gASgLMhQucGlyYy52MWFscGhhMS5QbGFjZRIUCgxmaXJzdF9wcm9tcHQYDiABKAkSEAoIcmVxdWVzdHMYDyADKAkSEAoIbGF1bmNoZXIYECABKAkSEQoJbGF1bmNoX2lkGBEgASgJEioKCXF1ZXN0aW9ucxgSIAMoCzIXLnBpcmMudjFhbHBoYTEuUXVlc3Rpb24SJQoGbm90aWNlGBMgASgLMhUucGlyYy52MWFscGhhMS5Ob3RpY2USEQoEY29zdBgUIAEoAUgAiAEBEhsKDmNvbnRleHRfdG9rZW5zGBUgASgESAGIAQESFgoOY29udGV4dF93aW5kb3cYFiABKAQSFQoNc3RhcnRzX2FnZW50cxgXIAEoCBIWCg5sYXVuY2hlcl9sYWJlbBgYIAEoCRIcChRsYXVuY2hlcl9kZXNjcmlwdGlvbhgZIAEoCRIYChB1cGRhdGVfYXZhaWxhYmxlGBogASgJEhsKE25vdGlmaWNhdGlvbnNfbXV0ZWQYGyABKAgSHAoUbGF1bmNoZXJfdW5hdmFpbGFibGUYHCABKAkSNAoObGF0ZXN0X21lc3NhZ2UYHSABKAsyHC5waXJjLnYxYWxwaGExLkxhdGVzdE1lc3NhZ2USDgoGbW9kZWxzGB4gAygNQgcKBV9jb3N0QhEKD19jb250ZXh0X3Rva2VucyJYCg1MYXRlc3RNZXNzYWdlEhEKCWZyb21fdXNlchgBIAEoCBIMCgR0ZXh0GAIgASgJEiYKAmF0GAMgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcCJPCgZOb3RpY2USDgoGbnVtYmVyGAEgASgEEicKBGtpbmQYAiABKA4yGS5waXJjLnYxYWxwaGExLk5vdGljZUtpbmQSDAoEdGV4dBgDIAEoCSL6AQoIUXVlc3Rpb24SCgoCaWQYASABKAkSKQoEa2luZBgCIAEoDjIbLnBpcmMudjFhbHBoYTEuUXVlc3Rpb25LaW5kEg0KBXRpdGxlGAMgASgJEg8KB21lc3NhZ2UYBCABKAkSDwoHb3B0aW9ucxgFIAMoCRITCgtwbGFjZWhvbGRlchgGIAEoCRISCgphbnN3ZXJhYmxlGAcgASgIEiwKCGFza2VkX2F0GAggASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIvCgVpdGVtcxgJIAMoCzIgLnBpcmMudjFhbHBoYTEuUXVlc3Rpb25uYWlyZUl0ZW0igAEKEVF1ZXN0aW9ubmFpcmVJdGVtEg4KBmhlYWRlchgBIAEoCRIQCghxdWVzdGlvbhgCIAEoCRIzCgdvcHRpb25zGAMgAygLMiIucGlyYy52MWFscGhhMS5RdWVzdGlvbm5haXJlT3B0aW9uEhQKDG11bHRpX3NlbGVjdBgEIAEoCCI5ChNRdWVzdGlvbm5haXJlT3B0aW9uEg0KBWxhYmVsGAEgASgJEhMKC2Rlc2NyaXB0aW9uGAIgASgJIq0BCgVQbGFjZRIMCgRraW5kGAEgASgJEg0KBWdyb3VwGAIgASgJEhkKDGdyb3VwX251bWJlchgDIAEoDUgAiAEBEg4KBndpbmRvdxgEIAEoCRIaCg13aW5kb3dfbnVtYmVyGAUgASgNSAGIAQESDAoEcGFuZRgGIAEoCRIPCgdkaXNwbGF5GAcgASgJQg8KDV9ncm91cF9udW1iZXJCEAoOX3dpbmRvd19udW1iZXIiMwoFTW9kZWwSEAoIcHJvdmlkZXIYASABKAkSCgoCaWQYAiABKAkSDAoEbmFtZRgDIAEoCSKwDAoOU2Vzc2lvbk1lc3NhZ2USEgoKcmVxdWVzdF9pZBgyIAEoCRInCgZwcm9tcHQYASABKAsyFS5waXJjLnYxYWxwaGExLlByb21wdEgAEiUKBWFib3J0GAIgASgLMhQucGlyYy52MWFscGhhMS5BYm9ydEgAEjgKD2hpc3RvcnlfcmVxdWVzdBgDIAEoCzIdLnBpcmMudjFhbHBoYTEuSGlzdG9yeVJlcXVlc3RIABIwCgtsaXN0X21vZGVscxgEIAEoCzIZLnBpcmMudjFhbHBoYTEuTGlzdE1vZGVsc0gAEiwKCXNldF9tb2RlbBgFIAEoCzIXLnBpcmMudjFhbHBoYTEuU2V0TW9kZWxIABI9ChJzZXRfdGhpbmtpbmdfbGV2ZWwYBiABKAsyHy5waXJjLnYxYWxwaGExLlNldFRoaW5raW5nTGV2ZWxIABIpCgdjb21wYWN0GAcgASgLMhYucGlyYy52MWFscGhhMS5Db21wYWN0SAASMAoLbmV3X3Nlc3Npb24YCCABKAsyGS5waXJjLnYxYWxwaGExLk5ld1Nlc3Npb25IABInCgZyZW5hbWUYCSABKAsyFS5waXJjLnYxYWxwaGExLlJlbmFtZUgAEjQKDXN0YXRzX3JlcXVlc3QYESABKAsyGy5waXJjLnYxYWxwaGExLlN0YXRzUmVxdWVzdEgAEjQKDWxpc3RfY29tbWFuZHMYEiABKAsyGy5waXJjLnYxYWxwaGExLkxpc3RDb21tYW5kc0gAEiMKBGZvcmsYEyABKAsyEy5waXJjLnYxYWxwaGExLkZvcmtIABIlCgVjbG9uZRgUIAEoCzIULnBpcmMudjFhbHBoYTEuQ2xvbmVIABI9ChJsaXN0X3Bhc3Rfc2Vzc2lvbnMYFSABKAsyHy5waXJjLnYxYWxwaGExLkxpc3RQYXN0U2Vzc2lvbnNIABInCgZyZXN1bWUYFiABKAsyFS5waXJjLnYxYWxwaGExLlJlc3VtZUgAEicKBnJlbG9hZBgYIAEoCzIVLnBpcmMudjFhbHBoYTEuUmVsb2FkSAASNAoNbmF2aWdhdGVfdHJlZRgZIAEoCzIbLnBpcmMudjFhbHBoYTEuTmF2aWdhdGVUcmVlSAASLAoJbGlzdF90cmVlGBogASgLMhcucGlyYy52MWFscGhhMS5MaXN0VHJlZUgAEiMKBHN0b3AYHCABKAsyEy5waXJjLnYxYWxwaGExLlN0b3BIABInCgZsYXVuY2gYHSABKAsyFS5waXJjLnYxYWxwaGExLkxhdW5jaEgAEicKBmFuc3dlchgeIAEoCzIVLnBpcmMudjFhbHBoYTEuQW5zd2VySAASOgoQYXR0YWNobWVudF9jaHVuaxgfIAEoCzIeLnBpcmMudjFhbHBoYTEuQXR0YWNobWVudENodW5rSAASMgoMY2hlY2tfZm9sZGVyGCAgASgLMhoucGlyYy52MWFscGhhMS5DaGVja0ZvbGRlckgAEiwKCXNldF9tdXRlZBghIAEoCzIXLnBpcmMudjFhbHBoYTEuU2V0TXV0ZWRIABIMCgJ2MhgiIAEoDEgAEiwKBWV2ZW50GAogASgLMhsucGlyYy52MWFscGhhMS5TZXNzaW9uRXZlbnRIABIpCgdoaXN0b3J5GAsgASgLMhYucGlyYy52MWFscGhhMS5IaXN0b3J5SAASKwoIYWNjZXB0ZWQYDCABKAsyFy5waXJjLnYxYWxwaGExLkFjY2VwdGVkSAASJQoFZXJyb3IYDSABKAsyFC5waXJjLnYxYWxwaGExLkVycm9ySAASJwoGbW9kZWxzGA4gASgLMhUucGlyYy52MWFscGhhMS5Nb2RlbHNIABIlCgVzdGF0cxgPIAEoCzIULnBpcmMudjFhbHBoYTEuU3RhdHNIABIrCghjb21tYW5kcxgQIAEoCzIXLnBpcmMudjFhbHBoYTEuQ29tbWFuZHNIABI0Cg1wYXN0X3Nlc3Npb25zGBcgASgLMhsucGlyYy52MWFscGhhMS5QYXN0U2Vzc2lvbnNIABIjCgR0cmVlGBsgASgLMhMucGlyYy52MWFscGhhMS5UcmVlSABCBgoEYm9keSIgCgpMaXN0TW9kZWxzEhIKCnJlcXVlc3RfaWQYASABKAkicQoGTW9kZWxzEhIKCnJlcXVlc3RfaWQYASABKAkSKAoGbW9kZWxzGAIgAygLMhgucGlyYy52MWFscGhhMS5Nb2RlbEluZm8SKQoHY3VycmVudBgDIAEoCzIYLnBpcmMudjFhbHBoYTEuTW9kZWxJbmZvImsKCU1vZGVsSW5mbxIjCgVtb2RlbBgBIAEoCzIULnBpcmMudjFhbHBoYTEuTW9kZWwSEQoJcmVhc29uaW5nGAIgASgIEhYKDmNvbnRleHRfd2luZG93GAMgASgEEg4KBmltYWdlcxgEIAEoCCJDCghTZXRNb2RlbBISCgpyZXF1ZXN0X2lkGAEgASgJEiMKBW1vZGVsGAIgASgLMhQucGlyYy52MWFscGhhMS5Nb2RlbCJTChBTZXRUaGlua2luZ0xldmVsEhIKCnJlcXVlc3RfaWQYASABKAkSKwoFbGV2ZWwYAiABKA4yHC5waXJjLnYxYWxwaGExLlRoaW5raW5nTGV2ZWwiMwoHQ29tcGFjdBISCgpyZXF1ZXN0X2lkGAEgASgJEhQKDGluc3RydWN0aW9ucxgCIAEoCSIgCgpOZXdTZXNzaW9uEhIKCnJlcXVlc3RfaWQYASABKAkiLAoERm9yaxISCgpyZXF1ZXN0X2lkGAEgASgJEhAKCGVudHJ5X2lkGAIgASgJIhsKBUNsb25lEhIKCnJlcXVlc3RfaWQYASABKAkiOwoQTGlzdFBhc3RTZXNzaW9ucxISCgpyZXF1ZXN0X2lkGAEgASgJEhMKC2FsbF9mb2xkZXJzGAIgASgIImMKDFBhc3RTZXNzaW9ucxISCgpyZXF1ZXN0X2lkGAEgASgJEiwKCHNlc3Npb25zGAIgAygLMhoucGlyYy52MWFscGhhMS5QYXN0U2Vzc2lvbhIRCgl0cnVuY2F0ZWQYAyABKAgi2AEKC1Bhc3RTZXNzaW9uEgwKBHBhdGgYASABKAkSEgoKc2Vzc2lvbl9pZBgCIAEoCRILCgNjd2QYAyABKAkSDAoEbmFtZRgEIAEoCRIUCgxmaXJzdF9wcm9tcHQYBSABKAkSLgoKY3JlYXRlZF9hdBgGIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASLwoLbW9kaWZpZWRfYXQYByABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEhUKDW1lc3NhZ2VfY291bnQYCCABKA0iKgoGUmVzdW1lEhIKCnJlcXVlc3RfaWQYASABKAkSDAoEcGF0aBgCIAEoCSIcCgZSZWxvYWQSEgoKcmVxdWVzdF9pZBgBIAEoCSIaCgRTdG9wEhIKCnJlcXVlc3RfaWQYASABKAkiLwoLQ2hlY2tGb2xkZXISEgoKcmVxdWVzdF9pZBgBIAEoCRIMCgRwYXRoGAIgASgJIi0KCFNldE11dGVkEhIKCnJlcXVlc3RfaWQYASABKAkSDQoFbXV0ZWQYAiABKAgiNwoGTGF1bmNoEhIKCnJlcXVlc3RfaWQYASABKAkSCwoDY3dkGAIgASgJEgwKBG5hbWUYAyABKAki0QEKBkFuc3dlchISCgpyZXF1ZXN0X2lkGAEgASgJEhMKC3F1ZXN0aW9uX2lkGAIgASgJEhAKBm9wdGlvbhgDIAEoDUgAEhMKCWNvbmZpcm1lZBgEIAEoCEgAEg4KBHRleHQYBSABKAlIABITCglkaXNtaXNzZWQYBiABKAhIABI7Cg1xdWVzdGlvbm5haXJlGAggASgLMiIucGlyYy52MWFscGhhMS5RdWVzdGlvbm5haXJlQW5zd2VySAASDAoEbm90ZRgHIAEoCUIHCgV2YWx1ZSJJChNRdWVzdGlvbm5haXJlQW5zd2VyEjIKB3JlcGxpZXMYASADKAsyIS5waXJjLnYxYWxwaGExLlF1ZXN0aW9ubmFpcmVSZXBseSJBChJRdWVzdGlvbm5haXJlUmVwbHkSDwoHb3B0aW9ucxgBIAMoDRIMCgR0ZXh0GAIgASgJEgwKBG5vdGUYAyABKAkiRwoMTmF2aWdhdGVUcmVlEhIKCnJlcXVlc3RfaWQYASABKAkSEAoIZW50cnlfaWQYAiABKAkSEQoJc3VtbWFyaXplGAMgASgIIh4KCExpc3RUcmVlEhIKCnJlcXVlc3RfaWQYASABKAkiVgoEVHJlZRISCgpyZXF1ZXN0X2lkGAEgASgJEicKCGJyYW5jaGVzGAIgAygLMhUucGlyYy52MWFscGhhMS5CcmFuY2gSEQoJdHJ1bmNhdGVkGAMgASgIIpABCgZCcmFuY2gSDwoHbGVhZl9pZBgBIAEoCRIPCgdjdXJyZW50GAIgASgIEg4KBnByb21wdBgDIAEoCRIMCgRsYXN0GAQgASgJEi8KC21vZGlmaWVkX2F0GAUgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIVCg1tZXNzYWdlX2NvdW50GAYgASgNIioKBlJlbmFtZRISCgpyZXF1ZXN0X2lkGAEgASgJEgwKBG5hbWUYAiABKAkiIgoMU3RhdHNSZXF1ZXN0EhIKCnJlcXVlc3RfaWQYASABKAkiiAEKBVN0YXRzEhIKCnJlcXVlc3RfaWQYASABKAkSIwoFdG90YWwYAiABKAsyFC5waXJjLnYxYWxwaGExLlVzYWdlEhsKDmNvbnRleHRfdG9rZW5zGAMgASgESACIAQESFgoOY29udGV4dF93aW5kb3cYBCABKARCEQoPX2NvbnRleHRfdG9rZW5zIiIKDExpc3RDb21tYW5kcxISCgpyZXF1ZXN0X2lkGAEgASgJIkwKCENvbW1hbmRzEhIKCnJlcXVlc3RfaWQYASABKAkSLAoIY29tbWFuZHMYAiADKAsyGi5waXJjLnYxYWxwaGExLkNvbW1hbmRJbmZvIl4KC0NvbW1hbmRJbmZvEgwKBG5hbWUYASABKAkSEwoLZGVzY3JpcHRpb24YAiABKAkSLAoGc291cmNlGAMgASgOMhwucGlyYy52MWFscGhhMS5Db21tYW5kU291cmNlIqsBCgZQcm9tcHQSEgoKcmVxdWVzdF9pZBgBIAEoCRIMCgR0ZXh0GAIgASgJEiQKBmltYWdlcxgDIAMoCzIULnBpcmMudjFhbHBoYTEuSW1hZ2USKQoIZGVsaXZlcnkYBCABKA4yFy5waXJjLnYxYWxwaGExLkRlbGl2ZXJ5Ei4KC2F0dGFjaG1lbnRzGAUgAygLMhkucGlyYy52MWFscGhhMS5BdHRhY2htZW50IkcKCkF0dGFjaG1lbnQSCgoCaWQYASABKAkSDAoEbmFtZRgCIAEoCRIRCgltaW1lX3R5cGUYAyABKAkSDAoEc2l6ZRgEIAEoBCI7Cg9BdHRhY2htZW50Q2h1bmsSCgoCaWQYASABKAkSDgoGb2Zmc2V0GAIgASgEEgwKBGRhdGEYAyABKAwiKAoFSW1hZ2USEQoJbWltZV90eXBlGAEgASgJEgwKBGRhdGEYAiABKAwiGwoFQWJvcnQSEgoKcmVxdWVzdF9pZBgBIAEoCSJLCg5IaXN0b3J5UmVxdWVzdBISCgpyZXF1ZXN0X2lkGAEgASgJEg0KBWxpbWl0GAIgASgNEhYKDmFmdGVyX2VudHJ5X2lkGAMgASgJIrMBCgdIaXN0b3J5EhIKCnJlcXVlc3RfaWQYASABKAkSLgoFaXRlbXMYAiADKAsyHy5waXJjLnYxYWxwaGExLkNvbnZlcnNhdGlvbkl0ZW0SCwoDc2VxGAMgASgEEhEKCXRydW5jYXRlZBgEIAEoCBISCgpmcm9tX2VudHJ5GAUgASgIEjAKDGV4dGVuc2lvbl91aRgGIAEoCzIaLnBpcmMudjFhbHBoYTEuRXh0ZW5zaW9uVWkiHgoIQWNjZXB0ZWQSEgoKcmVxdWVzdF9pZBgBIAEoCSLOAwoMU2Vzc2lvbkV2ZW50EgsKA3NlcRgBIAEoBBImCgJhdBgCIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASLwoEaXRlbRgDIAEoCzIfLnBpcmMudjFhbHBoYTEuQ29udmVyc2F0aW9uSXRlbUgAEjgKD2Fzc2lzdGFudF9kZWx0YRgEIAEoCzIdLnBpcmMudjFhbHBoYTEuQXNzaXN0YW50RGVsdGFIABI0Cg10b29sX3Byb2dyZXNzGAUgASgLMhsucGlyYy52MWFscGhhMS5Ub29sUHJvZ3Jlc3NIABI4Cg93b3JraW5nX2NoYW5nZWQYBiABKAsyHS5waXJjLnYxYWxwaGExLldvcmtpbmdDaGFuZ2VkSAASOgoMYW5ub3VuY2VtZW50GAcgASgLMiIucGlyYy52MWFscGhhMS5TZXNzaW9uQW5ub3VuY2VtZW50SAASNgoOYnJhbmNoX2NoYW5nZWQYCCABKAsyHC5waXJjLnYxYWxwaGExLkJyYW5jaENoYW5nZWRIABIyCgxleHRlbnNpb25fdWkYCSABKAsyGi5waXJjLnYxYWxwaGExLkV4dGVuc2lvblVpSABCBgoEYm9keSJeCgtFeHRlbnNpb25VaRImCgd3aWRnZXRzGAEgAygLMhUucGlyYy52MWFscGhhMS5XaWRnZXQSJwoIc3RhdHVzZXMYAiADKAsyFS5waXJjLnYxYWxwaGExLlN0YXR1cyI6CgZXaWRnZXQSCwoDa2V5GAEgASgJEg0KBWxpbmVzGAIgAygJEhQKDGJlbG93X2VkaXRvchgDIAEoCCIjCgZTdGF0dXMSCwoDa2V5GAEgASgJEgwKBHRleHQYAiABKAkikwQKEENvbnZlcnNhdGlvbkl0ZW0SEAoIZW50cnlfaWQYASABKAkSDwoHdHVybl9pZBgCIAEoCRImCgJhdBgDIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASMgoMdXNlcl9tZXNzYWdlGAQgASgLMhoucGlyYy52MWFscGhhMS5Vc2VyTWVzc2FnZUgAEjwKEWFzc2lzdGFudF9tZXNzYWdlGAUgASgLMh8ucGlyYy52MWFscGhhMS5Bc3Npc3RhbnRNZXNzYWdlSAASLAoJdG9vbF9jYWxsGAYgASgLMhcucGlyYy52MWFscGhhMS5Ub29sQ2FsbEgAEjAKC3Rvb2xfcmVzdWx0GAcgASgLMhkucGlyYy52MWFscGhhMS5Ub29sUmVzdWx0SAASLwoKY29tcGFjdGlvbhgIIAEoCzIZLnBpcmMudjFhbHBoYTEuQ29tcGFjdGlvbkgAEjYKDmJyYW5jaF9zdW1tYXJ5GAkgASgLMhwucGlyYy52MWFscGhhMS5CcmFuY2hTdW1tYXJ5SAASMwoMbm90aWZpY2F0aW9uGAogASgLMhsucGlyYy52MWFscGhhMS5Ob3RpZmljYXRpb25IABI8ChFleHRlbnNpb25fbWVzc2FnZRgLIAEoCzIfLnBpcmMudjFhbHBoYTEuRXh0ZW5zaW9uTWVzc2FnZUgAQgYKBGJvZHkiVAoQRXh0ZW5zaW9uTWVzc2FnZRIMCgR0eXBlGAEgASgJEgwKBHRleHQYAiABKAkSJAoGaW1hZ2VzGAMgAygLMhQucGlyYy52MWFscGhhMS5JbWFnZSJZCgxOb3RpZmljYXRpb24SCgoCaWQYASABKAkSLwoFbGV2ZWwYAiABKA4yIC5waXJjLnYxYWxwaGExLk5vdGlmaWNhdGlvbkxldmVsEgwKBHRleHQYAyABKAkihQEKC1VzZXJNZXNzYWdlEgwKBHRleHQYASABKAkSJAoGaW1hZ2VzGAIgAygLMhQucGlyYy52MWFscGhhMS5JbWFnZRISCgpyZXF1ZXN0X2lkGAMgASgJEi4KC2F0dGFjaG1lbnRzGAQgAygLMhkucGlyYy52MWFscGhhMS5BdHRhY2htZW50IuUBChBBc3Npc3RhbnRNZXNzYWdlEhIKCm1lc3NhZ2VfaWQYASABKAkSLAoHY29udGVudBgCIAMoCzIbLnBpcmMudjFhbHBoYTEuQ29udGVudEJsb2NrEiMKBXVzYWdlGAMgASgLMhQucGlyYy52MWFscGhhMS5Vc2FnZRIuCgtzdG9wX3JlYXNvbhgEIAEoDjIZLnBpcmMudjFhbHBoYTEuU3RvcFJlYXNvbhIjCgVtb2RlbBgFIAEoCzIULnBpcmMudjFhbHBoYTEuTW9kZWwSFQoNZXJyb3JfbWVzc2FnZRgGIAEoCSI6CgxDb250ZW50QmxvY2sSDgoEdGV4dBgBIAEoCUgAEhIKCHRoaW5raW5nGAIgASgJSABCBgoEYm9keSJ5CgVVc2FnZRIUCgxpbnB1dF90b2tlbnMYASABKAQSFQoNb3V0cHV0X3Rva2VucxgCIAEoBBIZChFjYWNoZV9yZWFkX3Rva2VucxgDIAEoBBIaChJjYWNoZV93cml0ZV90b2tlbnMYBCABKAQSDAoEY29zdBgFIAEoASJ2Cg5Bc3Npc3RhbnREZWx0YRISCgptZXNzYWdlX2lkGAEgASgJEg8KB3R1cm5faWQYAiABKAkSEwoLYmxvY2tfaW5kZXgYAyABKA0SDgoEdGV4dBgEIAEoCUgAEhIKCHRoaW5raW5nGAUgASgJSABCBgoEYm9keSJLCghUb29sQ2FsbBIUCgx0b29sX2NhbGxfaWQYASABKAkSEQoJdG9vbF9uYW1lGAIgASgJEhYKDmFyZ3VtZW50c19qc29uGAMgASgJIsYBCgpUb29sUmVzdWx0EhQKDHRvb2xfY2FsbF9pZBgBIAEoCRIQCghpc19lcnJvchgCIAEoCBIMCgR0ZXh0GAMgASgJEhgKC2R1cmF0aW9uX21zGAQgASgNSACIAQESFgoJZXhpdF9jb2RlGAUgASgFSAGIAQESDAoEZGlmZhgGIAEoCRIkCgZpbWFnZXMYByADKAsyFC5waXJjLnYxYWxwaGExLkltYWdlQg4KDF9kdXJhdGlvbl9tc0IMCgpfZXhpdF9jb2RlIkMKDFRvb2xQcm9ncmVzcxIUCgx0b29sX2NhbGxfaWQYASABKAkSDwoHdHVybl9pZBgCIAEoCRIMCgR0ZXh0GAMgASgJIiEKDldvcmtpbmdDaGFuZ2VkEg8KB3dvcmtpbmcYASABKAgiNAoKQ29tcGFjdGlvbhIPCgdzdW1tYXJ5GAEgASgJEhUKDXRva2Vuc19iZWZvcmUYAiABKAQiIAoNQnJhbmNoU3VtbWFyeRIPCgdzdW1tYXJ5GAEgASgJIiAKDUJyYW5jaENoYW5nZWQSDwoHbGVhZl9pZBgBIAEoCSp1CgpOb3RpY2VLaW5kEhsKF05PVElDRV9LSU5EX1VOU1BFQ0lGSUVEEAASGAoUTk9USUNFX0tJTkRfRklOSVNIRUQQARIWChJOT1RJQ0VfS0lORF9GQUlMRUQQAhIYChROT1RJQ0VfS0lORF9RVUVTVElPThADKtABCgxRdWVzdGlvbktpbmQSHQoZUVVFU1RJT05fS0lORF9VTlNQRUNJRklFRBAAEhgKFFFVRVNUSU9OX0tJTkRfU0VMRUNUEAESGQoVUVVFU1RJT05fS0lORF9DT05GSVJNEAISFwoTUVVFU1RJT05fS0lORF9JTlBVVBADEhgKFFFVRVNUSU9OX0tJTkRfRURJVE9SEAQSGAoUUVVFU1RJT05fS0lORF9DVVNUT00QBRIfChtRVUVTVElPTl9LSU5EX1FVRVNUSU9OTkFJUkUQBiqyAQoNU2Vzc2lvbk9yaWdpbhIeChpTRVNTSU9OX09SSUdJTl9VTlNQRUNJRklFRBAAEhoKFlNFU1NJT05fT1JJR0lOX1NUQVJUVVAQARIWChJTRVNTSU9OX09SSUdJTl9ORVcQAhIZChVTRVNTSU9OX09SSUdJTl9SRVNVTUUQAxIXChNTRVNTSU9OX09SSUdJTl9GT1JLEAQSGQoVU0VTU0lPTl9PUklHSU5fUkVMT0FEEAUq4QEKDVRoaW5raW5nTGV2ZWwSHgoaVEhJTktJTkdfTEVWRUxfVU5TUEVDSUZJRUQQABIWChJUSElOS0lOR19MRVZFTF9PRkYQARIaChZUSElOS0lOR19MRVZFTF9NSU5JTUFMEAISFgoSVEhJTktJTkdfTEVWRUxfTE9XEAMSGQoVVEhJTktJTkdfTEVWRUxfTUVESVVNEAQSFwoTVEhJTktJTkdfTEVWRUxfSElHSBAFEhgKFFRISU5LSU5HX0xFVkVMX1hISUdIEAYSFgoSVEhJTktJTkdfTEVWRUxfTUFYEAcqggEKDUNvbW1hbmRTb3VyY2USHgoaQ09NTUFORF9TT1VSQ0VfVU5TUEVDSUZJRUQQABIcChhDT01NQU5EX1NPVVJDRV9FWFRFTlNJT04QARIZChVDT01NQU5EX1NPVVJDRV9QUk9NUFQQAhIYChRDT01NQU5EX1NPVVJDRV9TS0lMTBADKlAKCERlbGl2ZXJ5EhgKFERFTElWRVJZX1VOU1BFQ0lGSUVEEAASEgoOREVMSVZFUllfU1RFRVIQARIWChJERUxJVkVSWV9GT0xMT1dfVVAQAiqSAQoRTm90aWZpY2F0aW9uTGV2ZWwSIgoeTk9USUZJQ0FUSU9OX0xFVkVMX1VOU1BFQ0lGSUVEEAASGwoXTk9USUZJQ0FUSU9OX0xFVkVMX0lORk8QARIeChpOT1RJRklDQVRJT05fTEVWRUxfV0FSTklORxACEhwKGE5PVElGSUNBVElPTl9MRVZFTF9FUlJPUhADKrsBCgpTdG9wUmVhc29uEhsKF1NUT1BfUkVBU09OX1VOU1BFQ0lGSUVEEAASFAoQU1RPUF9SRUFTT05fU1RPUBABEhYKElNUT1BfUkVBU09OX0xFTkdUSBACEhgKFFNUT1BfUkVBU09OX1RPT0xfVVNFEAMSFwoTU1RPUF9SRUFTT05fQUJPUlRFRBAEEhUKEVNUT1BfUkVBU09OX0VSUk9SEAUSGAoUU1RPUF9SRUFTT05fREVGRVJSRUQQBkKtAQoRY29tLnBpcmMudjFhbHBoYTFCDFNlc3Npb25Qcm90b1ABWjVwaXJjLmRldi9yZWxheS9pbnRlcm5hbC9wYi9waXJjL3YxYWxwaGExO3BpcmN2MWFscGhhMaICA1BYWKoCDVBpcmMuVjFhbHBoYTHKAg1QaXJjXFYxYWxwaGEx4gIZUGlyY1xWMWFscGhhMVxHUEJNZXRhZGF0YeoCDlBpcmM6OlYxYWxwaGExYgZwcm90bzM", [file_google_protobuf_timestamp, file_pirc_v1alpha1_common]);
 var SessionAnnouncementSchema = /* @__PURE__ */ messageDesc(file_pirc_v1alpha1_session, 0);
 var LatestMessageSchema = /* @__PURE__ */ messageDesc(file_pirc_v1alpha1_session, 1);
 var NoticeSchema = /* @__PURE__ */ messageDesc(file_pirc_v1alpha1_session, 2);
@@ -7212,22 +8254,22 @@ function fromPem(pem) {
   const jwk = createPublicKey(privateKey).export({ format: "jwk" });
   return { privateKey, publicKey: new Uint8Array(Buffer.from(jwk.x, "base64url")) };
 }
-function loadOrCreateKey(path) {
+function loadOrCreateKey(path2) {
   try {
-    return fromPem(readFileSync(path, "utf8"));
+    return fromPem(readFileSync(path2, "utf8"));
   } catch (e) {
     if (e.code !== "ENOENT") throw e;
   }
-  mkdirSync(dirname(path), { recursive: true, mode: 448 });
+  mkdirSync(dirname(path2), { recursive: true, mode: 448 });
   const { privateKey } = generateKeyPairSync("ed25519");
   const pem = privateKey.export({ format: "pem", type: "pkcs8" });
-  const tmp = `${path}.${process.pid}.${randomBytes(4).toString("hex")}`;
+  const tmp = `${path2}.${process.pid}.${randomBytes(4).toString("hex")}`;
   writeFileSync(tmp, pem, { flag: "wx", mode: 384 });
   try {
-    linkSync(tmp, path);
+    linkSync(tmp, path2);
   } catch (e) {
     if (e.code !== "EEXIST") throw e;
-    return fromPem(readFileSync(path, "utf8"));
+    return fromPem(readFileSync(path2, "utf8"));
   } finally {
     unlinkSync(tmp);
   }
@@ -7255,11 +8297,11 @@ function relayURL(url) {
 }
 var MAX_STRING_BYTES = 128;
 function cutUtf8(s2, max = MAX_STRING_BYTES) {
-  const bytes = new TextEncoder().encode(s2);
-  if (bytes.length <= max) return s2;
+  const bytes2 = new TextEncoder().encode(s2);
+  if (bytes2.length <= max) return s2;
   let end = max;
-  while (end > 0 && (bytes[end] & 192) === 128) end--;
-  return new TextDecoder().decode(bytes.subarray(0, end));
+  while (end > 0 && (bytes2[end] & 192) === 128) end--;
+  return new TextDecoder().decode(bytes2.subarray(0, end));
 }
 var REFUSALS = /* @__PURE__ */ new Set([
   1 /* UNAUTHENTICATED */,
@@ -7307,13 +8349,13 @@ var RelayConnection = class {
   // Sends a frame if logged in; false when it could not be sent.
   send(frame2) {
     if (this.state.kind !== "ready" || this.ws?.readyState !== wrapper_default.OPEN) return false;
-    const bytes = toBinary(FrameSchema, frame2);
-    if (bytes.length > this.state.maxFrameBytes) return false;
+    const bytes2 = toBinary(FrameSchema, frame2);
+    if (bytes2.length > this.state.maxFrameBytes) return false;
     if (this.ws.bufferedAmount > 16 * this.state.maxFrameBytes) {
       this.retry("relay is not reading");
       return false;
     }
-    this.ws.send(bytes);
+    this.ws.send(bytes2);
     return true;
   }
   // Runs one of the caller's callbacks, keeping its errors from us.
@@ -7485,12 +8527,12 @@ function framed(context, ...parts) {
   for (let i2 = 0; i2 < parts.length; i2++) size += prefixes[i2].length + parts[i2].length;
   const out = new Uint8Array(size);
   for (let i2 = 0; i2 < context.length; i2++) out[i2] = context.charCodeAt(i2);
-  let at2 = context.length + 1;
+  let at3 = context.length + 1;
   for (let i2 = 0; i2 < parts.length; i2++) {
-    out.set(prefixes[i2], at2);
-    at2 += prefixes[i2].length;
-    out.set(parts[i2], at2);
-    at2 += parts[i2].length;
+    out.set(prefixes[i2], at3);
+    at3 += prefixes[i2].length;
+    out.set(parts[i2], at3);
+    at3 += parts[i2].length;
   }
   return out;
 }
@@ -7517,7 +8559,7 @@ var JoinOfferSchema = /* @__PURE__ */ messageDesc(file_pirc_v1alpha2_account, 6)
 var JoinAcceptSchema = /* @__PURE__ */ messageDesc(file_pirc_v1alpha2_account, 7);
 
 // protocol/gen/pirc/v1alpha2/channel_pb.ts
-var file_pirc_v1alpha2_channel = /* @__PURE__ */ fileDesc("ChtwaXJjL3YxYWxwaGEyL2NoYW5uZWwucHJvdG8SDXBpcmMudjFhbHBoYTIi6gEKDENoYW5uZWxGcmFtZRIOCgRsaXN0GAEgASgMSAASLgoKbGlzdF9zdGF0ZRgCIAEoCzIYLnBpcmMudjFhbHBoYTIuTGlzdFN0YXRlSAASLgoHc2Vzc2lvbhgDIAEoCzIbLnBpcmMudjFhbHBoYTIuU2Vzc2lvbkZyYW1lSAASEgoIcmVjZWl2ZWQYBCABKARIABIlCgV3YXRjaBgFIAEoCzIULnBpcmMudjFhbHBoYTIuV2F0Y2hIABInCgd1bndhdGNoGAYgASgLMhQucGlyYy52MWFscGhhMi5XYXRjaEgAQgYKBGJvZHkiMAoFV2F0Y2gSEwoLaW5zdGFuY2VfaWQYASABKAkSEgoKc2Vzc2lvbl9pZBgCIAEoCSIqCglMaXN0U3RhdGUSDwoHY291bnRlchgBIAEoBBIMCgRsaXN0GAIgASgMIpMBCgxTZXNzaW9uRnJhbWUSEgoKc2Vzc2lvbl9pZBgBIAEoCRITCgtpbnN0YW5jZV9pZBgEIAEoCRIRCgdtZXNzYWdlGAIgASgMSAASFgoMYW5ub3VuY2VtZW50GAMgASgMSAASJwoGcmVzeW5jGAUgASgLMhUucGlyYy52MWFscGhhMi5SZXN5bmNIAEIGCgRib2R5IggKBlJlc3luY0KtAQoRY29tLnBpcmMudjFhbHBoYTJCDENoYW5uZWxQcm90b1ABWjVwaXJjLmRldi9yZWxheS9pbnRlcm5hbC9wYi9waXJjL3YxYWxwaGEyO3BpcmN2MWFscGhhMqICA1BYWKoCDVBpcmMuVjFhbHBoYTLKAg1QaXJjXFYxYWxwaGEy4gIZUGlyY1xWMWFscGhhMlxHUEJNZXRhZGF0YeoCDlBpcmM6OlYxYWxwaGEyYgZwcm90bzM");
+var file_pirc_v1alpha2_channel = /* @__PURE__ */ fileDesc("ChtwaXJjL3YxYWxwaGEyL2NoYW5uZWwucHJvdG8SDXBpcmMudjFhbHBoYTIikAIKDENoYW5uZWxGcmFtZRIOCgRsaXN0GAEgASgMSAASLgoKbGlzdF9zdGF0ZRgCIAEoCzIYLnBpcmMudjFhbHBoYTIuTGlzdFN0YXRlSAASLgoHc2Vzc2lvbhgDIAEoCzIbLnBpcmMudjFhbHBoYTIuU2Vzc2lvbkZyYW1lSAASEgoIcmVjZWl2ZWQYBCABKARIABIlCgV3YXRjaBgFIAEoCzIULnBpcmMudjFhbHBoYTIuV2F0Y2hIABInCgd1bndhdGNoGAYgASgLMhQucGlyYy52MWFscGhhMi5XYXRjaEgAEgwKAnYyGAcgASgMSAASFgoMY291bnRzX2FwYXJ0GAggASgISABCBgoEYm9keSIwCgVXYXRjaBITCgtpbnN0YW5jZV9pZBgBIAEoCRISCgpzZXNzaW9uX2lkGAIgASgJIlAKCUxpc3RTdGF0ZRIPCgdjb3VudGVyGAEgASgEEgwKBGxpc3QYAiABKAwSDgoGbW9kZWxzGAMgAygNEhQKDGNvdW50c19hcGFydBgEIAEoCCKTAQoMU2Vzc2lvbkZyYW1lEhIKCnNlc3Npb25faWQYASABKAkSEwoLaW5zdGFuY2VfaWQYBCABKAkSEQoHbWVzc2FnZRgCIAEoDEgAEhYKDGFubm91bmNlbWVudBgDIAEoDEgAEicKBnJlc3luYxgFIAEoCzIVLnBpcmMudjFhbHBoYTIuUmVzeW5jSABCBgoEYm9keSIICgZSZXN5bmNCrQEKEWNvbS5waXJjLnYxYWxwaGEyQgxDaGFubmVsUHJvdG9QAVo1cGlyYy5kZXYvcmVsYXkvaW50ZXJuYWwvcGIvcGlyYy92MWFscGhhMjtwaXJjdjFhbHBoYTKiAgNQWFiqAg1QaXJjLlYxYWxwaGEyygINUGlyY1xWMWFscGhhMuICGVBpcmNcVjFhbHBoYTJcR1BCTWV0YWRhdGHqAg5QaXJjOjpWMWFscGhhMmIGcHJvdG8z");
 var ChannelFrameSchema = /* @__PURE__ */ messageDesc(file_pirc_v1alpha2_channel, 0);
 var SessionFrameSchema = /* @__PURE__ */ messageDesc(file_pirc_v1alpha2_channel, 3);
 var ResyncSchema = /* @__PURE__ */ messageDesc(file_pirc_v1alpha2_channel, 4);
@@ -7579,13 +8621,13 @@ var HostedConnection = class {
   send(frame2) {
     const s2 = this.state;
     if (s2.kind !== "ready" || !this.socket) return false;
-    const bytes = toBinary(FrameSchema2, frame2);
-    if (bytes.length > s2.welcome.maxFrameBytes) return false;
+    const bytes2 = toBinary(FrameSchema2, frame2);
+    if (bytes2.length > s2.welcome.maxFrameBytes) return false;
     if (this.socket.bufferedAmount > 16 * s2.welcome.maxFrameBytes) {
       this.retry("relay is not reading");
       return false;
     }
-    this.socket.send(bytes);
+    this.socket.send(bytes2);
     return true;
   }
   call(where, fn, ...args) {
@@ -11161,10 +12203,10 @@ function equal(a2, b2) {
 var hex2 = (b2) => Array.from(b2, (x2) => x2.toString(16).padStart(2, "0")).join("");
 function concat(...parts) {
   const out = new Uint8Array(parts.reduce((n2, p2) => n2 + p2.length, 0));
-  let at2 = 0;
+  let at3 = 0;
   for (const p2 of parts) {
-    out.set(p2, at2);
-    at2 += p2.length;
+    out.set(p2, at3);
+    at3 += p2.length;
   }
   return out;
 }
@@ -11214,9 +12256,9 @@ function checkList(sodium, input) {
   if (self2 !== void 0 && !isDeviceKeys(self2)) throw new TypeError("checkList: self is a role and five byte arrays");
   if (typeof input.highest !== "bigint" || input.highest < 0n) throw new TypeError("checkList: highest must be a bigint, 0n or more");
   if (input.bytes.length < SIGNATURE_BYTES || input.bytes.length > LIST_MAX_BYTES) return { result: "refused", reason: "size" };
-  const bytes = new Uint8Array(input.bytes);
-  const signature = bytes.subarray(0, SIGNATURE_BYTES);
-  const body = bytes.subarray(SIGNATURE_BYTES);
+  const bytes2 = new Uint8Array(input.bytes);
+  const signature = bytes2.subarray(0, SIGNATURE_BYTES);
+  const body = bytes2.subarray(SIGNATURE_BYTES);
   const signedId = mode === "first" ? new Uint8Array(0) : input.accountId;
   let verified2 = false;
   try {
@@ -11311,7 +12353,7 @@ function fromBase32(s2, n2) {
   const out = new Uint8Array(n2);
   let acc = 0;
   let bits = 0;
-  let at2 = 0;
+  let at3 = 0;
   for (const c2 of s2) {
     const v2 = ALPHABET.indexOf(c2);
     if (v2 < 0) return void 0;
@@ -11319,7 +12361,7 @@ function fromBase32(s2, n2) {
     bits += 5;
     if (bits >= 8) {
       bits -= 8;
-      out[at2++] = acc >> bits & 255;
+      out[at3++] = acc >> bits & 255;
     }
     acc &= (1 << bits) - 1;
   }
@@ -11632,8 +12674,8 @@ function flushFolder(dir) {
     closeSync(fd);
   }
 }
-function writeFlushed(path, data, mode) {
-  const fd = openSync(path, "wx", mode);
+function writeFlushed(path2, data, mode) {
+  const fd = openSync(path2, "wx", mode);
   try {
     writeSync(fd, typeof data === "string" ? Buffer.from(data) : data);
     fsyncSync(fd);
@@ -11725,13 +12767,13 @@ var ListFolder = class {
   get lists() {
     return join(this.dir, "lists");
   }
-  check(bytes, counter) {
+  check(bytes2, counter) {
     const r2 = this.e2e.checkList(
-      counter === 1n ? { bytes, phoneKey: this.info.phoneKey, mode: "first", accountId: this.info.accountId, highest: 0n } : { bytes, phoneKey: this.info.phoneKey, mode: "later", accountId: this.info.accountId, highest: 0n }
+      counter === 1n ? { bytes: bytes2, phoneKey: this.info.phoneKey, mode: "first", accountId: this.info.accountId, highest: 0n } : { bytes: bytes2, phoneKey: this.info.phoneKey, mode: "later", accountId: this.info.accountId, highest: 0n }
     );
     if (r2.result !== "accepted") return r2.result === "refused" || r2.result === "unsupported" ? `${r2.result} (${r2.reason})` : r2.result;
     if (r2.counter !== counter) return `holds version ${r2.counter}`;
-    return { counter, bytes, body: r2.list };
+    return { counter, bytes: bytes2, body: r2.list };
   }
   // Whether these bytes are a version this account's phone signed, as `counter`.
   signedHere(b2, counter) {
@@ -11769,40 +12811,40 @@ var ListFolder = class {
     return false;
   }
   /** A version from the relay or a client: stored and taken if newer. */
-  offer(bytes) {
+  offer(bytes2) {
     if (!this.ours()) return { result: "gone" };
-    const r2 = this.e2e.checkList({ bytes, phoneKey: this.info.phoneKey, mode: "later", accountId: this.info.accountId, highest: this.held?.counter ?? 0n });
+    const r2 = this.e2e.checkList({ bytes: bytes2, phoneKey: this.info.phoneKey, mode: "later", accountId: this.info.accountId, highest: this.held?.counter ?? 0n });
     if (r2.result === "refused" || r2.result === "unsupported") return { result: "refused", reason: `${r2.result} (${r2.reason})` };
-    const path = join(this.lists, String(r2.counter));
+    const path2 = join(this.lists, String(r2.counter));
     if (r2.result === "old") {
       let mine;
       try {
-        mine = new Uint8Array(readFileSync2(path));
+        mine = new Uint8Array(readFileSync2(path2));
       } catch {
       }
-      if (mine && !sameBytes2(mine, bytes) && this.signedHere(mine, r2.counter)) return { result: "conflict", counter: r2.counter };
+      if (mine && !sameBytes2(mine, bytes2) && this.signedHere(mine, r2.counter)) return { result: "conflict", counter: r2.counter };
       return { result: "old", counter: r2.counter };
     }
     const tmp = join(this.lists, `.tmp-${process.pid}-${randomBytes2(4).toString("hex")}`);
-    writeFlushed(tmp, bytes, 384);
+    writeFlushed(tmp, bytes2, 384);
     try {
-      linkSync2(tmp, path);
+      linkSync2(tmp, path2);
     } catch (e) {
       if (e.code !== "EEXIST") throw e;
-      const there = new Uint8Array(readFileSync2(path));
-      if (!sameBytes2(there, bytes)) {
+      const there = new Uint8Array(readFileSync2(path2));
+      if (!sameBytes2(there, bytes2)) {
         if (this.signedHere(there, r2.counter)) return { result: "conflict", counter: r2.counter };
-        renameSync(tmp, path);
+        renameSync(tmp, path2);
         this.report(`account list ${r2.counter} was not this account's; replaced`);
         flushFolder(this.lists);
-        this.held = { counter: r2.counter, bytes, body: r2.list };
+        this.held = { counter: r2.counter, bytes: bytes2, body: r2.list };
         return { result: "newer", list: this.held };
       }
     } finally {
       unlinkSafe(tmp);
     }
     flushFolder(this.lists);
-    this.held = { counter: r2.counter, bytes, body: r2.list };
+    this.held = { counter: r2.counter, bytes: bytes2, body: r2.list };
     return { result: "newer", list: this.held };
   }
 };
@@ -11844,9 +12886,9 @@ function thisPlatform() {
     uid: u2.uid,
     home: u2.homedir,
     darwinTemp: () => execFileSync("/usr/bin/getconf", ["DARWIN_USER_TEMP_DIR"], { encoding: "utf8" }).trim(),
-    ownsDir: (path, uid) => {
+    ownsDir: (path2, uid) => {
       try {
-        const s2 = lstatSync(path);
+        const s2 = lstatSync(path2);
         return s2.isDirectory() && s2.uid === uid;
       } catch {
         return false;
@@ -11879,18 +12921,18 @@ function pircdPaths(configPath2, settings = {}, p2 = thisPlatform()) {
   const socketDir = join2(socketBase, id);
   return { id, socketDir, socket: join2(socketDir, SOCKET_NAME), stateDir: join2(stateBase, id) };
 }
-function privateDir(path, uid, checkParent = false) {
-  if (checkParent) privateDir(dirname3(path), uid);
-  else mkdirSync3(dirname3(path), { recursive: true, mode: 448 });
+function privateDir(path2, uid, checkParent = false) {
+  if (checkParent) privateDir(dirname3(path2), uid);
+  else mkdirSync3(dirname3(path2), { recursive: true, mode: 448 });
   try {
-    mkdirSync3(path, { mode: 448 });
+    mkdirSync3(path2, { mode: 448 });
   } catch (e) {
     if (e.code !== "EEXIST") throw e;
   }
-  const s2 = lstatSync(path);
-  if (!s2.isDirectory()) throw new Error(`${path} is not a folder`);
-  if (s2.uid !== uid) throw new Error(`${path} belongs to another user (uid ${s2.uid}); remove it, or set pircdSocketDir and pircdStateDir in host.json`);
-  if ((s2.mode & 63) !== 0) throw new Error(`${path} is open to other users (mode ${(s2.mode & 511).toString(8)}); chmod 700 it`);
+  const s2 = lstatSync(path2);
+  if (!s2.isDirectory()) throw new Error(`${path2} is not a folder`);
+  if (s2.uid !== uid) throw new Error(`${path2} belongs to another user (uid ${s2.uid}); remove it, or set pircdSocketDir and pircdStateDir in host.json`);
+  if ((s2.mode & 63) !== 0) throw new Error(`${path2} is open to other users (mode ${(s2.mode & 511).toString(8)}); chmod 700 it`);
 }
 function thisSystem(platform = process.platform) {
   if (platform === "linux") {
@@ -11927,11 +12969,11 @@ function alive(id, sys = thisSystem()) {
   if (id.boot !== sys.boot()) return false;
   return sys.startOf(id.pid) === id.start;
 }
-function createRecord(path, r2) {
-  const tmp = `${path}.${r2.pid}.${process.hrtime.bigint()}.tmp`;
+function createRecord(path2, r2) {
+  const tmp = `${path2}.${r2.pid}.${process.hrtime.bigint()}.tmp`;
   writeFileSync2(tmp, JSON.stringify(r2) + "\n", { mode: 384 });
   try {
-    linkSync3(tmp, path);
+    linkSync3(tmp, path2);
     return true;
   } catch (e) {
     if (e.code === "EEXIST") return false;
@@ -11940,10 +12982,10 @@ function createRecord(path, r2) {
     unlinkSync3(tmp);
   }
 }
-function readRecord(path) {
+function readRecord(path2) {
   let text;
   try {
-    text = readFileSync3(path, "utf8");
+    text = readFileSync3(path2, "utf8");
   } catch (e) {
     if (e.code === "ENOENT") return void 0;
     throw e;
@@ -11956,24 +12998,24 @@ function readRecord(path) {
   return { pid: 0, start: "", boot: "" };
 }
 var same = (a2, b2) => a2.pid === b2.pid && a2.start === b2.start && a2.boot === b2.boot;
-function removeRecordOf(path, id) {
-  const r2 = readRecord(path);
+function removeRecordOf(path2, id) {
+  const r2 = readRecord(path2);
   if (!r2 || !same(r2, id)) return false;
   try {
-    unlinkSync3(path);
+    unlinkSync3(path2);
   } catch (e) {
     if (e.code !== "ENOENT") throw e;
   }
   return true;
 }
 var GUARD_TRIES = 100;
-function clearStale(path, sys = thisSystem()) {
-  const r2 = readRecord(path);
+function clearStale(path2, sys = thisSystem()) {
+  const r2 = readRecord(path2);
   if (!r2) return true;
   if (r2.pid && alive(r2, sys)) return false;
   const me2 = processId(process.pid, sys);
   if (!me2) return false;
-  const guard = `${path}.clear`;
+  const guard = `${path2}.clear`;
   const nap2 = new Int32Array(new SharedArrayBuffer(4));
   for (let i2 = 0; !createRecord(guard, me2); i2++) {
     const g2 = readRecord(guard);
@@ -11982,18 +13024,18 @@ function clearStale(path, sys = thisSystem()) {
     Atomics.wait(nap2, 0, 0, 1);
   }
   try {
-    return removeIfStale(path, sys);
+    return removeIfStale(path2, sys);
   } finally {
     removeRecordOf(guard, me2);
   }
 }
-function removeIfStale(path, sys) {
-  const now = readRecord(path);
+function removeIfStale(path2, sys) {
+  const now = readRecord(path2);
   if (!now) return true;
   if (now.pid && alive(now, sys)) return false;
-  const aside = `${path}.${process.pid}.${process.hrtime.bigint()}.aside`;
+  const aside = `${path2}.${process.pid}.${process.hrtime.bigint()}.aside`;
   try {
-    renameSync2(path, aside);
+    renameSync2(path2, aside);
   } catch (e) {
     if (e.code === "ENOENT") return true;
     throw e;
@@ -12001,7 +13043,7 @@ function removeIfStale(path, sys) {
   const r2 = readRecord(aside);
   if (r2 && r2.pid && alive(r2, sys)) {
     try {
-      linkSync3(aside, path);
+      linkSync3(aside, path2);
     } catch {
     }
     unlinkSync3(aside);
@@ -12010,14 +13052,14 @@ function removeIfStale(path, sys) {
   unlinkSync3(aside);
   return true;
 }
-async function takeLock(path, me2, o2 = {}) {
+async function takeLock(path2, me2, o2 = {}) {
   const sys = o2.sys ?? thisSystem();
-  const sleep2 = o2.sleep ?? ((ms) => new Promise((r2) => setTimeout(r2, ms)));
+  const sleep2 = o2.sleep ?? ((ms2) => new Promise((r2) => setTimeout(r2, ms2)));
   const deadline = Date.now() + (o2.timeoutMs ?? 2e4);
   for (; ; ) {
-    if (createRecord(path, me2)) return () => void removeRecordOf(path, me2);
-    clearStale(path, sys);
-    if (Date.now() > deadline) throw new Error(`${path} is held by another process`);
+    if (createRecord(path2, me2)) return () => void removeRecordOf(path2, me2);
+    clearStale(path2, sys);
+    if (Date.now() > deadline) throw new Error(`${path2} is held by another process`);
     await sleep2(50 + Math.random() * 100);
   }
 }
@@ -12030,10 +13072,10 @@ function configPath() {
   return process.env.PIRC_CONFIG || join3(configDir(), "host.json");
 }
 var PIRCD_IDLE_MS = 6e4;
-function pircdSettings(path = configPath(), env = process.env) {
+function pircdSettings(path2 = configPath(), env = process.env) {
   let f2 = {};
   try {
-    f2 = readFile(path);
+    f2 = readFile(path2);
   } catch {
   }
   const fromEnv = env.PIRC_PIRCD === "1" ? true : env.PIRC_PIRCD === "0" ? false : void 0;
@@ -12045,56 +13087,57 @@ function pircdSettings(path = configPath(), env = process.env) {
     launcher: f2.launcher === true,
     service: svc && typeof svc === "object" && typeof svc.path === "string" ? { pi: Array.isArray(svc.pi) && svc.pi.every((x2) => typeof x2 === "string") ? svc.pi : void 0, path: svc.path, env: svc.env && typeof svc.env === "object" ? svc.env : {}, source: typeof svc.source === "string" ? svc.source : "", autoUpdate: svc.autoUpdate === true, updatedAt: typeof svc.updatedAt === "number" ? svc.updatedAt : void 0 } : void 0,
     launch: f2.launch,
+    model: env.PIRC_MODEL === "1" ? true : env.PIRC_MODEL === "0" ? false : f2.model === true,
     idleMs: idle,
     socketDir: typeof f2.pircdSocketDir === "string" && f2.pircdSocketDir ? f2.pircdSocketDir : void 0,
     stateDir: typeof f2.pircdStateDir === "string" && f2.pircdStateDir ? f2.pircdStateDir : void 0
   };
 }
-function readFile(path) {
+function readFile(path2) {
   try {
-    return JSON.parse(readFileSync4(path, "utf8"));
+    return JSON.parse(readFileSync4(path2, "utf8"));
   } catch (e) {
     if (e.code === "ENOENT") return {};
-    throw new Error(`${path}: ${e.message}`);
+    throw new Error(`${path2}: ${e.message}`);
   }
 }
 function loadConfig() {
-  const path = configPath();
-  const f2 = readFile(path);
+  const path2 = configPath();
+  const f2 = readFile(path2);
   return {
     relay: process.env.PIRC_RELAY || f2.relay,
-    keyFile: f2.keyFile || join3(dirname4(path), "host.key"),
+    keyFile: f2.keyFile || join3(dirname4(path2), "host.key"),
     label: f2.label || hostname(),
     token: process.env.PIRC_TOKEN || void 0,
     removed: f2.removed,
-    path
+    path: path2
   };
 }
 function saveRelay(relay) {
   updateConfig(({ removed: _2, ...f2 }) => ({ ...f2, relay }), configPath(), true);
 }
 var HOSTED_MARKER = "pirc-e2e:anchor";
-function saveRemoved(at2) {
-  updateConfig((f2) => ({ ...f2, removed: at2.toISOString() }), configPath(), true);
+function saveRemoved(at3) {
+  updateConfig((f2) => ({ ...f2, removed: at3.toISOString() }), configPath(), true);
 }
 var LOCK_WAIT_MS = 1e4;
-function updateConfig(change, path = configPath(), unlocked = false) {
+function updateConfig(change, path2 = configPath(), unlocked = false) {
   let release = () => {
   };
   try {
-    release = lockConfig(path);
+    release = lockConfig(path2);
   } catch (e) {
     if (!unlocked) throw e;
   }
   try {
-    rewriteConfig(change, path);
+    rewriteConfig(change, path2);
   } finally {
     release();
   }
 }
-function lockConfig(path = configPath()) {
-  mkdirSync4(dirname4(path), { recursive: true, mode: 448 });
-  const lock = `${path}.lock`;
+function lockConfig(path2 = configPath()) {
+  mkdirSync4(dirname4(path2), { recursive: true, mode: 448 });
+  const lock = `${path2}.lock`;
   const me2 = processId(process.pid);
   if (!me2) throw new Error("cannot read this process's own start time");
   const until = Date.now() + LOCK_WAIT_MS;
@@ -12106,12 +13149,16 @@ function lockConfig(path = configPath()) {
   }
   return () => void removeRecordOf(lock, me2);
 }
-function rewriteConfig(change, path = configPath()) {
-  mkdirSync4(dirname4(path), { recursive: true, mode: 448 });
-  const next = change(readFile(path));
-  const tmp = `${path}.${process.pid}.tmp`;
+function rewriteConfig(change, path2 = configPath()) {
+  mkdirSync4(dirname4(path2), { recursive: true, mode: 448 });
+  const next = change(readFile(path2));
+  const tmp = `${path2}.${process.pid}.tmp`;
   writeFileSync3(tmp, JSON.stringify(next, null, 2) + "\n", { mode: 384 });
-  renameSync3(tmp, path);
+  renameSync3(tmp, path2);
+}
+function selfHostedPircd(config) {
+  const s2 = pircdSettings(configPath());
+  return !!config.relay && !config.removed && !config.relay.startsWith("pirc-e2e:") && s2.enabled && s2.model;
 }
 
 // extension/src/copies.ts
@@ -12141,6 +13188,4122 @@ function claimLoad(events, root) {
   const [running, here] = [installOf(claim.owner), installOf(root)];
   const remove2 = running.startsWith("git:") && !here.startsWith("git:") ? running : here;
   return `pirc: PiRC is installed twice, as ${running} and ${here}, and only ${running} runs. Remove one: pi remove ${remove2}, then /reload`;
+}
+
+// extension/src/model/past.ts
+var PAGE_MAX = 100;
+var before = (a2, b2) => a2.modifiedAt !== b2.modifiedAt ? a2.modifiedAt > b2.modifiedAt : a2.id < b2.id;
+function page(all, list) {
+  const sorted = [...all].sort((a2, b2) => before(a2, b2) ? -1 : before(b2, a2) ? 1 : 0);
+  let rest = sorted;
+  const m2 = /^(\d+):(.*)$/s.exec(list.cursor);
+  if (m2) {
+    const at3 = { id: m2[2], modifiedAt: BigInt(m2[1]) };
+    rest = sorted.filter((x2) => before(at3, x2));
+  }
+  const max = Math.min(list.max || 50, PAGE_MAX);
+  const sessions = rest.slice(0, max);
+  const last = sessions.at(-1);
+  return { sessions, next: rest.length > max && last ? `${last.modifiedAt}:${last.id}` : "" };
+}
+
+// protocol/gen/pirc/v2alpha1/session_pb.ts
+var file_pirc_v2alpha1_session = /* @__PURE__ */ fileDesc("ChtwaXJjL3YyYWxwaGExL3Nlc3Npb24ucHJvdG8SDXBpcmMudjJhbHBoYTEi6AQKDFNlc3Npb25TdGF0ZRIoCgRpbmZvGAEgASgLMhoucGlyYy52MmFscGhhMS5TZXNzaW9uSW5mbxIlCgdlbnRyaWVzGA8gAygLMhQucGlyYy52MmFscGhhMS5FbnRyeRIMCgRsZWFmGBAgASgJEkIKDGNoaWxkX2xlYXZlcxgRIAMoCzIsLnBpcmMudjJhbHBoYTEuU2Vzc2lvblN0YXRlLkNoaWxkTGVhdmVzRW50cnkSIQoEbGl2ZRgSIAEoCzITLnBpcmMudjJhbHBoYTEuTGl2ZRIoCghyZXF1ZXN0cxgDIAMoCzIWLnBpcmMudjJhbHBoYTEuUmVxdWVzdBIpCghzZXR0aW5ncxgEIAEoCzIXLnBpcmMudjJhbHBoYTEuU2V0dGluZ3MSIwoFcXVldWUYBSABKAsyFC5waXJjLnYyYWxwaGExLlF1ZXVlEicKB2FjdGlvbnMYBiABKAsyFi5waXJjLnYyYWxwaGExLkFjdGlvbnMSJQoGcGFuZWxzGAcgASgLMhUucGlyYy52MmFscGhhMS5QYW5lbHMSJgoIY2hpbGRyZW4YCCADKAsyFC5waXJjLnYyYWxwaGExLkNoaWxkEikKCGNvbW1hbmRzGAkgASgLMhcucGlyYy52MmFscGhhMS5Db21tYW5kcxIjCgV1c2FnZRgKIAEoCzIULnBpcmMudjJhbHBoYTEuVXNhZ2UaMgoQQ2hpbGRMZWF2ZXNFbnRyeRILCgNrZXkYASABKAkSDQoFdmFsdWUYAiABKAk6AjgBSgQIAhADSgQICxAMSgQIDBANSgQIDRAOSgQIDhAPIscBCgRMaXZlEiUKB3JlcGxpZXMYASADKAsyFC5waXJjLnYyYWxwaGExLkVudHJ5Ei0KBXRvb2xzGAIgAygLMh4ucGlyYy52MmFscGhhMS5MaXZlLlRvb2xzRW50cnkSIgoFcGxhbnMYAyADKAsyEy5waXJjLnYyYWxwaGExLlBsYW4aRQoKVG9vbHNFbnRyeRILCgNrZXkYASABKAkSJgoFdmFsdWUYAiABKAsyFy5waXJjLnYyYWxwaGExLkxpdmVUb29sOgI4ASJ2CghMaXZlVG9vbBIOCgZzdGF0dXMYASABKA0SDgoGb3V0cHV0GAIgASgJEhIKCm91dHB1dF9jdXQYBiABKAgSEAoIY2hpbGRfaWQYAyABKAkSEwoLY2FuY2VsbGFibGUYBCABKAgSDwoHdHVybl9pZBgFIAEoCSLmBQoMU2Vzc2lvbkV2ZW50EioKBGluZm8YASABKAsyGi5waXJjLnYyYWxwaGExLlNlc3Npb25JbmZvSAASKwoIYXBwZW5kZWQYESABKAsyFy5waXJjLnYyYWxwaGExLkFwcGVuZGVkSAASJQoFbW92ZWQYEiABKAsyFC5waXJjLnYyYWxwaGExLk1vdmVkSAASIwoEbGl2ZRgTIAEoCzITLnBpcmMudjJhbHBoYTEuTGl2ZUgAEi4KCnJlcGx5X3RleHQYFCABKAsyGC5waXJjLnYyYWxwaGExLlJlcGx5VGV4dEgAEikKB3JlcXVlc3QYBiABKAsyFi5waXJjLnYyYWxwaGExLlJlcXVlc3RIABI2Cg5yZXF1ZXN0X2Nsb3NlZBgHIAEoCzIcLnBpcmMudjJhbHBoYTEuUmVxdWVzdENsb3NlZEgAEisKCHNldHRpbmdzGAggASgLMhcucGlyYy52MmFscGhhMS5TZXR0aW5nc0gAEiUKBXF1ZXVlGAkgASgLMhQucGlyYy52MmFscGhhMS5RdWV1ZUgAEikKB2FjdGlvbnMYCiABKAsyFi5waXJjLnYyYWxwaGExLkFjdGlvbnNIABInCgZwYW5lbHMYCyABKAsyFS5waXJjLnYyYWxwaGExLlBhbmVsc0gAEiUKBWNoaWxkGAwgASgLMhQucGlyYy52MmFscGhhMS5DaGlsZEgAEjQKDWNoaWxkX3JlbW92ZWQYDSABKAsyGy5waXJjLnYyYWxwaGExLkNoaWxkUmVtb3ZlZEgAEisKCGNvbW1hbmRzGA4gASgLMhcucGlyYy52MmFscGhhMS5Db21tYW5kc0gAEiUKBXVzYWdlGA8gASgLMhQucGlyYy52MmFscGhhMS5Vc2FnZUgAEiUKBWVuZGVkGBAgASgLMhQucGlyYy52MmFscGhhMS5FbmRlZEgAQgYKBGJvZHlKBAgCEANKBAgDEARKBAgEEAVKBAgFEAYidAoIQXBwZW5kZWQSJQoHZW50cmllcxgBIAMoCzIULnBpcmMudjJhbHBoYTEuRW50cnkSDAoEbGVhZhgCIAEoCRIQCghjaGlsZF9pZBgDIAEoCRIhCgRsaXZlGAQgASgLMhMucGlyYy52MmFscGhhMS5MaXZlIj4KBU1vdmVkEgwKBGxlYWYYASABKAkSEAoIY2hpbGRfaWQYAiABKAkSFQoNY29tcG9zZXJfdGV4dBgDIAEoCSJJCgRQYWdlEgwKBHVwdG8YASABKAkSJQoHZW50cmllcxgCIAMoCzIULnBpcmMudjJhbHBoYTEuRW50cnkSDAoEbW9yZRgDIAEoCCJICglSZXBseVRleHQSEAoIcmVwbHlfaWQYASABKAkSDQoFYmxvY2sYAiABKA0SDAoEa2luZBgDIAEoDRIMCgR0ZXh0GAQgASgJIlkKDVJlcXVlc3RDbG9zZWQSEgoKcmVxdWVzdF9pZBgBIAEoCRIPCgdvdXRjb21lGAIgASgNEhMKC2Fuc3dlcmVkX2J5GAMgASgJEg4KBnJlYXNvbhgEIAEoCSIgCgxDaGlsZFJlbW92ZWQSEAoIY2hpbGRfaWQYASABKAkiPQoFRW5kZWQSDgoGcmVhc29uGAEgASgNEhMKC3JlcGxhY2VkX2J5GAIgASgJEg8KB21lc3NhZ2UYAyABKAkisAQKC1Nlc3Npb25JbmZvEhIKCnNlc3Npb25faWQYASABKAkSEAoIcmVwbGFjZXMYAiABKAkSIwoFYWdlbnQYAyABKAsyFC5waXJjLnYyYWxwaGExLkFnZW50EgwKBG5hbWUYBCABKAkSDQoFdGl0bGUYBSABKAkSFAoMZmlyc3RfcHJvbXB0GAYgASgJEg4KBmZvbGRlchgHIAEoCRIPCgdydW5zX2F0GAggASgNEhIKCnN0YXJ0ZWRfYXQYCSABKAMSIwoFc3RhdGUYCiABKAsyFC5waXJjLnYyYWxwaGExLlN0YXRlEiUKBmxhdGVzdBgLIAEoCzIVLnBpcmMudjJhbHBoYTEuTGF0ZXN0EhUKDW9wZW5fcmVxdWVzdHMYFCABKA0SEQoEY29zdBgVIAEoAUgAiAEBEhAKCGN1cnJlbmN5GBYgASgJEhcKD2NvbnRleHRfcGVyY2VudBgXIAEoDRITCgttb2RlbF9sYWJlbBgMIAEoCRIUCgxlZmZvcnRfbGFiZWwYDSABKAkSJQoGbm90aWNlGA4gASgLMhUucGlyYy52MmFscGhhMS5Ob3RpY2USEgoKZGVsaXZlcmllcxgPIAMoDRIXCg9oaXN0b3J5X3BhcnRpYWwYECABKAgSEQoJbGF1bmNoX2lkGBEgASgJEiMKBXBsYWNlGBIgASgLMhQucGlyYy52MmFscGhhMS5QbGFjZRINCgVtdXRlZBgTIAEoCEIHCgVfY29zdCIwCgZMYXRlc3QSDAoEZnJvbRgBIAEoDRIMCgR0ZXh0GAIgASgJEgoKAmF0GAMgASgDIq0BCgVQbGFjZRIMCgRraW5kGAEgASgJEg0KBWdyb3VwGAIgASgJEhkKDGdyb3VwX251bWJlchgDIAEoDUgAiAEBEg4KBndpbmRvdxgEIAEoCRIaCg13aW5kb3dfbnVtYmVyGAUgASgNSAGIAQESDAoEcGFuZRgGIAEoCRIPCgdkaXNwbGF5GAcgASgJQg8KDV9ncm91cF9udW1iZXJCEAoOX3dpbmRvd19udW1iZXIiSwoFQWdlbnQSCgoCaWQYASABKAkSDAoEbmFtZRgCIAEoCRIPCgd2ZXJzaW9uGAMgASgJEhcKD2FkYXB0ZXJfdmVyc2lvbhgEIAEoCSJmCgVTdGF0ZRIOCgZzdGF0dXMYASABKA0SEwoLd2FpdGluZ19mb3IYAiABKA0SFAoMd2FpdGluZ190ZXh0GAMgASgJEhMKC3N0b3BfcmVhc29uGAQgASgNEg0KBWVycm9yGAUgASgJIjQKBk5vdGljZRIOCgZudW1iZXIYASABKAQSDAoEa2luZBgCIAEoDRIMCgR0ZXh0GAMgASgJIoEECgVFbnRyeRIKCgJpZBgBIAEoCRIOCgZwYXJlbnQYAiABKAkSEAoIY2hpbGRfaWQYAyABKAkSCgoCYXQYBCABKAMSDwoHdHVybl9pZBgFIAEoCRINCgV0aXRsZRgGIAEoCRIMCgR0ZXh0GAcgASgJEg0KBWFzaWRlGAggASgIEgsKA2N1dBgJIAEoCBIqCgR1c2VyGAogASgLMhoucGlyYy52MmFscGhhMS5Vc2VyTWVzc2FnZUgAEiwKBWFnZW50GAsgASgLMhsucGlyYy52MmFscGhhMS5BZ2VudE1lc3NhZ2VIABInCgRjYWxsGAwgASgLMhcucGlyYy52MmFscGhhMS5Ub29sQ2FsbEgAEisKBnJlc3VsdBgNIAEoCzIZLnBpcmMudjJhbHBoYTEuVG9vbFJlc3VsdEgAEi0KCWNvbXBhY3RlZBgOIAEoCzIYLnBpcmMudjJhbHBoYTEuQ29tcGFjdGVkSAASNgoOYnJhbmNoX3N1bW1hcnkYDyABKAsyHC5waXJjLnYyYWxwaGExLkJyYW5jaFN1bW1hcnlIABIsCgdjb21tYW5kGBAgASgLMhkucGlyYy52MmFscGhhMS5Db21tYW5kUnVuSAASJwoGY3VzdG9tGBEgASgLMhUucGlyYy52MmFscGhhMS5DdXN0b21IAEIGCgRraW5kIpQBCgtVc2VyTWVzc2FnZRIMCgR0ZXh0GAEgASgJEi4KC2F0dGFjaG1lbnRzGAIgAygLMhkucGlyYy52MmFscGhhMS5BdHRhY2htZW50EgwKBGZyb20YAyABKA0SDgoGY2xpZW50GAQgASgJEhAKCGRlbGl2ZXJ5GAUgASgNEhcKD2lkZW1wb3RlbmN5X2tleRgGIAEoCSJZCgpBdHRhY2htZW50EgwKBG5hbWUYASABKAkSEgoKbWVkaWFfdHlwZRgCIAEoCRIMCgRzaXplGAMgASgEEgsKA3JlZhgEIAEoCRIOCgZpbmxpbmUYBSABKAwi7gEKDEFnZW50TWVzc2FnZRIxCgZibG9ja3MYASADKAsyIS5waXJjLnYyYWxwaGExLkFnZW50TWVzc2FnZS5CbG9jaxINCgVtb2RlbBgCIAEoCRITCgtzdG9wX3JlYXNvbhgDIAEoDRINCgVlcnJvchgEIAEoCRIoCgV1c2FnZRgFIAEoCzIZLnBpcmMudjJhbHBoYTEuVG9rZW5Vc2FnZRIpCgZpbWFnZXMYBiADKAsyGS5waXJjLnYyYWxwaGExLkF0dGFjaG1lbnQaIwoFQmxvY2sSDAoEa2luZBgBIAEoDRIMCgR0ZXh0GAIgASgJInAKClRva2VuVXNhZ2USDQoFaW5wdXQYASABKAQSDgoGb3V0cHV0GAIgASgEEhIKCmNhY2hlX3JlYWQYAyABKAQSEwoLY2FjaGVfd3JpdGUYBCABKAQSEQoEY29zdBgFIAEoAUgAiAEBQgcKBV9jb3N0IrMBCghUb29sQ2FsbBIMCgRuYW1lGAEgASgJEgwKBGtpbmQYAiABKA0SDwoHc3VtbWFyeRgEIAEoCRINCgVpbnB1dBgFIAEoCRIRCglpbnB1dF9jdXQYBiABKAgSDQoFcGF0aHMYCiADKAkSEwoLZGVzY3JpcHRpb24YECABKAlKBAgDEARKBAgHEAhKBAgIEAlKBAgJEApKBAgLEAxKBAgMEA1KBAgNEA5KBAgOEA9KBAgPEBAi9QEKClRvb2xSZXN1bHQSDwoHY2FsbF9pZBgBIAEoCRIOCgZzdGF0dXMYAiABKA0SDgoGb3V0cHV0GAMgASgJEhIKCm91dHB1dF9jdXQYBCABKAgSKgoHY2hhbmdlcxgFIAMoCzIZLnBpcmMudjJhbHBoYTEuRmlsZUNoYW5nZRITCgtkdXJhdGlvbl9tcxgGIAEoAxIWCglleGl0X2NvZGUYByABKAVIAIgBARIpCgZpbWFnZXMYCCADKAsyGS5waXJjLnYyYWxwaGExLkF0dGFjaG1lbnQSEAoIY2hpbGRfaWQYCSABKAlCDAoKX2V4aXRfY29kZSJ9CgpGaWxlQ2hhbmdlEgwKBHBhdGgYASABKAkSDAoEa2luZBgCIAEoDRIRCgltb3ZlX3BhdGgYAyABKAkSDQoFYWRkZWQYBCABKA0SDwoHcmVtb3ZlZBgFIAEoDRINCgVwYXRjaBgGIAEoCRIRCglwYXRjaF9jdXQYByABKAgihgEKBFBsYW4SDwoHcGxhbl9pZBgBIAEoCRInCgVzdGVwcxgCIAMoCzIYLnBpcmMudjJhbHBoYTEuUGxhbi5TdGVwEhAKCGRvY3VtZW50GAMgASgJEgwKBHBhdGgYBCABKAkaJAoEU3RlcBIMCgR0ZXh0GAEgASgJEg4KBnN0YXR1cxgCIAEoDSJuCglDb21wYWN0ZWQSDwoHc3VtbWFyeRgBIAEoCRIVCg10b2tlbnNfYmVmb3JlGAIgASgEEhQKDHRva2Vuc19hZnRlchgDIAEoBBIPCgd0cmlnZ2VyGAQgASgNEhIKCmZpcnN0X2tlcHQYBSABKAkiMQoNQnJhbmNoU3VtbWFyeRIPCgdzdW1tYXJ5GAEgASgJEg8KB2Zyb21faWQYAiABKAkiTAoKQ29tbWFuZFJ1bhIMCgRuYW1lGAEgASgJEgwKBGFyZ3MYAiABKAkSDgoGb3V0cHV0GAMgASgJEhIKCm91dHB1dF9jdXQYBCABKAgiVAoGQ3VzdG9tEg0KBWxhYmVsGAEgASgJEhAKCG1hcmtkb3duGAIgASgJEikKBmltYWdlcxgDIAMoCzIZLnBpcmMudjJhbHBoYTEuQXR0YWNobWVudCKDAwoHUmVxdWVzdBIKCgJpZBgBIAEoCRIQCghlbnRyeV9pZBgCIAEoCRIQCghjaGlsZF9pZBgDIAEoCRINCgV0aXRsZRgEIAEoCRIMCgR0ZXh0GAUgASgJEhIKCmV4cGlyZXNfYXQYBiABKAMSEAoIYmxvY2tpbmcYByABKAgSEwoLYXRfY29tcHV0ZXIYCCABKAgSEAoIcmV2aXNpb24YCSABKA0SLwoKcGVybWlzc2lvbhgKIAEoCzIZLnBpcmMudjJhbHBoYTEuUGVybWlzc2lvbkgAEiMKBGZvcm0YCyABKAsyEy5waXJjLnYyYWxwaGExLkZvcm1IABInCgZwaWNrZXIYDCABKAsyFS5waXJjLnYyYWxwaGExLlBpY2tlckgAEiUKA3VybBgNIAEoCzIWLnBpcmMudjJhbHBoYTEuT3BlblVybEgAEjAKC3BsYW5fcmV2aWV3GA4gASgLMhkucGlyYy52MmFscGhhMS5QbGFuUmV2aWV3SABCBgoEa2luZCKUAQoGT3B0aW9uEgoKAmlkGAEgASgJEg0KBWxhYmVsGAIgASgJEhMKC2Rlc2NyaXB0aW9uGAMgASgJEgwKBGtpbmQYBCABKA0SDAoEcnVsZRgFIAEoCRIOCgZlZmZlY3QYBiABKAkSEwoLYXRfY29tcHV0ZXIYCCABKAgSEwoLdGFrZXNfcmVwbHkYCSABKAhKBAgHEAgikQEKClBlcm1pc3Npb24SDwoHc3ViamVjdBgBIAEoDRIOCgZ0YXJnZXQYAiABKAkSDgoGZm9sZGVyGAMgASgJEioKB2NoYW5nZXMYBCADKAsyGS5waXJjLnYyYWxwaGExLkZpbGVDaGFuZ2USJgoHb3B0aW9ucxgFIAMoCzIVLnBpcmMudjJhbHBoYTEuT3B0aW9uItUBCgRGb3JtEi8KCXF1ZXN0aW9ucxgBIAMoCzIcLnBpcmMudjJhbHBoYTEuRm9ybS5RdWVzdGlvbhqbAQoIUXVlc3Rpb24SCgoCaWQYASABKAkSDgoGaGVhZGVyGAIgASgJEgwKBHRleHQYAyABKAkSDAoEa2luZBgEIAEoDRImCgdvcHRpb25zGAUgAygLMhUucGlyYy52MmFscGhhMS5PcHRpb24SDQoFb3RoZXIYBiABKAgSDgoGc2VjcmV0GAcgASgIEhAKCHJlcXVpcmVkGAggASgIIj8KBlBpY2tlchImCgdlbnRyaWVzGAEgAygLMhUucGlyYy52MmFscGhhMS5PcHRpb24SDQoFb3RoZXIYAiABKAgiFgoHT3BlblVybBILCgN1cmwYASABKAkiZQoKUGxhblJldmlldxIMCgRwbGFuGAEgASgJEgwKBHBhdGgYAiABKAkSJgoHb3B0aW9ucxgDIAMoCzIVLnBpcmMudjJhbHBoYTEuT3B0aW9uEhMKC3Rha2VzX3JlcGx5GAQgASgIIjQKCFNldHRpbmdzEigKCHNldHRpbmdzGAEgAygLMhYucGlyYy52MmFscGhhMS5TZXR0aW5nIrQBCgdTZXR0aW5nEgoKAmlkGAEgASgJEgwKBG5hbWUYAiABKAkSEAoIY2F0ZWdvcnkYAyABKA0SDQoFc2NvcGUYBCABKA0SDAoEa2luZBgFIAEoDRIrCgZ2YWx1ZXMYBiADKAsyGy5waXJjLnYyYWxwaGExLlNldHRpbmdWYWx1ZRIPCgdjdXJyZW50GAcgASgJEg0KBWtub3duGAggASgIEhMKC2F0X2NvbXB1dGVyGAkgASgIIpwBCgxTZXR0aW5nVmFsdWUSCgoCaWQYASABKAkSDQoFbGFiZWwYAiABKAkSEwoLZGVzY3JpcHRpb24YAyABKAkSDQoFZ3JvdXAYBCABKAkSEQoJcmVhc29uaW5nGAUgASgIEhYKDmNvbnRleHRfd2luZG93GAYgASgEEg4KBmltYWdlcxgHIAEoCBISCgpmb3JfbW9kZWxzGAggAygJIkUKBVF1ZXVlEioKB2VudHJpZXMYASADKAsyGS5waXJjLnYyYWxwaGExLlF1ZXVlRW50cnkSEAoIY29tcGxldGUYAiABKAgiWgoKUXVldWVFbnRyeRIKCgJpZBgBIAEoCRIMCgR0ZXh0GAIgASgJEhAKCGRlbGl2ZXJ5GAMgASgNEhAKCGVkaXRhYmxlGAQgASgIEg4KBmNsaWVudBgFIAEoCSIxCgdBY3Rpb25zEiYKB2FjdGlvbnMYASADKAsyFS5waXJjLnYyYWxwaGExLkFjdGlvbiJ2CgZBY3Rpb24SCgoCaWQYASABKAkSDQoFbGFiZWwYAiABKAkSEQoJYXZhaWxhYmxlGAMgASgIEhoKEnVuYXZhaWxhYmxlX3JlYXNvbhgEIAEoCRITCgthdF9jb21wdXRlchgFIAEoCBINCgV0YWtlcxgGIAMoDSKGAQoGUGFuZWxzEiYKB3dpZGdldHMYASADKAsyFS5waXJjLnYyYWxwaGExLldpZGdldBInCghzdGF0dXNlcxgCIAMoCzIVLnBpcmMudjJhbHBoYTEuU3RhdHVzEisKB25vdGljZXMYAyADKAsyGi5waXJjLnYyYWxwaGExLlBhbmVsTm90aWNlIkgKC1BhbmVsTm90aWNlEgoKAmlkGAEgASgJEhAKCHNldmVyaXR5GAIgASgNEg0KBXRpdGxlGAMgASgJEgwKBHRleHQYBCABKAkiNwoGV2lkZ2V0EgsKA2tleRgBIAEoCRINCgVsaW5lcxgCIAMoCRIRCglwbGFjZW1lbnQYAyABKA0iIwoGU3RhdHVzEgsKA2tleRgBIAEoCRIMCgR0ZXh0GAIgASgJIpwCCgVDaGlsZBIKCgJpZBgBIAEoCRIRCglwYXJlbnRfaWQYAiABKAkSDAoEa2luZBgDIAEoDRINCgV0aXRsZRgEIAEoCRIOCgZkZXRhaWwYBSABKAkSIwoFc3RhdGUYBiABKAsyFC5waXJjLnYyYWxwaGExLlN0YXRlEg0KBW1vZGVsGAcgASgJEhAKCGNhbl9zdG9wGAggASgIEhMKC2Nhbl9tZXNzYWdlGAkgASgIEhMKC2hhc19lbnRyaWVzGAogASgIEhIKCm91dHB1dF9yZWYYCyABKAkSEwoLb3V0cHV0X3NpemUYDSABKAQSEQoEY29zdBgMIAEoAUgAiAEBEhIKCnN0YXJ0ZWRfYXQYDiABKANCBwoFX2Nvc3QiNAoIQ29tbWFuZHMSKAoIY29tbWFuZHMYASADKAsyFi5waXJjLnYyYWxwaGExLkNvbW1hbmQidgoHQ29tbWFuZBIMCgRuYW1lGAEgASgJEhMKC2Rlc2NyaXB0aW9uGAIgASgJEgwKBGtpbmQYAyABKA0SFQoNYXJndW1lbnRfaGludBgEIAEoCRITCgthdF9jb21wdXRlchgFIAEoCBIOCgZhY3Rpb24YBiABKAkiogEKBVVzYWdlEhYKDmNvbnRleHRfdG9rZW5zGAEgASgEEhYKDmNvbnRleHRfd2luZG93GAIgASgEEhEKBGNvc3QYAyABKAFIAIgBARIQCghjdXJyZW5jeRgEIAEoCRIVCg13aG9sZV9zZXNzaW9uGAUgASgIEiQKBmxpbWl0cxgGIAMoCzIULnBpcmMudjJhbHBoYTEuTGltaXRCBwoFX2Nvc3QiUAoFTGltaXQSDgoGd2luZG93GAEgASgJEhQKDHVzZWRfcGVyY2VudBgCIAEoDRIRCglyZXNldHNfYXQYAyABKAMSDgoGc3RhdHVzGAQgASgNIssDCg5TZXNzaW9uQ29tbWFuZBIXCg9pZGVtcG90ZW5jeV9rZXkYFCABKAkSJwoGcHJvbXB0GAEgASgLMhUucGlyYy52MmFscGhhMS5Qcm9tcHRIABInCgZhbnN3ZXIYAiABKAsyFS5waXJjLnYyYWxwaGExLkFuc3dlckgAEjAKC3NldF9zZXR0aW5nGAMgASgLMhkucGlyYy52MmFscGhhMS5TZXRTZXR0aW5nSAASKgoGYWN0aW9uGAQgASgLMhgucGlyYy52MmFscGhhMS5SdW5BY3Rpb25IABIuCgplZGl0X3F1ZXVlGAUgASgLMhgucGlyYy52MmFscGhhMS5FZGl0UXVldWVIABIsCgVjaGlsZBgGIAEoCzIbLnBpcmMudjJhbHBoYTEuQ2hpbGRDb21tYW5kSAASKwoGZGV0YWlsGAcgASgLMhkucGlyYy52MmFscGhhMS5JdGVtRGV0YWlsSAASNAoNbGlzdF9icmFuY2hlcxgIIAEoCzIbLnBpcmMudjJhbHBoYTEuTGlzdEJyYW5jaGVzSAASJwoGdXBsb2FkGAkgASgLMhUucGlyYy52MmFscGhhMS5VcGxvYWRIAEIGCgRib2R5InEKBlVwbG9hZBILCgNyZWYYASABKAkSDgoGb2Zmc2V0GAIgASgEEgwKBGRhdGEYAyABKAwSDAoEbGFzdBgEIAEoCBIMCgRzaXplGAUgASgEEgwKBG5hbWUYBiABKAkSEgoKbWVkaWFfdHlwZRgHIAEoCSJvCgZQcm9tcHQSDAoEdGV4dBgBIAEoCRIuCgthdHRhY2htZW50cxgCIAMoCzIZLnBpcmMudjJhbHBoYTEuQXR0YWNobWVudBIQCghkZWxpdmVyeRgDIAEoDRIPCgdjb21tYW5kGAUgASgJSgQIBBAFIqEBCgZBbnN3ZXISEgoKcmVxdWVzdF9pZBgBIAEoCRIRCglvcHRpb25faWQYAiABKAkSEAoIcmV2aXNpb24YCCABKA0SDQoFcmVwbHkYBCABKAkSKgoGZmllbGRzGAUgAygLMhoucGlyYy52MmFscGhhMS5GaWVsZEFuc3dlchIPCgdkaXNtaXNzGAYgASgIEgwKBG5vdGUYByABKAlKBAgDEAQiUgoLRmllbGRBbnN3ZXISEwoLcXVlc3Rpb25faWQYASABKAkSEgoKb3B0aW9uX2lkcxgCIAMoCRIMCgR0ZXh0GAMgASgJEgwKBG5vdGUYBCABKAkiJwoKU2V0U2V0dGluZxIKCgJpZBgBIAEoCRINCgV2YWx1ZRgCIAEoCSJXCglSdW5BY3Rpb24SCgoCaWQYASABKAkSEAoIZW50cnlfaWQYAiABKAkSDAoEdGV4dBgDIAEoCRILCgNyZWYYBCABKAkSEQoJc3VtbWFyaXplGAUgASgIIl8KCUVkaXRRdWV1ZRIQCghlbnRyeV9pZBgBIAEoCRIOCgZjaGFuZ2UYAiABKA0SDAoEdGV4dBgDIAEoCRIQCghwb3NpdGlvbhgEIAEoDRIQCghkZWxpdmVyeRgFIAEoDSI+CgxDaGlsZENvbW1hbmQSEAoIY2hpbGRfaWQYASABKAkSDgoGY2hhbmdlGAIgASgNEgwKBHRleHQYAyABKAkiRgoKSXRlbURldGFpbBILCgNyZWYYASABKAkSDAoEcGFydBgCIAEoDRIOCgZvZmZzZXQYAyABKAQSDQoFaW5kZXgYBCABKA0iDgoMTGlzdEJyYW5jaGVzIsgBCgxTZXNzaW9uUmVwbHkSKwoIYWNjZXB0ZWQYASABKAsyFy5waXJjLnYyYWxwaGExLkFjY2VwdGVkSAASLQoJcmVqZWN0aW9uGAIgASgLMhgucGlyYy52MmFscGhhMS5SZWplY3Rpb25IABInCgZkZXRhaWwYAyABKAsyFS5waXJjLnYyYWxwaGExLkRldGFpbEgAEisKCGJyYW5jaGVzGAQgASgLMhcucGlyYy52MmFscGhhMS5CcmFuY2hlc0gAQgYKBGJvZHkiHAoIQWNjZXB0ZWQSEAoIZW50cnlfaWQYASABKAkiKgoJUmVqZWN0aW9uEgwKBGNvZGUYASABKA0SDwoHbWVzc2FnZRgCIAEoCSI4CgZEZXRhaWwSDAoEZGF0YRgBIAEoDBISCgptZWRpYV90eXBlGAIgASgJEgwKBG1vcmUYAyABKAgiwQEKCEJyYW5jaGVzEjAKCGJyYW5jaGVzGAEgAygLMh4ucGlyYy52MmFscGhhMS5CcmFuY2hlcy5CcmFuY2gSEQoJdHJ1bmNhdGVkGAIgASgIGnAKBkJyYW5jaBIPCgdsZWFmX2lkGAEgASgJEg8KB2N1cnJlbnQYAiABKAgSDgoGcHJvbXB0GAMgASgJEg4KBmxhdGVzdBgEIAEoCRITCgttb2RpZmllZF9hdBgFIAEoAxIPCgdlbnRyaWVzGAYgASgNQq0BChFjb20ucGlyYy52MmFscGhhMUIMU2Vzc2lvblByb3RvUAFaNXBpcmMuZGV2L3JlbGF5L2ludGVybmFsL3BiL3BpcmMvdjJhbHBoYTE7cGlyY3YyYWxwaGExogIDUFhYqgINUGlyYy5WMmFscGhhMcoCDVBpcmNcVjJhbHBoYTHiAhlQaXJjXFYyYWxwaGExXEdQQk1ldGFkYXRh6gIOUGlyYzo6VjJhbHBoYTFiBnByb3RvMw");
+var SessionStateSchema = /* @__PURE__ */ messageDesc(file_pirc_v2alpha1_session, 0);
+var LiveSchema = /* @__PURE__ */ messageDesc(file_pirc_v2alpha1_session, 1);
+var LiveToolSchema = /* @__PURE__ */ messageDesc(file_pirc_v2alpha1_session, 2);
+var SessionEventSchema = /* @__PURE__ */ messageDesc(file_pirc_v2alpha1_session, 3);
+var PageSchema = /* @__PURE__ */ messageDesc(file_pirc_v2alpha1_session, 6);
+var SessionInfoSchema = /* @__PURE__ */ messageDesc(file_pirc_v2alpha1_session, 11);
+var EntrySchema = /* @__PURE__ */ messageDesc(file_pirc_v2alpha1_session, 17);
+var PlanSchema = /* @__PURE__ */ messageDesc(file_pirc_v2alpha1_session, 25);
+var RequestSchema = /* @__PURE__ */ messageDesc(file_pirc_v2alpha1_session, 30);
+var SettingsSchema = /* @__PURE__ */ messageDesc(file_pirc_v2alpha1_session, 37);
+var QueueSchema = /* @__PURE__ */ messageDesc(file_pirc_v2alpha1_session, 40);
+var ActionsSchema = /* @__PURE__ */ messageDesc(file_pirc_v2alpha1_session, 42);
+var PanelsSchema = /* @__PURE__ */ messageDesc(file_pirc_v2alpha1_session, 44);
+var ChildSchema = /* @__PURE__ */ messageDesc(file_pirc_v2alpha1_session, 48);
+var CommandsSchema = /* @__PURE__ */ messageDesc(file_pirc_v2alpha1_session, 49);
+var UsageSchema2 = /* @__PURE__ */ messageDesc(file_pirc_v2alpha1_session, 51);
+var SessionReplySchema = /* @__PURE__ */ messageDesc(file_pirc_v2alpha1_session, 64);
+var AcceptedSchema = /* @__PURE__ */ messageDesc(file_pirc_v2alpha1_session, 65);
+
+// protocol/session.ts
+var BLOCK_MAX = 64 * 1024;
+var BLOCKS_MAX = 8;
+function emptyState() {
+  return create(SessionStateSchema);
+}
+var utf83 = new TextEncoder();
+var bytes = (s2) => utf83.encode(s2).length;
+var index = /* @__PURE__ */ new WeakMap();
+function ids(s2) {
+  let m2 = index.get(s2.entries);
+  if (!m2 || m2.size !== s2.entries.length) {
+    m2 = new Map(s2.entries.map((e) => [e.id, e]));
+    index.set(s2.entries, m2);
+  }
+  return m2;
+}
+function findEntry(s2, id) {
+  return ids(s2).get(id);
+}
+function holds(s2, childId, h2) {
+  return !childId || h2.allChildren || childId in s2.childLeaves;
+}
+function put(s2, e, h2) {
+  const m2 = ids(s2);
+  if (m2.has(e.id) || !holds(s2, e.childId, h2)) return;
+  const c2 = clone(EntrySchema, e);
+  s2.entries.push(c2);
+  m2.set(c2.id, c2);
+}
+function setLeaf(s2, childId, leaf) {
+  if (childId) s2.childLeaves[childId] = leaf;
+  else s2.leaf = leaf;
+}
+function removeChild(s2, id) {
+  s2.children = s2.children.filter((c2) => c2.id !== id);
+  delete s2.childLeaves[id];
+  s2.entries = s2.entries.filter((e) => e.childId !== id);
+  for (const c2 of s2.children.filter((c3) => c3.parentId === id)) removeChild(s2, c2.id);
+}
+function replyText(s2, replyId, blockAt, kind, text) {
+  const r2 = s2.live?.replies.find((r3) => r3.id === replyId);
+  if (!r2 || r2.kind.case !== "agent" || r2.cut) return;
+  const blocks = r2.kind.value.blocks;
+  if (blockAt > blocks.length) return;
+  if (blockAt === blocks.length) {
+    if (blocks.length >= BLOCKS_MAX) {
+      r2.cut = true;
+      return;
+    }
+    blocks.push({ $typeName: "pirc.v2alpha1.AgentMessage.Block", kind: kind || 1, text: "" });
+  }
+  const b2 = blocks[blockAt];
+  if (bytes(b2.text) + bytes(text) > BLOCK_MAX) {
+    r2.cut = true;
+    return;
+  }
+  b2.text += text;
+}
+function applyEvent(s2, e, h2 = { allChildren: true }) {
+  const b2 = e.body;
+  switch (b2.case) {
+    case "info":
+      s2.info = b2.value;
+      return;
+    case "settings":
+      s2.settings = b2.value;
+      return;
+    case "queue":
+      s2.queue = b2.value;
+      return;
+    case "actions":
+      s2.actions = b2.value;
+      return;
+    case "panels":
+      s2.panels = b2.value;
+      return;
+    case "commands":
+      s2.commands = b2.value;
+      return;
+    case "usage":
+      s2.usage = b2.value;
+      return;
+    case "appended": {
+      const a2 = b2.value;
+      if (a2.live) s2.live = clone(LiveSchema, a2.live);
+      if (!holds(s2, a2.childId, h2)) return;
+      for (const x2 of a2.entries) put(s2, x2, h2);
+      const leaf = a2.leaf || a2.entries.at(-1)?.id;
+      if (leaf) setLeaf(s2, a2.childId, leaf);
+      return;
+    }
+    case "moved":
+      if (holds(s2, b2.value.childId, h2)) setLeaf(s2, b2.value.childId, b2.value.leaf);
+      return;
+    case "live":
+      s2.live = clone(LiveSchema, b2.value);
+      return;
+    case "replyText":
+      replyText(s2, b2.value.replyId, b2.value.block, b2.value.kind, b2.value.text);
+      return;
+    case "request": {
+      const at3 = s2.requests.findIndex((r2) => r2.id === b2.value.id);
+      if (at3 >= 0) s2.requests[at3] = b2.value;
+      else s2.requests.push(b2.value);
+      return;
+    }
+    case "requestClosed":
+      s2.requests = s2.requests.filter((r2) => r2.id !== b2.value.requestId);
+      return;
+    case "child": {
+      const c2 = b2.value;
+      if (h2.allChildren && c2.hasEntries && !(c2.id in s2.childLeaves)) s2.childLeaves[c2.id] = "";
+      const at3 = s2.children.findIndex((x2) => x2.id === c2.id);
+      if (at3 >= 0) s2.children[at3] = c2;
+      else s2.children.push(c2);
+      return;
+    }
+    case "childRemoved":
+      removeChild(s2, b2.value.childId);
+      return;
+    case "ended":
+    case void 0:
+      return;
+  }
+}
+function path(s2, leaf) {
+  const m2 = ids(s2);
+  const out = [];
+  const seen = /* @__PURE__ */ new Set();
+  let id = leaf;
+  while (id && !seen.has(id)) {
+    const e = m2.get(id);
+    if (!e) return { entries: out.reverse(), missing: id };
+    seen.add(id);
+    out.push(e);
+    id = e.parent;
+  }
+  return { entries: out.reverse(), missing: "" };
+}
+function conversation(s2, childId = "") {
+  return path(s2, childId ? s2.childLeaves[childId] ?? "" : s2.leaf);
+}
+function pageFrom(s2, upto, limit) {
+  const p2 = path(s2, upto);
+  if (!p2.entries.length || limit < 1 || p2.missing && p2.entries.length < limit) return void 0;
+  const entries = p2.entries.slice(-limit);
+  return { $typeName: "pirc.v2alpha1.Page", upto, entries, more: !!entries[0].parent };
+}
+
+// extension/src/model/session.ts
+var INVALID = 1;
+var BUSY = 2;
+var TIMED_OUT = 3;
+var GONE = 4;
+var FAILED = 5;
+var CONFLICT = 6;
+var RATE_LIMITED = 7;
+var NOT_OFFERED = 8;
+var ANSWERED = 1;
+var ANSWERED_OUTSIDE = 2;
+var EXPIRED = 3;
+var WITHDRAWN = 4;
+var DISMISSED = 6;
+var KEY_MS = 24 * 60 * 60 * 1e3;
+var MASK = "\u2022\u2022\u2022\u2022\u2022\u2022";
+var Refused = class extends Error {
+  constructor(code, message) {
+    super(message);
+    this.code = code;
+  }
+  code;
+};
+var ModelSession = class {
+  constructor(o2) {
+    this.o = o2;
+    this.sessionId = o2.sessionId;
+    this.now = o2.now ?? Date.now;
+    this.state = emptyState();
+    this.state.live = create(LiveSchema);
+  }
+  o;
+  sessionId;
+  state;
+  pending = [];
+  flushing = false;
+  revisions = /* @__PURE__ */ new Map();
+  keys = /* @__PURE__ */ new Map();
+  inFlight = /* @__PURE__ */ new Map();
+  secrets = /* @__PURE__ */ new Set();
+  longest = 0;
+  // Streamed text held back while it may begin a secret, by live reply and
+  // block; `open` once holders have the block.
+  holds = /* @__PURE__ */ new Map();
+  now;
+  /** The session whole, as a Snapshot carries it. */
+  snapshot() {
+    return clone(SessionStateSchema, this.state);
+  }
+  // `e` applied here; `wire`, when given, what goes to pircd instead (the
+  // latest of many entries only). A Live after a Live still waiting takes
+  // its place.
+  send(e, wire = e) {
+    applyEvent(this.state, e);
+    if (wire.body.case === "live" && this.pending.at(-1)?.body.case === "live") this.pending[this.pending.length - 1] = wire;
+    else this.pending.push(wire);
+    if (this.flushing) return;
+    this.flushing = true;
+    queueMicrotask(() => this.flush());
+  }
+  /** Sends the events so far now, rather than at the end of this task. */
+  flush() {
+    this.flushing = false;
+    if (!this.pending.length) return;
+    const batch = this.pending;
+    this.pending = [];
+    this.o.emit(batch);
+  }
+  ev(body) {
+    this.send(create(SessionEventSchema, { body }));
+  }
+  // --- what the agent says ------------------------------------------------
+  info(i2) {
+    const v2 = create(SessionInfoSchema, { ...i2, sessionId: this.sessionId });
+    if (v2.latest) v2.latest.text = this.mask(v2.latest.text);
+    v2.name = this.mask(v2.name);
+    v2.title = this.mask(v2.title);
+    v2.firstPrompt = this.mask(v2.firstPrompt);
+    if (v2.notice) v2.notice.text = this.mask(v2.notice.text);
+    if (v2.state) {
+      v2.state.waitingText = this.mask(v2.state.waitingText);
+      v2.state.error = this.mask(v2.state.error);
+    }
+    if (this.state.info && equals(SessionInfoSchema, this.state.info, v2)) return;
+    this.ev({ case: "info", value: v2 });
+  }
+  /** The info so far with these fields changed. */
+  infoChange(ch) {
+    const base = this.state.info ? clone(SessionInfoSchema, this.state.info) : create(SessionInfoSchema);
+    const changed = create(SessionInfoSchema, ch);
+    for (const k2 of Object.keys(ch)) base[k2] = changed[k2];
+    this.info(base);
+  }
+  /** The entry of `id`, held here. */
+  entry(id) {
+    return findEntry(this.state, id);
+  }
+  /** The log's leaf: the session's, or a child's. */
+  leaf(childId = "") {
+    return childId ? this.state.childLeaves[childId] ?? "" : this.state.leaf;
+  }
+  /**
+   * Entries written, in order. With `linked`, each keeps the parent it
+   * gives; otherwise each follows the one before, the first the log's leaf.
+   * One held already is not sent again. Then the leaf is `leaf`, else the
+   * last entry's. `endReply` and `endTools` leave Live in the same event:
+   * the reply and the calls these entries finish.
+   */
+  write(entries, o2 = {}) {
+    const childId = o2.childId ?? "";
+    let parent = this.leaf(childId);
+    const out = [];
+    const seen = /* @__PURE__ */ new Set();
+    for (const i2 of entries) {
+      const e = create(EntrySchema, i2);
+      e.childId = childId;
+      if (!o2.linked) e.parent = parent;
+      parent = e.id;
+      if (!e.id || this.entry(e.id) || seen.has(e.id)) continue;
+      seen.add(e.id);
+      this.redact(e);
+      out.push(e);
+    }
+    const leaf = o2.leaf ?? (entries.length ? parent : this.leaf(childId));
+    let live;
+    if (o2.endReply || o2.endTools?.length) {
+      live = clone(LiveSchema, this.state.live ?? create(LiveSchema));
+      if (o2.endReply) {
+        const id = o2.endReply;
+        this.drop((r2) => r2 === id);
+        live.replies = live.replies.filter((r2) => r2.id !== id);
+      }
+      for (const t3 of o2.endTools ?? []) delete live.tools[t3];
+      if (this.state.live && equals(LiveSchema, this.state.live, live)) live = void 0;
+    }
+    if (!out.length && leaf === this.leaf(childId)) {
+      if (live) this.ev({ case: "live", value: live });
+      return out;
+    }
+    if (!out.length) {
+      this.move(leaf, { childId });
+      if (live) this.ev({ case: "live", value: live });
+      return out;
+    }
+    const whole = create(SessionEventSchema, { body: { case: "appended", value: { entries: out, leaf, childId, live } } });
+    const t2 = tail(out, WINDOW, WINDOW_BYTES);
+    if (!t2.more) this.send(whole);
+    else this.send(whole, create(SessionEventSchema, { body: { case: "appended", value: { entries: t2.entries, leaf, childId, live } } }));
+    return out;
+  }
+  /** The log's leaf moved to an entry written before. */
+  move(leaf, o2 = {}) {
+    const childId = o2.childId ?? "";
+    if (leaf === this.leaf(childId)) return;
+    this.ev({ case: "moved", value: { $typeName: "pirc.v2alpha1.Moved", leaf, childId, composerText: this.mask(o2.composerText ?? "") } });
+  }
+  live(change) {
+    const l2 = clone(LiveSchema, this.state.live ?? create(LiveSchema));
+    change(l2);
+    if (this.state.live && equals(LiveSchema, this.state.live, l2)) return;
+    this.ev({ case: "live", value: l2 });
+  }
+  /** The live reply of `id`, if any. */
+  reply(id) {
+    return this.state.live?.replies.find((r2) => r2.id === id);
+  }
+  /**
+   * A reply being written, whole (its blocks so far), in place of any live
+   * reply of its log; undefined takes the reply of `id` out of Live.
+   */
+  setReply(id, init, childId = "") {
+    if (!init) {
+      this.drop((r3) => r3 === id);
+      return this.live((l2) => l2.replies = l2.replies.filter((r3) => r3.id !== id));
+    }
+    const r2 = create(EntrySchema, { ...init, id, childId });
+    this.redact(r2);
+    this.drop((x2) => x2 === id);
+    this.live((l2) => {
+      l2.replies = l2.replies.filter((x2) => x2.id !== id && x2.childId !== childId);
+      l2.replies.push(r2);
+    });
+  }
+  /** A tool running, whole; undefined takes it out of Live. */
+  setTool(callId, init) {
+    this.live((l2) => {
+      if (!init) delete l2.tools[callId];
+      else {
+        const t2 = create(LiveToolSchema, init);
+        t2.output = this.mask(t2.output);
+        l2.tools[callId] = t2;
+      }
+    });
+  }
+  /** The plans as they stand. */
+  setPlans(plans) {
+    this.live((l2) => {
+      l2.plans = plans.map((p2) => {
+        const v2 = create(PlanSchema, p2);
+        for (const st2 of v2.steps) st2.text = this.mask(st2.text);
+        v2.document = this.mask(v2.document);
+        return v2;
+      });
+    });
+  }
+  /** Text streamed into a live reply's block. */
+  replyText(replyId, block, text, kind = 1) {
+    if (!text) return;
+    if (this.secrets.size) {
+      const key4 = `${replyId}\0${block}`;
+      const h2 = this.holds.get(key4) ?? { replyId, block, kind, text: "", open: false };
+      const all = h2.text + text;
+      const cut2 = this.safeCut(all);
+      h2.text = all.slice(cut2);
+      this.holds.set(key4, h2);
+      if (!cut2 && h2.open) return;
+      h2.open = true;
+      text = all.slice(0, cut2);
+    }
+    this.ev({ case: "replyText", value: { $typeName: "pirc.v2alpha1.ReplyText", replyId, block, kind, text: this.mask(text) } });
+  }
+  /**
+   * Sends what streamed text of `replyId` still waits (masked), so that its
+   * live reply here is whole: before reading it back to write its entry.
+   */
+  release(replyId) {
+    for (const [key4, h2] of [...this.holds].sort((x2, y2) => x2[1].block - y2[1].block)) {
+      if (h2.replyId !== replyId) continue;
+      this.holds.delete(key4);
+      if (h2.text) this.ev({ case: "replyText", value: { $typeName: "pirc.v2alpha1.ReplyText", replyId, block: h2.block, kind: h2.kind, text: this.mask(h2.text) } });
+    }
+  }
+  // Holds of replies ended, or given whole, wait no more.
+  drop(which) {
+    for (const [key4, h2] of this.holds) if (which(h2.replyId)) this.holds.delete(key4);
+  }
+  // Where `all` may be sent up to: before any secret it holds part of, and
+  // before any end of it that may begin one; never inside a UTF-16 pair.
+  safeCut(all) {
+    let cut2 = Math.max(0, all.length - (this.longest - 1));
+    for (let moved = true; moved; ) {
+      moved = false;
+      for (const sec of this.secrets) {
+        for (let at3 = all.indexOf(sec); at3 >= 0; at3 = all.indexOf(sec, at3 + 1)) {
+          if (at3 < cut2 && at3 + sec.length > cut2) {
+            cut2 = at3;
+            moved = true;
+          }
+        }
+      }
+      const c2 = all.charCodeAt(cut2 - 1);
+      if (cut2 > 0 && cut2 < all.length && c2 >= 55296 && c2 <= 56319) {
+        cut2--;
+        moved = true;
+      }
+    }
+    return cut2;
+  }
+  /** A request opened, or changed (its revision rises when it changes). */
+  request(i2) {
+    const r2 = create(RequestSchema, i2);
+    r2.title = this.mask(r2.title);
+    r2.text = this.mask(r2.text);
+    const k2 = r2.kind;
+    if (k2.case === "planReview") k2.value.plan = this.mask(k2.value.plan);
+    if (k2.case === "permission") {
+      k2.value.target = this.mask(k2.value.target);
+      k2.value.folder = this.mask(k2.value.folder);
+    }
+    if (k2.case === "form") {
+      for (const q2 of k2.value.questions) {
+        q2.header = this.mask(q2.header);
+        q2.text = this.mask(q2.text);
+      }
+    }
+    const opts = k2.case === "permission" || k2.case === "planReview" ? k2.value.options : k2.case === "picker" ? k2.value.entries : k2.case === "form" ? k2.value.questions.flatMap((q2) => q2.options) : [];
+    for (const o2 of opts) {
+      o2.label = this.mask(o2.label);
+      o2.description = this.mask(o2.description);
+      o2.rule = this.mask(o2.rule);
+      o2.effect = this.mask(o2.effect);
+    }
+    const held = this.state.requests.find((x2) => x2.id === r2.id);
+    if (held) {
+      const same3 = equals(RequestSchema, { ...held, revision: 0 }, { ...r2, revision: 0 });
+      if (same3) return held;
+      r2.revision = held.revision + 1;
+    } else r2.revision = Math.max(1, (this.revisions.get(r2.id) ?? 0) + 1);
+    this.revisions.delete(r2.id);
+    this.revisions.set(r2.id, r2.revision);
+    if (this.revisions.size > 512) {
+      const open = new Set(this.state.requests.map((x2) => x2.id));
+      for (const id of this.revisions.keys()) {
+        if (this.revisions.size <= 256) break;
+        if (!open.has(id) && id !== r2.id) this.revisions.delete(id);
+      }
+    }
+    this.ev({ case: "request", value: r2 });
+    return r2;
+  }
+  closeRequest(requestId, outcome, answeredBy = "", reason = "") {
+    if (!this.state.requests.some((r2) => r2.id === requestId)) return;
+    this.ev({ case: "requestClosed", value: { $typeName: "pirc.v2alpha1.RequestClosed", requestId, outcome, answeredBy, reason } });
+  }
+  whole(c2, schema, v2, held) {
+    if (held && equals(schema, held, v2)) return;
+    this.ev({ case: c2, value: v2 });
+  }
+  settings(v2) {
+    this.whole("settings", SettingsSchema, create(SettingsSchema, v2), this.state.settings);
+  }
+  queue(v2) {
+    this.whole("queue", QueueSchema, create(QueueSchema, v2), this.state.queue);
+  }
+  actions(v2) {
+    this.whole("actions", ActionsSchema, create(ActionsSchema, v2), this.state.actions);
+  }
+  panels(v2) {
+    const p2 = create(PanelsSchema, v2);
+    for (const w2 of p2.widgets) w2.lines = w2.lines.map((l2) => this.mask(l2));
+    for (const s2 of p2.statuses) s2.text = this.mask(s2.text);
+    for (const n2 of p2.notices) {
+      n2.title = this.mask(n2.title);
+      n2.text = this.mask(n2.text);
+    }
+    this.whole("panels", PanelsSchema, p2, this.state.panels);
+  }
+  commands(v2) {
+    this.whole("commands", CommandsSchema, create(CommandsSchema, v2), this.state.commands);
+  }
+  usage(v2) {
+    this.whole("usage", UsageSchema2, create(UsageSchema2, v2), this.state.usage);
+  }
+  child(v2) {
+    const c2 = create(ChildSchema, v2);
+    c2.title = this.mask(c2.title);
+    c2.detail = this.mask(c2.detail);
+    const held = this.state.children.find((x2) => x2.id === c2.id);
+    if (held && equals(ChildSchema, held, c2)) return;
+    this.ev({ case: "child", value: c2 });
+  }
+  childRemoved(childId) {
+    if (!this.state.children.some((c2) => c2.id === childId)) return;
+    this.ev({ case: "childRemoved", value: { $typeName: "pirc.v2alpha1.ChildRemoved", childId } });
+  }
+  ended(reason, replacedBy = "", message = "") {
+    for (const id of new Set([...this.holds.values()].map((h2) => h2.replyId))) this.release(id);
+    this.ev({ case: "ended", value: { $typeName: "pirc.v2alpha1.Ended", reason, replacedBy, message } });
+    this.flush();
+  }
+  // --- secrets ------------------------------------------------------------
+  // Every stretch any secret covers, found in the text as given, masked
+  // once: overlapping secrets leave no part of either. Touching ones are
+  // masked each, as they are when streamed apart.
+  mask(text) {
+    const spans = [];
+    for (const s2 of this.secrets) {
+      if (!s2) continue;
+      for (let at3 = text.indexOf(s2); at3 >= 0; at3 = text.indexOf(s2, at3 + 1)) spans.push([at3, at3 + s2.length]);
+    }
+    if (!spans.length) return text;
+    spans.sort((x2, y2) => x2[0] - y2[0]);
+    let out = "";
+    let from = 0;
+    for (let i2 = 0; i2 < spans.length; ) {
+      const start2 = spans[i2][0];
+      let end = spans[i2][1];
+      for (i2++; i2 < spans.length && spans[i2][0] < end; i2++) end = Math.max(end, spans[i2][1]);
+      out += text.slice(from, start2) + MASK;
+      from = end;
+    }
+    return out + text.slice(from);
+  }
+  redact(e) {
+    if (!this.secrets.size) return;
+    e.text = this.mask(e.text);
+    e.title = this.mask(e.title);
+    const k2 = e.kind;
+    if (k2.case === "agent") {
+      for (const b2 of k2.value.blocks) b2.text = this.mask(b2.text);
+      k2.value.error = this.mask(k2.value.error);
+    } else if (k2.case === "call") {
+      k2.value.input = this.mask(k2.value.input);
+      k2.value.summary = this.mask(k2.value.summary);
+      k2.value.description = this.mask(k2.value.description);
+      k2.value.paths = k2.value.paths.map((p2) => this.mask(p2));
+    } else if (k2.case === "result") {
+      k2.value.output = this.mask(k2.value.output);
+      for (const c2 of k2.value.changes) {
+        c2.path = this.mask(c2.path);
+        c2.movePath = this.mask(c2.movePath);
+        c2.patch = this.mask(c2.patch);
+      }
+    } else if (k2.case === "user") k2.value.text = this.mask(k2.value.text);
+    else if (k2.case === "command") {
+      k2.value.args = this.mask(k2.value.args);
+      k2.value.output = this.mask(k2.value.output);
+    } else if (k2.case === "compacted") k2.value.summary = this.mask(k2.value.summary);
+    else if (k2.case === "branchSummary") k2.value.summary = this.mask(k2.value.summary);
+    else if (k2.case === "custom") {
+      k2.value.label = this.mask(k2.value.label);
+      k2.value.markdown = this.mask(k2.value.markdown);
+    }
+  }
+  // --- what clients ask ---------------------------------------------------
+  /** A client's command, checked, carried out at most once per key. */
+  async command(c2, client) {
+    const key4 = c2.idempotencyKey;
+    const t2 = this.now();
+    for (const [k2, v2] of this.keys) if (t2 - v2.at > KEY_MS) this.keys.delete(k2);
+    if (key4) {
+      const done = this.keys.get(key4);
+      if (done) return done.reply;
+      const running = this.inFlight.get(key4);
+      if (running) return running;
+    }
+    const p2 = this.carry(c2, client);
+    if (key4) this.inFlight.set(key4, p2);
+    try {
+      const r2 = await p2;
+      if (key4 && r2.body.case !== "rejection") this.keys.set(key4, { at: this.now(), reply: r2 });
+      return r2;
+    } finally {
+      if (key4) this.inFlight.delete(key4);
+    }
+  }
+  async carry(c2, client) {
+    const h2 = this.o.handler;
+    try {
+      const b2 = c2.body;
+      switch (b2.case) {
+        case "prompt": {
+          const p2 = b2.value;
+          if (p2.command) {
+            const cmd = this.state.commands?.commands.find((x2) => x2.name === p2.command);
+            if (!cmd || cmd.atComputer) throw new Refused(NOT_OFFERED, `${p2.command} is not offered here`);
+          } else if (h2.isCommandText?.(p2.text)) {
+            const name = /^\/(\S+)/.exec(p2.text.trim())?.[1] ?? "";
+            const cmd = this.state.commands?.commands.find((x2) => x2.name === name);
+            if (!cmd || cmd.atComputer) throw new Refused(NOT_OFFERED, `that text would run /${name}, which runs only at the computer`);
+            throw new Refused(NOT_OFFERED, "that text would run a command; send it as a command");
+          }
+          if (p2.attachments.some((a2) => a2.ref && !a2.inline.length)) throw new Refused(INVALID, "an attachment did not arrive whole: send it again");
+          const id = await h2.prompt(p2, client, c2.idempotencyKey);
+          return accepted2(id || "");
+        }
+        case "answer": {
+          const a2 = b2.value;
+          const r2 = this.state.requests.find((x2) => x2.id === a2.requestId);
+          if (!r2) throw new Refused(GONE, "that question is no longer open");
+          if (r2.atComputer) throw new Refused(NOT_OFFERED, "this is answered at the computer");
+          if (a2.revision !== r2.revision) throw new Refused(CONFLICT, "the question changed: look at it again");
+          const choice = r2.kind.case === "permission" || r2.kind.case === "planReview" || r2.kind.case === "picker";
+          const replyAlone = !!a2.reply && (r2.kind.case === "planReview" && r2.kind.value.takesReply || r2.kind.case === "picker" && r2.kind.value.other);
+          if (choice && !a2.optionId && !a2.dismiss && !replyAlone) throw new Refused(INVALID, "pick one of the choices");
+          if (a2.optionId) {
+            const opts = optionsOf(r2);
+            const o2 = opts.find((x2) => x2.id === a2.optionId);
+            if (!o2) throw new Refused(INVALID, "no such choice");
+            if (o2.atComputer) throw new Refused(NOT_OFFERED, "that choice is made at the computer");
+          }
+          this.keepSecrets(r2, a2);
+          await h2.answer(a2, r2, client);
+          return accepted2("");
+        }
+        case "setSetting": {
+          const { id, value } = b2.value;
+          const s2 = this.state.settings?.settings.find((x2) => x2.id === id);
+          if (!s2 || s2.atComputer) throw new Refused(NOT_OFFERED, "that setting is not changed here");
+          if (s2.kind === 1 && !s2.values.some((v2) => v2.id === value)) throw new Refused(NOT_OFFERED, "that value is not offered");
+          await h2.setSetting(id, value);
+          return accepted2("");
+        }
+        case "action": {
+          const a2 = this.state.actions?.actions.find((x2) => x2.id === b2.value.id);
+          if (!a2 || a2.atComputer) throw new Refused(NOT_OFFERED, "that is not offered here");
+          if (!a2.available) throw new Refused(NOT_OFFERED, a2.unavailableReason || "not now");
+          await h2.action(b2.value);
+          return accepted2("");
+        }
+        default: {
+          if (!h2.other) throw new Refused(NOT_OFFERED, "not offered by this agent");
+          const r2 = await h2.other(c2, client);
+          return r2 ?? accepted2("");
+        }
+      }
+    } catch (e) {
+      if (e instanceof Refused) return rejection(e.code, e.message);
+      return rejection(FAILED, e instanceof Error ? e.message : String(e));
+    }
+  }
+  keepSecrets(r2, a2) {
+    if (r2.kind.case !== "form") return;
+    for (const q2 of r2.kind.value.questions) {
+      if (!q2.secret) continue;
+      const f2 = a2.fields.find((x2) => x2.questionId === q2.id);
+      if (f2?.text) {
+        this.secrets.add(f2.text);
+        this.longest = Math.max(this.longest, f2.text.length);
+      }
+    }
+  }
+};
+function optionsOf(r2) {
+  switch (r2.kind.case) {
+    case "permission":
+      return r2.kind.value.options;
+    case "planReview":
+      return r2.kind.value.options;
+    case "picker":
+      return r2.kind.value.entries;
+    default:
+      return [];
+  }
+}
+function accepted2(entryId) {
+  return create(SessionReplySchema, { body: { case: "accepted", value: create(AcceptedSchema, { entryId }) } });
+}
+function rejection(code, message) {
+  return create(SessionReplySchema, { body: { case: "rejection", value: { $typeName: "pirc.v2alpha1.Rejection", code, message } } });
+}
+var WINDOW = 200;
+var WINDOW_BYTES = 4 * 1024 * 1024;
+function tail(entries, n2, bytes2 = Infinity) {
+  let from = entries.length;
+  let size = 0;
+  while (from > 0 && entries.length - from < n2) {
+    const b2 = bytes2 === Infinity ? 0 : toBinary(EntrySchema, entries[from - 1]).length;
+    if (size + b2 > bytes2 && from < entries.length) break;
+    size += b2;
+    from--;
+  }
+  return { entries: from ? entries.slice(from) : entries, more: from > 0 };
+}
+function snapshotState(s2) {
+  const out = clone(SessionStateSchema, s2);
+  out.entries = [];
+  for (const childId of ["", ...Object.keys(s2.childLeaves)]) out.entries.push(...tail(conversation(s2, childId).entries, WINDOW, WINDOW_BYTES).entries.map((e) => clone(EntrySchema, e)));
+  return out;
+}
+
+// protocol/gen/pirc/v2alpha1/computer_pb.ts
+var file_pirc_v2alpha1_computer = /* @__PURE__ */ fileDesc("ChxwaXJjL3YyYWxwaGExL2NvbXB1dGVyLnByb3RvEg1waXJjLnYyYWxwaGExIt0BCghDb21wdXRlchIMCgRuYW1lGAEgASgJEhAKCGhvc3RuYW1lGAIgASgJEg4KBm1vZGVscxgDIAMoDRIVCg1waXJjZF92ZXJzaW9uGAQgASgJEigKBmFnZW50cxgFIAMoCzIYLnBpcmMudjJhbHBoYTEuQWdlbnRJbmZvEioKCWxhdW5jaGVycxgGIAMoCzIXLnBpcmMudjJhbHBoYTEuTGF1bmNoZXISEAoIbGF1bmNoZXIYByABKAkSIgoFcGFydHMYCCADKAsyEy5waXJjLnYyYWxwaGExLlBhcnQidgoJQWdlbnRJbmZvEiMKBWFnZW50GAEgASgLMhQucGlyYy52MmFscGhhMS5BZ2VudBIOCgZsYXVuY2gYAiABKAgSCwoDd2h5GAMgASgJEhUKDXBhc3Rfc2Vzc2lvbnMYBCABKAgSEAoIaGVhZGxlc3MYBSABKAgiJAoITGF1bmNoZXISCgoCaWQYASABKAkSDAoEbmFtZRgCIAEoCSJCCgRQYXJ0EgwKBG5hbWUYASABKAkSDwoHdmVyc2lvbhgCIAEoCRIOCgZzdGF0dXMYAyABKA0SCwoDd2h5GAQgASgJIvYBCg9Db21wdXRlclJlcXVlc3QSFwoPaWRlbXBvdGVuY3lfa2V5GAUgASgJEicKBmxhdW5jaBgBIAEoCzIVLnBpcmMudjJhbHBoYTEuTGF1bmNoSAASMgoMY2hlY2tfZm9sZGVyGAIgASgLMhoucGlyYy52MmFscGhhMS5DaGVja0ZvbGRlckgAEjgKDXBhc3Rfc2Vzc2lvbnMYAyABKAsyHy5waXJjLnYyYWxwaGExLkxpc3RQYXN0U2Vzc2lvbnNIABIrCgZyZXN1bWUYBCABKAsyGS5waXJjLnYyYWxwaGExLlJlc3VtZVBhc3RIAEIGCgRib2R5IkcKBkxhdW5jaBINCgVhZ2VudBgBIAEoCRIOCgZmb2xkZXIYAiABKAkSEAoIbGF1bmNoZXIYAyABKAkSDAoEbmFtZRgEIAEoCSIdCgtDaGVja0ZvbGRlchIOCgZmb2xkZXIYASABKAkiTgoQTGlzdFBhc3RTZXNzaW9ucxINCgVhZ2VudBgBIAEoCRIOCgZmb2xkZXIYAiABKAkSCwoDbWF4GAMgASgNEg4KBmN1cnNvchgEIAEoCSJZCgxQYXN0U2Vzc2lvbnMSDQoFYWdlbnQYASABKAkSLAoIc2Vzc2lvbnMYAiADKAsyGi5waXJjLnYyYWxwaGExLlBhc3RTZXNzaW9uEgwKBG5leHQYAyABKAkiiQEKC1Bhc3RTZXNzaW9uEgoKAmlkGAEgASgJEg0KBXRpdGxlGAIgASgJEg4KBmZvbGRlchgDIAEoCRIUCgxmaXJzdF9wcm9tcHQYBCABKAkSEgoKY3JlYXRlZF9hdBgFIAEoAxITCgttb2RpZmllZF9hdBgGIAEoAxIQCghtZXNzYWdlcxgHIAEoDSJJCgpSZXN1bWVQYXN0Eg0KBWFnZW50GAEgASgJEgwKBHBhc3QYAiABKAkSEAoIbGF1bmNoZXIYAyABKAkSDAoEbmFtZRgEIAEoCSJ6Cg1Db21wdXRlclJlcGx5EisKCGxhdW5jaGVkGAEgASgLMhcucGlyYy52MmFscGhhMS5MYXVuY2hlZEgAEjQKDXBhc3Rfc2Vzc2lvbnMYAiABKAsyGy5waXJjLnYyYWxwaGExLlBhc3RTZXNzaW9uc0gAQgYKBGJvZHkiHQoITGF1bmNoZWQSEQoJbGF1bmNoX2lkGAEgASgJQq4BChFjb20ucGlyYy52MmFscGhhMUINQ29tcHV0ZXJQcm90b1ABWjVwaXJjLmRldi9yZWxheS9pbnRlcm5hbC9wYi9waXJjL3YyYWxwaGExO3BpcmN2MmFscGhhMaICA1BYWKoCDVBpcmMuVjJhbHBoYTHKAg1QaXJjXFYyYWxwaGEx4gIZUGlyY1xWMmFscGhhMVxHUEJNZXRhZGF0YeoCDlBpcmM6OlYyYWxwaGExYgZwcm90bzM", [file_pirc_v2alpha1_session]);
+
+// protocol/gen/pirc/local/v1alpha1/local_pb.ts
+var file_pirc_local_v1alpha1_local = /* @__PURE__ */ fileDesc("Ch9waXJjL2xvY2FsL3YxYWxwaGExL2xvY2FsLnByb3RvEhNwaXJjLmxvY2FsLnYxYWxwaGExIuIGCgdQaUZyYW1lEi0KBWhlbGxvGAEgASgLMhwucGlyYy5sb2NhbC52MWFscGhhMS5QaUhlbGxvSAASKQoEcGluZxgCIAEoCzIZLnBpcmMubG9jYWwudjFhbHBoYTEuUGluZ0gAEikKBHBvbmcYAyABKAsyGS5waXJjLmxvY2FsLnYxYWxwaGExLlBvbmdIABI0CgZzdGF0dXMYBCABKAsyIi5waXJjLmxvY2FsLnYxYWxwaGExLlN0YXR1c1JlcXVlc3RIABIxCghhbm5vdW5jZRgFIAEoCzIdLnBpcmMubG9jYWwudjFhbHBoYTEuQW5ub3VuY2VIABI4CgxzZXNzaW9uX2dvbmUYBiABKAsyIC5waXJjLmxvY2FsLnYxYWxwaGExLlNlc3Npb25Hb25lSAASMwoJYnJvYWRjYXN0GAcgASgLMh4ucGlyYy5sb2NhbC52MWFscGhhMS5Ccm9hZGNhc3RIABIrCgVyZXBseRgIIAEoCzIaLnBpcmMubG9jYWwudjFhbHBoYTEuUmVwbHlIABI+Cg9hY2NvdW50X2NoYW5nZWQYCSABKAsyIy5waXJjLmxvY2FsLnYxYWxwaGExLkFjY291bnRDaGFuZ2VkSAASMwoGcmVwb3J0GAogASgLMiEucGlyYy5sb2NhbC52MWFscGhhMS5MYXVuY2hSZXBvcnRIABIxCghtYW5pZmVzdBgLIAEoCzIdLnBpcmMubG9jYWwudjFhbHBoYTEuTWFuaWZlc3RIABIxCghzbmFwc2hvdBgMIAEoCzIdLnBpcmMubG9jYWwudjFhbHBoYTEuU25hcHNob3RIABItCgZldmVudHMYDSABKAsyGy5waXJjLmxvY2FsLnYxYWxwaGExLkV2ZW50c0gAEjoKDWNvbW1hbmRfcmVwbHkYDiABKAsyIS5waXJjLmxvY2FsLnYxYWxwaGExLkNvbW1hbmRSZXBseUgAEjgKDGhpc3RvcnlfcGFnZRgPIAEoCzIgLnBpcmMubG9jYWwudjFhbHBoYTEuSGlzdG9yeVBhZ2VIABJFChNwYXN0X3Nlc3Npb25zX3JlcGx5GBAgASgLMiYucGlyYy5sb2NhbC52MWFscGhhMS5QYXN0U2Vzc2lvbnNSZXBseUgAQgYKBGtpbmQiwAUKClBpcmNkRnJhbWUSNAoHd2VsY29tZRgBIAEoCzIhLnBpcmMubG9jYWwudjFhbHBoYTEuUGlyY2RXZWxjb21lSAASLwoHcmVmdXNlZBgCIAEoCzIcLnBpcmMubG9jYWwudjFhbHBoYTEuUmVmdXNlZEgAEikKBHBpbmcYAyABKAsyGS5waXJjLmxvY2FsLnYxYWxwaGExLlBpbmdIABIpCgRwb25nGAQgASgLMhkucGlyYy5sb2NhbC52MWFscGhhMS5Qb25nSAASKQoEc3RvcBgFIAEoCzIZLnBpcmMubG9jYWwudjFhbHBoYTEuU3RvcEgAEjIKBnN0YXR1cxgGIAEoCzIgLnBpcmMubG9jYWwudjFhbHBoYTEuUGlyY2RTdGF0dXNIABIwCgVyZWxheRgHIAEoCzIfLnBpcmMubG9jYWwudjFhbHBoYTEuUmVsYXlTdGF0ZUgAEi8KB3JlcXVlc3QYCCABKAsyHC5waXJjLmxvY2FsLnYxYWxwaGExLlJlcXVlc3RIABItCgZwdXNoZWQYCSABKAsyGy5waXJjLmxvY2FsLnYxYWxwaGExLlB1c2hlZEgAEi8KB2NvbW1hbmQYCiABKAsyHC5waXJjLmxvY2FsLnYxYWxwaGExLkNvbW1hbmRIABJAChBzbmFwc2hvdF9yZXF1ZXN0GAsgASgLMiQucGlyYy5sb2NhbC52MWFscGhhMS5TbmFwc2hvdFJlcXVlc3RIABI+Cg9oaXN0b3J5X3JlcXVlc3QYDCABKAsyIy5waXJjLmxvY2FsLnYxYWxwaGExLkhpc3RvcnlSZXF1ZXN0SAASSQoVcGFzdF9zZXNzaW9uc19yZXF1ZXN0GA0gASgLMigucGlyYy5sb2NhbC52MWFscGhhMS5QYXN0U2Vzc2lvbnNSZXF1ZXN0SABCBgoEa2luZCJwCgdQaUhlbGxvEhMKC21pbl92ZXJzaW9uGAEgASgNEhMKC21heF92ZXJzaW9uGAIgASgNEhMKC2luc3RhbmNlX2lkGAMgASgJEhkKEWV4dGVuc2lvbl92ZXJzaW9uGAQgASgJEgsKA3BpZBgFIAEoDSKQAQoMUGlyY2RXZWxjb21lEg8KB3ZlcnNpb24YASABKA0SEgoKYWNjb3VudF9pZBgCIAEoDBITCgtzaWduaW5nX2tleRgDIAEoDBIVCg1waXJjZF92ZXJzaW9uGAQgASgJEhMKC2luc3RhbmNlX2lkGAUgASgJEgsKA3BpZBgGIAEoDRINCgVtaW5vchgHIAEoDSJDCgdSZWZ1c2VkEhMKC21pbl92ZXJzaW9uGAEgASgNEhMKC21heF92ZXJzaW9uGAIgASgNEg4KBnJlYXNvbhgDIAEoCSISCgRQaW5nEgoKAmlkGAEgASgEIhIKBFBvbmcSCgoCaWQYASABKAQiRwoEU3RvcBIvCgZyZWFzb24YASABKA4yHy5waXJjLmxvY2FsLnYxYWxwaGExLlN0b3BSZWFzb24SDgoGZGV0YWlsGAIgASgJIg8KDVN0YXR1c1JlcXVlc3QiXgoLUGlyY2RTdGF0dXMSDwoHdmVyc2lvbhgBIAEoCRISCgpzdGFydGVkX21zGAIgASgEEgsKA3BpcxgDIAEoDRIQCghjaGFubmVscxgEIAEoDRILCgNwaWQYBSABKA0iRAoIQW5ub3VuY2USEgoKc2Vzc2lvbl9pZBgBIAEoCRIUCgxhbm5vdW5jZW1lbnQYAiABKAwSDgoGcHVzaGVkGAMgASgEIiEKC1Nlc3Npb25Hb25lEhIKCnNlc3Npb25faWQYASABKAkiMAoJQnJvYWRjYXN0EhIKCnNlc3Npb25faWQYASABKAkSDwoHbWVzc2FnZRgCIAEoDCJOCgdSZXF1ZXN0EgoKAmlkGAEgASgEEhIKCnNlc3Npb25faWQYAiABKAkSEgoKY2xpZW50X2tleRgDIAEoDBIPCgdtZXNzYWdlGAQgASgMIiQKBVJlcGx5EgoKAmlkGAEgASgEEg8KB21lc3NhZ2UYAiABKAwiEAoOQWNjb3VudENoYW5nZWQifwoKUmVsYXlTdGF0ZRIsCgRtb2RlGAEgASgOMh4ucGlyYy5sb2NhbC52MWFscGhhMS5SZWxheU1vZGUSDQoFc3RhdGUYAiABKAkSDgoGcmVhc29uGAMgASgJEg4KBm9yaWdpbhgEIAEoCRIUCgxsaXN0X2NvdW50ZXIYBSABKAQiLAoGUHVzaGVkEhIKCnNlc3Npb25faWQYASABKAkSDgoGbnVtYmVyGAIgASgEItECCgxMYXVuY2hSZXBvcnQSKwoEdG11eBgBIAEoCzIdLnBpcmMubG9jYWwudjFhbHBoYTEuVG11eFBhbmUSLQoFaGVyZHIYAiABKAsyHi5waXJjLmxvY2FsLnYxYWxwaGExLkhlcmRyUGFuZRIpCgNyZXgYCCABKAsyHC5waXJjLmxvY2FsLnYxYWxwaGExLlJleFBhbmUSDwoHY29tbWFuZBgDIAMoCRIMCgRwYXRoGAQgASgJEg0KBXNoZWxsGAUgASgJEjcKA2VudhgGIAMoCzIqLnBpcmMubG9jYWwudjFhbHBoYTEuTGF1bmNoUmVwb3J0LkVudkVudHJ5EhMKC3RtdXhfdG1wZGlyGAcgASgJEhIKCnJleF9zZXJ2ZXIYCSABKAkaKgoIRW52RW50cnkSCwoDa2V5GAEgASgJEg0KBXZhbHVlGAIgASgJOgI4ASJJCghUbXV4UGFuZRIOCgZzb2NrZXQYASABKAkSDAoEcGFuZRgCIAEoCRIPCgdzZXNzaW9uGAMgASgJEg4KBndpbmRvdxgEIAEoCSJdCgdSZXhQYW5lEg4KBnNlcnZlchgBIAEoCRINCgVibG9jaxgCIAEoCRISCgpzZXNzaW9uX2lkGAMgASgJEg8KB3Nlc3Npb24YBCABKAkSDgoGd2luZG93GAUgASgJIjwKCUhlcmRyUGFuZRIOCgZzb2NrZXQYASABKAkSDAoEcGFuZRgCIAEoCRIRCgl3b3Jrc3BhY2UYAyABKAkinwIKCE1hbmlmZXN0EiMKBWFnZW50GAEgASgLMhQucGlyYy52MmFscGhhMS5BZ2VudBIWCg5sYXVuY2hfY29tbWFuZBgCIAMoCRJACgpsYXVuY2hfZW52GAMgAygLMiwucGlyYy5sb2NhbC52MWFscGhhMS5NYW5pZmVzdC5MYXVuY2hFbnZFbnRyeRIRCgluYW1lX2FyZ3MYBCADKAkSEwoLcmVzdW1lX2FyZ3MYBSADKAkSGQoRY2F0YWxvZ3VlX2NvbW1hbmQYBiADKAkSDQoFbWlub3IYCCABKA0SEAoIaGVhZGxlc3MYByABKAgaMAoOTGF1bmNoRW52RW50cnkSCwoDa2V5GAEgASgJEg0KBXZhbHVlGAIgASgJOgI4ASKCAQoIU25hcHNob3QSEgoKc2Vzc2lvbl9pZBgBIAEoCRIqCgVzdGF0ZRgCIAEoCzIbLnBpcmMudjJhbHBoYTEuU2Vzc2lvblN0YXRlEg4KBnB1c2hlZBgDIAEoBBISCgpyZXF1ZXN0X2lkGAUgASgEEgwKBG1vcmUYBiABKAhKBAgEEAUiSQoGRXZlbnRzEhIKCnNlc3Npb25faWQYASABKAkSKwoGZXZlbnRzGAIgAygLMhsucGlyYy52MmFscGhhMS5TZXNzaW9uRXZlbnQifQoHQ29tbWFuZBIKCgJpZBgBIAEoBBISCgpzZXNzaW9uX2lkGAIgASgJEhIKCmNsaWVudF9rZXkYAyABKAwSDgoGY2xpZW50GAQgASgJEi4KB2NvbW1hbmQYBSABKAsyHS5waXJjLnYyYWxwaGExLlNlc3Npb25Db21tYW5kIkYKDENvbW1hbmRSZXBseRIKCgJpZBgBIAEoBBIqCgVyZXBseRgCIAEoCzIbLnBpcmMudjJhbHBoYTEuU2Vzc2lvblJlcGx5IjEKD1NuYXBzaG90UmVxdWVzdBIKCgJpZBgBIAEoBBISCgpzZXNzaW9uX2lkGAIgASgJImUKDkhpc3RvcnlSZXF1ZXN0EgoKAmlkGAEgASgEEhIKCnNlc3Npb25faWQYAiABKAkSDAoEdXB0bxgIIAEoCRINCgVsaW1pdBgEIAEoDUoECAMQBEoECAUQBkoECAYQB0oECAcQCCJOCgtIaXN0b3J5UGFnZRIKCgJpZBgBIAEoBBIhCgRwYWdlGAYgASgLMhMucGlyYy52MmFscGhhMS5QYWdlSgQIAhADSgQIAxAESgQIBRAGIlAKE1Bhc3RTZXNzaW9uc1JlcXVlc3QSCgoCaWQYASABKAQSLQoEbGlzdBgCIAEoCzIfLnBpcmMudjJhbHBoYTEuTGlzdFBhc3RTZXNzaW9ucyKIAQoRUGFzdFNlc3Npb25zUmVwbHkSCgoCaWQYASABKAQSLwoIc2Vzc2lvbnMYAiABKAsyGy5waXJjLnYyYWxwaGExLlBhc3RTZXNzaW9uc0gAEiwKCHJlamVjdGVkGAMgASgLMhgucGlyYy52MmFscGhhMS5SZWplY3Rpb25IAEIICgZyZXN1bHQqcgoKU3RvcFJlYXNvbhIbChdTVE9QX1JFQVNPTl9VTlNQRUNJRklFRBAAEhkKFVNUT1BfUkVBU09OX1JFQ09OTkVDVBABEhQKEFNUT1BfUkVBU09OX1NUT1AQAhIWChJTVE9QX1JFQVNPTl9ESVJFQ1QQAypWCglSZWxheU1vZGUSGgoWUkVMQVlfTU9ERV9VTlNQRUNJRklFRBAAEhYKElJFTEFZX01PREVfQ0FSUklFRBABEhUKEVJFTEFZX01PREVfRElSRUNUEAJC0QEKF2NvbS5waXJjLmxvY2FsLnYxYWxwaGExQgpMb2NhbFByb3RvUAFaPHBpcmMuZGV2L3JlbGF5L2ludGVybmFsL3BiL3BpcmMvbG9jYWwvdjFhbHBoYTE7bG9jYWx2MWFscGhhMaICA1BMWKoCE1BpcmMuTG9jYWwuVjFhbHBoYTHKAhNQaXJjXExvY2FsXFYxYWxwaGEx4gIfUGlyY1xMb2NhbFxWMWFscGhhMVxHUEJNZXRhZGF0YeoCFVBpcmM6OkxvY2FsOjpWMWFscGhhMWIGcHJvdG8z", [file_pirc_v2alpha1_computer, file_pirc_v2alpha1_session]);
+var PiFrameSchema = /* @__PURE__ */ messageDesc(file_pirc_local_v1alpha1_local, 0);
+var PircdFrameSchema = /* @__PURE__ */ messageDesc(file_pirc_local_v1alpha1_local, 1);
+var ManifestSchema = /* @__PURE__ */ messageDesc(file_pirc_local_v1alpha1_local, 22);
+var SnapshotSchema = /* @__PURE__ */ messageDesc(file_pirc_local_v1alpha1_local, 23);
+var EventsSchema = /* @__PURE__ */ messageDesc(file_pirc_local_v1alpha1_local, 24);
+var CommandReplySchema = /* @__PURE__ */ messageDesc(file_pirc_local_v1alpha1_local, 26);
+var HistoryPageSchema = /* @__PURE__ */ messageDesc(file_pirc_local_v1alpha1_local, 29);
+var PastSessionsReplySchema = /* @__PURE__ */ messageDesc(file_pirc_local_v1alpha1_local, 31);
+
+// protocol/gen/pirc/v2alpha1/channel_pb.ts
+var file_pirc_v2alpha1_channel = /* @__PURE__ */ fileDesc("ChtwaXJjL3YyYWxwaGExL2NoYW5uZWwucHJvdG8SDXBpcmMudjJhbHBoYTEiZwoLQ2xpZW50RnJhbWUSKwoFaGVsbG8YASABKAsyGi5waXJjLnYyYWxwaGExLkNsaWVudEhlbGxvSAASIwoEc2VuZBgCIAEoCzITLnBpcmMudjJhbHBoYTEuU2VuZEgAQgYKBGJvZHkioQMKCUhvc3RGcmFtZRItCgd3ZWxjb21lGAEgASgLMhoucGlyYy52MmFscGhhMS5Ib3N0V2VsY29tZUgAEisKCGNvbXB1dGVyGAIgASgLMhcucGlyYy52MmFscGhhMS5Db21wdXRlckgAEi4KB3Nlc3Npb24YAyABKAsyGy5waXJjLnYyYWxwaGExLlNlc3Npb25FbnRyeUgAEioKBGdvbmUYBCABKAsyGi5waXJjLnYyYWxwaGExLlNlc3Npb25Hb25lSAASJwoGbGlzdGVkGAUgASgLMhUucGlyYy52MmFscGhhMS5MaXN0ZWRIABIlCgVyZXBseRgGIAEoCzIULnBpcmMudjJhbHBoYTEuUmVwbHlIABIrCghzbmFwc2hvdBgHIAEoCzIXLnBpcmMudjJhbHBoYTEuU25hcHNob3RIABIpCgdjaGFuZ2VzGAggASgLMhYucGlyYy52MmFscGhhMS5DaGFuZ2VzSAASLAoJY2hpbGRfbG9nGAogASgLMhcucGlyYy52MmFscGhhMS5DaGlsZExvZ0gAQgYKBGJvZHkiLAoLQ2xpZW50SGVsbG8SDgoGbW9kZWxzGAEgAygNEg0KBW1pbm9yGAIgASgNImEKC0hvc3RXZWxjb21lEg0KBW1vZGVsGAEgASgNEg0KBWVwb2NoGAIgASgJEhUKDXBpcmNkX3ZlcnNpb24YAyABKAkSDQoFbWlub3IYBSABKA0SDgoGY2xpZW50GAQgASgJIi8KClNlc3Npb25SZWYSEAoIaW5zdGFuY2UYASABKAkSDwoHc2Vzc2lvbhgCIAEoCSJgCgxTZXNzaW9uRW50cnkSJgoDcmVmGAEgASgLMhkucGlyYy52MmFscGhhMS5TZXNzaW9uUmVmEigKBGluZm8YAiABKAsyGi5waXJjLnYyYWxwaGExLlNlc3Npb25JbmZvInUKC1Nlc3Npb25Hb25lEiYKA3JlZhgBIAEoCzIZLnBpcmMudjJhbHBoYTEuU2Vzc2lvblJlZhIOCgZyZWFzb24YAiABKA0SLgoLcmVwbGFjZWRfYnkYAyABKAsyGS5waXJjLnYyYWxwaGExLlNlc3Npb25SZWYiCAoGTGlzdGVkIuICCgRTZW5kEhIKCmNsaWVudF9zZXEYASABKAQSJgoDcmVmGAIgASgLMhkucGlyYy52MmFscGhhMS5TZXNzaW9uUmVmEi0KCXN1YnNjcmliZRgDIAEoCzIYLnBpcmMudjJhbHBoYTEuU3Vic2NyaWJlSAASMQoLdW5zdWJzY3JpYmUYBCABKAsyGi5waXJjLnYyYWxwaGExLlVuc3Vic2NyaWJlSAASJQoFb2xkZXIYBSABKAsyFC5waXJjLnYyYWxwaGExLk9sZGVySAASJwoGZXhwYW5kGAYgASgLMhUucGlyYy52MmFscGhhMS5FeHBhbmRIABIwCgdjb21tYW5kGAcgASgLMh0ucGlyYy52MmFscGhhMS5TZXNzaW9uQ29tbWFuZEgAEjIKCGNvbXB1dGVyGAggASgLMh4ucGlyYy52MmFscGhhMS5Db21wdXRlclJlcXVlc3RIAEIGCgRib2R5IiYKCFBvc2l0aW9uEg0KBWVwb2NoGAEgASgJEgsKA3NlcRgCIAEoBCIyCglTdWJzY3JpYmUSJQoEZnJvbRgBIAEoCzIXLnBpcmMudjJhbHBoYTEuUG9zaXRpb24iDQoLVW5zdWJzY3JpYmUiPAoFT2xkZXISDQoFbGltaXQYAiABKA0SDAoEdXB0bxgGIAEoCUoECAEQAkoECAMQBEoECAQQBUoECAUQBiImCgZFeHBhbmQSEAoIY2hpbGRfaWQYASABKAkSCgoCb24YAiABKAgigAIKBVJlcGx5EhIKCmNsaWVudF9zZXEYASABKAQSIwoEZG9uZRgCIAEoCzITLnBpcmMudjJhbHBoYTEuRG9uZUgAEi4KB2NvbW1hbmQYAyABKAsyGy5waXJjLnYyYWxwaGExLlNlc3Npb25SZXBseUgAEiQKBW9sZGVyGAQgASgLMhMucGlyYy52MmFscGhhMS5QYWdlSAASMAoIY29tcHV0ZXIYBSABKAsyHC5waXJjLnYyYWxwaGExLkNvbXB1dGVyUmVwbHlIABIsCghyZWplY3RlZBgGIAEoCzIYLnBpcmMudjJhbHBoYTEuUmVqZWN0aW9uSABCCAoGcmVzdWx0IgYKBERvbmUipAEKCFNuYXBzaG90EiYKA3JlZhgBIAEoCzIZLnBpcmMudjJhbHBoYTEuU2Vzc2lvblJlZhINCgVlcG9jaBgCIAEoCRILCgNzZXEYAyABKAQSDgoGcmVhc29uGAQgASgNEioKBXN0YXRlGAUgASgLMhsucGlyYy52MmFscGhhMS5TZXNzaW9uU3RhdGUSDAoEbW9yZRgHIAEoCEoECAYQB0oECAgQCSJrCgdDaGFuZ2VzEiYKA3JlZhgBIAEoCzIZLnBpcmMudjJhbHBoYTEuU2Vzc2lvblJlZhILCgNzZXEYAiABKAQSKwoGZXZlbnRzGAMgAygLMhsucGlyYy52MmFscGhhMS5TZXNzaW9uRXZlbnQihgEKCENoaWxkTG9nEiYKA3JlZhgBIAEoCzIZLnBpcmMudjJhbHBoYTEuU2Vzc2lvblJlZhIQCghjaGlsZF9pZBgCIAEoCRILCgNzZXEYAyABKAQSJQoHZW50cmllcxgEIAMoCzIULnBpcmMudjJhbHBoYTEuRW50cnkSDAoEbGVhZhgFIAEoCUKtAQoRY29tLnBpcmMudjJhbHBoYTFCDENoYW5uZWxQcm90b1ABWjVwaXJjLmRldi9yZWxheS9pbnRlcm5hbC9wYi9waXJjL3YyYWxwaGExO3BpcmN2MmFscGhhMaICA1BYWKoCDVBpcmMuVjJhbHBoYTHKAg1QaXJjXFYyYWxwaGEx4gIZUGlyY1xWMmFscGhhMVxHUEJNZXRhZGF0YeoCDlBpcmM6OlYyYWxwaGExYgZwcm90bzM", [file_pirc_v2alpha1_computer, file_pirc_v2alpha1_session]);
+var ClientFrameSchema = /* @__PURE__ */ messageDesc(file_pirc_v2alpha1_channel, 0);
+var HostFrameSchema = /* @__PURE__ */ messageDesc(file_pirc_v2alpha1_channel, 1);
+
+// extension/src/model/adapter.ts
+var PART_BYTES = 4 * 1024 * 1024;
+var PAGE_MAX2 = 200;
+var ModelAdapter = class {
+  constructor(link, manifest, log = () => {
+  }, pastSessions2) {
+    this.link = link;
+    this.manifest = manifest;
+    this.log = log;
+    this.pastSessions = pastSessions2;
+  }
+  link;
+  manifest;
+  log;
+  pastSessions;
+  sessions = /* @__PURE__ */ new Map();
+  // The sessions whose Snapshot went on this connection.
+  shown = /* @__PURE__ */ new Set();
+  connected = false;
+  // Counts connections, so a reply knows the one its request came on.
+  connection = 0;
+  // The newest notice pircd pushed, by session.
+  pushed = /* @__PURE__ */ new Map();
+  /** The emit for a session's ModelSession: its events once it is shown. */
+  emitter(sessionId) {
+    return (events) => {
+      if (!this.connected || !this.shown.has(sessionId)) return;
+      if (!this.link.sendFrame({ case: "events", value: create(EventsSchema, { sessionId, events }) })) this.lost();
+    };
+  }
+  add(s2) {
+    this.sessions.set(s2.sessionId, s2);
+    if (this.connected) this.snapshot(s2, 0n);
+  }
+  /** After the session's Ended event went. */
+  remove(sessionId) {
+    this.sessions.delete(sessionId);
+    this.shown.delete(sessionId);
+  }
+  /** The link connected at version 4 (again). */
+  onConnected() {
+    this.connection++;
+    this.connected = true;
+    this.shown.clear();
+    if (!this.link.sendFrame({ case: "manifest", value: this.manifest() })) return this.lost();
+    for (const s2 of this.sessions.values()) this.snapshot(s2, 0n);
+  }
+  /** The link went, or fell back to an earlier version. */
+  lost() {
+    this.connected = false;
+    this.shown.clear();
+  }
+  /** What the Manifest says changed (pircd takes the latest). */
+  manifestChanged() {
+    if (this.connected && !this.link.sendFrame({ case: "manifest", value: this.manifest() })) this.lost();
+  }
+  // Sends a reply to a request of the connection now up only: another
+  // pircd numbers its requests afresh, and would take it for one of its own.
+  replyOn(connection, f2) {
+    if (connection === this.connection && this.connected) this.link.sendFrame(f2);
+  }
+  snapshot(s2, requestId) {
+    s2.flush();
+    const parts = split(snapshotState(s2.state));
+    parts.forEach((p2, i2) => {
+      const ok = this.link.sendFrame({
+        case: "snapshot",
+        value: create(SnapshotSchema, { sessionId: s2.sessionId, state: p2, requestId, more: i2 < parts.length - 1, pushed: this.pushed.get(s2.sessionId) ?? 0n })
+      });
+      if (!ok) this.lost();
+    });
+    if (this.connected) this.shown.add(s2.sessionId);
+  }
+  /** pircd's frames of version 4; false for any other. */
+  onFrame(f2) {
+    const k2 = f2.kind;
+    switch (k2.case) {
+      case "command": {
+        const c2 = k2.value;
+        const s2 = this.sessions.get(c2.sessionId);
+        const on = this.connection;
+        const reply = (r2) => this.replyOn(on, { case: "commandReply", value: create(CommandReplySchema, { id: c2.id, reply: r2 }) });
+        if (!s2) reply(rejection(GONE, "that session has ended"));
+        else if (!c2.command) reply(rejection(NOT_OFFERED, "no command"));
+        else void s2.command(c2.command, c2.client).then(reply, (e) => {
+          this.log(`command: ${e}`);
+          reply(rejection(FAILED, String(e)));
+        });
+        return true;
+      }
+      // A notice pircd pushed: said in the session's Snapshots from now on,
+      // so that a pircd that restarts pushes it no more.
+      case "pushed": {
+        const { sessionId, number } = k2.value;
+        if (number > (this.pushed.get(sessionId) ?? 0n)) this.pushed.set(sessionId, number);
+        if (this.pushed.size > 256) this.pushed.delete(this.pushed.keys().next().value);
+        return this.connected;
+      }
+      case "snapshotRequest": {
+        if (!k2.value.sessionId) for (const s3 of this.sessions.values()) this.snapshot(s3, k2.value.id);
+        const s2 = k2.value.sessionId ? this.sessions.get(k2.value.sessionId) : void 0;
+        if (s2) this.snapshot(s2, k2.value.id);
+        return true;
+      }
+      case "historyRequest": {
+        const h2 = k2.value;
+        const s2 = this.sessions.get(h2.sessionId);
+        const p2 = s2 ? pageFrom(s2.state, h2.upto, Math.min(h2.limit || PAGE_MAX2, PAGE_MAX2)) : void 0;
+        const page2 = create(PageSchema, { upto: h2.upto });
+        if (p2) {
+          const t2 = tail(p2.entries, p2.entries.length, WINDOW_BYTES);
+          page2.entries = t2.entries;
+          page2.more = t2.more || p2.more;
+        }
+        this.link.sendFrame({ case: "historyPage", value: create(HistoryPageSchema, { id: h2.id, page: page2 }) });
+        return true;
+      }
+      case "pastSessionsRequest": {
+        const { id, list } = k2.value;
+        const on = this.connection;
+        const reply = (result) => this.replyOn(on, { case: "pastSessionsReply", value: create(PastSessionsReplySchema, { id, result }) });
+        const no = (code, message) => reply({ case: "rejected", value: { code, message } });
+        if (!this.pastSessions || !list) no(NOT_OFFERED, "this agent lists no past sessions");
+        else
+          void this.pastSessions(list).then(
+            (v2) => reply({ case: "sessions", value: v2 }),
+            (e) => e instanceof Refused ? no(e.code, e.message) : no(FAILED, String(e))
+          );
+        return true;
+      }
+      default:
+        return false;
+    }
+  }
+};
+function split(state) {
+  const size = (e) => toBinary(EntrySchema, e).length;
+  let total = 0;
+  for (const e of state.entries) total += size(e);
+  if (total <= PART_BYTES) return [state];
+  const parts = [[]];
+  let n2 = 0;
+  for (const e of state.entries) {
+    const b2 = size(e);
+    if (n2 + b2 > PART_BYTES && parts[parts.length - 1].length) {
+      parts.push([]);
+      n2 = 0;
+    }
+    parts[parts.length - 1].push(e);
+    n2 += b2;
+  }
+  return parts.map((p2, i2) => i2 === 0 ? { ...state, entries: p2 } : create(SessionStateSchema, { entries: p2 }));
+}
+
+// extension/src/live.ts
+import { randomBytes as randomBytes3 } from "node:crypto";
+import { existsSync as existsSync3 } from "node:fs";
+import { hostname as hostname2 } from "node:os";
+
+// extension/src/attachments.ts
+import { closeSync as closeSync2, existsSync, lstatSync as lstatSync2, mkdirSync as mkdirSync5, openSync as openSync2, readdirSync as readdirSync2, renameSync as renameSync4, rmSync as rmSync2, writeFileSync as writeFileSync4, writeSync as writeSync2 } from "node:fs";
+import { tmpdir } from "node:os";
+import { basename, join as join4 } from "node:path";
+var ATTACHMENTS_MAX = 10 * 1024 * 1024;
+var UPLOAD_IDLE_MS = 2 * 60 * 1e3;
+var SWEEP_AGE_MS = 24 * 60 * 60 * 1e3;
+var NAME_MAX = 200;
+var TAKEN_MAX = 200;
+var MARK = "[pirc attachment]";
+var LINE = /^\[pirc attachment\] (.+) \(([^\s(),]+), (\d+) bytes\)$/;
+function attachmentsBase(root = tmpdir()) {
+  const uid = process.getuid?.() ?? 0;
+  const base = join4(root, `pirc-attachments-${uid}`);
+  mkdirSync5(base, { recursive: true, mode: 448 });
+  const st2 = lstatSync2(base);
+  if (!st2.isDirectory() || st2.isSymbolicLink()) throw new Error(`${base} is not a directory`);
+  if (process.getuid && st2.uid !== uid) throw new Error(`${base} belongs to another user`);
+  if ((st2.mode & 63) !== 0) throw new Error(`${base} is open to other users`);
+  return base;
+}
+function safeName(name) {
+  let n2 = basename(name.replaceAll("\\", "/")).replace(/[\u0000-\u001f\u007f]/g, "").trim();
+  if (n2 === "" || n2 === "." || n2 === "..") n2 = "file";
+  if (Buffer.byteLength(n2) <= NAME_MAX) return n2;
+  const dot = n2.lastIndexOf(".");
+  const ext = dot > 0 && n2.length - dot <= 16 ? n2.slice(dot) : "";
+  let stem = [...ext ? n2.slice(0, dot) : n2];
+  while (stem.length > 1 && Buffer.byteLength(stem.join("") + ext) > NAME_MAX) stem = stem.slice(0, -1);
+  return stem.join("") + ext;
+}
+function safeMime(mime) {
+  return /^[\w.+-]+\/[\w.+-]+$/.test(mime) ? mime.toLowerCase() : "application/octet-stream";
+}
+function attachmentLine(f2) {
+  return `${MARK} ${f2.path} (${f2.mimeType}, ${f2.size} bytes)`;
+}
+function withAttachments(text, files) {
+  if (files.length === 0) return text;
+  const lines = files.map(attachmentLine).join("\n");
+  return text ? `${text}
+
+${lines}` : lines;
+}
+function splitAttachments(text) {
+  if (!text.includes(MARK)) return { text, attachments: [] };
+  const lines = text.split("\n");
+  const attachments = [];
+  let end = lines.length;
+  while (end > 0) {
+    const m2 = LINE.exec(lines[end - 1]);
+    if (!m2) break;
+    attachments.unshift({ name: basename(m2[1]), mimeType: m2[2], size: BigInt(m2[3]) });
+    end--;
+  }
+  if (attachments.length === 0) return { text, attachments };
+  while (end > 0 && lines[end - 1] === "") end--;
+  return { text: lines.slice(0, end).join("\n"), attachments };
+}
+var Uploads = class {
+  constructor(root) {
+    this.root = root;
+  }
+  root;
+  uploads = /* @__PURE__ */ new Map();
+  // Each file a prompt took, by its upload's key: a retry of the prompt,
+  // after an answer that let it be tried again, names the same ids
+  // without sending their pieces again.
+  taken = /* @__PURE__ */ new Map();
+  base;
+  baseDir() {
+    this.base ??= attachmentsBase(this.root);
+    return this.base;
+  }
+  // Whether the directory is there, without making it.
+  exists() {
+    return this.base !== void 0 || existsSync(join4(this.root ?? tmpdir(), `pirc-attachments-${process.getuid?.() ?? 0}`));
+  }
+  sessionDir(sessionId) {
+    return join4(this.baseDir(), safeName(sessionId));
+  }
+  key(sessionId, client, id) {
+    return `${sessionId}/${client}/${id}`;
+  }
+  // What the client has on its way for the session, in bytes.
+  pending(sessionId, client) {
+    const prefix2 = `${sessionId}/${client}/`;
+    let n2 = 0;
+    for (const [k2, u2] of this.uploads) if (k2.startsWith(prefix2) && !u2.failed) n2 += u2.received;
+    return n2;
+  }
+  // Takes one chunk. Unanswered: a chunk out of order, or one past the
+  // cap, fails its upload, and the prompt naming it is refused with why.
+  // A chunk at offset 0 starts the upload afresh, as a client's retry does.
+  chunk(sessionId, client, c2) {
+    if (!c2.id) return;
+    const k2 = this.key(sessionId, client, c2.id);
+    let u2 = this.uploads.get(k2);
+    if (c2.offset === 0n) {
+      if (u2) this.drop(k2);
+      const dir = join4(this.sessionDir(sessionId), `${safeName(client).slice(0, 16)}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`);
+      mkdirSync5(dir, { recursive: true, mode: 448 });
+      u2 = { dir, fd: openSync2(join4(dir, ".part"), "wx", 384), received: 0, timer: this.idleTimer(k2) };
+      this.uploads.set(k2, u2);
+    }
+    if (!u2) {
+      const failed = { dir: "", fd: void 0, received: 0, failed: "its file's first piece is missing", timer: this.idleTimer(k2) };
+      this.uploads.set(k2, failed);
+      return;
+    }
+    if (u2.failed) return;
+    this.touch(k2, u2);
+    if (c2.offset !== BigInt(u2.received)) return this.fail(u2, "its file's pieces came out of order");
+    if (this.pending(sessionId, client) + c2.data.length > ATTACHMENTS_MAX) return this.fail(u2, `its files are over ${ATTACHMENTS_MAX / (1024 * 1024)} MiB`);
+    writeSync2(u2.fd, c2.data);
+    u2.received += c2.data.length;
+  }
+  // The files a prompt names, saved under their names, or why not. Either
+  // way the uploads are done with.
+  take(sessionId, client, attachments) {
+    const keys = attachments.map((a2) => this.key(sessionId, client, a2.id));
+    try {
+      if (new Set(keys).size !== keys.length) return { error: "a file is named twice" };
+      let total = 0n;
+      for (const a2 of attachments) total += a2.size;
+      if (total > BigInt(ATTACHMENTS_MAX)) return { error: `its files are over ${ATTACHMENTS_MAX / (1024 * 1024)} MiB` };
+      const files = [];
+      for (const [i2, a2] of attachments.entries()) {
+        const u2 = this.uploads.get(keys[i2]);
+        const kept = this.taken.get(keys[i2]);
+        if (a2.id && !u2 && kept && BigInt(kept.size) === a2.size && existsSync(kept.path)) {
+          files.push(kept);
+          continue;
+        }
+        if (!a2.id || !u2) return { error: `no file came for ${safeName(a2.name)}` };
+        if (u2.failed) return { error: u2.failed };
+        if (BigInt(u2.received) !== a2.size) return { error: `${safeName(a2.name)} came incomplete` };
+        closeSync2(u2.fd);
+        u2.fd = void 0;
+        const path2 = join4(u2.dir, safeName(a2.name));
+        renameSync4(join4(u2.dir, ".part"), path2);
+        files.push({ path: path2, name: safeName(a2.name), mimeType: safeMime(a2.mimeType), size: u2.received });
+      }
+      for (const [i2, k2] of keys.entries()) {
+        this.forget(k2);
+        this.taken.delete(k2);
+        this.taken.set(k2, files[i2]);
+      }
+      while (this.taken.size > TAKEN_MAX) this.taken.delete(this.taken.keys().next().value);
+      return { files };
+    } finally {
+      for (const k2 of keys) if (this.uploads.has(k2)) this.drop(k2);
+    }
+  }
+  // A file that came whole (the session model's inline attachment), saved
+  // as one taken from its pieces is, within the same cap.
+  saveWhole(sessionId, client, name, mimeType, data) {
+    if (data.length > ATTACHMENTS_MAX) throw new Error(`its files are over ${ATTACHMENTS_MAX / (1024 * 1024)} MiB`);
+    const dir = join4(this.sessionDir(sessionId), `${safeName(client).slice(0, 16)}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`);
+    mkdirSync5(dir, { recursive: true, mode: 448 });
+    const path2 = join4(dir, safeName(name || "file"));
+    writeFileSync4(path2, data, { mode: 384, flag: "wx" });
+    return { path: path2, name: safeName(name || "file"), mimeType: safeMime(mimeType), size: data.length };
+  }
+  // The session's files and uploads, gone: it has ended.
+  endSession(sessionId) {
+    for (const k2 of [...this.uploads.keys()]) if (k2.startsWith(`${sessionId}/`)) this.drop(k2);
+    for (const k2 of [...this.taken.keys()]) if (k2.startsWith(`${sessionId}/`)) this.taken.delete(k2);
+    if (!this.exists()) return;
+    rmSync2(this.sessionDir(sessionId), { recursive: true, force: true });
+  }
+  // Every session's files older than a day, gone.
+  sweep(now = Date.now()) {
+    if (!this.exists()) return;
+    const base = this.baseDir();
+    for (const session of readdirSync2(base)) {
+      const dir = join4(base, session);
+      let uploads;
+      try {
+        uploads = readdirSync2(dir);
+      } catch {
+        continue;
+      }
+      for (const u2 of uploads) {
+        const path2 = join4(dir, u2);
+        if (now - lstatSync2(path2).mtimeMs > SWEEP_AGE_MS) rmSync2(path2, { recursive: true, force: true });
+      }
+      if (readdirSync2(dir).length === 0 && now - lstatSync2(dir).mtimeMs > SWEEP_AGE_MS) rmSync2(dir, { recursive: true, force: true });
+    }
+  }
+  // Every upload let go, as the extension unloads; files stay for their
+  // session.
+  stop() {
+    for (const k2 of [...this.uploads.keys()]) {
+      const u2 = this.uploads.get(k2);
+      clearTimeout(u2.timer);
+      if (u2.fd !== void 0) closeSync2(u2.fd);
+      this.uploads.delete(k2);
+    }
+  }
+  idleTimer(k2) {
+    const t2 = setTimeout(() => this.drop(k2), UPLOAD_IDLE_MS);
+    t2.unref();
+    return t2;
+  }
+  touch(k2, u2) {
+    clearTimeout(u2.timer);
+    u2.timer = this.idleTimer(k2);
+  }
+  fail(u2, why) {
+    u2.failed = why;
+    if (u2.fd !== void 0) closeSync2(u2.fd);
+    u2.fd = void 0;
+    if (u2.dir) rmSync2(u2.dir, { recursive: true, force: true });
+    u2.received = 0;
+  }
+  // The upload done with, its file kept.
+  forget(k2) {
+    const u2 = this.uploads.get(k2);
+    if (!u2) return;
+    clearTimeout(u2.timer);
+    this.uploads.delete(k2);
+  }
+  // The upload done with, its file gone.
+  drop(k2) {
+    const u2 = this.uploads.get(k2);
+    if (!u2) return;
+    clearTimeout(u2.timer);
+    if (u2.fd !== void 0) closeSync2(u2.fd);
+    if (u2.dir) rmSync2(u2.dir, { recursive: true, force: true });
+    this.uploads.delete(k2);
+  }
+};
+
+// extension/src/photos.ts
+import { readFileSync as readFileSync6 } from "node:fs";
+import { dirname as dirname7, join as join6 } from "node:path";
+import { pathToFileURL } from "node:url";
+
+// extension/src/pi.ts
+import { readFileSync as readFileSync5, realpathSync as realpathSync2 } from "node:fs";
+import { dirname as dirname6, join as join5 } from "node:path";
+function piPackageDir() {
+  try {
+    let dir = dirname6(realpathSync2(process.argv[1]));
+    for (let i2 = 0; i2 < 5; i2++, dir = dirname6(dir)) {
+      try {
+        const pkg = JSON.parse(readFileSync5(join5(dir, "package.json"), "utf8"));
+        if (pkg.name === "@earendil-works/pi-coding-agent") return dir;
+      } catch {
+      }
+    }
+  } catch {
+  }
+  return void 0;
+}
+function piVersion() {
+  const dir = piPackageDir();
+  if (!dir) return "unknown";
+  try {
+    return String(JSON.parse(readFileSync5(join5(dir, "package.json"), "utf8")).version);
+  } catch {
+    return "unknown";
+  }
+}
+function piRangeNote(version) {
+  const m2 = /^(\d+)\.\d+\.\d+/.exec(version);
+  if (!m2 || Number(m2[1]) === 1) return void 0;
+  return `pi ${version} is outside the range PiRC is tested with (1.0.0 to 1.x); something may not work`;
+}
+
+// extension/src/photos.ts
+var PHOTO_ENTRY = "pirc:photos";
+var resize;
+var resizer = () => resize;
+var isTui = (m2) => typeof m2?.Image === "function" && typeof m2.getCapabilities === "function" && typeof m2.imageFallback === "function" && typeof m2.getImageDimensions === "function";
+var tui;
+var convertToPng;
+var loading;
+function tuiEntry(pi) {
+  const dirs = [join6(dirname7(pi), "tui")];
+  for (let d2 = pi; ; d2 = dirname7(d2)) {
+    dirs.push(join6(d2, "node_modules", "@earendil-works", "pi-tui"));
+    if (dirname7(d2) === d2) break;
+  }
+  for (const dir of dirs) {
+    try {
+      const pkg = JSON.parse(readFileSync6(join6(dir, "package.json"), "utf8"));
+      return join6(dir, pkg.exports?.["."]?.import ?? pkg.main ?? "dist/index.js");
+    } catch {
+    }
+  }
+  return void 0;
+}
+async function byName(name) {
+  try {
+    return await import(name);
+  } catch {
+    return void 0;
+  }
+}
+async function byPath(path2) {
+  try {
+    return { module: await import(pathToFileURL(path2).href) };
+  } catch (e) {
+    return { error: e?.message ?? String(e) };
+  }
+}
+function loadPhotos(given = {}, pi = piPackageDir()) {
+  loading ??= (async () => {
+    const from = [];
+    let problem;
+    const named2 = isTui(given.tui) ? void 0 : await byName("@earendil-works/pi-tui");
+    if (isTui(given.tui)) {
+      tui = given.tui;
+      from.push("pi-tui from pi's loader");
+    } else if (isTui(named2)) {
+      tui = named2;
+      from.push("pi-tui by name");
+    } else {
+      const entry = pi && tuiEntry(pi);
+      const got = entry ? await byPath(entry) : { error: pi ? `not found beside pi in ${pi}` : "pi's install was not found from its command line" };
+      if (isTui(got.module)) {
+        tui = got.module;
+        from.push(`pi-tui from ${entry}`);
+      } else {
+        problem = `pi-tui did not load (${got.error ?? `${entry} lacks Image`}), so no photo is drawn`;
+      }
+    }
+    if (typeof given.convertToPng === "function") {
+      convertToPng = given.convertToPng;
+      from.push("conversion from pi's loader");
+    } else {
+      const named3 = await byName("@earendil-works/pi-coding-agent");
+      const got = typeof named3?.convertToPng === "function" || !pi ? { module: named3 } : await byPath(join6(pi, "dist", "utils", "image-convert.js"));
+      const fn = got.module?.convertToPng;
+      if (typeof fn === "function") {
+        convertToPng = fn;
+        from.push(named3 === got.module ? "conversion by name" : "conversion from pi's install");
+      } else if (!problem) {
+        problem = `pi's conversion to PNG did not load (${got.error ?? "no convertToPng"}), so in terminals that speak kitty's protocol a photo shows as a line of text`;
+      }
+    }
+    if (typeof given.resizeImage === "function") {
+      resize = given.resizeImage;
+      from.push("resizing from pi's loader");
+    } else {
+      const named3 = await byName("@earendil-works/pi-coding-agent");
+      const got = typeof named3?.resizeImage === "function" || !pi ? { module: named3 } : await byPath(join6(pi, "dist", "utils", "image-resize.js"));
+      const fn = got.module?.resizeImage;
+      if (typeof fn === "function") {
+        resize = fn;
+        from.push(named3 === got.module ? "resizing by name" : "resizing from pi's install");
+      } else if (!problem) {
+        problem = `pi's image resizing did not load (${got.error ?? "no resizeImage"}), so a tool's large images reach the apps as placeholders`;
+      }
+    }
+    return { problem, from: from.join(", ") || "nothing" };
+  })();
+  return loading;
+}
+function photosOf(message) {
+  const content = message?.role === "user" ? message.content : void 0;
+  if (!Array.isArray(content)) return [];
+  return content.filter((c2) => c2?.type === "image" && typeof c2.data === "string" && c2.data !== "" && typeof c2.mimeType === "string");
+}
+var pngs = /* @__PURE__ */ new WeakMap();
+var converting = /* @__PURE__ */ new WeakSet();
+var converted = () => {
+};
+function onConverted(fn) {
+  converted = fn;
+}
+var needsPng = (p2) => tui?.getCapabilities().images === "kitty" && p2.mimeType !== "image/png";
+function preparePhotos(photos) {
+  for (const p2 of photos) {
+    if (!convertToPng || !needsPng(p2) || pngs.has(p2) || converting.has(p2)) continue;
+    converting.add(p2);
+    convertToPng(p2.data, p2.mimeType).then(
+      (png) => pngs.set(p2, png),
+      () => pngs.set(p2, null)
+    ).finally(() => {
+      converting.delete(p2);
+      converted();
+    });
+  }
+}
+var Photos = class {
+  constructor(messageId, find, shown2) {
+    this.messageId = messageId;
+    this.find = find;
+    this.shown = shown2;
+  }
+  messageId;
+  find;
+  shown;
+  photos;
+  drawn = /* @__PURE__ */ new Map();
+  show(shown2) {
+    if (shown2.width !== this.shown.width) this.drawn.clear();
+    this.shown = shown2;
+    this.invalidate();
+  }
+  render(width) {
+    if (!this.photos) {
+      const m2 = this.find(this.messageId);
+      if (m2 === void 0) return [];
+      this.photos = photosOf(m2);
+    }
+    const lines = [];
+    for (const p2 of this.photos) {
+      const c2 = this.component(p2);
+      if (!c2) continue;
+      if (lines.length > 0) lines.push("");
+      lines.push(...c2.render(width));
+    }
+    return lines;
+  }
+  invalidate() {
+    for (const c2 of this.drawn.values()) c2.invalidate();
+  }
+  component(p2) {
+    const t2 = tui;
+    const line = () => ({
+      render: (width) => {
+        const s2 = this.shown.color(t2.imageFallback(p2.mimeType, t2.getImageDimensions(p2.data, p2.mimeType) ?? void 0));
+        return [t2.truncateToWidth ? t2.truncateToWidth(s2, width) : s2];
+      },
+      invalidate() {
+      }
+    });
+    if (!this.shown.show) return line();
+    let image = p2;
+    if (needsPng(p2)) {
+      if (!convertToPng) return line();
+      const png = pngs.get(p2);
+      if (png === void 0) {
+        preparePhotos([p2]);
+        return void 0;
+      }
+      if (png === null) return line();
+      image = png;
+    }
+    let c2 = this.drawn.get(p2);
+    if (!c2) {
+      c2 = new t2.Image(image.data, image.mimeType, { fallbackColor: this.shown.color }, { maxWidthCells: this.shown.width });
+      this.drawn.set(p2, c2);
+    }
+    return c2;
+  }
+};
+function shown(settings, color) {
+  const width = settings?.terminal?.imageWidthCells;
+  return {
+    show: settings?.terminal?.showImages ?? true,
+    width: typeof width === "number" && Number.isFinite(width) ? Math.max(1, Math.floor(width)) : 60,
+    color
+  };
+}
+function photoRenderer(find, settings) {
+  const made = /* @__PURE__ */ new WeakMap();
+  return (entry, _options, theme) => {
+    if (!tui || typeof entry.data?.message !== "string") return void 0;
+    const now = shown(settings(), (s2) => theme.fg("dim", s2));
+    let c2 = made.get(entry);
+    if (c2) {
+      c2.show(now);
+      return c2;
+    }
+    c2 = new Photos(entry.data.message, find, now);
+    made.set(entry, c2);
+    return c2;
+  };
+}
+
+// extension/src/toolimages.ts
+var TOOL_IMAGE_SIDE = 2e3;
+var TOOL_IMAGE_BYTES = 2 * 1024 * 1024;
+var SHRINK_WAIT_MS = 5e3;
+var shrunk = /* @__PURE__ */ new WeakMap();
+function imageBlocks(content) {
+  if (!Array.isArray(content)) return [];
+  return content.filter((c2) => c2?.type === "image" && typeof c2.data === "string" && c2.data !== "" && typeof c2.mimeType === "string");
+}
+function shareOf(budget, count2) {
+  return Math.max(1024, Math.min(TOOL_IMAGE_BYTES, Math.floor(budget * 0.9 / Math.max(1, count2))));
+}
+function shrinkImages(blocks, maxBytes, resize2 = resizer()) {
+  const todo = blocks.filter((b2) => !shrunk.has(b2));
+  if (todo.length === 0) return Promise.resolve();
+  if (!resize2) {
+    for (const b2 of todo) shrunk.set(b2, null);
+    return Promise.resolve();
+  }
+  return Promise.all(todo.map(async (b2) => {
+    try {
+      const r2 = await resize2(new Uint8Array(Buffer.from(b2.data, "base64")), b2.mimeType, { maxWidth: TOOL_IMAGE_SIDE, maxHeight: TOOL_IMAGE_SIDE, maxBytes: Math.floor(maxBytes * 4 / 3) });
+      shrunk.set(b2, r2 ? create(ImageSchema, { mimeType: r2.mimeType, data: new Uint8Array(Buffer.from(r2.data, "base64")) }) : null);
+    } catch {
+      shrunk.set(b2, null);
+    }
+  })).then(() => void 0);
+}
+function shrinkingDone(blocks) {
+  return blocks.every((b2) => shrunk.has(b2));
+}
+function toolImages(content) {
+  return imageBlocks(content).map((b2) => {
+    const s2 = shrunk.get(b2);
+    return create(ImageSchema, { mimeType: s2?.mimeType ?? b2.mimeType, data: s2?.data ?? new Uint8Array() });
+  });
+}
+
+// extension/src/fit.ts
+var clip = (s2, max) => s2.length <= max ? s2 : s2.slice(0, max) + `
+[\u2026 ${s2.length - max} more characters not sent]`;
+function fitItem(item, budget) {
+  let size = toBinary(ConversationItemSchema, item).length;
+  if (size <= budget) return item;
+  const b2 = item.body;
+  if ((b2.case === "userMessage" || b2.case === "toolResult" || b2.case === "extensionMessage") && b2.value.images.some((i2) => i2.data.length > 0)) {
+    for (const i2 of b2.value.images) i2.data = new Uint8Array();
+    size = toBinary(ConversationItemSchema, item).length;
+  }
+  for (let round = 0; size > budget && round < 8; round++) {
+    const cut2 = (t2) => clip(t2, Math.max(64, Math.floor(t2.length * budget / size / 2)));
+    switch (b2.case) {
+      case "userMessage":
+        b2.value.text = cut2(b2.value.text);
+        break;
+      case "assistantMessage":
+        for (const c2 of b2.value.content) if (typeof c2.body.value === "string") c2.body.value = cut2(c2.body.value);
+        break;
+      case "toolCall":
+        b2.value.argumentsJson = cut2(b2.value.argumentsJson);
+        break;
+      case "toolResult":
+        b2.value.text = cut2(b2.value.text);
+        b2.value.diff = cut2(b2.value.diff);
+        break;
+      case "compaction":
+      case "branchSummary":
+        b2.value.summary = cut2(b2.value.summary);
+        break;
+      case "extensionMessage":
+        b2.value.text = cut2(b2.value.text);
+        break;
+    }
+    size = toBinary(ConversationItemSchema, item).length;
+  }
+  return item;
+}
+function fitting(items, budget, build) {
+  let kept = items;
+  let m2 = build(kept);
+  while (kept.length > 0 && toBinary(SessionMessageSchema, m2).length > budget) {
+    kept = kept.slice(Math.max(1, Math.floor(kept.length / 8)));
+    m2 = build(kept);
+  }
+  return m2;
+}
+
+// extension/src/convert.ts
+var MAX_TEXT = 256 * 1024;
+function clip2(s2, max = MAX_TEXT) {
+  return s2.length <= max ? s2 : s2.slice(0, max) + `
+[\u2026 ${s2.length - max} more characters not sent]`;
+}
+function modelRef(m2) {
+  return create(ModelSchema, { provider: m2.provider, id: m2.id, name: m2.name ?? "" });
+}
+function modelInfo(m2) {
+  return create(ModelInfoSchema, {
+    model: modelRef(m2),
+    reasoning: m2.reasoning === true,
+    contextWindow: count(m2.contextWindow),
+    images: m2.input?.includes("image") === true
+  });
+}
+function sessionTotals(entries) {
+  const t2 = { input: 0, output: 0, cacheRead: 0, cacheWrite: 0, cost: 0 };
+  const add = (u2) => {
+    if (!u2) return;
+    t2.input += u2.input ?? 0;
+    t2.output += u2.output ?? 0;
+    t2.cacheRead += u2.cacheRead ?? 0;
+    t2.cacheWrite += u2.cacheWrite ?? 0;
+    t2.cost += u2.cost?.total ?? 0;
+  };
+  for (const e of entries) {
+    if (e.type === "usage" || e.type === "compaction" || e.type === "branch_summary") add(e.usage);
+    else if (e.type === "message" && (e.message?.role === "assistant" || e.message?.role === "toolResult")) add(e.message.usage);
+  }
+  return create(UsageSchema, {
+    inputTokens: count(t2.input),
+    outputTokens: count(t2.output),
+    cacheReadTokens: count(t2.cacheRead),
+    cacheWriteTokens: count(t2.cacheWrite),
+    cost: t2.cost
+  });
+}
+var STOP = {
+  stop: 1 /* STOP */,
+  length: 2 /* LENGTH */,
+  toolUse: 3 /* TOOL_USE */,
+  aborted: 4 /* ABORTED */,
+  error: 5 /* ERROR */,
+  deferred: 6 /* DEFERRED */
+};
+function count(n2) {
+  return Number.isFinite(n2) && n2 > 0 ? BigInt(Math.round(n2)) : 0n;
+}
+function stopReason(r2) {
+  return r2 && STOP[r2] || 0 /* UNSPECIFIED */;
+}
+function textOf(content) {
+  if (content === void 0) return "";
+  if (typeof content === "string") return content;
+  return content.filter((c2) => c2.type === "text").map((c2) => c2.text ?? "").join("");
+}
+function imagesOf(content) {
+  if (content === void 0 || typeof content === "string") return [];
+  return content.filter((c2) => c2.type === "image" && c2.data).map((c2) => create(ImageSchema, { mimeType: c2.mimeType ?? "", data: new Uint8Array(Buffer.from(c2.data, "base64")) }));
+}
+function messageItems(m2, c2, extra = {}) {
+  const base = { entryId: c2.entryId, turnId: c2.turnId, at: c2.at };
+  switch (m2.role) {
+    case "user": {
+      const { text, attachments } = splitAttachments(textOf(m2.content));
+      return [create(ConversationItemSchema, {
+        ...base,
+        body: { case: "userMessage", value: { text: clip2(text), images: imagesOf(m2.content), requestId: extra.requestId ?? "", attachments } }
+      })];
+    }
+    case "assistant": {
+      const content = [];
+      const calls = [];
+      for (const b2 of m2.content) {
+        if (b2.type === "text") {
+          content.push(create(ContentBlockSchema, { body: { case: "text", value: clip2(b2.text) } }));
+        } else if (b2.type === "thinking") {
+          if (b2.thinking) content.push(create(ContentBlockSchema, { body: { case: "thinking", value: clip2(b2.thinking) } }));
+        } else if (b2.type === "toolCall") {
+          calls.push(create(ConversationItemSchema, {
+            ...base,
+            body: { case: "toolCall", value: { toolCallId: b2.id, toolName: b2.name, argumentsJson: clip2(JSON.stringify(b2.arguments ?? {})) } }
+          }));
+        }
+      }
+      const u2 = m2.usage;
+      const item = create(ConversationItemSchema, {
+        ...base,
+        body: {
+          case: "assistantMessage",
+          value: {
+            messageId: extra.messageId ?? c2.entryId,
+            content,
+            usage: u2 && {
+              inputTokens: count(u2.input),
+              outputTokens: count(u2.output),
+              cacheReadTokens: count(u2.cacheRead),
+              cacheWriteTokens: count(u2.cacheWrite),
+              cost: u2.cost?.total ?? 0
+            },
+            stopReason: stopReason(m2.stopReason),
+            model: { provider: m2.provider, id: m2.model },
+            errorMessage: m2.stopReason === "error" ? clip2(m2.errorMessage ?? "", 4096) : ""
+          }
+        }
+      });
+      return [item, ...calls];
+    }
+    case "toolResult": {
+      const text = textOf(m2.content);
+      return [create(ConversationItemSchema, {
+        ...base,
+        body: { case: "toolResult", value: { toolCallId: m2.toolCallId, isError: m2.isError, text: clip2(text), ...resultFacts(m2, text), images: toolImages(m2.content) } }
+      })];
+    }
+    case "custom":
+      return m2.display ? [extensionItem(m2, base)] : [];
+    default:
+      return [];
+  }
+}
+function extensionItem(m2, base) {
+  return create(ConversationItemSchema, {
+    entryId: base.entryId,
+    turnId: base.turnId,
+    at: base.at,
+    body: { case: "extensionMessage", value: { type: clip2(String(m2.customType ?? ""), 200), text: clip2(textOf(m2.content ?? "")), images: imagesOf(m2.content) } }
+  });
+}
+function resultFacts(m2, text) {
+  const out = {};
+  if (typeof m2.durationMs === "number" && Number.isFinite(m2.durationMs) && m2.durationMs >= 0) out.durationMs = Math.min(Math.round(m2.durationMs), 4294967295);
+  if (m2.toolName === "bash") {
+    const code = /Command exited with code (\d+)\s*$/.exec(text);
+    if (code) out.exitCode = Number(code[1]);
+    else if (!m2.isError) out.exitCode = 0;
+  }
+  const patch = m2.details?.patch;
+  if (m2.toolName === "edit" && typeof patch === "string" && patch) out.diff = clip2(patch);
+  return out;
+}
+function atMs(ms2) {
+  return timestampFromMs(ms2 ?? Date.now());
+}
+function atIso(iso) {
+  return timestampFromDate(new Date(iso));
+}
+function historyItems(branch2) {
+  const items = [];
+  let turnId = "";
+  for (const e of branch2) {
+    if (e.type === "message") {
+      if (e.message.role === "user") turnId = e.id;
+      items.push(...messageItems(e.message, { entryId: e.id, turnId, at: atIso(e.timestamp) }));
+    } else if (e.type === "compaction") {
+      items.push(compactionItem(e, turnId));
+    } else if (e.type === "custom_message") {
+      if (e.display) items.push(extensionItem(e, { entryId: e.id, turnId, at: atIso(e.timestamp) }));
+    } else if (e.type === "branch_summary") {
+      items.push(create(ConversationItemSchema, {
+        entryId: e.id,
+        turnId,
+        at: atIso(e.timestamp),
+        body: { case: "branchSummary", value: { summary: clip2(e.summary) } }
+      }));
+    }
+  }
+  return items;
+}
+function branches(sm) {
+  const current = sm.getLeafId() ?? "";
+  const here = current ? sm.getBranch(current) : [];
+  const onCurrent = new Set(here.map((e) => e.id));
+  const leaves = [];
+  const stack = [...sm.getTree()];
+  while (stack.length > 0) {
+    const n2 = stack.pop();
+    if (n2.children.length === 0) leaves.push(n2.entry);
+    else stack.push(...n2.children);
+  }
+  const others = [];
+  for (const leaf of leaves) {
+    if (onCurrent.has(leaf.id)) continue;
+    const path2 = sm.getBranch(leaf.id);
+    let split2 = path2.length;
+    while (split2 > 0 && !onCurrent.has(path2[split2 - 1].id)) split2--;
+    const b2 = branch(leaf.id, false, path2.slice(split2), path2);
+    if (b2.messageCount > 0) others.push(b2);
+  }
+  others.sort((a2, b2) => Number(timestampMs(b2.modifiedAt) - timestampMs(a2.modifiedAt)));
+  return [branch(current, true, here, here), ...others];
+}
+function branch(leafId, current, own2, path2) {
+  const messages = own2.flatMap((e) => e.type === "message" && (e.message.role === "user" || e.message.role === "assistant") ? [e.message] : []);
+  const said = (m2) => {
+    const text = textOf(m2.content);
+    return firstLine(m2.role === "user" ? promptText(text) : text);
+  };
+  const prompts = messages.filter((m2) => m2.role === "user");
+  const prompt = current ? prompts[prompts.length - 1] : prompts[0];
+  const last = [...messages].reverse().find((m2) => said(m2));
+  const end = path2[path2.length - 1];
+  return create(BranchSchema, {
+    leafId,
+    current,
+    prompt: prompt ? said(prompt) : "",
+    last: last ? said(last) : "",
+    modifiedAt: end ? atIso(end.timestamp) : timestampFromMs(0),
+    messageCount: messages.length
+  });
+}
+function compactionItem(e, turnId) {
+  return create(ConversationItemSchema, {
+    entryId: e.id,
+    turnId,
+    at: atIso(e.timestamp),
+    body: { case: "compaction", value: { summary: clip2(e.summary), tokensBefore: count(e.tokensBefore) } }
+  });
+}
+function lastTurnId(branch2) {
+  for (let i2 = branch2.length - 1; i2 >= 0; i2--) {
+    const e = branch2[i2];
+    if (e.type === "message" && e.message.role === "user") return e.id;
+  }
+  return "";
+}
+function firstPrompt(branch2) {
+  for (const e of branch2) {
+    if (e.type !== "message" || e.message.role !== "user") continue;
+    const line = firstLine(promptText(textOf(e.message.content)));
+    if (line) return line;
+  }
+  return "";
+}
+function latestOf(branch2) {
+  for (let i2 = branch2.length - 1; i2 >= 0; i2--) {
+    const e = branch2[i2];
+    if (e.type !== "message") continue;
+    const l2 = latestMessage(e.message, atIso(e.timestamp));
+    if (l2) return l2;
+  }
+  return void 0;
+}
+var LATEST_CHARS = 160;
+var LINE_MARK = /^\s*(#+|>|[-*]|\d+\.)\s+/;
+var INLINE_MARK = /\*\*|__|`/g;
+function latestMessage(m2, at3) {
+  let text;
+  if (m2.role === "user") {
+    const split2 = splitAttachments(textOf(m2.content));
+    const words = promptText(split2.text);
+    const images2 = typeof m2.content === "string" ? 0 : m2.content.filter((c2) => c2.type === "image").length;
+    const files = split2.attachments;
+    text = words.trim() ? words : images2 ? images2 > 1 ? `${images2} images` : "An image" : files.length ? files.length > 1 ? `${files.length} files` : files[0].name : words;
+  } else if (m2.role === "assistant") {
+    const texts = m2.content.filter((b2) => b2.type === "text" && b2.text.trim());
+    text = texts.length ? texts[texts.length - 1].text : m2.stopReason === "error" ? `\u26A0 ${m2.errorMessage || "the model failed"}` : m2.stopReason === "aborted" ? "Stopped." : void 0;
+  }
+  if (text === void 0) return void 0;
+  const line = (text.split("\n").find((l2) => l2.trim()) ?? "").replace(LINE_MARK, "").replace(INLINE_MARK, "").trim();
+  const points = Array.from(line);
+  const cut2 = points.length > LATEST_CHARS ? `${points.slice(0, LATEST_CHARS - 1).join("")}\u2026` : line;
+  return create(LatestMessageSchema, { fromUser: m2.role === "user", text: cut2, at: at3 });
+}
+var SKILL = /^<skill name="([^"]+)" location="[^"]+">\n[\s\S]*?\n<\/skill>(?:\n\n([\s\S]+))?$/;
+function promptText(text) {
+  const m2 = SKILL.exec(text);
+  return m2 ? m2[2]?.trim() || `/skill:${m2[1]}` : text;
+}
+var FIRST_CHARS = 120;
+function firstLine(text) {
+  const line = (text.split("\n").find((l2) => l2.trim()) ?? "").trim();
+  return line.length > FIRST_CHARS ? `${line.slice(0, FIRST_CHARS - 1)}\u2026` : line;
+}
+function withNotes(items, notes) {
+  if (notes.length === 0) return items;
+  const out = notes.filter((n2) => n2.after === "").map((n2) => n2.item);
+  items.forEach((item, i2) => {
+    out.push(item);
+    const id = item.entryId;
+    if (id && items[i2 + 1]?.entryId !== id) {
+      for (const n2 of notes) if (n2.after === id) out.push(n2.item);
+    }
+  });
+  return out;
+}
+
+// extension/src/notice.ts
+var NOTICE_CHARS = 120;
+var PLAIN_CHARS = 2e3;
+function plainText(md) {
+  let head = md.slice(0, PLAIN_CHARS);
+  if (/[\ud800-\udbff]$/.test(head)) head = head.slice(0, -1);
+  const lines = [];
+  let fence;
+  for (const line of head.split("\n")) {
+    const f2 = /^\s*(`{3,}|~{3,})/.exec(line)?.[1];
+    if (fence !== void 0) {
+      if (f2 && f2[0] === fence[0] && f2.length >= fence.length && !line.trim().slice(f2.length)) fence = void 0;
+      else lines.push(line);
+      continue;
+    }
+    if (f2) {
+      fence = f2;
+      continue;
+    }
+    if (/^\s*([-*_]\s*){3,}$/.test(line) || /^\s*=+\s*$/.test(line)) continue;
+    if (/^\s*\|?\s*:?-+:?\s*(\|\s*:?-+:?\s*)+\|?\s*$/.test(line)) continue;
+    let l2 = line.replace(/^(\s*>)+\s?/, "");
+    const heading = /^\s{0,3}#{1,6}\s+(.*?)(\s+#+)?\s*$/.exec(l2);
+    if (heading) {
+      const h2 = inline(heading[1]).trim();
+      lines.push(h2 && !/[.:!?…]$/.test(h2) ? `${h2}:` : h2);
+      continue;
+    }
+    l2 = l2.replace(/^\s*([-*+]|\d+[.)])\s+(\[[ xX]\]\s+)?/, "");
+    if (/^\s*\|.*\|\s*$/.test(l2)) {
+      l2 = l2.trim().slice(1, -1).split(/(?<!\\)\|/).map((c2) => c2.trim()).join(" \xB7 ");
+    }
+    lines.push(inline(l2));
+  }
+  return lines.join("\n");
+}
+function inline(s2) {
+  const spans = [];
+  return s2.replace(/\\([\\`*_{}\[\]()#+\-.!|~>])/g, (_2, c2) => String.fromCharCode(57344 + c2.charCodeAt(0))).replace(/(`+)([^`]|[^`].*?[^`])\1(?!`)/g, (_2, _ticks, code) => {
+    spans.push(code.trim() ? code.trim() : code);
+    return String.fromCharCode(57600 + spans.length - 1);
+  }).replace(/!\[([^\]]*)\]\((?:[^()\s]|\([^()\s]*\))*(?:\s+"[^"]*")?\)/g, "$1").replace(/\[([^\]]+)\]\((?:[^()\s]|\([^()\s]*\))*(?:\s+"[^"]*")?\)/g, "$1").replace(/<((https?|mailto):[^>\s]+)>/g, "$1").replace(/(^|[^\w/])(\*\*|__)(?=\S)(.+?)(?<=\S)\2(?![\w/])/g, "$1$3").replace(/~~(?=\S)(.+?)(?<=\S)~~/g, "$1").replace(/(^|[^\w*/])\*(?=[^\s*])(.+?)(?<=[^\s*])\*(?![\w*/])/g, "$1$2").replace(/(^|[^\w])_(?=[^\s_])(.+?)(?<=[^\s_])_(?!\w)/g, "$1$2").replace(/[-]/g, (c2) => spans[c2.charCodeAt(0) - 57600] ?? c2).replace(/[-]/g, (c2) => String.fromCharCode(c2.charCodeAt(0) - 57344));
+}
+function noticeText(s2) {
+  const points = [...s2.replace(/\s+/g, " ").trim()];
+  if (points.length <= NOTICE_CHARS) return points.join("");
+  return `${points.slice(0, NOTICE_CHARS - 1).join("").trimEnd()}\u2026`;
+}
+function nextNumber(last, now = Date.now()) {
+  const n2 = BigInt(now);
+  return last !== void 0 && n2 <= last ? last + 1n : n2;
+}
+function turnNotice(reply, number) {
+  const r2 = reply?.role === "assistant" ? reply : void 0;
+  if (r2?.stopReason === "aborted") return void 0;
+  if (r2?.stopReason === "error") return create(NoticeSchema, { number, kind: 2 /* FAILED */, text: noticeText(r2.errorMessage ?? "") });
+  const text = (r2?.content ?? []).flatMap((c2) => c2.type === "text" ? [c2.text] : []).join("\n");
+  return create(NoticeSchema, { number, kind: 1 /* FINISHED */, text: noticeText(plainText(text)) });
+}
+function questionNotice(q2, number) {
+  return create(NoticeSchema, { number, kind: 3 /* QUESTION */, text: noticeText(plainText([q2.title, q2.message].join("\n"))) });
+}
+
+// extension/src/launch.ts
+import { execFile as execFile2 } from "node:child_process";
+import { accessSync as accessSync2, constants as constants2, existsSync as existsSync2, statSync as statSync2 } from "node:fs";
+import { homedir as homedir2 } from "node:os";
+import { basename as basename2, join as join8 } from "node:path";
+
+// extension/src/place.ts
+import { execFile } from "node:child_process";
+import { createConnection } from "node:net";
+
+// extension/src/rex.ts
+import { accessSync, constants, statSync } from "node:fs";
+import { join as join7 } from "node:path";
+var REX_BACKGROUND = "pirc";
+function rexBin(env, find = onPath) {
+  if (env.REX_BIN_DIR?.startsWith("/")) {
+    const own2 = join7(env.REX_BIN_DIR, "rex");
+    try {
+      accessSync(own2, constants.X_OK);
+      if (statSync(own2).isFile()) return own2;
+    } catch {
+    }
+  }
+  return find("rex", env.PATH ?? "");
+}
+function rexServer(server) {
+  return ["--autostart=false", ...server ? ["-S", server] : []];
+}
+function json(out) {
+  return JSON.parse(out);
+}
+async function rexWhere(run2, rex, env, server, block) {
+  let s2;
+  try {
+    s2 = json(await run2(rex, [...rexServer(server), "session", "inspect", block, "--json"], env));
+  } catch (e) {
+    if (/not found/i.test(e.message)) return void 0;
+    throw e;
+  }
+  const windows = s2.windows ?? [];
+  for (let i2 = 0; i2 < windows.length; i2++) {
+    const w2 = windows[i2];
+    const blocks = (w2.layers ?? []).flatMap((l2) => l2.blocks ?? []);
+    const b2 = blocks.find((x2) => x2.block_id === block);
+    if (!b2) continue;
+    return {
+      block,
+      sessionId: s2.session_id ?? "",
+      session: s2.label ?? "",
+      windowId: w2.window_id ?? "",
+      window: w2.label ?? "",
+      windowNumber: i2 + 1,
+      pane: blocks.length > 1 ? b2.label ?? "" : ""
+    };
+  }
+  return void 0;
+}
+async function rexEndpoint(run2, rex, env, server) {
+  const w2 = json(await run2(rex, [...rexServer(server), "whoami", "--json"], env));
+  if (!w2.endpoint) throw new Error("Rex did not say where its server is");
+  return w2.endpoint;
+}
+async function rexChild(run2, rex, env, server, block) {
+  const p2 = json(await run2(rex, [...rexServer(server), "block", "call", "-b", block, "process"], env));
+  return { pid: p2.child?.pid, exit: p2.last_exit ? { code: p2.last_exit.exit_code ?? -1, error: p2.last_exit.error } : void 0 };
+}
+async function ancestry(run2, env, pid = process.pid) {
+  const parent = /* @__PURE__ */ new Map();
+  for (const line of (await run2("ps", ["-A", "-o", "pid=,ppid="], env)).split("\n")) {
+    const [a2, b2] = line.trim().split(/\s+/).map(Number);
+    if (a2 && b2 !== void 0 && !Number.isNaN(b2)) parent.set(a2, b2);
+  }
+  const out = /* @__PURE__ */ new Set();
+  for (let p2 = pid; p2 && !out.has(p2); p2 = parent.get(p2)) out.add(p2);
+  return out;
+}
+var verified = /* @__PURE__ */ new Map();
+async function rexHere(env, run2, find, pid = process.pid) {
+  const block = env.REX_BLOCK;
+  if (!block?.startsWith("block:")) return void 0;
+  const rex = rexBin(env, find);
+  if (!rex) return void 0;
+  const given = env.REX_SERVER || void 0;
+  const key4 = `${given ?? ""}\0${block}\0${pid}`;
+  let server = verified.get(key4);
+  if (server === null) return void 0;
+  if (server === void 0) {
+    let endpoint;
+    try {
+      endpoint = await rexEndpoint(run2, rex, env, given);
+    } catch {
+      return void 0;
+    }
+    let child;
+    try {
+      child = await rexChild(run2, rex, env, endpoint, block);
+    } catch (e) {
+      if (!/not found/i.test(e.message)) throw e;
+      verified.set(key4, null);
+      return void 0;
+    }
+    if (!child.pid || !(await ancestry(run2, env, pid)).has(child.pid)) {
+      verified.set(key4, null);
+      return void 0;
+    }
+    verified.set(key4, endpoint);
+    server = endpoint;
+  }
+  const at3 = await rexWhere(run2, rex, env, server, block);
+  if (!at3) verified.set(key4, null);
+  return at3 && { server, ...at3 };
+}
+function envArgs(env) {
+  return Object.entries(env).flatMap(([k2, v2]) => ["--env", `${k2}=${v2}`]);
+}
+async function rexNewTab(run2, rex, env, server, near, o2) {
+  const made = json(
+    await run2(rex, [...rexServer(server), "window", "new", "-s", near, "--shell=none", "--focus=false", "-c", o2.cwd, ...envArgs({ ...o2.env, REX_SERVER: server }), "--json", "--", ...o2.command], env)
+  );
+  const block = made.block_ids?.[0];
+  if (!block) throw new Error("Rex did not say which block it opened");
+  if (o2.name && made.window_id) await run2(rex, [...rexServer(server), "window", "rename", "--", made.window_id, o2.name], env);
+  return block;
+}
+async function rexBackground(run2, rex, env, named2, o2) {
+  const server = await rexEndpoint(run2, rex, env, named2);
+  const { sessions = [] } = json(await run2(rex, [...rexServer(server), "ls", "--json"], env));
+  const there = sessions.find((s2) => s2.label === REX_BACKGROUND && s2.session_id);
+  if (there) return { block: await rexNewTab(run2, rex, env, server, there.session_id, o2), server };
+  const made = json(
+    await run2(rex, [...rexServer(server), "new", REX_BACKGROUND, "--shell=none", "-c", o2.cwd, ...o2.name ? [`--window=${o2.name}`] : [], ...envArgs({ ...o2.env, REX_SERVER: server }), "--json", "--", ...o2.command], env)
+  );
+  const block = made.initial_windows?.[0]?.block_ids?.[0];
+  if (!block) throw new Error("Rex did not say which block it opened");
+  return { block, server };
+}
+async function rexStarted(run2, rex, env, server, block, wait) {
+  await wait();
+  let state;
+  try {
+    state = await rexChild(run2, rex, env, server, block);
+  } catch {
+    state = {};
+  }
+  if (state.pid) return;
+  const status = state.exit && state.exit.code >= 0 ? `, with status ${state.exit.code}` : "";
+  throw new Error(`pi closed as soon as it started${status}; start pi by hand in that folder to see why`);
+}
+
+// extension/src/place.ts
+var DETECT_MS = 2e3;
+var MAX_NAME = 128;
+var PLACE_EVENT = "pirc:place";
+function cut(s2) {
+  return typeof s2 === "string" ? cutUtf8(s2.trim(), MAX_NAME) : "";
+}
+function num(n2) {
+  return typeof n2 === "number" && Number.isInteger(n2) && n2 >= 0 && n2 < 2 ** 32 ? n2 : void 0;
+}
+function place(p2) {
+  const v2 = {
+    kind: cut(p2.kind),
+    group: cut(p2.group),
+    window: cut(p2.window),
+    pane: cut(p2.pane),
+    display: cut(p2.display),
+    groupNumber: num(p2.groupNumber),
+    windowNumber: num(p2.windowNumber)
+  };
+  if (!v2.group && !v2.window && !v2.pane && !v2.display) return void 0;
+  return create(PlaceSchema, v2);
+}
+function parseGiven(data) {
+  if (data === null) return null;
+  if (typeof data !== "object" || Array.isArray(data)) throw new Error("pirc:place takes an object, or null");
+  return place(data);
+}
+function run(cmd, args, env) {
+  return new Promise((resolve2, reject) => {
+    execFile(cmd, args, { env, timeout: DETECT_MS, encoding: "utf8" }, (err, out) => err ? reject(err) : resolve2(out));
+  });
+}
+async function tmuxPlace(env) {
+  const pane = env.TMUX_PANE;
+  if (!env.TMUX || !pane) return void 0;
+  const out = await run("tmux", ["display-message", "-p", "-t", pane, "#{session_name}	#{window_index}	#{window_name}"], env);
+  const [group, windowNumber, window2] = out.replace(/\n$/, "").split("	");
+  return place({ kind: "tmux", group, window: window2, windowNumber: Number(windowNumber) });
+}
+function herdrSession(path2) {
+  const open = /* @__PURE__ */ new Set();
+  let n2 = 0;
+  let closed = false;
+  return {
+    ask(method, params) {
+      const id = `pirc-${++n2}`;
+      return new Promise((resolve2, reject) => {
+        if (closed) return reject(new Error("herdr did not answer in time"));
+        const socket = createConnection(path2);
+        open.add(socket);
+        let buf = "";
+        let done = false;
+        const finish = (err, result) => {
+          if (done) return;
+          done = true;
+          open.delete(socket);
+          socket.destroy();
+          if (err) reject(err);
+          else resolve2(result);
+        };
+        socket.setEncoding("utf8");
+        socket.on("data", (d2) => {
+          buf += d2;
+          let i2;
+          while ((i2 = buf.indexOf("\n")) >= 0) {
+            const line = buf.slice(0, i2);
+            buf = buf.slice(i2 + 1);
+            let m2;
+            try {
+              m2 = JSON.parse(line);
+            } catch {
+              continue;
+            }
+            if (m2.id !== id) continue;
+            if (m2.result) finish(void 0, m2.result);
+            else finish(new Error(`herdr: ${m2.error?.message ?? "no result"}`));
+          }
+        });
+        socket.on("error", (e) => finish(new Error(`herdr: ${e.message}`)));
+        socket.on("close", () => finish(new Error(closed ? "herdr did not answer in time" : "herdr closed the connection")));
+        socket.write(`${JSON.stringify({ id, method, params })}
+`);
+      });
+    },
+    close() {
+      closed = true;
+      for (const s2 of open) s2.destroy();
+    }
+  };
+}
+function herdrPane(env) {
+  const path2 = env.HERDR_SOCKET_PATH;
+  const paneId = env.HERDR_PANE_ID;
+  if (env.HERDR_ENV !== "1" || !path2 || !paneId) return void 0;
+  return { socket: process.platform === "win32" ? `\\\\.\\pipe\\${path2}` : path2, paneId };
+}
+async function herdrPlace(env) {
+  const at3 = herdrPane(env);
+  if (!at3) return void 0;
+  const paneId = at3.paneId;
+  const h2 = herdrSession(at3.socket);
+  const timer = setTimeout(() => h2.close(), DETECT_MS);
+  try {
+    const { pane } = await h2.ask("pane.current", { caller_pane_id: paneId });
+    if (!pane?.workspace_id || !pane.tab_id) return void 0;
+    const [{ workspace }, { tab }] = await Promise.all([
+      h2.ask("workspace.get", { workspace_id: pane.workspace_id }),
+      h2.ask("tab.get", { tab_id: pane.tab_id })
+    ]);
+    return place({
+      kind: "herdr",
+      group: workspace?.label,
+      groupNumber: workspace?.number,
+      window: tab?.label,
+      windowNumber: tab?.number,
+      pane: pane.label
+    });
+  } finally {
+    clearTimeout(timer);
+    h2.close();
+  }
+}
+function rexPlace(at3) {
+  return place({ kind: "rex", group: at3.session, window: at3.window, windowNumber: at3.windowNumber, pane: at3.pane });
+}
+async function detectPlace(env = process.env, seen) {
+  const rex = await rexHere(env, run);
+  seen?.(rex);
+  return (rex && rexPlace(rex)) ?? await herdrPlace(env) ?? await tmuxPlace(env);
+}
+var PlaceTracker = class {
+  constructor(onChange, onError, detect = () => detectPlace()) {
+    this.onChange = onChange;
+    this.onError = onError;
+    this.detect = detect;
+  }
+  onChange;
+  onError;
+  detect;
+  detected;
+  // Given by another extension: replaces detection until null hands back.
+  given;
+  checking;
+  again = false;
+  get current() {
+    return this.given ? this.given.place : this.detected;
+  }
+  // From the pirc:place event.
+  give(data) {
+    const before2 = key2(this.current);
+    const p2 = parseGiven(data);
+    this.given = p2 === null ? void 0 : { place: p2 };
+    if (key2(this.current) !== before2) this.onChange();
+    if (p2 === null) void this.refresh();
+  }
+  // Checks again; concurrent calls share one check, and a call during one
+  // runs another after it.
+  refresh() {
+    if (this.given) return Promise.resolve();
+    if (this.checking) {
+      this.again = true;
+      return this.checking;
+    }
+    this.checking = (async () => {
+      do {
+        this.again = false;
+        let p2;
+        try {
+          p2 = await this.detect();
+        } catch (e) {
+          this.onError(e);
+          continue;
+        }
+        if (this.given) return;
+        if (key2(p2) !== key2(this.detected)) {
+          this.detected = p2;
+          this.onChange();
+        }
+      } while (this.again);
+    })().finally(() => this.checking = void 0);
+    return this.checking;
+  }
+};
+function key2(p2) {
+  return p2 ? JSON.stringify([p2.kind, p2.group, p2.groupNumber, p2.window, p2.windowNumber, p2.pane, p2.display]) : "";
+}
+
+// extension/src/launch.ts
+var LAUNCH_MS = 5e3;
+var STARTED_MS = 2e3;
+var LAUNCH_ENV = "PIRC_LAUNCH";
+var LAUNCHER_EVENT = "pirc:launcher";
+function parseLauncher(data) {
+  if (data === null) return null;
+  if (data === false) return void 0;
+  const l2 = data;
+  if (typeof l2?.name !== "string" || !l2.name.trim() || typeof l2.launch !== "function") {
+    throw new Error("pirc:launcher takes { name, label?, description?, launch({ cwd, command, env, name }) }, false, or null");
+  }
+  const launch = l2.launch.bind(l2);
+  const text = (v2, max) => typeof v2 === "string" && v2.trim() ? v2.replace(/[\p{Cc}\s]+/gu, " ").trim().slice(0, max) : void 0;
+  return { name: l2.name.trim().slice(0, 64), label: text(l2.label, 64), description: text(l2.description, 120), launch: async (o2) => void await launch(o2) };
+}
+function piCommand(argv = process.argv, execPath = process.execPath) {
+  const entry = argv[1];
+  return entry && existsSync2(entry) ? [execPath, entry] : ["pi"];
+}
+function runsPi(command, env) {
+  return new Promise(
+    (resolve2) => execFile2(
+      command[0],
+      [...command.slice(1), "--version"],
+      { env, timeout: LAUNCH_MS, encoding: "utf8" },
+      (err, _out, stderr) => resolve2(err ? (stderr.trim().split("\n")[0] || err.message).slice(0, 300) : void 0)
+    )
+  );
+}
+function onPath(name, path2 = "") {
+  for (const dir of path2.split(":")) {
+    if (!dir.startsWith("/")) continue;
+    const file = join8(dir, name);
+    try {
+      accessSync2(file, constants2.X_OK);
+      if (statSync2(file).isFile()) return file;
+    } catch {
+    }
+  }
+  return void 0;
+}
+async function runnable(command, env = process.env, check = runsPi) {
+  const [runtime, entry, ...rest] = command;
+  const tries = [command];
+  if (runtime && entry && !rest.length) {
+    const named2 = onPath(basename2(runtime), env.PATH);
+    if (named2 && named2 !== runtime) tries.push([named2, entry]);
+    tries.push([entry]);
+  }
+  const pi = onPath("pi", env.PATH);
+  if (pi) tries.push([pi]);
+  let why;
+  const seen = /* @__PURE__ */ new Set();
+  for (const t2 of tries) {
+    const key4 = t2.join("\0");
+    if (seen.has(key4)) continue;
+    seen.add(key4);
+    const problem = await check(t2, env);
+    if (problem === void 0) return t2;
+    why ??= problem;
+  }
+  throw new Error(`pi does not start here: ${why}`);
+}
+function launchEnv(env, launchId) {
+  const out = {};
+  for (const [k2, v2] of Object.entries(env)) {
+    if (v2 === void 0 || !(/^(PI|PIRC)_/.test(k2) || k2 === "REX_SERVER") || k2 === "PIRC_TOKEN" || k2 === LAUNCH_ENV || k2 === "PI_CODING_AGENT") continue;
+    out[k2] = v2;
+  }
+  out[LAUNCH_ENV] = launchId;
+  return out;
+}
+function launchFolder(cwd, home = homedir2()) {
+  const given = cwd.trim();
+  if (!given) return { problem: "no folder given" };
+  const path2 = given === "~" ? home : given.startsWith("~/") ? join8(home, given.slice(2)) : given;
+  if (!path2.startsWith("/")) return { problem: `not a full path: ${given}` };
+  try {
+    if (!statSync2(path2).isDirectory()) return { problem: `not a folder: ${path2}` };
+  } catch {
+    return { problem: `no such folder: ${path2}` };
+  }
+  return { path: path2 };
+}
+function launcherDescription(l2, place2) {
+  if (l2.description) return l2.description;
+  if (place2?.group && l2.name === "rex") return `a tab in Rex session ${place2.group}`;
+  if (place2?.group && l2.name === "tmux") return `a window in tmux session ${place2.group}`;
+  if (place2?.group && l2.name === "herdr") return `a tab in herdr workspace ${place2.group}`;
+  return "";
+}
+function launchName(name) {
+  return name.replace(/[\p{Cc}\s]+/gu, " ").trim().slice(0, 64);
+}
+function tmuxLauncher(env, exec2 = run, wait = (ms2) => new Promise((r2) => setTimeout(r2, ms2))) {
+  const pane = env.TMUX_PANE;
+  if (!env.TMUX || !pane) return void 0;
+  return {
+    name: "tmux",
+    label: "new tmux window",
+    async launch({ cwd, command, env: extra, name }) {
+      const window2 = (await exec2("tmux", ["display-message", "-p", "-t", pane, "#{window_id}"], env)).trim();
+      if (!window2) throw new Error("tmux did not say which window pi is in");
+      const vars2 = Object.entries(extra).flatMap(([k2, v2]) => ["-e", `${k2}=${v2}`]);
+      const named2 = name ? ["-n", name.replaceAll("#", "##")] : [];
+      const opened = (await exec2("tmux", ["new-window", "-d", "-a", "-P", "-F", "#{pane_id}", "-t", window2, ...named2, "-c", cwd.replaceAll("#", "##"), ...vars2, "--", ...command], env)).trim();
+      if (!opened) return;
+      await wait(STARTED_MS);
+      let dead;
+      try {
+        const [id, ...rest] = (await exec2("tmux", ["display-message", "-p", "-t", opened, "#{pane_id} #{pane_dead} #{pane_dead_status}"], env)).trim().split(" ");
+        dead = id === opened ? rest.join(" ") : "1";
+      } catch {
+        dead = "1";
+      }
+      if (dead.startsWith("1")) {
+        const status = dead.split(" ")[1];
+        throw new Error(`pi closed as soon as it started${status ? `, with status ${status}` : ""}; start pi by hand in that folder to see why`);
+      }
+    }
+  };
+}
+function herdrLauncher(env, connect2 = herdrSession) {
+  const at3 = herdrPane(env);
+  if (!at3) return void 0;
+  return {
+    name: "herdr",
+    label: "new herdr tab",
+    async launch({ cwd, command, env: extra, name }) {
+      const h2 = connect2(at3.socket);
+      const timer = setTimeout(() => h2.close(), LAUNCH_MS);
+      try {
+        const { pane } = await h2.ask("pane.current", { caller_pane_id: at3.paneId });
+        if (!pane?.workspace_id) throw new Error("herdr did not say which workspace pi is in");
+        await h2.ask("layout.apply", { workspace_id: pane.workspace_id, ...name ? { tab_label: name } : {}, focus: false, root: { type: "pane", cwd, command, env: extra } });
+      } finally {
+        clearTimeout(timer);
+        h2.close();
+      }
+    }
+  };
+}
+var runLaunch = (cmd, args, env) => new Promise(
+  (resolve2, reject) => execFile2(cmd, args, { env, timeout: LAUNCH_MS, encoding: "utf8" }, (err, out, stderr) => err ? reject(new Error((stderr || err.message).trim().split("\n")[0])) : resolve2(out))
+);
+function rexLauncher(env, at3, exec2 = runLaunch, wait = (ms2) => new Promise((r2) => setTimeout(r2, ms2)), here = rexHere) {
+  if (!at3) return void 0;
+  return {
+    name: "rex",
+    label: "new Rex tab",
+    async launch({ cwd, command, env: extra, name }) {
+      const now = await here(env, exec2);
+      if (!now) throw new Error("pi's Rex block has gone");
+      const rex = rexBin(env);
+      if (!rex) throw new Error("Rex's command is not on pi's PATH");
+      const block = await rexNewTab(exec2, rex, env, now.server, now.block, { cwd, command, env: extra, name });
+      await rexStarted(exec2, rex, env, now.server, block, () => wait(STARTED_MS));
+    }
+  };
+}
+function builtInLauncher(env = process.env, rex) {
+  return rexLauncher(env, rex) ?? herdrLauncher(env) ?? tmuxLauncher(env);
+}
+var LauncherChoice = class {
+  // builtIn: the built-in one now, as where pi runs is found.
+  constructor(onChange, builtIn = () => builtInLauncher()) {
+    this.onChange = onChange;
+    this.builtIn = builtIn;
+  }
+  onChange;
+  builtIn;
+  given;
+  get current() {
+    return this.given ? this.given.launcher : this.builtIn();
+  }
+  // From the pirc:launcher event.
+  give(data) {
+    const before2 = this.current?.name ?? "";
+    const l2 = parseLauncher(data);
+    this.given = l2 === null ? void 0 : { launcher: l2 };
+    if ((this.current?.name ?? "") !== before2) this.onChange();
+  }
+};
+
+// extension/src/live.ts
+var MUTED_ENTRY = "pirc:muted";
+var ORIGIN = {
+  startup: 1 /* STARTUP */,
+  reload: 5 /* RELOAD */,
+  new: 2 /* NEW */,
+  resume: 3 /* RESUME */,
+  fork: 4 /* FORK */
+};
+var DELTA_MS = 50;
+var PROGRESS_MS = 250;
+var PROMPT_ECHO_MS = 10 * 6e4;
+var CONFIRM_MS = 3e4;
+var STOP_COMING_MS = 5e3;
+var NOTES_KEPT = 200;
+var NOTE_TEXT_MAX = 2e3;
+var LEVEL2 = { info: 1 /* INFO */, warning: 2 /* WARNING */, error: 3 /* ERROR */ };
+var STOP_DELAY_MS = 300;
+var PERSIST_MS = 2e3;
+var SHOWN = /* @__PURE__ */ new Set(["user", "assistant", "toolResult"]);
+var cancelled = (what) => (r2) => r2.cancelled ? `another extension cancelled the ${what}` : void 0;
+var SESSION_COMMANDS = {
+  new: {
+    name: "pirc:new",
+    description: "PiRC: start a new session (used by PiRC's clients)",
+    reason: "new",
+    timeout: "pi did not start a new session",
+    run: async (_args, ctx) => cancelled("new session")(await ctx.newSession())
+  },
+  // Before a user message, its entry ID the argument.
+  fork: {
+    name: "pirc:fork",
+    description: "PiRC: fork before a user message (used by PiRC's clients)",
+    reason: "fork",
+    timeout: "pi did not fork the session",
+    run: async (id, ctx) => forkProblem(ctx, id, "before") ?? cancelled("fork")(await ctx.fork(id))
+  },
+  clone: {
+    name: "pirc:clone",
+    description: "PiRC: clone the session as it is (used by PiRC's clients)",
+    reason: "fork",
+    timeout: "pi did not clone the session",
+    run: async (_args, ctx) => {
+      const leaf = ctx.sessionManager.getLeafId() ?? "";
+      return forkProblem(ctx, leaf, "at") ?? cancelled("clone")(await ctx.fork(leaf, { position: "at" }));
+    }
+  },
+  // A saved session, its file the argument.
+  resume: {
+    name: "pirc:resume",
+    description: "PiRC: resume a saved session (used by PiRC's clients)",
+    reason: "resume",
+    timeout: "pi did not resume the session",
+    run: async (path2, ctx) => await resumeProblem(ctx, path2) ?? cancelled("resume")(await ctx.switchSession(path2))
+  },
+  // To an entry, its ID the argument, then "summarize" to summarise the
+  // branch left first.
+  tree: {
+    name: "pirc:tree",
+    description: "PiRC: move in the session tree (used by PiRC's clients)",
+    timeout: "pi did not move in the session tree",
+    run: async (args, ctx) => {
+      const [id, summarize] = args.split(" ");
+      return treeProblem(ctx, id) ?? cancelled("move in the session tree")(await ctx.navigateTree(id, { summarize: summarize === "summarize" }));
+    }
+  },
+  reload: {
+    name: "pirc:reload",
+    description: "PiRC: reload pi's resources (used by PiRC's clients)",
+    reason: "reload",
+    timeout: "pi did not reload",
+    run: async (_args, ctx) => {
+      await ctx.reload();
+      return void 0;
+    }
+  }
+};
+var reasonOf = (which) => SESSION_COMMANDS[which].reason;
+var REQUESTS = {
+  prompt: "change",
+  abort: "change",
+  setModel: "change",
+  setThinkingLevel: "change",
+  compact: "change",
+  newSession: "change",
+  fork: "change",
+  clone: "change",
+  resume: "change",
+  reload: "change",
+  navigateTree: "change",
+  rename: "change",
+  stop: "change",
+  launch: "change",
+  answer: "change",
+  // Never answered: the host takes it (attachments.ts).
+  attachmentChunk: "question",
+  historyRequest: "question",
+  listModels: "question",
+  statsRequest: "question",
+  listCommands: "question",
+  listPastSessions: "question",
+  listTree: "question",
+  checkFolder: "question",
+  setMuted: "change"
+};
+var LAUNCHER_REQUESTS = ["launch", "checkFolder", "listPastSessions"];
+function forkProblem(ctx, id, position) {
+  const sm = ctx.sessionManager;
+  const e = id ? sm.getEntry(id) : void 0;
+  if (!e) return position === "at" ? "nothing to clone yet" : "no such entry in this session";
+  if (position === "before" && !(e.type === "message" && e.message.role === "user")) return "not a user message of this session";
+  const target = position === "at" ? e.id : e.parentId;
+  const file = sm.getSessionFile();
+  if (target && file && !existsSync3(file)) return "pi has not saved this session yet: it has no reply to keep";
+  return void 0;
+}
+function treeProblem(ctx, id) {
+  return id && ctx.sessionManager.getEntry(id) ? void 0 : "no such entry in this session";
+}
+async function pastSessions(ctx, allFolders) {
+  const sm = ctx.sessionManager;
+  const pi = sm.constructor;
+  if (typeof pi.list !== "function" || typeof pi.listAll !== "function") throw new Error("this pi gives no way to list its sessions");
+  const dir = sm.getSessionDir();
+  if (!allFolders) return pi.list(sm.getCwd(), dir);
+  return sm.usesDefaultSessionDir?.() === false ? pi.listAll(dir) : pi.listAll();
+}
+async function resumeProblem(ctx, path2) {
+  if (!path2) return "no session given";
+  if (path2 === ctx.sessionManager.getSessionFile()) return "pi has this session open already";
+  const find = async (all) => (await pastSessions(ctx, all)).find((s2) => s2.path === path2);
+  const info = await find(false) ?? await find(true);
+  if (!info) return "pi has no such saved session";
+  if (info.cwd && !existsSync3(info.cwd)) return `its folder no longer exists: ${info.cwd}`;
+  return void 0;
+}
+var BUILTIN_COMMANDS = /* @__PURE__ */ new Set([
+  "settings",
+  "model",
+  "tree",
+  "thinking",
+  "scoped-models",
+  "export",
+  "import",
+  "share",
+  "bug",
+  "copy",
+  "name",
+  "session",
+  "changelog",
+  "hotkeys",
+  "fork",
+  "clone",
+  "trust",
+  "login",
+  "logout",
+  "new",
+  "compact",
+  "resume",
+  "reload",
+  "quit"
+]);
+var ACTION_FOR = {
+  model: "set model",
+  thinking: "set thinking level",
+  name: "rename",
+  new: "new session",
+  fork: "fork",
+  clone: "clone",
+  resume: "resume",
+  reload: "reload",
+  compact: "compact",
+  session: "stats"
+};
+function commandName(text) {
+  return text.startsWith("/") ? text.slice(1).split(/\s/, 1)[0] : void 0;
+}
+var isPircCommand = (name) => name === "pirc" || name.startsWith("pirc:");
+function refusedCommand(name) {
+  if (isPircCommand(name)) return `/${name} is PiRC's own command; it runs only in pi's terminal`;
+  if (!BUILTIN_COMMANDS.has(name)) return void 0;
+  const action = ACTION_FOR[name];
+  return `pi's /${name} runs only in its terminal` + (action ? `; use the ${action} action` : "");
+}
+var SOURCE = {
+  extension: 1 /* EXTENSION */,
+  prompt: 2 /* PROMPT */,
+  skill: 3 /* SKILL */
+};
+var Live = class {
+  constructor(pi, ctx, sink, hostKey, instanceId, reason, replaces, versions, seq = 0n, notice = { notice: void 0, pushed: 0n }) {
+    this.pi = pi;
+    this.ctx = ctx;
+    this.sink = sink;
+    this.hostKey = hostKey;
+    this.instanceId = instanceId;
+    this.replaces = replaces;
+    this.versions = versions;
+    this.seq = seq;
+    this.notice = notice;
+    this.seenQuestions = new Set(sink.questions().map((q2) => q2.id));
+    this.sessionId = ctx.sessionManager.getSessionId();
+    this.origin = ORIGIN[reason] ?? 0 /* UNSPECIFIED */;
+    const branch2 = ctx.sessionManager.getBranch();
+    this.turnId = lastTurnId(branch2);
+    this.firstPrompt = firstPrompt(branch2);
+    this.latest = latestOf(branch2);
+    this.working = !ctx.isIdle();
+  }
+  pi;
+  ctx;
+  sink;
+  hostKey;
+  instanceId;
+  replaces;
+  versions;
+  sessionId;
+  origin;
+  seq;
+  working = false;
+  compacting = false;
+  unconfirmed = [];
+  // pi refuses prompts while it compacts; as its terminal does with what is
+  // typed meanwhile, these wait, in order, until it has finished.
+  held = [];
+  releasing;
+  // Sent the first to an idle pi: the rest wait for its run to start, or
+  // for as long as a prompt may take to, not counting a compaction first.
+  starting = false;
+  // A prompt has come in (pi's input) and its run has not started: a
+  // question asked now (in before_agent_start) holds that run up.
+  runComing = false;
+  // Notifications shown in pi's terminal: those sent, for History; and
+  // they and extensions' messages waiting for the items before them
+  // (resolvePending), a notification to be kept.
+  notes = [];
+  waiting = [];
+  // Until when the run coming is to be stopped as it starts: a dismissed
+  // question held it up (the answer case below).
+  stopComing = 0;
+  startTimer;
+  // A Compact being run, answered when pi finishes it.
+  compaction;
+  // A NewSession, Fork, Clone, Resume, Reload or NavigateTree under way
+  // (SESSION_COMMANDS), answered when pi shuts this session down for its
+  // command's reason, or for NavigateTree when its command has run. While
+  // pi summarises the branch it leaves, the session is compacting.
+  replacement;
+  turnId;
+  firstPrompt;
+  // The latest message, for the list (session.proto, LatestMessage).
+  latest;
+  pending = [];
+  pendingTimer;
+  assistantId = "";
+  delta;
+  deltaTimer;
+  progress = /* @__PURE__ */ new Map();
+  // When each running tool started, then how long it took, for a pi that
+  // does not record it on the result (pi's agent core before 1.4).
+  toolStarts = /* @__PURE__ */ new Map();
+  toolTook = /* @__PURE__ */ new Map();
+  prompts = [];
+  disposed = false;
+  // The announcement onAnnouncementChanged is sending, for the sink to send
+  // as it is rather than build again.
+  building;
+  // The run's last reply, for the notice when it ends.
+  reply;
+  // The questions seen showing, so that only a new one raises a notice.
+  seenQuestions;
+  notice;
+  // The same session after a reload, with pi's new objects.
+  rebind(pi, ctx) {
+    this.pi = pi;
+    this.ctx = ctx;
+  }
+  get lastSeq() {
+    return this.seq;
+  }
+  get ref() {
+    return { hostKey: this.hostKey(), sessionId: this.sessionId, instanceId: this.instanceId };
+  }
+  announcement() {
+    const sm = this.ctx.sessionManager;
+    const model = this.ctx.model;
+    const started = sm.getHeader()?.timestamp;
+    const launcher = this.sink.launcher();
+    const place2 = this.sink.place();
+    return create(SessionAnnouncementSchema, {
+      name: this.pi.getSessionName() ?? "",
+      cwd: this.ctx.cwd,
+      hostname: hostname2(),
+      model: model && modelRef(model),
+      thinkingLevel: thinkingLevel(this.pi.getThinkingLevel()) ?? 0 /* UNSPECIFIED */,
+      working: this.working,
+      compacting: this.compacting,
+      startedAt: started ? atIso(started) : void 0,
+      replacesSessionId: this.replaces,
+      origin: this.origin,
+      piVersion: this.versions.pi,
+      extensionVersion: this.versions.extension,
+      place: place2,
+      firstPrompt: this.firstPrompt,
+      latestMessage: this.latest,
+      requests: (this.sink.startsAgents ? LAUNCHER_REQUESTS : Object.keys(REQUESTS)).map(requestName),
+      startsAgents: this.sink.startsAgents,
+      launcher: launcher && !launcher.unavailable ? launcher.name : "",
+      launcherLabel: launcher && !launcher.unavailable ? launcher.label ?? launcher.name : "",
+      launcherDescription: launcher && !launcher.unavailable ? launcherDescription(launcher, place2) : "",
+      launcherUnavailable: launcher?.unavailable ?? "",
+      updateAvailable: this.sink.updateAvailable(),
+      notificationsMuted: this.muted(),
+      launchId: this.sink.launchId,
+      questions: this.sink.questions(),
+      notice: this.notice.notice,
+      ...this.usage()
+    });
+  }
+  // Whether the person muted the session's notifications: the latest
+  // SetMuted kept in its file, so that a reload or a resume keeps it.
+  muted() {
+    if (this.sink.startsAgents) return false;
+    const entries = this.ctx.sessionManager.getEntries();
+    for (let i2 = entries.length - 1; i2 >= 0; i2--) {
+      const e = entries[i2];
+      if (e.type === "custom" && e.customType === MUTED_ENTRY) return e.data?.muted === true;
+    }
+    return false;
+  }
+  // What the session has cost and how full its context is, as Stats has
+  // them.
+  usage() {
+    const usage = this.ctx.getContextUsage();
+    return {
+      cost: sessionTotals(this.ctx.sessionManager.getEntries()).cost,
+      contextTokens: usage && usage.tokens !== null ? count(usage.tokens) : void 0,
+      contextWindow: count(usage?.contextWindow ?? this.ctx.model?.contextWindow)
+    };
+  }
+  announcementBytes() {
+    return toBinary(SessionAnnouncementSchema, this.building ?? this.announcement());
+  }
+  dispose() {
+    this.disposed = true;
+    clearTimeout(this.pendingTimer);
+    clearTimeout(this.deltaTimer);
+    for (const p2 of this.progress.values()) clearTimeout(p2.timer);
+    clearImmediate(this.releasing);
+    clearTimeout(this.startTimer);
+    this.held = [];
+    for (const u2 of this.unconfirmed.splice(0)) {
+      clearTimeout(u2.timer);
+      u2.respond(errorReply(u2.requestId, 7 /* SESSION_GONE */, "the session ended before the prompt ran"));
+    }
+    this.compaction?.respond(errorReply("", 7 /* SESSION_GONE */, "the session ended before the compaction finished"));
+    this.compaction = void 0;
+    if (this.replacement) {
+      clearTimeout(this.replacement.timer);
+      this.replacement.respond(errorReply("", 7 /* SESSION_GONE */, "the session ended other than by the replacement asked for"));
+      this.replacement = void 0;
+    }
+  }
+  // pi is shutting this session down; a replacement waiting for that is
+  // answered now, before the session's end goes out.
+  onShutdown(reason) {
+    const r2 = this.replacement;
+    if (!r2 || reason !== reasonOf(r2.which)) return;
+    this.endReplacement();
+    r2.respond(accepted(""));
+  }
+  // One of SESSION_COMMANDS is running: one that keeps the session is
+  // answered when it has run, however long that takes (a summary).
+  onCommandStart(which) {
+    const r2 = this.replacement;
+    if (r2?.which === which && !reasonOf(which)) clearTimeout(r2.timer);
+  }
+  // One of SESSION_COMMANDS has run, failing (it was cancelled, or failed)
+  // if failed says why.
+  onCommandRan(which, failed) {
+    const r2 = this.replacement;
+    if (r2?.which !== which || !failed && reasonOf(which)) return;
+    this.endReplacement();
+    r2.respond(failed ? errorReply("", 13 /* PI_FAILED */, failed) : accepted(""));
+  }
+  endReplacement() {
+    const r2 = this.replacement;
+    if (!r2) return;
+    this.replacement = void 0;
+    clearTimeout(r2.timer);
+    if (r2.summarizing) this.onCompactEnd();
+  }
+  // The session moved in its tree, at a client's request or at pi's
+  // terminal: clients ask for the conversation again.
+  onTree(leafId) {
+    this.catchUp();
+    const branch2 = this.ctx.sessionManager.getBranch();
+    this.turnId = lastTurnId(branch2);
+    this.latest = latestOf(branch2);
+    this.emit({ case: "branchChanged", value: { leafId: leafId ?? "" } });
+    if (!this.replacement?.summarizing) this.onAnnouncementChanged();
+  }
+  // Runs a timer's work, keeping its errors from pi.
+  guard(where, fn) {
+    return () => {
+      if (this.disposed) return;
+      try {
+        fn();
+      } catch (e) {
+        this.sink.fail(where, e);
+      }
+    };
+  }
+  // --- Events from pi -------------------------------------------------
+  emit(body) {
+    if (body.case !== "assistantDelta") this.flushDelta();
+    this.seq++;
+    this.sink.broadcast(this, create(SessionMessageSchema, {
+      body: { case: "event", value: { seq: this.seq, at: timestampFromDate(/* @__PURE__ */ new Date()), body } }
+    }));
+  }
+  emitItem(item) {
+    this.emit({ case: "item", value: fitItem(item, this.sink.maxPayloadBytes() - 256) });
+  }
+  // Called first thing on every event: the messages that ended before it
+  // are persisted by now (pi persists after its extension handlers return,
+  // and awaits each event before the next), so their entries are known.
+  catchUp() {
+    this.resolvePending();
+  }
+  findEntry(message) {
+    const entries = this.ctx.sessionManager.getEntries();
+    for (let i2 = entries.length - 1, n2 = 0; i2 >= 0 && n2 < 200; i2--, n2++) {
+      const e = entries[i2];
+      if (e.type === "message" && e.message === message) return e;
+    }
+    return void 0;
+  }
+  // Sends the finished messages in order once pi has persisted each; one
+  // still not persisted after PERSIST_MS goes without an entry ID.
+  resolvePending() {
+    const now = Date.now();
+    let replied = false;
+    let wrote = false;
+    while (this.pending.length > 0) {
+      const p2 = this.pending[0];
+      const entry = this.findEntry(p2.message);
+      const entryId = entry?.id;
+      if (entryId === void 0 && now - p2.since < PERSIST_MS) break;
+      if (p2.shrinking && !shrinkingDone(p2.shrinking) && now - p2.since < SHRINK_WAIT_MS) break;
+      this.pending.shift();
+      if (p2.message.role === "assistant") replied = true;
+      const at3 = entry ? atIso(entry.timestamp) : atMs(p2.message.timestamp);
+      const latest = latestMessage(p2.message, at3);
+      if (latest) {
+        this.latest = latest;
+        if (p2.message.role === "user") wrote = true;
+      }
+      if (p2.message.role === "user" && entryId) this.turnId = entryId;
+      if (p2.message.role === "user" && !this.firstPrompt) {
+        this.firstPrompt = firstLine(promptText(textOf(p2.message.content)));
+        if (this.firstPrompt) this.onAnnouncementChanged();
+      }
+      const m2 = p2.took !== void 0 && p2.message.durationMs === void 0 ? { ...p2.message, durationMs: p2.took } : p2.message;
+      for (const item of messageItems(m2, { entryId: entryId ?? "", turnId: this.turnId, at: at3 }, p2)) {
+        this.emitItem(item);
+      }
+      if (p2.requestId && entryId && photosOf(p2.message).length > 0) {
+        this.pi.appendEntry(PHOTO_ENTRY, { message: entryId });
+      }
+    }
+    clearTimeout(this.pendingTimer);
+    this.pendingTimer = void 0;
+    if ((replied || wrote) && !this.disposed) this.onAnnouncementChanged();
+    if (this.pending.length === 0) for (const w2 of this.waiting.splice(0)) w2.note ? this.sendNote(w2.item) : this.emitItem(w2.item);
+    if (this.pending.length > 0 && !this.disposed) this.waitForPending();
+  }
+  // The last message of a run has no next event to resolve it: look again
+  // shortly.
+  waitForPending() {
+    this.pendingTimer = setTimeout(this.guard("pending", () => {
+      this.pendingTimer = void 0;
+      this.resolvePending();
+    }), 10);
+  }
+  onMessageStart(m2) {
+    this.catchUp();
+    if (m2.role === "assistant") {
+      this.assistantId = "m-" + randomBytes3(8).toString("hex");
+    }
+  }
+  onMessageUpdate(e) {
+    this.catchUp();
+    const ev = e.assistantMessageEvent;
+    if (ev.type !== "text_delta" && ev.type !== "thinking_delta") return;
+    const kind = ev.type === "text_delta" ? "text" : "thinking";
+    const d2 = this.delta;
+    if (d2 && d2.messageId === this.assistantId && d2.index === ev.contentIndex && d2.kind === kind) {
+      d2.text += ev.delta;
+      return;
+    }
+    this.flushDelta();
+    this.delta = { messageId: this.assistantId, turnId: this.turnId, index: ev.contentIndex, kind, text: ev.delta };
+    this.deltaTimer = setTimeout(this.guard("delta", () => this.flushDelta()), DELTA_MS);
+  }
+  flushDelta() {
+    clearTimeout(this.deltaTimer);
+    this.deltaTimer = void 0;
+    const d2 = this.delta;
+    if (!d2) return;
+    this.delta = void 0;
+    this.emit({
+      case: "assistantDelta",
+      value: { messageId: d2.messageId, turnId: d2.turnId, blockIndex: d2.index, body: { case: d2.kind, value: d2.text } }
+    });
+  }
+  onMessageEnd(m2) {
+    this.catchUp();
+    if (!SHOWN.has(m2.role)) return;
+    const p2 = { message: m2, since: Date.now() };
+    if (m2.role === "toolResult") {
+      p2.took = this.toolTook.get(m2.toolCallId);
+      this.toolTook.delete(m2.toolCallId);
+      const blocks = imageBlocks(m2.content);
+      if (blocks.length > 0) {
+        p2.shrinking = blocks;
+        void shrinkImages(blocks, shareOf(this.sink.maxPayloadBytes() - 1024, blocks.length)).then(this.guard("tool images", () => this.resolvePending()));
+      }
+    }
+    if (m2.role === "user") {
+      p2.requestId = this.matchPrompt(textOf(m2.content), Array.isArray(m2.content) && m2.content.some((c2) => c2.type === "image"));
+      if (p2.requestId) this.confirm((u2) => u2.requestId === p2.requestId);
+      if (p2.requestId) preparePhotos(photosOf(m2));
+    }
+    if (m2.role === "assistant") {
+      p2.messageId = this.assistantId;
+      this.reply = m2;
+    }
+    this.pending.push(p2);
+    if (!this.pendingTimer) this.waitForPending();
+  }
+  onToolUpdate(e) {
+    this.catchUp();
+    if (e.parentToolCallId) return;
+    const text = clip2(textOf(e.partialResult?.content), Math.floor(this.sink.maxPayloadBytes() / 4));
+    let p2 = this.progress.get(e.toolCallId);
+    if (!p2) {
+      p2 = { text, timer: void 0, sentAt: 0 };
+      this.progress.set(e.toolCallId, p2);
+    }
+    p2.text = text;
+    if (p2.timer) return;
+    const send = () => {
+      p2.timer = void 0;
+      p2.sentAt = Date.now();
+      this.emit({ case: "toolProgress", value: { toolCallId: e.toolCallId, turnId: this.turnId, text: p2.text } });
+    };
+    const wait = PROGRESS_MS - (Date.now() - p2.sentAt);
+    if (wait <= 0) send();
+    else p2.timer = setTimeout(this.guard("progress", send), wait);
+  }
+  onToolStart(toolCallId) {
+    this.toolStarts.set(toolCallId, Date.now());
+  }
+  onToolEnd(toolCallId) {
+    this.catchUp();
+    const start2 = this.toolStarts.get(toolCallId);
+    this.toolStarts.delete(toolCallId);
+    if (start2 !== void 0) {
+      if (this.toolTook.size > 100) this.toolTook.clear();
+      this.toolTook.set(toolCallId, Date.now() - start2);
+    }
+    const p2 = this.progress.get(toolCallId);
+    if (p2) clearTimeout(p2.timer);
+    this.progress.delete(toolCallId);
+  }
+  // A notification an extension showed in pi's terminal (ctx.ui.notify),
+  // into the chat where it was shown: after the messages that came before
+  // it, which may still be waiting for pi to save them.
+  onNotify(text, type) {
+    this.catchUp();
+    const item = create(ConversationItemSchema, {
+      turnId: this.turnId,
+      at: timestampFromDate(/* @__PURE__ */ new Date()),
+      body: { case: "notification", value: { id: randomBytes3(8).toString("hex"), level: LEVEL2[type] ?? 1 /* INFO */, text: clip2(text, NOTE_TEXT_MAX) } }
+    });
+    if (this.pending.length > 0 || this.waiting.length > 0) this.waiting.push({ item, note: true });
+    else this.sendNote(item);
+  }
+  // A message another extension put in the conversation (extmessages.ts),
+  // just saved: after the messages before it, as a notification.
+  onExtensionMessage(m2) {
+    this.catchUp();
+    const item = extensionItem(m2, { entryId: m2.id, turnId: this.turnId, at: atIso(m2.timestamp) });
+    if (this.pending.length > 0 || this.waiting.length > 0) this.waiting.push({ item, note: false });
+    else this.emitItem(item);
+  }
+  sendNote(item) {
+    this.notes.push({ after: this.ctx.sessionManager.getLeafId() ?? "", item });
+    if (this.notes.length > NOTES_KEPT) this.notes.splice(0, this.notes.length - NOTES_KEPT);
+    this.emitItem(item);
+  }
+  // Other extensions' widgets or status texts changed (widgets.ts).
+  onExtensionUi() {
+    this.emit({ case: "extensionUi", value: this.sink.extensionUi() });
+  }
+  // pi has taken a prompt in; its run starts after before_agent_start.
+  onInput() {
+    if (!this.working) this.runComing = true;
+  }
+  onWorking(working) {
+    this.catchUp();
+    this.runComing = false;
+    if (working && Date.now() < this.stopComing) this.ctx.abort();
+    this.stopComing = 0;
+    if (working && !this.working) this.reply = void 0;
+    if (!working && this.working) this.raise(turnNotice(this.reply, this.nextNumber()));
+    if (working) {
+      this.confirm((u2, i2) => i2 === 0 && u2.text.startsWith("/"));
+    } else if (!this.compaction) {
+      this.compacting = false;
+    }
+    if (working) {
+      clearTimeout(this.startTimer);
+      this.starting = false;
+    }
+    this.release();
+    if (working === this.working) return;
+    this.working = working;
+    this.emit({ case: "workingChanged", value: { working } });
+    this.onAnnouncementChanged();
+  }
+  onAnnouncementChanged() {
+    const a2 = this.announcement();
+    this.emit({ case: "announcement", value: a2 });
+    this.building = a2;
+    try {
+      this.sink.announce(this);
+    } finally {
+      this.building = void 0;
+    }
+  }
+  // pi refuses prompts while it compacts. A compaction before a prompt's
+  // run (pi compacts first when the context is full) pauses its deadline.
+  onCompactStart() {
+    for (const u2 of this.unconfirmed) clearTimeout(u2.timer);
+    clearTimeout(this.startTimer);
+    if (this.compacting) return;
+    this.compacting = true;
+    this.onAnnouncementChanged();
+  }
+  onCompactEnd() {
+    if (!this.sink.questions().length) for (const u2 of this.unconfirmed) this.armConfirm(u2);
+    if (this.starting) this.armStart();
+    this.release();
+    if (!this.compacting) return;
+    this.compacting = false;
+    this.onAnnouncementChanged();
+  }
+  // A question an extension asks before a prompt's run (in
+  // before_agent_start, say) holds the run up: the prompt's deadline waits
+  // while one is asked.
+  onQuestionsChanged() {
+    const now = this.sink.questions();
+    const fresh = now.filter((q2) => !this.seenQuestions.has(q2.id));
+    this.seenQuestions = new Set(now.map((q2) => q2.id));
+    if (fresh.length > 0) this.raise(questionNotice(fresh[fresh.length - 1], this.nextNumber()));
+    const asking = now.length > 0;
+    for (const u2 of this.unconfirmed) {
+      if (asking) clearTimeout(u2.timer);
+      else if (!this.compacting) this.armConfirm(u2);
+    }
+  }
+  onCompact(entry) {
+    this.catchUp();
+    this.emitItem(compactionItem(entry, this.turnId));
+    this.onCompactEnd();
+  }
+  // --- Requests from clients ------------------------------------------
+  prunePrompts() {
+    const now = Date.now();
+    this.prompts = this.prompts.filter((p2) => now - p2.at < PROMPT_ECHO_MS);
+  }
+  // The request a user message echoes: the same text, or failing that the
+  // oldest prompt it starts with, since pi appends notes to a prompt with
+  // images ("[image resized]"), also to one with no text.
+  matchPrompt(text, images2) {
+    this.prunePrompts();
+    let i2 = this.prompts.findIndex((p2) => p2.text === text);
+    if (i2 < 0) i2 = this.prompts.findIndex((p2) => p2.text === "" ? p2.images && images2 : text.startsWith(p2.text));
+    if (i2 < 0) return void 0;
+    return this.prompts.splice(i2, 1)[0].requestId;
+  }
+  // Sends the held prompts once pi has finished compacting: pi clears its
+  // compaction only after its hooks return, so not before then. An idle pi
+  // starts a run with the first; the rest go once it has, as pi queues
+  // only what comes mid-run.
+  release() {
+    if (this.held.length === 0 || this.releasing || this.starting) return;
+    this.releasing = setImmediate(this.guard("release", () => {
+      this.releasing = void 0;
+      while (this.held.length > 0 && !this.compacting && !this.starting && !this.disposed) {
+        const idle = this.ctx.isIdle();
+        const h2 = this.held.shift();
+        this.prunePrompts();
+        this.prompts.push({ requestId: h2.requestId, text: h2.text, images: h2.images, at: Date.now() });
+        this.pi.sendUserMessage(h2.content, { deliverAs: h2.deliverAs, expandPromptTemplates: true });
+        if (idle) {
+          this.starting = true;
+          this.armStart();
+        }
+      }
+    }));
+  }
+  armStart() {
+    clearTimeout(this.startTimer);
+    this.startTimer = setTimeout(this.guard("start", () => {
+      this.starting = false;
+      this.release();
+    }), CONFIRM_MS);
+  }
+  nextNumber() {
+    return nextNumber(this.notice.notice?.number);
+  }
+  // A notice goes out with the next announcement.
+  raise(n2) {
+    if (n2) this.notice = { ...this.notice, notice: n2 };
+  }
+  // Answers Accepted to the unconfirmed prompts `which` picks.
+  confirm(which) {
+    const keep = [];
+    this.unconfirmed.forEach((u2, i2) => {
+      if (!which(u2, i2)) return keep.push(u2);
+      clearTimeout(u2.timer);
+      u2.respond(accepted(u2.requestId));
+    });
+    this.unconfirmed = keep;
+  }
+  armConfirm(u2) {
+    clearTimeout(u2.timer);
+    u2.timer = setTimeout(this.guard("confirm", () => {
+      this.unconfirmed = this.unconfirmed.filter((x2) => x2 !== u2);
+      u2.respond(errorReply(u2.requestId, 9 /* TIMEOUT */, "pi did not start the prompt; it may have refused it (see pi's screen)"));
+    }), CONFIRM_MS);
+  }
+  // Whether text runs an extension command, which pi handles at once, even
+  // mid-run, and which starts no run.
+  /** The names of pi's slash commands now, an extension's or a template's. */
+  commandNames() {
+    return new Set(this.pi.getCommands().map((c2) => c2.name));
+  }
+  isCommand(text) {
+    const name = commandName(text);
+    if (name === void 0) return false;
+    return this.pi.getCommands().some((c2) => c2.source === "extension" && c2.name === name);
+  }
+  // Why compacting or replacing the session cannot start now, if so.
+  busy() {
+    if (this.compacting || this.compaction) return "pi is compacting the session";
+    if (this.replacement) return this.replacement.which === "tree" ? "the session is moving in its tree" : "the session is being replaced";
+    if (this.unconfirmed.length > 0 || this.held.length > 0) return "a prompt is starting";
+    if (this.working || !this.ctx.isIdle()) return "the agent is working; stop it first";
+    return void 0;
+  }
+  // Runs then with what a promise of pi's gives, unless the session has
+  // ended by then; a rejection is answered PI_FAILED.
+  whenSettled(requestId, where, p2, respond, then) {
+    p2.then(
+      (v2) => {
+        if (this.disposed) return respond(errorReply(requestId, 7 /* SESSION_GONE */, "the session ended"));
+        this.guard(where, () => then(v2))();
+      },
+      (e) => respond(errorReply(requestId, 13 /* PI_FAILED */, errorText(e)))
+    );
+  }
+  // Changes the session through one of PiRC's commands, answered when pi
+  // shuts this session down for its reason (onShutdown), or when it has
+  // run (onCommandRan).
+  replace(requestId, which, args, respond, summarizing = false) {
+    const { name, timeout } = SESSION_COMMANDS[which];
+    const command = args ? `/${name} ${args}` : `/${name}`;
+    const why = this.busy();
+    if (why) return respond(errorReply(requestId, 8 /* BUSY */, why));
+    const timer = setTimeout(this.guard("replacement", () => {
+      if (this.replacement?.timer !== timer) return;
+      this.endReplacement();
+      respond(errorReply(requestId, 9 /* TIMEOUT */, timeout));
+    }), CONFIRM_MS);
+    this.replacement = { respond: (r2) => respond(withRequestId(r2, requestId)), timer, which, summarizing };
+    if (summarizing) this.onCompactStart();
+    try {
+      this.pi.sendUserMessage(command, { deliverAs: "followUp", expandPromptTemplates: true });
+    } catch (e) {
+      this.onCommandRan(which, errorText(e));
+    }
+  }
+  // Handles one request, answering it through respond, now or later.
+  onRequest(m2, respond, files = []) {
+    const body = m2.body;
+    if (this.sink.startsAgents && body.case && !LAUNCHER_REQUESTS.includes(body.case)) {
+      return respond(errorReply(messageRequestId(m2), 4 /* INVALID */, "this pi only starts agents"));
+    }
+    switch (body.case) {
+      case "prompt": {
+        const { requestId, images: images2, delivery } = body.value;
+        const text = withAttachments(body.value.text, files);
+        if (!text && images2.length === 0) return respond(errorReply(requestId, 4 /* INVALID */, "empty prompt"));
+        const name = commandName(text);
+        const refused = name === void 0 ? void 0 : refusedCommand(name);
+        if (refused) return respond(errorReply(requestId, 4 /* INVALID */, refused));
+        const command = images2.length === 0 && files.length === 0 && this.isCommand(text);
+        if (!command && !this.ctx.model) return respond(errorReply(requestId, 13 /* PI_FAILED */, "no model is selected in pi"));
+        const content = images2.length === 0 ? text : [
+          ...text ? [{ type: "text", text }] : [],
+          ...images2.map((i2) => ({ type: "image", mimeType: i2.mimeType, data: Buffer.from(i2.data).toString("base64") }))
+        ];
+        const deliverAs = delivery === 1 /* STEER */ ? "steer" : "followUp";
+        if (!command && (this.compacting || this.held.length > 0)) {
+          this.held.push({ requestId, text, images: images2.length > 0, content, deliverAs });
+          return respond(accepted(requestId));
+        }
+        const idle = this.ctx.isIdle();
+        this.prunePrompts();
+        if (!command) this.prompts.push({ requestId, text, images: images2.length > 0, at: Date.now() });
+        this.pi.sendUserMessage(content, { deliverAs, expandPromptTemplates: true });
+        if (command || !idle) return respond(accepted(requestId));
+        const u2 = { requestId, text, respond, timer: void 0 };
+        this.unconfirmed.push(u2);
+        if (!this.compacting && !this.sink.questions().length) this.armConfirm(u2);
+        return;
+      }
+      case "abort":
+        this.ctx.abort();
+        return respond(accepted(body.value.requestId));
+      case "historyRequest":
+        return respond(this.history(body.value.requestId, body.value.limit, body.value.afterEntryId));
+      case "listModels": {
+        const current = this.ctx.model;
+        return respond(create(SessionMessageSchema, {
+          body: {
+            case: "models",
+            value: {
+              requestId: body.value.requestId,
+              models: this.ctx.modelRegistry.getAvailable().map(modelInfo),
+              current: current && modelInfo(current)
+            }
+          }
+        }));
+      }
+      case "setModel": {
+        const { requestId, model } = body.value;
+        if (!model?.provider || !model.id) return respond(errorReply(requestId, 4 /* INVALID */, "no model given"));
+        const found = this.ctx.modelRegistry.find(model.provider, model.id);
+        if (!found) return respond(errorReply(requestId, 4 /* INVALID */, `pi has no model ${model.provider}/${model.id}`));
+        return this.whenSettled(requestId, "set model", this.pi.setModel(found), respond, (ok) => {
+          if (!ok) return respond(errorReply(requestId, 13 /* PI_FAILED */, `pi has no credentials for ${model.provider}`));
+          this.onAnnouncementChanged();
+          respond(accepted(requestId));
+        });
+      }
+      case "setThinkingLevel": {
+        const { requestId, level } = body.value;
+        const name = thinkingName(level);
+        if (!name) return respond(errorReply(requestId, 4 /* INVALID */, "no thinking level given"));
+        this.pi.setThinkingLevel(name);
+        this.onAnnouncementChanged();
+        return respond(accepted(requestId));
+      }
+      case "rename": {
+        const { requestId } = body.value;
+        const name = body.value.name.trim();
+        if (!name) return respond(errorReply(requestId, 4 /* INVALID */, "empty name"));
+        this.pi.setSessionName(name);
+        this.onAnnouncementChanged();
+        return respond(accepted(requestId));
+      }
+      case "compact": {
+        const { requestId, instructions } = body.value;
+        const why = this.busy();
+        if (why) return respond(errorReply(requestId, 8 /* BUSY */, why));
+        if (!this.ctx.model) return respond(errorReply(requestId, 13 /* PI_FAILED */, "no model is selected in pi"));
+        const c2 = { respond: (r2) => respond(withRequestId(r2, requestId)) };
+        this.compaction = c2;
+        this.onCompactStart();
+        const finish = (reply) => this.guard("compact", () => {
+          if (this.compaction !== c2) return;
+          this.compaction = void 0;
+          this.onCompactEnd();
+          c2.respond(reply);
+        })();
+        this.ctx.compact({
+          customInstructions: instructions || void 0,
+          onComplete: () => finish(accepted(requestId)),
+          onError: (e) => finish(errorReply(requestId, 13 /* PI_FAILED */, e.message))
+        });
+        return;
+      }
+      case "newSession":
+        return this.replace(body.value.requestId, "new", "", respond);
+      case "fork": {
+        const { requestId, entryId } = body.value;
+        const problem = forkProblem(this.ctx, entryId, "before");
+        if (problem) return respond(errorReply(requestId, 4 /* INVALID */, problem));
+        return this.replace(requestId, "fork", entryId, respond);
+      }
+      case "clone": {
+        const { requestId } = body.value;
+        const problem = forkProblem(this.ctx, this.ctx.sessionManager.getLeafId() ?? "", "at");
+        if (problem) return respond(errorReply(requestId, 4 /* INVALID */, problem));
+        return this.replace(requestId, "clone", "", respond);
+      }
+      case "listPastSessions": {
+        const { requestId, allFolders } = body.value;
+        return this.whenSettled(requestId, "past sessions", pastSessions(this.ctx, allFolders), respond, (all) => respond(this.pastSessions(requestId, all)));
+      }
+      case "resume": {
+        const { requestId, path: path2 } = body.value;
+        const why = this.busy();
+        if (why) return respond(errorReply(requestId, 8 /* BUSY */, why));
+        return this.whenSettled(requestId, "resume", resumeProblem(this.ctx, path2), respond, (problem) => {
+          if (problem) return respond(errorReply(requestId, 4 /* INVALID */, problem));
+          this.replace(requestId, "resume", path2, respond);
+        });
+      }
+      case "reload":
+        return this.replace(body.value.requestId, "reload", "", respond);
+      case "navigateTree": {
+        const { requestId, entryId, summarize } = body.value;
+        const problem = treeProblem(this.ctx, entryId);
+        if (problem) return respond(errorReply(requestId, 4 /* INVALID */, problem));
+        if (summarize && !this.ctx.model) return respond(errorReply(requestId, 13 /* PI_FAILED */, "no model is selected in pi to summarise with"));
+        return this.replace(requestId, "tree", summarize ? `${entryId} summarize` : entryId, respond, summarize);
+      }
+      case "listTree": {
+        const { requestId } = body.value;
+        const all = branches(this.ctx.sessionManager);
+        return respond(fitting(all.slice().reverse(), this.sink.maxPayloadBytes() - 1024, (kept) => create(SessionMessageSchema, { body: { case: "tree", value: { requestId, branches: kept.slice().reverse(), truncated: kept.length < all.length } } })));
+      }
+      case "stop": {
+        const { requestId } = body.value;
+        const why = this.busy();
+        if (why) return respond(errorReply(requestId, 8 /* BUSY */, why));
+        respond(accepted(requestId));
+        setTimeout(this.guard("stop", () => this.ctx.shutdown()), STOP_DELAY_MS);
+        return;
+      }
+      case "setMuted": {
+        const { requestId, muted } = body.value;
+        if (muted !== this.muted()) this.pi.appendEntry(MUTED_ENTRY, { muted });
+        this.onAnnouncementChanged();
+        return respond(accepted(requestId));
+      }
+      case "checkFolder": {
+        const { requestId } = body.value;
+        const folder2 = launchFolder(body.value.path);
+        return respond("problem" in folder2 ? errorReply(requestId, 4 /* INVALID */, folder2.problem) : accepted(requestId));
+      }
+      case "launch": {
+        const { requestId } = body.value;
+        const launcher = this.sink.launcher();
+        if (!launcher) return respond(errorReply(requestId, 4 /* INVALID */, "this pi cannot open another: it runs in none of Rex, tmux and herdr, and no extension gives a launcher"));
+        if (launcher.unavailable) return respond(errorReply(requestId, 4 /* INVALID */, launcher.unavailable));
+        const folder2 = launchFolder(body.value.cwd);
+        if ("problem" in folder2) return respond(errorReply(requestId, 4 /* INVALID */, folder2.problem));
+        return this.whenSettled(requestId, "launch", this.sink.piCommand().then((command) => launcher.launch({ cwd: folder2.path, command, env: launchEnv(process.env, requestId), name: launchName(body.value.name) })), respond, () => respond(accepted(requestId)));
+      }
+      case "answer": {
+        const { requestId, value } = body.value;
+        const note = value.case === "questionnaire" ? "" : body.value.note.trim();
+        const turn = this.working;
+        const why = this.sink.answer(body.value, () => {
+          if (note && turn) this.pi.sendUserMessage(note, { deliverAs: "steer" });
+        });
+        if (why) return respond(errorReply(requestId, 4 /* INVALID */, why));
+        if (value.case === "dismissed") {
+          if (turn || !this.ctx.isIdle()) this.ctx.abort();
+          if (!turn && this.runComing) this.stopComing = Date.now() + STOP_COMING_MS;
+        }
+        if (note && !turn) setImmediate(this.guard("note", () => this.pi.sendUserMessage(note, { deliverAs: "followUp" })));
+        return respond(accepted(requestId));
+      }
+      case "statsRequest": {
+        const usage = this.ctx.getContextUsage();
+        return respond(create(SessionMessageSchema, {
+          body: {
+            case: "stats",
+            value: {
+              requestId: body.value.requestId,
+              total: sessionTotals(this.ctx.sessionManager.getEntries()),
+              contextTokens: usage && usage.tokens !== null ? count(usage.tokens) : void 0,
+              contextWindow: count(usage?.contextWindow ?? this.ctx.model?.contextWindow)
+            }
+          }
+        }));
+      }
+      case "listCommands":
+        return respond(create(SessionMessageSchema, {
+          body: {
+            case: "commands",
+            value: {
+              requestId: body.value.requestId,
+              commands: this.pi.getCommands().filter((c2) => !isPircCommand(c2.name)).map((c2) => ({ name: c2.name, description: c2.description ?? "", source: SOURCE[c2.source] ?? 0 /* UNSPECIFIED */ }))
+            }
+          }
+        }));
+      default:
+        return respond(errorReply(m2.requestId, 4 /* INVALID */, body.case ? `not a request: ${body.case}` : `this session's extension (${this.versions.extension}) does not take that request; update it`));
+    }
+  }
+  // The saved sessions but this one, newest first, within one frame.
+  pastSessions(requestId, all) {
+    return pastSessionsReply(requestId, all, this.ctx.sessionManager.getSessionFile(), this.sink.maxPayloadBytes() - 1024);
+  }
+  // The conversation on the current branch, newest last, within one frame.
+  /** The branch whole, as items, with no frame's budget (the session model's). */
+  /** How a question no longer asked went, if known. */
+  questionEnded(id) {
+    return this.sink.questionEnded?.(id);
+  }
+  branchItems() {
+    this.flushDelta();
+    this.resolvePending();
+    return withNotes(historyItems(this.ctx.sessionManager.getBranch()), this.notes);
+  }
+  /** A compaction's first kept entry, by the compaction's entry id. */
+  compactionKept(entryId) {
+    const e = this.ctx.sessionManager.getEntry(entryId);
+    return e?.type === "compaction" ? e.firstKeptEntryId ?? "" : "";
+  }
+  /** Every past session, here or in every folder. */
+  /** The folder pi runs in. */
+  get cwd() {
+    return this.ctx.cwd;
+  }
+  listPast(allFolders) {
+    return pastSessions(this.ctx, allFolders);
+  }
+  history(requestId, limit, afterEntryId = "") {
+    this.flushDelta();
+    this.resolvePending();
+    const budget = this.sink.maxPayloadBytes() - 1024;
+    for (const e of this.ctx.sessionManager.getBranch()) {
+      if (e.type !== "message" || e.message.role !== "toolResult") continue;
+      const blocks = imageBlocks(e.message.content);
+      if (blocks.length > 0 && !shrinkingDone(blocks)) void shrinkImages(blocks, shareOf(budget, blocks.length)).catch(() => {
+      });
+    }
+    const ui = this.sink.extensionUi();
+    const extensionUi = ui.widgets.length > 0 || ui.statuses.length > 0 ? ui : void 0;
+    const all = withNotes(historyItems(this.ctx.sessionManager.getBranch()), this.notes).map((i2) => fitItem(i2, budget - 256));
+    const at3 = afterEntryId ? all.findLastIndex((i2) => i2.entryId === afterEntryId) : -1;
+    if (at3 >= 0 && (limit === 0 || all.length - at3 - 1 <= limit)) {
+      const after = all.slice(at3 + 1);
+      const m2 = fitting(after, budget, (kept) => create(SessionMessageSchema, { body: { case: "history", value: create(HistorySchema, { requestId, items: kept, seq: this.seq, fromEntry: true, extensionUi }) } }));
+      if (m2.body.case === "history" && m2.body.value.items.length === after.length) return m2;
+    }
+    const items = limit > 0 ? all.slice(-limit) : all;
+    return fitting(items, budget, (kept) => create(SessionMessageSchema, { body: { case: "history", value: create(HistorySchema, { requestId, items: kept, seq: this.seq, truncated: kept.length < all.length, extensionUi }) } }));
+  }
+};
+function pastSessionsReply(requestId, all, current, budget) {
+  const shown2 = all.filter((s2) => s2.path !== current).map((s2) => ({
+    path: s2.path,
+    sessionId: s2.id,
+    cwd: s2.cwd,
+    name: s2.name ?? "",
+    firstPrompt: firstLine(promptText(s2.firstMessage)),
+    createdAt: timestampFromDate(s2.created),
+    modifiedAt: timestampFromDate(s2.modified),
+    messageCount: s2.messageCount
+  }));
+  return fitting(shown2.slice().reverse(), budget, (kept) => create(SessionMessageSchema, {
+    body: { case: "pastSessions", value: { requestId, sessions: kept.slice().reverse(), truncated: kept.length < shown2.length } }
+  }));
+}
+function errorText(e) {
+  return e?.message ?? String(e);
+}
+function withRequestId(m2, requestId) {
+  if (m2.body.case === "accepted" || m2.body.case === "error") m2.body.value.requestId = requestId;
+  return m2;
+}
+
+// extension/src/pi/items.ts
+var TEXT_MAX = 64 * 1024;
+var TOOL_KIND = { read: 1, edit: 2, write: 2, grep: 5, find: 5, ls: 5, bash: 6 };
+var STOP2 = {
+  [1 /* STOP */]: 1,
+  [3 /* TOOL_USE */]: 2,
+  [4 /* ABORTED */]: 3,
+  [2 /* LENGTH */]: 4,
+  [5 /* ERROR */]: 5
+};
+var utf84 = new TextEncoder();
+function cutText(s2, max = TEXT_MAX) {
+  if (s2.length * 3 <= max || utf84.encode(s2).length <= max) return [s2, false];
+  let lo = 0;
+  let hi = s2.length;
+  while (lo < hi) {
+    const mid = lo + hi + 1 >> 1;
+    if (utf84.encode(s2.slice(0, mid)).length <= max) lo = mid;
+    else hi = mid - 1;
+  }
+  if (lo > 0 && /[\uD800-\uDBFF]/.test(s2[lo - 1])) lo--;
+  return [s2.slice(0, lo), true];
+}
+function tailText(s2, max = TEXT_MAX) {
+  if (s2.length * 3 <= max || utf84.encode(s2).length <= max) return [s2, false];
+  let lo = 0;
+  let hi = s2.length;
+  while (lo < hi) {
+    const mid = lo + hi >> 1;
+    if (utf84.encode(s2.slice(mid)).length <= max) hi = mid;
+    else lo = mid + 1;
+  }
+  if (lo < s2.length && /[\uDC00-\uDFFF]/.test(s2[lo])) lo++;
+  return [s2.slice(lo), true];
+}
+function imageRef(entryId, i2) {
+  return `img:${entryId}:${i2}`;
+}
+function itemImages(c2) {
+  const b2 = c2.body;
+  return b2.case === "userMessage" || b2.case === "toolResult" || b2.case === "extensionMessage" ? b2.value.images : [];
+}
+function images(imgs, ref) {
+  let room = TEXT_MAX;
+  const out = [];
+  for (const [n2, i2] of imgs.entries()) {
+    const fits = i2.data.length <= room;
+    if (fits) room -= i2.data.length;
+    out.push({ $typeName: "pirc.v2alpha1.Attachment", name: "", mediaType: i2.mimeType, size: BigInt(i2.data.length), ref: ref?.(n2) ?? "", inline: fits ? i2.data : new Uint8Array() });
+  }
+  return out;
+}
+function at2(c2) {
+  return c2.at ? Number(timestampMs(c2.at)) : 0;
+}
+var PATCH_MAX = 16 * 1024;
+function fileChange(path2, diff) {
+  const [patch, patchCut] = cutText(diff, PATCH_MAX);
+  return { $typeName: "pirc.v2alpha1.FileChange", path: path2, kind: 3, movePath: "", ...diffCounts(diff), patch, patchCut };
+}
+function diffCounts(diff) {
+  let added = 0;
+  let removed = 0;
+  const lines = diff.split("\n");
+  const first = lines.findIndex((l2) => l2.startsWith("@@"));
+  for (const l2 of first >= 0 ? lines.slice(first) : lines) {
+    if (first < 0 && (l2.startsWith("+++ ") || l2.startsWith("--- "))) continue;
+    if (l2.startsWith("@@")) continue;
+    if (l2.startsWith("+")) added++;
+    else if (l2.startsWith("-")) removed++;
+  }
+  return { added, removed };
+}
+function summary(name, args) {
+  const v2 = args.command ?? args.path ?? args.file_path ?? args.pattern ?? args.query ?? args.url;
+  return typeof v2 === "string" ? v2.split("\n")[0].slice(0, 200) : name;
+}
+function callEntryId(replyEntryId, toolCallId) {
+  return `${replyEntryId}#${toolCallId}`;
+}
+function modelEntries(conv, parent = "", kept = () => "") {
+  const out = [];
+  const first = /* @__PURE__ */ new Map();
+  const calls = /* @__PURE__ */ new Map();
+  const push = (i2, piId) => {
+    const e = create(EntrySchema, { ...i2, parent });
+    parent = e.id;
+    if (!first.has(piId)) first.set(piId, e.id);
+    out.push(e);
+  };
+  for (const c2 of conv) {
+    if (!c2.entryId) continue;
+    const base = { turnId: c2.turnId, at: BigInt(at2(c2)) };
+    const b2 = c2.body;
+    switch (b2.case) {
+      case "userMessage": {
+        const [text, cut2] = cutText(b2.value.text);
+        const files = b2.value.attachments.map((f2) => ({ $typeName: "pirc.v2alpha1.Attachment", name: f2.name, mediaType: f2.mimeType, size: f2.size, ref: "", inline: new Uint8Array() }));
+        push({ ...base, id: c2.entryId, cut: cut2, kind: { case: "user", value: { text, attachments: [...images(b2.value.images, (i2) => imageRef(c2.entryId, i2)), ...files], from: 0 } } }, c2.entryId);
+        break;
+      }
+      case "assistantMessage": {
+        const m2 = b2.value;
+        let cut2 = false;
+        const blocks = m2.content.slice(0, 8).map((x2) => {
+          const [text, c22] = cutText(x2.body.case === "thinking" ? x2.body.value : x2.body.case === "text" ? x2.body.value : "");
+          cut2 ||= c22;
+          return { kind: x2.body.case === "thinking" ? 2 : 1, text };
+        });
+        if (m2.content.length > 8) cut2 = true;
+        const u2 = m2.usage;
+        push({
+          ...base,
+          id: c2.entryId,
+          cut: cut2,
+          kind: {
+            case: "agent",
+            value: {
+              blocks,
+              model: m2.model ? `${m2.model.provider}/${m2.model.id}` : "",
+              stopReason: STOP2[m2.stopReason] ?? 0,
+              error: m2.errorMessage,
+              usage: u2 ? { input: u2.inputTokens, output: u2.outputTokens, cacheRead: u2.cacheReadTokens, cacheWrite: u2.cacheWriteTokens, cost: u2.cost } : void 0
+            }
+          }
+        }, c2.entryId);
+        break;
+      }
+      case "toolCall": {
+        const t2 = b2.value;
+        let args = {};
+        try {
+          args = JSON.parse(t2.argumentsJson || "{}");
+        } catch {
+        }
+        const [input, inputCut] = cutText(t2.argumentsJson);
+        const path2 = typeof args.path === "string" ? args.path : typeof args.file_path === "string" ? args.file_path : "";
+        const id = callEntryId(c2.entryId, t2.toolCallId);
+        push({
+          ...base,
+          id,
+          kind: { case: "call", value: { name: t2.toolName, kind: TOOL_KIND[t2.toolName] ?? 10, summary: summary(t2.toolName, args), input, inputCut, paths: path2 ? [path2] : [] } }
+        }, c2.entryId);
+        calls.set(t2.toolCallId, out[out.length - 1]);
+        break;
+      }
+      case "toolResult": {
+        const r2 = b2.value;
+        const call = calls.get(r2.toolCallId);
+        const callId = call?.id;
+        const path2 = call?.kind.case === "call" ? call.kind.value.paths[0] : void 0;
+        const [output, outputCut] = cutText(r2.text);
+        push({
+          ...base,
+          id: c2.entryId,
+          kind: {
+            case: "result",
+            value: {
+              callId: callId ?? "",
+              status: r2.isError ? 4 : 3,
+              output,
+              outputCut,
+              ...r2.durationMs !== void 0 ? { durationMs: BigInt(r2.durationMs) } : {},
+              ...r2.exitCode !== void 0 ? { exitCode: r2.exitCode } : {},
+              changes: r2.diff && path2 ? [fileChange(path2, r2.diff)] : [],
+              images: images(r2.images, (i2) => imageRef(c2.entryId, i2))
+            }
+          }
+        }, c2.entryId);
+        break;
+      }
+      case "compaction": {
+        const k2 = kept(c2.entryId);
+        push({ ...base, id: c2.entryId, title: "Compacted", kind: { case: "compacted", value: { summary: cutText(b2.value.summary)[0], tokensBefore: b2.value.tokensBefore, firstKept: k2 ? first.get(k2) ?? k2 : "" } } }, c2.entryId);
+        break;
+      }
+      case "branchSummary":
+        push({ ...base, id: c2.entryId, title: "Branch summary", kind: { case: "branchSummary", value: { summary: cutText(b2.value.summary)[0] } } }, c2.entryId);
+        break;
+      case "extensionMessage": {
+        const [markdown, cut2] = cutText(b2.value.text);
+        push({ ...base, id: c2.entryId, cut: cut2, title: b2.value.type, text: markdown.slice(0, 300), kind: { case: "custom", value: { label: b2.value.type, markdown, images: images(b2.value.images, (i2) => imageRef(c2.entryId, i2)) } } }, c2.entryId);
+        break;
+      }
+    }
+  }
+  return out;
+}
+
+// extension/src/model/detail.ts
+var DETAIL_PIECE = 512 * 1024;
+function bytesAsked(c2) {
+  if (c2.body.case !== "detail" || c2.body.value.part !== 4) throw new Refused(NOT_OFFERED, "not offered by this agent");
+  return { ref: c2.body.value.ref, offset: Number(c2.body.value.offset) };
+}
+function bytesReply(data, mediaType, offset) {
+  if (!data) throw new Refused(GONE, "that is no longer here");
+  if (offset < 0 || offset > data.length) throw new Refused(GONE, "past the end");
+  const end = Math.min(data.length, offset + DETAIL_PIECE);
+  return create(SessionReplySchema, { body: { case: "detail", value: { data: data.subarray(offset, end), mediaType, more: end < data.length } } });
+}
+
+// extension/src/pi/model.ts
+var CODE = {
+  [4 /* INVALID */]: INVALID,
+  [5 /* TOO_LARGE */]: INVALID,
+  [8 /* BUSY */]: BUSY,
+  [14 /* APPROVAL_PENDING */]: BUSY,
+  [9 /* TIMEOUT */]: TIMED_OUT,
+  [7 /* SESSION_GONE */]: GONE,
+  [6 /* SESSION_NOT_FOUND */]: GONE,
+  [15 /* CONFLICT */]: CONFLICT,
+  [11 /* RATE_LIMITED */]: RATE_LIMITED,
+  [2 /* PERMISSION_DENIED */]: NOT_OFFERED
+};
+var COMMAND_KIND = { [1 /* EXTENSION */]: 4, [2 /* PROMPT */]: 6, [3 /* SKILL */]: 3 };
+var TEMPLATE_LATE_MS = 3e4;
+var AT_COMPUTER = /* @__PURE__ */ new Set(["login", "logout", "settings", "hotkeys", "scoped-models", "share", "copy", "export", "quit", "exit"]);
+var PiModel = class {
+  constructor(live, o2) {
+    this.live = live;
+    this.o = o2;
+    this.model = new ModelSession({ sessionId: o2.sessionId, emit: o2.emit, handler: this.handler(), now: o2.now });
+  }
+  live;
+  o;
+  model;
+  nextId = 1;
+  announced;
+  // The live reply (Live's message id) and its content blocks by pi's
+  // index, as block numbers.
+  replyId = "";
+  blocks = /* @__PURE__ */ new Map();
+  // Each call id's latest call entry, for its progress.
+  callOf = /* @__PURE__ */ new Map();
+  // The notifications pi showed, latest last: pi does not keep them, so
+  // they are beside the conversation, not in it.
+  notices = [];
+  ui = { widgets: [], statuses: [] };
+  commandNames = /* @__PURE__ */ new Set();
+  questions = /* @__PURE__ */ new Map();
+  // The client answering each request, and whether it dismissed it.
+  answering = /* @__PURE__ */ new Map();
+  // A streamed reply's id (Live's message id) to pi's entry id, once pi has
+  // saved it.
+  entryOf = /* @__PURE__ */ new Map();
+  // Who sent each prompt seen as it came, by entry: the last few thousand.
+  senders = /* @__PURE__ */ new Map();
+  remember(id, who) {
+    this.senders.set(id, who);
+    if (this.senders.size > 4096) this.senders.delete(this.senders.keys().next().value);
+  }
+  // Clients' prompts by Live's request id: who sent each, its key, its entry.
+  prompts = /* @__PURE__ */ new Map();
+  rid() {
+    return `m${this.nextId++}`;
+  }
+  /** Live's request, answered: its reply. */
+  ask(body, files = []) {
+    return new Promise((resolve2) => this.live.onRequest(create(SessionMessageSchema, { body }), resolve2, files));
+  }
+  /** Live's request, carried out, or Refused with its reason. */
+  async must(body, files = []) {
+    const r2 = await this.ask(body, files);
+    if (r2.body.case === "error") throw new Refused(CODE[r2.body.value.code] ?? FAILED, r2.body.value.message);
+    return r2;
+  }
+  /** Reads the session whole: at the start. */
+  async load() {
+    this.announce(this.live.announcement());
+    this.sync();
+    await Promise.all([this.loadModels(), this.loadCommands()]);
+  }
+  /**
+   * The log from pi's branch as pi has saved it: the entries not sent yet,
+   * then the leaf at the branch's end. A live reply pi has saved, and the
+   * calls whose results it has, leave Live with them.
+   */
+  sync() {
+    const conv = this.live.branchItems().filter((c2) => c2.body.case !== "notification");
+    const entries = modelEntries(conv, "", (id) => this.live.compactionKept?.(id) ?? "");
+    const fresh = entries.filter((e) => !this.model.entry(e.id));
+    const endTools = [];
+    for (const e of fresh) {
+      const sent = e.kind.case === "user" ? this.senders.get(e.id) : void 0;
+      if (sent && e.kind.case === "user") Object.assign(e.kind.value, sent);
+      if (e.kind.case === "call") this.callOf.set(e.id.slice(e.id.indexOf("#") + 1), e.id);
+      if (e.kind.case === "result" && this.model.state.live?.tools[e.kind.value.callId]) endTools.push(e.kind.value.callId);
+    }
+    const saved = this.entryOf.get(this.replyId);
+    const endReply = this.replyId && saved && entries.some((e) => e.id === saved) ? this.replyId : void 0;
+    if (endReply) this.endReply();
+    this.model.write(fresh, { linked: true, leaf: entries.at(-1)?.id ?? "", endReply, endTools });
+  }
+  endReply() {
+    this.replyId = "";
+    this.blocks.clear();
+  }
+  async loadModels() {
+    const r2 = await this.ask({ case: "listModels", value: { requestId: this.rid() } });
+    if (r2.body.case !== "models") return;
+    const current = this.announced?.model;
+    const models = r2.body.value.models;
+    const ref = (p2, id) => `${p2}/${id}`;
+    const level = this.announced ? thinkingName(this.announced.thinkingLevel) : void 0;
+    this.model.settings({
+      settings: [
+        {
+          id: "model",
+          name: "Model",
+          category: 1,
+          scope: 1,
+          kind: 1,
+          known: !!current,
+          current: current ? ref(current.provider, current.id) : "",
+          values: models.map((m2) => ({ id: ref(m2.model?.provider ?? "", m2.model?.id ?? ""), label: m2.model?.name || m2.model?.id || "", group: m2.model?.provider ?? "", reasoning: m2.reasoning, contextWindow: m2.contextWindow, images: m2.images }))
+        },
+        { id: "effort", name: "Thinking", category: 2, scope: 1, kind: 1, known: level !== void 0, current: level ?? "", values: THINKING_NAMES.map((id) => ({ id, label: id })) }
+      ]
+    });
+  }
+  async loadCommands() {
+    const r2 = await this.ask({ case: "listCommands", value: { requestId: this.rid() } });
+    if (r2.body.case !== "commands") return;
+    this.commandNames = new Set(r2.body.value.commands.map((c2) => c2.name));
+    this.model.commands({
+      commands: r2.body.value.commands.map((c2) => ({ name: c2.name, description: c2.description, kind: COMMAND_KIND[c2.source] ?? 1, atComputer: AT_COMPUTER.has(c2.name) }))
+    });
+  }
+  // --- Live's events --------------------------------------------------------
+  /** A message Live sent its clients. */
+  onLive(m2) {
+    if (m2.body.case !== "event") return;
+    const b2 = m2.body.value.body;
+    switch (b2.case) {
+      case "item":
+        return this.item(b2.value);
+      case "assistantDelta": {
+        const d2 = b2.value;
+        if (!d2.body.case) return;
+        if (this.replyId !== d2.messageId || !this.model.reply(d2.messageId)) {
+          this.replyId = d2.messageId;
+          this.blocks.clear();
+          this.model.setReply(d2.messageId, { turnId: d2.turnId, at: BigInt(Date.now()), kind: { case: "agent", value: {} } });
+        }
+        let n2 = this.blocks.get(d2.blockIndex);
+        if (n2 === void 0) this.blocks.set(d2.blockIndex, n2 = this.blocks.size);
+        return this.model.replyText(d2.messageId, n2, d2.body.value, d2.body.case === "thinking" ? 2 : 1);
+      }
+      case "toolProgress": {
+        const p2 = b2.value;
+        const id = this.callOf.get(p2.toolCallId);
+        if (!id || !this.model.entry(id) || this.hasResult(id)) return;
+        const [output, outputCut] = tailText(p2.text, LIVE_OUTPUT_MAX);
+        return this.model.setTool(id, { status: 2, cancellable: true, output, outputCut });
+      }
+      case "workingChanged":
+        if (!b2.value.working) {
+          this.sync();
+          for (const id of Object.keys(this.model.state.live?.tools ?? {})) this.model.setTool(id, void 0);
+          if (this.replyId) {
+            this.model.release(this.replyId);
+            this.model.setReply(this.replyId, void 0);
+            this.endReply();
+          }
+          for (const p2 of this.prompts.values()) p2.expands = false;
+          void this.loadCommands();
+        }
+        return this.state();
+      case "announcement":
+        return this.announce(b2.value);
+      case "branchChanged":
+        return this.sync();
+      case "extensionUi":
+        this.ui = {
+          widgets: b2.value.widgets.map((w2) => ({ key: w2.key, lines: w2.lines, placement: w2.belowEditor ? 2 : 1 })),
+          statuses: b2.value.statuses.map((s2) => ({ key: s2.key, text: s2.text }))
+        };
+        return this.panels();
+    }
+  }
+  panels() {
+    this.model.panels({ ...this.ui, notices: this.notices.map((n2) => ({ id: n2.id, severity: n2.severity, title: "", text: n2.text })) });
+  }
+  hasResult(callEntryId2) {
+    return this.model.state.entries.some((e) => e.kind.case === "result" && e.kind.value.callId === callEntryId2);
+  }
+  item(c2) {
+    const b2 = c2.body;
+    if (b2.case === "notification") {
+      this.notices.push({ id: b2.value.id, severity: b2.value.level === 3 ? 3 : b2.value.level === 2 ? 2 : 1, text: b2.value.text });
+      if (this.notices.length > NOTICES_KEPT) this.notices.splice(0, this.notices.length - NOTICES_KEPT);
+      return this.panels();
+    }
+    if (b2.case === "assistantMessage" && b2.value.messageId && c2.entryId) {
+      this.entryOf.set(b2.value.messageId, c2.entryId);
+      if (this.entryOf.size > 4096) this.entryOf.delete(this.entryOf.keys().next().value);
+      this.model.release(b2.value.messageId);
+    }
+    if (b2.case === "userMessage" && c2.entryId) {
+      const sent = this.prompts.get(b2.value.requestId) ?? (!b2.value.requestId ? [...this.prompts.values()].find((x2) => x2.expands && !x2.entryId) : void 0);
+      if (sent) {
+        this.remember(c2.entryId, { from: 2, client: sent.client, idempotencyKey: sent.idempotencyKey });
+        sent.entryId = c2.entryId;
+        sent.got?.();
+      } else if (!b2.value.requestId) {
+        this.remember(c2.entryId, { from: 1, client: "", idempotencyKey: "" });
+      }
+    }
+    if (c2.entryId) this.sync();
+  }
+  /** Reads pi's announcement afresh: what changed while no one was told. */
+  refresh() {
+    this.announce(this.live.announcement());
+  }
+  announce(a2) {
+    const before2 = this.announced;
+    this.announced = a2;
+    this.model.infoChange({
+      agent: { id: "pi", name: "pi", version: a2.piVersion, adapterVersion: a2.extensionVersion },
+      name: a2.name,
+      firstPrompt: a2.firstPrompt,
+      folder: a2.cwd,
+      runsAt: 1,
+      startedAt: a2.startedAt ? BigInt(timestampMs(a2.startedAt)) : 0n,
+      replaces: a2.replacesSessionId,
+      modelLabel: a2.model?.name || a2.model?.id || "",
+      effortLabel: thinkingName(a2.thinkingLevel) ?? "",
+      ...a2.cost !== void 0 ? { cost: a2.cost, currency: "USD" } : {},
+      contextPercent: a2.contextTokens !== void 0 && a2.contextWindow ? Math.min(100, Math.round(Number(a2.contextTokens) / Number(a2.contextWindow) * 100)) : 0,
+      latest: a2.latestMessage ? { from: a2.latestMessage.fromUser ? 1 : 0, text: a2.latestMessage.text.slice(0, 300), at: a2.latestMessage.at ? BigInt(timestampMs(a2.latestMessage.at)) : 0n } : void 0,
+      muted: a2.notificationsMuted,
+      launchId: a2.launchId,
+      deliveries: [1, 2, 3],
+      // What a notification shows, and where the terminal is: as pi's.
+      notice: a2.notice?.number ? { number: a2.notice.number, kind: a2.notice.kind, text: a2.notice.text } : void 0,
+      place: a2.place ? { kind: a2.place.kind, group: a2.place.group, groupNumber: a2.place.groupNumber, window: a2.place.window, windowNumber: a2.place.windowNumber, pane: a2.place.pane, display: a2.place.display } : void 0
+    });
+    this.model.usage({ contextTokens: a2.contextTokens ?? 0n, contextWindow: a2.contextWindow, cost: a2.cost, currency: "USD", wholeSession: true });
+    this.questionsChanged(a2.questions);
+    this.actions(a2);
+    this.state();
+    const changed = !before2 || before2.model?.id !== a2.model?.id || before2.model?.provider !== a2.model?.provider || before2.thinkingLevel !== a2.thinkingLevel;
+    if (changed) void this.loadModels();
+  }
+  state() {
+    const a2 = this.announced;
+    const open = this.model.state.requests;
+    const working = a2?.working ?? false;
+    const state = a2?.compacting ? { status: 4 } : open.length ? { status: 3, waitingFor: open[0].atComputer ? 2 : 1, waitingText: open[0].title } : working ? { status: 2 } : { status: 1 };
+    this.model.infoChange({ state, openRequests: open.length });
+  }
+  actions(a2) {
+    const can = new Set(a2.requests);
+    const idle = !a2.working && !a2.compacting;
+    const busy = idle ? "" : "stop the turn first";
+    const list = [
+      { id: "stop", label: "Stop", req: "abort", available: a2.working || a2.compacting, why: "nothing is running" },
+      { id: "compact", label: "Compact", req: "compact", available: idle, why: busy, takes: [2] },
+      { id: "rename", label: "Rename", req: "rename", available: true, why: "", takes: [2] },
+      { id: "fork", label: "Fork", req: "fork", available: idle, why: busy, takes: [1] },
+      { id: "clone", label: "Clone", req: "clone", available: idle, why: busy },
+      { id: "clear", label: "New session", req: "new_session", available: idle, why: busy },
+      { id: "resume", label: "Resume", req: "resume", available: idle, why: busy, takes: [3] },
+      { id: "navigate", label: "Go to", req: "navigate_tree", available: idle, why: busy, takes: [1] },
+      { id: "pi/reload", label: "Reload", req: "reload", available: idle, why: busy },
+      { id: "quit", label: "Quit", req: "stop", available: true, why: "" },
+      { id: a2.notificationsMuted ? "unmute" : "mute", label: a2.notificationsMuted ? "Unmute" : "Mute", req: "set_muted", available: true, why: "" }
+    ];
+    this.model.actions({
+      actions: list.filter((x2) => can.has(x2.req)).map((x2) => ({ id: x2.id, label: x2.label, available: x2.available, unavailableReason: x2.available ? "" : x2.why, takes: x2.takes ?? [] }))
+    });
+  }
+  questionsChanged(qs) {
+    const now = new Set(qs.map((q2) => q2.id));
+    for (const id of this.questions.keys()) {
+      if (now.has(id)) continue;
+      const how = this.live.questionEnded?.(id);
+      const by = this.answering.get(id);
+      if (how === "client") this.model.closeRequest(id, by?.dismiss ? DISMISSED : ANSWERED, by?.client ?? "");
+      else if (how === "dismissed") this.model.closeRequest(id, DISMISSED);
+      else if (how === "withdrawn") this.model.closeRequest(id, WITHDRAWN);
+      else if (how === "expired") this.model.closeRequest(id, EXPIRED);
+      else this.model.closeRequest(id, ANSWERED_OUTSIDE);
+    }
+    this.questions.clear();
+    for (const q2 of qs) {
+      this.questions.set(q2.id, q2);
+      this.model.request(request(q2));
+    }
+  }
+  // --- clients' commands ----------------------------------------------------
+  handler() {
+    return {
+      prompt: async (p2, client, idempotencyKey) => {
+        const text = p2.command ? `/${p2.command}${p2.text ? ` ${p2.text}` : ""}` : p2.text;
+        const delivery = p2.delivery === 2 ? 1 /* STEER */ : p2.delivery === 3 ? 2 /* FOLLOW_UP */ : 0 /* UNSPECIFIED */;
+        if (p2.delivery > 3) throw new Refused(NOT_OFFERED, "pi takes a prompt now, steering, or queued after the turn");
+        const photos = p2.attachments.filter((a2) => a2.mediaType.startsWith("image/"));
+        const others = p2.attachments.filter((a2) => !a2.mediaType.startsWith("image/"));
+        if (others.length && !this.o.saveFile) throw new Refused(NOT_OFFERED, "pi takes photos only here");
+        const images2 = photos.map((a2) => ({ $typeName: "pirc.v1alpha1.Image", mimeType: a2.mediaType, data: a2.inline }));
+        let files;
+        try {
+          files = others.map((a2) => this.o.saveFile(client, a2.name, a2.mediaType, a2.inline));
+        } catch (e) {
+          throw new Refused(INVALID, e instanceof Error ? e.message : String(e));
+        }
+        const requestId = this.rid();
+        const idle = !this.announced?.working && !this.announced?.compacting;
+        const name = /^\/([^\s]+)/.exec(text)?.[1];
+        const expands = idle && delivery === 0 /* UNSPECIFIED */ && !!name && this.model.state.commands?.commands.some((c2) => c2.name === name && (c2.kind === 3 || c2.kind === 6));
+        this.prompts.set(requestId, { client, idempotencyKey, expands });
+        try {
+          try {
+            await this.must({ case: "prompt", value: { requestId, text, images: images2, delivery } }, files);
+          } catch (e) {
+            const kept = this.prompts.get(requestId);
+            if (e instanceof Refused && e.code === TIMED_OUT) {
+              if (kept?.expands) setTimeout(() => kept.expands = false, TEMPLATE_LATE_MS).unref?.();
+            } else this.prompts.delete(requestId);
+            throw e;
+          }
+          const sent = this.prompts.get(requestId);
+          const soon = idle && delivery === 0 /* UNSPECIFIED */ && !text.startsWith("/");
+          if (soon && sent && !sent.entryId) await new Promise((res) => (sent.got = res, setTimeout(res, 2e3).unref?.()));
+          return this.prompts.get(requestId)?.entryId;
+        } finally {
+          setTimeout(() => this.prompts.delete(requestId), PROMPT_ECHO_MS).unref?.();
+        }
+      },
+      // pi's tree: each branch by its last entry.
+      other: async (c2) => {
+        if (c2.body.case === "detail") {
+          const { ref, offset } = bytesAsked(c2);
+          const m2 = /^img:(.+):(\d+)$/.exec(ref);
+          const item = m2 ? this.live.branchItems().find((x2) => x2.entryId === m2[1]) : void 0;
+          const img = item ? itemImages(item)[Number(m2[2])] : void 0;
+          return bytesReply(img?.data, img?.mimeType ?? "", offset);
+        }
+        if (c2.body.case !== "listBranches") throw new Refused(NOT_OFFERED, "not offered by this agent");
+        const r2 = await this.must({ case: "listTree", value: { requestId: this.rid() } });
+        if (r2.body.case !== "tree") throw new Refused(FAILED, "pi gave no tree");
+        return create(SessionReplySchema, {
+          body: {
+            case: "branches",
+            value: {
+              truncated: r2.body.value.truncated,
+              branches: r2.body.value.branches.map((b2) => ({
+                leafId: b2.leafId,
+                current: b2.current,
+                prompt: b2.prompt,
+                latest: b2.last,
+                modifiedAt: b2.modifiedAt ? BigInt(timestampMs(b2.modifiedAt)) : 0n,
+                entries: b2.messageCount
+              }))
+            }
+          }
+        });
+      },
+      answer: async (a2, r2, client) => {
+        const q2 = this.questions.get(r2.id);
+        if (!q2) throw new Refused(GONE, "that question is no longer open");
+        this.answering.set(r2.id, { client, dismiss: a2.dismiss });
+        try {
+          await this.must({ case: "answer", value: { requestId: this.rid(), questionId: q2.id, note: a2.note, value: answerValue(q2, a2) } }).catch((e) => {
+            if (this.live.questionEnded?.(q2.id) !== void 0) throw new Refused(CONFLICT, "that question was answered first");
+            throw e;
+          });
+          this.model.closeRequest(r2.id, a2.dismiss ? DISMISSED : ANSWERED, client);
+        } finally {
+          this.answering.delete(r2.id);
+        }
+      },
+      setSetting: async (id, value) => {
+        if (id === "model") {
+          const at3 = value.indexOf("/");
+          await this.must({ case: "setModel", value: { requestId: this.rid(), model: { provider: value.slice(0, at3), id: value.slice(at3 + 1) } } });
+        } else {
+          const level = thinkingLevel(value);
+          if (level === void 0) throw new Refused(NOT_OFFERED, "no such thinking level");
+          await this.must({ case: "setThinkingLevel", value: { requestId: this.rid(), level } });
+        }
+      },
+      action: async (a2) => {
+        const requestId = this.rid();
+        switch (a2.id) {
+          case "stop":
+            return void await this.must({ case: "abort", value: { requestId } });
+          case "compact":
+            return void await this.must({ case: "compact", value: { requestId, instructions: a2.text } });
+          case "rename":
+            if (!a2.text.trim()) throw new Refused(INVALID, "a name, please");
+            return void await this.must({ case: "rename", value: { requestId, name: a2.text.trim() } });
+          case "fork":
+            if (!a2.entryId) throw new Refused(INVALID, "fork from which message?");
+            return void await this.must({ case: "fork", value: { requestId, entryId: piEntry(a2.entryId) } });
+          case "clone":
+            return void await this.must({ case: "clone", value: { requestId } });
+          case "clear":
+            return void await this.must({ case: "newSession", value: { requestId } });
+          case "resume":
+            if (!a2.ref) throw new Refused(INVALID, "resume which session?");
+            return void await this.must({ case: "resume", value: { requestId, path: a2.ref } });
+          case "navigate":
+            if (!a2.entryId) throw new Refused(INVALID, "go to which message?");
+            return void await this.must({ case: "navigateTree", value: { requestId, entryId: piEntry(a2.entryId), summarize: a2.summarize } });
+          case "pi/reload":
+            return void await this.must({ case: "reload", value: { requestId } });
+          case "quit":
+            return void await this.must({ case: "stop", value: { requestId } });
+          case "mute":
+          case "unmute":
+            return void await this.must({ case: "setMuted", value: { requestId, muted: a2.id === "mute" } });
+        }
+      },
+      isCommandText: (text) => {
+        const m2 = /^\/(\S+)/.exec(text.trim());
+        return !!m2 && ((this.live.commandNames?.() ?? this.commandNames).has(m2[1]) || BUILTIN_COMMANDS.has(m2[1]));
+      }
+    };
+  }
+  command(c2, client) {
+    return this.model.command(c2, client);
+  }
+};
+var LIVE_OUTPUT_MAX = 16 * 1024;
+var NOTICES_KEPT = 5;
+function piEntry(entryId) {
+  const at3 = entryId.indexOf("#");
+  return at3 < 0 ? entryId : entryId.slice(0, at3);
+}
+function request(q2) {
+  const base = { id: q2.id, title: q2.title, text: q2.message, blocking: true, atComputer: !q2.answerable };
+  switch (q2.kind) {
+    case 1 /* SELECT */:
+      return { ...base, kind: { case: "picker", value: { entries: q2.options.map((label2, i2) => ({ id: `o${i2}`, label: label2 })) } } };
+    case 2 /* CONFIRM */:
+      return { ...base, kind: { case: "picker", value: { entries: [{ id: "yes", label: "Yes", kind: 1 }, { id: "no", label: "No", kind: 4 }] } } };
+    case 3 /* INPUT */:
+    case 4 /* EDITOR */:
+      return { ...base, kind: { case: "form", value: { questions: [{ id: "text", text: q2.title, kind: 1, required: true }] } } };
+    case 6 /* QUESTIONNAIRE */:
+      return {
+        ...base,
+        kind: {
+          case: "form",
+          value: {
+            questions: q2.items.map((it2, i2) => ({
+              id: `q${i2}`,
+              header: it2.header,
+              text: it2.question,
+              kind: it2.multiSelect ? 5 : 4,
+              other: true,
+              required: true,
+              options: it2.options.map((o2, j2) => ({ id: `o${j2}`, label: o2.label, description: o2.description }))
+            }))
+          }
+        }
+      };
+    default:
+      return { ...base, atComputer: true };
+  }
+}
+function answerValue(q2, a2) {
+  if (a2.dismiss) return { case: "dismissed", value: true };
+  switch (q2.kind) {
+    case 1 /* SELECT */:
+      if (!/^o\d+$/.test(a2.optionId)) throw new Refused(INVALID, "pick one of the choices");
+      return { case: "option", value: Number(a2.optionId.slice(1)) };
+    case 2 /* CONFIRM */:
+      return { case: "confirmed", value: a2.optionId === "yes" };
+    case 3 /* INPUT */:
+    case 4 /* EDITOR */:
+      return { case: "text", value: a2.fields.find((f2) => f2.questionId === "text")?.text ?? a2.reply };
+    case 6 /* QUESTIONNAIRE */:
+      return {
+        case: "questionnaire",
+        value: {
+          replies: q2.items.map((_2, i2) => {
+            const f2 = a2.fields.find((x2) => x2.questionId === `q${i2}`);
+            return { options: (f2?.optionIds ?? []).map((o2) => Number(o2.slice(1))), text: f2?.text ?? "", note: f2?.note ?? "" };
+          })
+        }
+      };
+    default:
+      throw new Refused(NOT_OFFERED, "this is answered at the computer");
+  }
 }
 
 // extension/src/host.ts
@@ -12538,10 +17701,10 @@ var Handshake = class {
     }
     out.push(s2.encryptAndHash(payload));
     const message = new Uint8Array(out.reduce((n2, p2) => n2 + p2.length, 0));
-    let at2 = 0;
+    let at3 = 0;
     for (const p2 of out) {
-      message.set(p2, at2);
-      at2 += p2.length;
+      message.set(p2, at3);
+      at3 += p2.length;
     }
     this.index++;
     return { ok: true, message, ...this.finish() };
@@ -12553,18 +17716,18 @@ var Handshake = class {
     const fixed = this.fixedLength(tokens);
     if (message.length > MAX_MESSAGE || (this.payloads ? message.length < fixed : message.length !== fixed)) return failure("length");
     const s2 = this.symmetric;
-    let at2 = 0;
+    let at3 = 0;
     for (const t2 of tokens) {
       if (t2 === "e") {
-        this.re = message.slice(at2, at2 + KEY_BYTES5);
-        at2 += KEY_BYTES5;
+        this.re = message.slice(at3, at3 + KEY_BYTES5);
+        at3 += KEY_BYTES5;
         s2.mixHash(this.re);
         if (this.pattern.psk) s2.mixKey(this.re);
       } else if (t2 === "s") {
-        const rs = s2.decryptAndHash(message.subarray(at2, at2 + KEY_BYTES5 + TAG_BYTES));
+        const rs = s2.decryptAndHash(message.subarray(at3, at3 + KEY_BYTES5 + TAG_BYTES));
         if (rs === null) return failure("decrypt");
         this.rs = rs;
-        at2 += KEY_BYTES5 + TAG_BYTES;
+        at3 += KEY_BYTES5 + TAG_BYTES;
       } else if (t2 === "psk") s2.mixKeyAndHash(this.psk);
       else {
         const { local, remote } = this.dhKeys(t2);
@@ -12572,7 +17735,7 @@ var Handshake = class {
         if (f2) return f2;
       }
     }
-    const payload = s2.decryptAndHash(message.subarray(at2));
+    const payload = s2.decryptAndHash(message.subarray(at3));
     if (payload === null) return failure("decrypt");
     this.index++;
     return { ok: true, payload, ...this.finish() };
@@ -12712,11 +17875,6 @@ var wsSocket = (url, on) => {
 // extension/src/host.ts
 import { randomBytes as randomBytes6 } from "node:crypto";
 
-// protocol/gen/pirc/local/v1alpha1/local_pb.ts
-var file_pirc_local_v1alpha1_local = /* @__PURE__ */ fileDesc("Ch9waXJjL2xvY2FsL3YxYWxwaGExL2xvY2FsLnByb3RvEhNwaXJjLmxvY2FsLnYxYWxwaGExIpAECgdQaUZyYW1lEi0KBWhlbGxvGAEgASgLMhwucGlyYy5sb2NhbC52MWFscGhhMS5QaUhlbGxvSAASKQoEcGluZxgCIAEoCzIZLnBpcmMubG9jYWwudjFhbHBoYTEuUGluZ0gAEikKBHBvbmcYAyABKAsyGS5waXJjLmxvY2FsLnYxYWxwaGExLlBvbmdIABI0CgZzdGF0dXMYBCABKAsyIi5waXJjLmxvY2FsLnYxYWxwaGExLlN0YXR1c1JlcXVlc3RIABIxCghhbm5vdW5jZRgFIAEoCzIdLnBpcmMubG9jYWwudjFhbHBoYTEuQW5ub3VuY2VIABI4CgxzZXNzaW9uX2dvbmUYBiABKAsyIC5waXJjLmxvY2FsLnYxYWxwaGExLlNlc3Npb25Hb25lSAASMwoJYnJvYWRjYXN0GAcgASgLMh4ucGlyYy5sb2NhbC52MWFscGhhMS5Ccm9hZGNhc3RIABIrCgVyZXBseRgIIAEoCzIaLnBpcmMubG9jYWwudjFhbHBoYTEuUmVwbHlIABI+Cg9hY2NvdW50X2NoYW5nZWQYCSABKAsyIy5waXJjLmxvY2FsLnYxYWxwaGExLkFjY291bnRDaGFuZ2VkSAASMwoGcmVwb3J0GAogASgLMiEucGlyYy5sb2NhbC52MWFscGhhMS5MYXVuY2hSZXBvcnRIAEIGCgRraW5kIsIDCgpQaXJjZEZyYW1lEjQKB3dlbGNvbWUYASABKAsyIS5waXJjLmxvY2FsLnYxYWxwaGExLlBpcmNkV2VsY29tZUgAEi8KB3JlZnVzZWQYAiABKAsyHC5waXJjLmxvY2FsLnYxYWxwaGExLlJlZnVzZWRIABIpCgRwaW5nGAMgASgLMhkucGlyYy5sb2NhbC52MWFscGhhMS5QaW5nSAASKQoEcG9uZxgEIAEoCzIZLnBpcmMubG9jYWwudjFhbHBoYTEuUG9uZ0gAEikKBHN0b3AYBSABKAsyGS5waXJjLmxvY2FsLnYxYWxwaGExLlN0b3BIABIyCgZzdGF0dXMYBiABKAsyIC5waXJjLmxvY2FsLnYxYWxwaGExLlBpcmNkU3RhdHVzSAASMAoFcmVsYXkYByABKAsyHy5waXJjLmxvY2FsLnYxYWxwaGExLlJlbGF5U3RhdGVIABIvCgdyZXF1ZXN0GAggASgLMhwucGlyYy5sb2NhbC52MWFscGhhMS5SZXF1ZXN0SAASLQoGcHVzaGVkGAkgASgLMhsucGlyYy5sb2NhbC52MWFscGhhMS5QdXNoZWRIAEIGCgRraW5kInAKB1BpSGVsbG8SEwoLbWluX3ZlcnNpb24YASABKA0SEwoLbWF4X3ZlcnNpb24YAiABKA0SEwoLaW5zdGFuY2VfaWQYAyABKAkSGQoRZXh0ZW5zaW9uX3ZlcnNpb24YBCABKAkSCwoDcGlkGAUgASgNIoEBCgxQaXJjZFdlbGNvbWUSDwoHdmVyc2lvbhgBIAEoDRISCgphY2NvdW50X2lkGAIgASgMEhMKC3NpZ25pbmdfa2V5GAMgASgMEhUKDXBpcmNkX3ZlcnNpb24YBCABKAkSEwoLaW5zdGFuY2VfaWQYBSABKAkSCwoDcGlkGAYgASgNIkMKB1JlZnVzZWQSEwoLbWluX3ZlcnNpb24YASABKA0SEwoLbWF4X3ZlcnNpb24YAiABKA0SDgoGcmVhc29uGAMgASgJIhIKBFBpbmcSCgoCaWQYASABKAQiEgoEUG9uZxIKCgJpZBgBIAEoBCJHCgRTdG9wEi8KBnJlYXNvbhgBIAEoDjIfLnBpcmMubG9jYWwudjFhbHBoYTEuU3RvcFJlYXNvbhIOCgZkZXRhaWwYAiABKAkiDwoNU3RhdHVzUmVxdWVzdCJeCgtQaXJjZFN0YXR1cxIPCgd2ZXJzaW9uGAEgASgJEhIKCnN0YXJ0ZWRfbXMYAiABKAQSCwoDcGlzGAMgASgNEhAKCGNoYW5uZWxzGAQgASgNEgsKA3BpZBgFIAEoDSJECghBbm5vdW5jZRISCgpzZXNzaW9uX2lkGAEgASgJEhQKDGFubm91bmNlbWVudBgCIAEoDBIOCgZwdXNoZWQYAyABKAQiIQoLU2Vzc2lvbkdvbmUSEgoKc2Vzc2lvbl9pZBgBIAEoCSIwCglCcm9hZGNhc3QSEgoKc2Vzc2lvbl9pZBgBIAEoCRIPCgdtZXNzYWdlGAIgASgMIk4KB1JlcXVlc3QSCgoCaWQYASABKAQSEgoKc2Vzc2lvbl9pZBgCIAEoCRISCgpjbGllbnRfa2V5GAMgASgMEg8KB21lc3NhZ2UYBCABKAwiJAoFUmVwbHkSCgoCaWQYASABKAQSDwoHbWVzc2FnZRgCIAEoDCIQCg5BY2NvdW50Q2hhbmdlZCJ/CgpSZWxheVN0YXRlEiwKBG1vZGUYASABKA4yHi5waXJjLmxvY2FsLnYxYWxwaGExLlJlbGF5TW9kZRINCgVzdGF0ZRgCIAEoCRIOCgZyZWFzb24YAyABKAkSDgoGb3JpZ2luGAQgASgJEhQKDGxpc3RfY291bnRlchgFIAEoBCIsCgZQdXNoZWQSEgoKc2Vzc2lvbl9pZBgBIAEoCRIOCgZudW1iZXIYAiABKAQi0QIKDExhdW5jaFJlcG9ydBIrCgR0bXV4GAEgASgLMh0ucGlyYy5sb2NhbC52MWFscGhhMS5UbXV4UGFuZRItCgVoZXJkchgCIAEoCzIeLnBpcmMubG9jYWwudjFhbHBoYTEuSGVyZHJQYW5lEikKA3JleBgIIAEoCzIcLnBpcmMubG9jYWwudjFhbHBoYTEuUmV4UGFuZRIPCgdjb21tYW5kGAMgAygJEgwKBHBhdGgYBCABKAkSDQoFc2hlbGwYBSABKAkSNwoDZW52GAYgAygLMioucGlyYy5sb2NhbC52MWFscGhhMS5MYXVuY2hSZXBvcnQuRW52RW50cnkSEwoLdG11eF90bXBkaXIYByABKAkSEgoKcmV4X3NlcnZlchgJIAEoCRoqCghFbnZFbnRyeRILCgNrZXkYASABKAkSDQoFdmFsdWUYAiABKAk6AjgBIkkKCFRtdXhQYW5lEg4KBnNvY2tldBgBIAEoCRIMCgRwYW5lGAIgASgJEg8KB3Nlc3Npb24YAyABKAkSDgoGd2luZG93GAQgASgJIl0KB1JleFBhbmUSDgoGc2VydmVyGAEgASgJEg0KBWJsb2NrGAIgASgJEhIKCnNlc3Npb25faWQYAyABKAkSDwoHc2Vzc2lvbhgEIAEoCRIOCgZ3aW5kb3cYBSABKAkiPAoJSGVyZHJQYW5lEg4KBnNvY2tldBgBIAEoCRIMCgRwYW5lGAIgASgJEhEKCXdvcmtzcGFjZRgDIAEoCSpyCgpTdG9wUmVhc29uEhsKF1NUT1BfUkVBU09OX1VOU1BFQ0lGSUVEEAASGQoVU1RPUF9SRUFTT05fUkVDT05ORUNUEAESFAoQU1RPUF9SRUFTT05fU1RPUBACEhYKElNUT1BfUkVBU09OX0RJUkVDVBADKlYKCVJlbGF5TW9kZRIaChZSRUxBWV9NT0RFX1VOU1BFQ0lGSUVEEAASFgoSUkVMQVlfTU9ERV9DQVJSSUVEEAESFQoRUkVMQVlfTU9ERV9ESVJFQ1QQAkLRAQoXY29tLnBpcmMubG9jYWwudjFhbHBoYTFCCkxvY2FsUHJvdG9QAVo8cGlyYy5kZXYvcmVsYXkvaW50ZXJuYWwvcGIvcGlyYy9sb2NhbC92MWFscGhhMTtsb2NhbHYxYWxwaGExogIDUExYqgITUGlyYy5Mb2NhbC5WMWFscGhhMcoCE1BpcmNcTG9jYWxcVjFhbHBoYTHiAh9QaXJjXExvY2FsXFYxYWxwaGExXEdQQk1ldGFkYXRh6gIVUGlyYzo6TG9jYWw6OlYxYWxwaGExYgZwcm90bzM");
-var PiFrameSchema = /* @__PURE__ */ messageDesc(file_pirc_local_v1alpha1_local, 0);
-var PircdFrameSchema = /* @__PURE__ */ messageDesc(file_pirc_local_v1alpha1_local, 1);
-
 // relay-client/join.ts
 var JOIN_MS = 10 * 6e4;
 var NAME_MAX_BYTES2 = 200;
@@ -12770,9 +17928,9 @@ var DeviceJoin = class {
   deadline = 0;
   /** Waits under the lookup; the code works for ten minutes. */
   start() {
-    const ms = this.d.joinMs ?? JOIN_MS;
-    this.deadline = this.now() + ms;
-    this.timer = setTimeout(() => this.fail(expiredText), ms);
+    const ms2 = this.d.joinMs ?? JOIN_MS;
+    this.deadline = this.now() + ms2;
+    this.timer = setTimeout(() => this.fail(expiredText), ms2);
     this.timer.unref?.();
     this.conn.start();
     return this.done;
@@ -13645,25 +18803,41 @@ function joinWidget(text, qr2) {
 }
 
 // extension/src/hosted.ts
-import { randomBytes as randomBytes3 } from "node:crypto";
-import { writeFileSync as writeFileSync4 } from "node:fs";
-import { join as join4 } from "node:path";
+import { randomBytes as randomBytes4 } from "node:crypto";
+import { writeFileSync as writeFileSync5 } from "node:fs";
+import { join as join9 } from "node:path";
 
 // relay-client/channel.ts
 var PIECE_DATA_MAX = 65518;
 var FRAME_MAX = (1 << 20) + 4096;
 var LAST = 1;
 var MORE = 0;
+var COUNT = 2;
+function countPiece(n2) {
+  const f2 = toBinary(ChannelFrameSchema, create(ChannelFrameSchema, { body: { case: "received", value: n2 } }));
+  const p2 = new Uint8Array(1 + f2.length);
+  p2[0] = COUNT;
+  p2.set(f2, 1);
+  return p2;
+}
+function countOf(piece) {
+  try {
+    const f2 = fromBinary(ChannelFrameSchema, piece.subarray(1));
+    return f2.body.case === "received" ? f2.body.value : void 0;
+  } catch {
+    return void 0;
+  }
+}
 var WINDOW_MESSAGES = 16;
-var WINDOW_BYTES = 256 * 1024;
+var WINDOW_BYTES2 = 256 * 1024;
 var ACK_MESSAGES = 8;
 var ACK_BYTES = 128 * 1024;
 var QUEUE_BYTES = 4 << 20;
 function pieces(frame2) {
   const out = [];
-  for (let at2 = 0; ; at2 += PIECE_DATA_MAX) {
-    const data = frame2.subarray(at2, at2 + PIECE_DATA_MAX);
-    const last = at2 + PIECE_DATA_MAX >= frame2.length;
+  for (let at3 = 0; ; at3 += PIECE_DATA_MAX) {
+    const data = frame2.subarray(at3, at3 + PIECE_DATA_MAX);
+    const last = at3 + PIECE_DATA_MAX >= frame2.length;
     const p2 = new Uint8Array(1 + data.length);
     p2[0] = last ? LAST : MORE;
     p2.set(data, 1);
@@ -13686,10 +18860,10 @@ var Joiner = class {
     this.parts.push(data);
     if (piece[0] === MORE) return void 0;
     const frame2 = new Uint8Array(this.size);
-    let at2 = 0;
+    let at3 = 0;
     for (const p2 of this.parts) {
-      frame2.set(p2, at2);
-      at2 += p2.length;
+      frame2.set(p2, at3);
+      at3 += p2.length;
     }
     this.parts = [];
     this.size = 0;
@@ -13724,6 +18898,8 @@ var Channel = class {
   state = "handshake";
   /** The client, once its list checked out. */
   client;
+  /** The session protocol the client speaks: 2 from its hello, 1 from a frame of today's; undefined before either. */
+  speaks;
   // Watches, once the client sent a Watch or an Unwatch (a host endpoint's).
   watching = false;
   watches = /* @__PURE__ */ new Set();
@@ -13743,6 +18919,7 @@ var Channel = class {
   // pircd.
   pieces = [];
   otherBytes = 0;
+  madeBytes = 0;
   // Requests waiting for room for their answers.
   held = [];
   // Every message sent and not yet counted by the client, with its size,
@@ -13756,8 +18933,18 @@ var Channel = class {
   taken = 0n;
   sinceMessages = 0;
   sinceBytes = 0;
+  // Counts flagged COUNT both ways (channel.proto): offered in the list
+  // state, and the client said so.
+  apart = false;
+  // Whether the client sent a frame after the list state.
+  said = false;
   get endpoint() {
     return this.host.hostEndpoint === true;
+  }
+  // Whether each session's frames are capped on their own (a watching
+  // client's, or a v2 client's), rather than the channel's all together.
+  get perSession() {
+    return this.watching || this.speaks === 2;
   }
   /** Whether the session's announcements go to this channel. */
   shows(instanceId) {
@@ -13808,6 +18995,11 @@ var Channel = class {
       const r2 = t2.receive(m2);
       if (!r2.ok) return this.close(2 /* PERMISSION_DENIED */);
       this.taken++;
+      if (r2.plaintext[0] === COUNT) {
+        const n2 = this.apart ? countOf(r2.plaintext) : void 0;
+        if (n2 === void 0) return this.close(4 /* INVALID */);
+        return this.ack(n2);
+      }
       const whole = this.joiner.empty && r2.plaintext[0] === LAST;
       const frame2 = this.joiner.push(r2.plaintext);
       if (frame2 === "invalid") return this.close(4 /* INVALID */);
@@ -13823,14 +19015,14 @@ var Channel = class {
   count() {
     this.sinceMessages = 0;
     this.sinceBytes = 0;
-    const [p2] = pieces(toBinary(ChannelFrameSchema, create(ChannelFrameSchema, { body: { case: "received", value: this.taken } })));
+    const [p2] = this.apart ? [countPiece(this.taken)] : pieces(toBinary(ChannelFrameSchema, create(ChannelFrameSchema, { body: { case: "received", value: this.taken } })));
     this.transmit(p2, false);
   }
   // Acts on a whole frame; false for a count of the client's.
-  frame(bytes) {
+  frame(bytes2) {
     let f2;
     try {
-      f2 = fromBinary(ChannelFrameSchema, bytes);
+      f2 = fromBinary(ChannelFrameSchema, bytes2);
     } catch {
       this.close(4 /* INVALID */);
       return true;
@@ -13849,24 +19041,47 @@ var Channel = class {
       this.client = client;
       this.state = "ready";
       clearTimeout(this.timer);
-      this.send(create(ChannelFrameSchema, { body: { case: "listState", value: { counter: newest.counter, list: newest.counter > clientCounter ? newest.bytes : new Uint8Array(0) } } }));
+      this.send(create(ChannelFrameSchema, { body: { case: "listState", value: { counter: newest.counter, list: newest.counter > clientCounter ? newest.bytes : new Uint8Array(0), models: this.endpoint ? this.host.models ?? [] : [], countsApart: true } } }));
       this.host.ready(this);
       return true;
     }
     if (this.state !== "ready") return true;
+    const first = !this.said;
+    this.said = true;
     switch (b2.case) {
       case "received":
         this.ack(b2.value);
         return false;
+      case "countsApart":
+        if (!first || !b2.value) break;
+        this.apart = true;
+        return true;
       case "session":
-        if (!b2.value.sessionId) break;
+        if (!b2.value.sessionId || this.speaks === 2) break;
+        this.speaks = 1;
         this.request(b2.value);
         return true;
       case "watch":
       case "unwatch":
-        if (!this.endpoint) break;
+        if (!this.endpoint || this.speaks === 2) break;
+        this.speaks = 1;
         this.watch(b2.case === "watch", b2.value.instanceId, b2.value.sessionId);
         return true;
+      case "v2": {
+        if (!this.endpoint || !this.host.v2 || !this.host.models?.includes(2) || this.speaks === 1) break;
+        let f3;
+        try {
+          f3 = fromBinary(ClientFrameSchema, b2.value);
+        } catch {
+          break;
+        }
+        const hello = f3.body.case === "hello";
+        if (hello === (this.speaks === 2)) break;
+        if (hello) this.dropToday();
+        this.speaks = 2;
+        this.host.v2(this, f3);
+        return true;
+      }
     }
     this.close(4 /* INVALID */);
     return true;
@@ -13905,7 +19120,7 @@ var Channel = class {
   }
   // Whether an answer of the largest size still fits the channel's queue.
   room() {
-    return (this.watching ? this.otherBytes : this.queued) <= QUEUE_BYTES - FRAME_MAX;
+    return (this.perSession ? this.otherBytes : this.queued) <= QUEUE_BYTES - FRAME_MAX;
   }
   release() {
     while (this.state === "ready" && this.held.length && this.room()) {
@@ -13925,22 +19140,34 @@ var Channel = class {
     this.pump();
     this.release();
   }
+  // At the hello: every frame queued is of today's protocol (a session's
+  // announcement, message or resync, queued before it), which a channel
+  // that speaks v2 must not carry, so all go. The frame being sent ends
+  // first, before any of v2's.
+  dropToday() {
+    for (const q2 of this.queues.values()) clearTimeout(q2.resyncTimer);
+    this.queues.clear();
+    this.turns = [];
+    this.queued = 0;
+    this.otherBytes = 0;
+    this.madeBytes = 0;
+  }
   queue(key4) {
     let q2 = this.queues.get(key4);
     if (!q2) this.queues.set(key4, q2 = { items: [], broadcastBytes: 0, resyncing: false, lastResync: -Infinity, wait: 0 });
     return q2;
   }
   // Puts a frame in its session's queue; false if the channel ended for it.
-  enqueue(key4, bytes, broadcast) {
+  enqueue(key4, bytes2, broadcast) {
     if (this.state !== "ready") return false;
-    if (!this.endpoint) return this.enqueuePieces(bytes);
+    if (!this.endpoint) return this.enqueuePieces(bytes2);
     const q2 = this.queue(key4);
     if (!q2.items.length) this.turns.push(key4);
-    q2.items.push({ bytes, broadcast });
-    this.queued += bytes.length;
-    if (broadcast) q2.broadcastBytes += bytes.length;
-    else this.otherBytes += bytes.length;
-    if (!this.watching) {
+    q2.items.push({ bytes: bytes2, broadcast });
+    this.queued += bytes2.length;
+    if (broadcast) q2.broadcastBytes += bytes2.length;
+    else this.otherBytes += bytes2.length;
+    if (!this.perSession) {
       if (this.queued > QUEUE_BYTES) {
         this.close(11 /* RATE_LIMITED */);
         return false;
@@ -13955,8 +19182,8 @@ var Channel = class {
     return this.state === "ready";
   }
   // A pi's channel: every frame in the order sent, closed past the cap.
-  enqueuePieces(bytes) {
-    for (const p2 of pieces(bytes)) {
+  enqueuePieces(bytes2) {
+    for (const p2 of pieces(bytes2)) {
       this.pieces.push(p2);
       this.queued += p2.length;
     }
@@ -13988,8 +19215,9 @@ var Channel = class {
     const send = () => {
       q2.resyncTimer = void 0;
       if (this.state !== "ready" || !q2.resyncing) return;
-      q2.resyncing = false;
       q2.lastResync = Date.now();
+      if (this.speaks === 2) return this.stale(key4, 4);
+      q2.resyncing = false;
       this.enqueue(key4, this.encode(instanceId, sessionId, { case: "resync", value: create(ResyncSchema) }), false);
     };
     clearTimeout(q2.resyncTimer);
@@ -14001,20 +19229,69 @@ var Channel = class {
     const s2 = create(SessionFrameSchema, { sessionId, instanceId: this.endpoint ? instanceId : "", body });
     return toBinary(ChannelFrameSchema, create(ChannelFrameSchema, { body: { case: "session", value: s2 } }));
   }
+  /**
+   * A v2 session's frames are dropped until the snapshot that replaces
+   * them is made, when its turn comes (ChannelHost.v2Stale): reason 4, a
+   * slow client; 6, events of a later minor than the client's.
+   */
+  stale(key4, reason) {
+    const [instanceId, sessionId] = key4.split("\n");
+    this.pend(key4, this.queue(key4), () => this.host.v2Stale?.(this, instanceId, sessionId, reason) ?? []);
+  }
+  /**
+   * A v2 session whole (a snapshot, its parts), made when its turn comes
+   * and the queue has room: until then its changes, and anything else it
+   * covers, are dropped. Already due, the one due covers it.
+   */
+  sendWhole(key4, make) {
+    const q2 = this.queue(key4);
+    if (q2.resyncing) return this.state === "ready";
+    this.pend(key4, q2, make);
+    return this.state === "ready";
+  }
+  pend(key4, q2, make) {
+    this.dropBroadcasts(key4, q2);
+    q2.resyncing = true;
+    const made = () => {
+      q2.resyncing = false;
+      return make().map((f2) => this.v2Bytes(f2));
+    };
+    if (!q2.items.length) this.turns.push(key4);
+    q2.items.push({ bytes: new Uint8Array(0), broadcast: false, make: made });
+    this.pump();
+  }
+  /** Whether a v2 session's changes are held back for a snapshot to come. */
+  isStale(key4) {
+    return this.queues.get(key4)?.resyncing === true;
+  }
+  v2Bytes(f2) {
+    return toBinary(ChannelFrameSchema, create(ChannelFrameSchema, { body: { case: "v2", value: toBinary(HostFrameSchema, f2) } }));
+  }
+  /**
+   * A v2 frame, in the turn of its session (key; "" for the channel's
+   * own): a change, or a frame the snapshot to come covers (`covered`),
+   * is dropped while the session is stale; a change counts toward the
+   * cap past which the client is too slow.
+   */
+  sendV2(key4, f2, change = false, covered = false) {
+    if ((change || covered) && this.queues.get(key4)?.resyncing) return true;
+    return this.enqueue(key4, this.v2Bytes(f2), change);
+  }
   /** A session's whole announcement, to every channel that shows its pi. */
   announce(instanceId, sessionId, announcement) {
-    if (!this.shows(instanceId)) return true;
+    if (!this.shows(instanceId) || this.speaks === 2) return true;
     return this.enqueue(keyOf(instanceId, sessionId), this.encode(instanceId, sessionId, { case: "announcement", value: announcement }), false);
   }
   /** A session's broadcast, to a channel that wants it. */
   broadcast(instanceId, sessionId, message) {
-    if (!this.wants(instanceId, sessionId)) return true;
+    if (!this.wants(instanceId, sessionId) || this.speaks === 2) return true;
     const key4 = keyOf(instanceId, sessionId);
     if (this.queues.get(key4)?.resyncing) return true;
     return this.enqueue(key4, this.encode(instanceId, sessionId, { case: "message", value: message }), true);
   }
   /** An answer to this client's own request, watching or not. */
   answer(instanceId, sessionId, message) {
+    if (this.speaks === 2) return true;
     return this.enqueue(keyOf(instanceId, sessionId), this.encode(instanceId, sessionId, { case: "message", value: message }), false);
   }
   /** Sends a frame to the client, when ready; false if the channel is over. */
@@ -14023,28 +19300,52 @@ var Channel = class {
   }
   /** A session's frame, as an answer is sent: in its session's turn, never dropped. */
   sendSession(s2) {
+    if (this.speaks === 2) return true;
     return this.enqueue(keyOf(s2.instanceId, s2.sessionId), toBinary(ChannelFrameSchema, create(ChannelFrameSchema, { body: { case: "session", value: s2 } })), false);
   }
   // The next frame, from the sessions in turn.
   next() {
     let key4;
     let q2;
-    do {
+    let passed = 0;
+    for (; ; ) {
       key4 = this.turns.shift();
       if (key4 === void 0) return void 0;
       q2 = this.queues.get(key4);
-    } while (!q2?.items.length);
-    const item = q2.items.shift();
+      if (!q2?.items.length) continue;
+      if (!q2.items[0].make || this.room() || passed >= this.turns.length + 1) break;
+      this.turns.push(key4);
+      passed++;
+    }
+    let item = q2.items.shift();
+    if (item.make) {
+      const made = item.make();
+      if (!made.length) {
+        if (q2.items.length) this.turns.push(key4);
+        return this.next();
+      }
+      const rest = made.slice(1).map((bytes2, i2) => ({ bytes: bytes2, broadcast: false, glued: i2 < made.length - 2, made: true }));
+      q2.items.unshift(...rest);
+      for (const r2 of rest) {
+        this.queued += r2.bytes.length;
+        this.madeBytes += r2.bytes.length;
+      }
+      item = { bytes: made[0], broadcast: false, glued: made.length > 1, made: true };
+      this.queued += item.bytes.length;
+      this.madeBytes += item.bytes.length;
+    }
     if (item.broadcast) q2.broadcastBytes -= item.bytes.length;
+    else if (item.made) this.madeBytes -= item.bytes.length;
     else this.otherBytes -= item.bytes.length;
     this.queued -= item.bytes.length;
-    if (q2.items.length) this.turns.push(key4);
+    if (item.glued && q2.items.length) this.turns.unshift(key4);
+    else if (q2.items.length) this.turns.push(key4);
     else if (!q2.resyncing && Date.now() - q2.lastResync > RESYNC_WINDOW_MS) this.queues.delete(key4);
     return item.bytes;
   }
   pump() {
     if (!this.endpoint) {
-      while (this.state === "ready" && this.pieces.length && this.inFlightMessages < WINDOW_MESSAGES && this.inFlightBytes + this.pieces[0].length <= WINDOW_BYTES) {
+      while (this.state === "ready" && this.pieces.length && this.inFlightMessages < WINDOW_MESSAGES && this.inFlightBytes + this.pieces[0].length <= WINDOW_BYTES2) {
         const p2 = this.pieces.shift();
         this.queued -= p2.length;
         this.transmit(p2, true);
@@ -14058,7 +19359,7 @@ var Channel = class {
         this.current = pieces(f2);
       }
       const p2 = this.current[0];
-      if (this.inFlightMessages >= WINDOW_MESSAGES || this.inFlightBytes + p2.length > WINDOW_BYTES) return;
+      if (this.inFlightMessages >= WINDOW_MESSAGES || this.inFlightBytes + p2.length > WINDOW_BYTES2) return;
       this.current.shift();
       this.transmit(p2, true);
     }
@@ -14158,12 +19459,68 @@ var Channels = class {
   }
 };
 
+// extension/src/pircd/wire.ts
+var LOCAL_MIN_VERSION = 1;
+var LOCAL_LEGACY_MAX_VERSION = 3;
+var MODEL_MINOR = 5;
+var FRAME_LIMIT = 32 * 1024 * 1024;
+function encodePi(kind) {
+  return frame(toBinary(PiFrameSchema, create(PiFrameSchema, { kind })));
+}
+function frame(body) {
+  const out = Buffer.allocUnsafe(4 + body.length);
+  out.writeUInt32BE(body.length, 0);
+  out.set(body, 4);
+  return out;
+}
+function readFrames(socket, decode, on, bad) {
+  let buf = Buffer.alloc(0);
+  socket.on("data", (chunk) => {
+    buf = buf.length ? Buffer.concat([buf, chunk]) : chunk;
+    while (buf.length >= 4) {
+      const n2 = buf.readUInt32BE(0);
+      if (n2 > FRAME_LIMIT) {
+        bad(`a frame of ${n2} bytes`);
+        socket.destroy();
+        return;
+      }
+      if (buf.length < 4 + n2) break;
+      const body = buf.subarray(4, 4 + n2);
+      buf = buf.subarray(4 + n2);
+      let f2;
+      try {
+        f2 = decode(body);
+      } catch (e) {
+        bad(`a frame that does not decode: ${e.message}`);
+        socket.destroy();
+        return;
+      }
+      on(f2);
+      if (socket.destroyed) return;
+    }
+  });
+}
+var decodePircd = (b2) => fromBinary(PircdFrameSchema, b2);
+
+// extension/src/pircd/model.ts
+var MODEL = 2;
+var HELD_BYTES = 8 << 20;
+var CHILD_HELD_BYTES = 2 << 20;
+var WINDOW_BYTES3 = 4 << 20;
+var WINDOW_EVENTS_MAX = 64 * 1024;
+var WINDOW_BYTES_MAX = 16 << 20;
+var DEDUPE_MS = 10 * 6e4;
+var UPLOAD_PART_MAX = 256 * 1024;
+var UPLOAD_MAX = 20 << 20;
+var FRAME_ROOM = (1 << 20) - 64 * 1024;
+var FRAME_SPARE = 64 * 1024;
+
 // extension/src/hosted.ts
 var ENDED_FILE = "ended";
 var RESCAN_MS = 1e4;
 var LATE_LOG_MS = 1e3;
 var HOSTED_PAYLOAD_BYTES = FRAME_MAX - 4096;
-var utf83 = new TextEncoder();
+var utf85 = new TextEncoder();
 var Hosted = class _Hosted {
   constructor(e2e, noise2, info, keys, dir, sink, rescanMs) {
     this.e2e = e2e;
@@ -14214,7 +19571,7 @@ var Hosted = class _Hosted {
   /** The account in `dir`, read and checked; throws, saying what is wrong. */
   static async open(dir, sink, opts = {}) {
     const [e2e, noise2] = await Promise.all([load(), load2()]);
-    const before = folderIdentity(dir);
+    const before2 = folderIdentity(dir);
     const info = readInfo(dir);
     const keys = keysOf(readSecrets(dir), (secret) => {
       const k2 = noise2.staticKey(secret);
@@ -14223,7 +19580,7 @@ var Hosted = class _Hosted {
       return pub;
     });
     const h2 = new _Hosted(e2e, noise2, info, keys, dir, sink, opts.rescanMs ?? RESCAN_MS);
-    if (before === void 0 || h2.lists.identity !== before) {
+    if (before2 === void 0 || h2.lists.identity !== before2) {
       h2.staticKey.dispose();
       throw new Error("the account folder changed while it was read; /pirc reconnect");
     }
@@ -14270,7 +19627,7 @@ var Hosted = class _Hosted {
     const end = !ours ? { kind: "left" } : conflict !== void 0 ? { kind: "conflict", counter: conflict } : { kind: "removed" };
     if (ours) {
       try {
-        writeFileSync4(join4(this.dir, ENDED_FILE), end.kind + "\n", { mode: 384 });
+        writeFileSync5(join9(this.dir, ENDED_FILE), end.kind + "\n", { mode: 384 });
       } catch {
       }
     }
@@ -14332,7 +19689,7 @@ var Hosted = class _Hosted {
     return o2;
   }
   publish(list) {
-    this.conn.send(create(FrameSchema2, { body: { case: "publishList", value: { requestId: randomBytes3(8).toString("hex"), list } } }));
+    this.conn.send(create(FrameSchema2, { body: { case: "publishList", value: { requestId: randomBytes4(8).toString("hex"), list } } }));
   }
   newer(list) {
     this.sink.log(`list version ${list.counter}`);
@@ -14349,8 +19706,8 @@ var Hosted = class _Hosted {
   newestList() {
     return this.lists.newest;
   }
-  offerList(bytes) {
-    return this.take(this.lists.offer(bytes), true);
+  offerList(bytes2) {
+    return this.take(this.lists.offer(bytes2), true);
   }
   listed() {
     return !this.over;
@@ -14364,6 +19721,10 @@ var Hosted = class _Hosted {
   /** The channels open, for status. */
   get channelCount() {
     return this.channels.size;
+  }
+  /** The most bytes a message to a client may take. */
+  get maxPayloadBytes() {
+    return HOSTED_PAYLOAD_BYTES;
   }
   sendFrame(f2) {
     return this.conn.send(f2);
@@ -14389,6 +19750,15 @@ var Hosted = class _Hosted {
   log(msg) {
     this.sink.log(msg);
   }
+  get models() {
+    return this.sink.model ? [MODEL] : void 0;
+  }
+  v2(ch, f2) {
+    this.sink.model?.clientFrame(ch, f2);
+  }
+  v2Stale(ch, instanceId, sessionId, reason) {
+    return this.sink.model?.stale(ch, instanceId, sessionId, reason) ?? [];
+  }
   // --- Sessions ---------------------------------------------------------
   instanceOf(live) {
     return live.instanceId ?? this.sink.instanceId;
@@ -14398,8 +19768,8 @@ var Hosted = class _Hosted {
   }
   /** A session's message, to every channel that wants it. */
   broadcast(sessionId, m2, instanceId = this.sink.instanceId) {
-    const bytes = m2 instanceof Uint8Array ? m2 : toBinary(SessionMessageSchema, m2);
-    for (const ch of this.channels.ready) ch.broadcast(instanceId, sessionId, bytes);
+    const bytes2 = m2 instanceof Uint8Array ? m2 : toBinary(SessionMessageSchema, m2);
+    for (const ch of this.channels.ready) ch.broadcast(instanceId, sessionId, bytes2);
   }
   ordering() {
     const now = BigInt(Date.now());
@@ -14416,7 +19786,7 @@ var Hosted = class _Hosted {
     if (this.over || this.status.kind !== "ready" || !newest) return false;
     const a2 = live.announcement();
     for (const ch of this.channels.ready) this.sendAnnouncement(ch, live);
-    const slot = { accountId: this.accountId, computerKey: this.keys.signingKey, sessionId: utf83.encode(live.sessionId) };
+    const slot = { accountId: this.accountId, computerKey: this.keys.signingKey, sessionId: utf85.encode(live.sessionId) };
     const list = { counter: newest.counter, devices: newest.body.devices };
     const name = a2.name || a2.firstPrompt;
     const notice = a2.notice;
@@ -14465,2488 +19835,6 @@ function details(a2) {
   return whole.length <= DETAILS_MAX_BYTES || !a2.latestMessage ? whole : shown2(void 0);
 }
 
-// extension/src/live.ts
-import { randomBytes as randomBytes4 } from "node:crypto";
-import { existsSync as existsSync3 } from "node:fs";
-import { hostname as hostname2 } from "node:os";
-
-// extension/src/attachments.ts
-import { closeSync as closeSync2, existsSync, lstatSync as lstatSync2, mkdirSync as mkdirSync5, openSync as openSync2, readdirSync as readdirSync2, renameSync as renameSync4, rmSync as rmSync2, writeSync as writeSync2 } from "node:fs";
-import { tmpdir } from "node:os";
-import { basename, join as join5 } from "node:path";
-var ATTACHMENTS_MAX = 10 * 1024 * 1024;
-var UPLOAD_IDLE_MS = 2 * 60 * 1e3;
-var SWEEP_AGE_MS = 24 * 60 * 60 * 1e3;
-var NAME_MAX = 200;
-var TAKEN_MAX = 200;
-var MARK = "[pirc attachment]";
-var LINE = /^\[pirc attachment\] (.+) \(([^\s(),]+), (\d+) bytes\)$/;
-function attachmentsBase(root = tmpdir()) {
-  const uid = process.getuid?.() ?? 0;
-  const base = join5(root, `pirc-attachments-${uid}`);
-  mkdirSync5(base, { recursive: true, mode: 448 });
-  const st2 = lstatSync2(base);
-  if (!st2.isDirectory() || st2.isSymbolicLink()) throw new Error(`${base} is not a directory`);
-  if (process.getuid && st2.uid !== uid) throw new Error(`${base} belongs to another user`);
-  if ((st2.mode & 63) !== 0) throw new Error(`${base} is open to other users`);
-  return base;
-}
-function safeName(name) {
-  let n2 = basename(name.replaceAll("\\", "/")).replace(/[\u0000-\u001f\u007f]/g, "").trim();
-  if (n2 === "" || n2 === "." || n2 === "..") n2 = "file";
-  if (Buffer.byteLength(n2) <= NAME_MAX) return n2;
-  const dot = n2.lastIndexOf(".");
-  const ext = dot > 0 && n2.length - dot <= 16 ? n2.slice(dot) : "";
-  let stem = [...ext ? n2.slice(0, dot) : n2];
-  while (stem.length > 1 && Buffer.byteLength(stem.join("") + ext) > NAME_MAX) stem = stem.slice(0, -1);
-  return stem.join("") + ext;
-}
-function safeMime(mime) {
-  return /^[\w.+-]+\/[\w.+-]+$/.test(mime) ? mime.toLowerCase() : "application/octet-stream";
-}
-function attachmentLine(f2) {
-  return `${MARK} ${f2.path} (${f2.mimeType}, ${f2.size} bytes)`;
-}
-function withAttachments(text, files) {
-  if (files.length === 0) return text;
-  const lines = files.map(attachmentLine).join("\n");
-  return text ? `${text}
-
-${lines}` : lines;
-}
-function splitAttachments(text) {
-  if (!text.includes(MARK)) return { text, attachments: [] };
-  const lines = text.split("\n");
-  const attachments = [];
-  let end = lines.length;
-  while (end > 0) {
-    const m2 = LINE.exec(lines[end - 1]);
-    if (!m2) break;
-    attachments.unshift({ name: basename(m2[1]), mimeType: m2[2], size: BigInt(m2[3]) });
-    end--;
-  }
-  if (attachments.length === 0) return { text, attachments };
-  while (end > 0 && lines[end - 1] === "") end--;
-  return { text: lines.slice(0, end).join("\n"), attachments };
-}
-var Uploads = class {
-  constructor(root) {
-    this.root = root;
-  }
-  root;
-  uploads = /* @__PURE__ */ new Map();
-  // Each file a prompt took, by its upload's key: a retry of the prompt,
-  // after an answer that let it be tried again, names the same ids
-  // without sending their pieces again.
-  taken = /* @__PURE__ */ new Map();
-  base;
-  baseDir() {
-    this.base ??= attachmentsBase(this.root);
-    return this.base;
-  }
-  // Whether the directory is there, without making it.
-  exists() {
-    return this.base !== void 0 || existsSync(join5(this.root ?? tmpdir(), `pirc-attachments-${process.getuid?.() ?? 0}`));
-  }
-  sessionDir(sessionId) {
-    return join5(this.baseDir(), safeName(sessionId));
-  }
-  key(sessionId, client, id) {
-    return `${sessionId}/${client}/${id}`;
-  }
-  // What the client has on its way for the session, in bytes.
-  pending(sessionId, client) {
-    const prefix2 = `${sessionId}/${client}/`;
-    let n2 = 0;
-    for (const [k2, u2] of this.uploads) if (k2.startsWith(prefix2) && !u2.failed) n2 += u2.received;
-    return n2;
-  }
-  // Takes one chunk. Unanswered: a chunk out of order, or one past the
-  // cap, fails its upload, and the prompt naming it is refused with why.
-  // A chunk at offset 0 starts the upload afresh, as a client's retry does.
-  chunk(sessionId, client, c2) {
-    if (!c2.id) return;
-    const k2 = this.key(sessionId, client, c2.id);
-    let u2 = this.uploads.get(k2);
-    if (c2.offset === 0n) {
-      if (u2) this.drop(k2);
-      const dir = join5(this.sessionDir(sessionId), `${safeName(client).slice(0, 16)}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`);
-      mkdirSync5(dir, { recursive: true, mode: 448 });
-      u2 = { dir, fd: openSync2(join5(dir, ".part"), "wx", 384), received: 0, timer: this.idleTimer(k2) };
-      this.uploads.set(k2, u2);
-    }
-    if (!u2) {
-      const failed = { dir: "", fd: void 0, received: 0, failed: "its file's first piece is missing", timer: this.idleTimer(k2) };
-      this.uploads.set(k2, failed);
-      return;
-    }
-    if (u2.failed) return;
-    this.touch(k2, u2);
-    if (c2.offset !== BigInt(u2.received)) return this.fail(u2, "its file's pieces came out of order");
-    if (this.pending(sessionId, client) + c2.data.length > ATTACHMENTS_MAX) return this.fail(u2, `its files are over ${ATTACHMENTS_MAX / (1024 * 1024)} MiB`);
-    writeSync2(u2.fd, c2.data);
-    u2.received += c2.data.length;
-  }
-  // The files a prompt names, saved under their names, or why not. Either
-  // way the uploads are done with.
-  take(sessionId, client, attachments) {
-    const keys = attachments.map((a2) => this.key(sessionId, client, a2.id));
-    try {
-      if (new Set(keys).size !== keys.length) return { error: "a file is named twice" };
-      let total = 0n;
-      for (const a2 of attachments) total += a2.size;
-      if (total > BigInt(ATTACHMENTS_MAX)) return { error: `its files are over ${ATTACHMENTS_MAX / (1024 * 1024)} MiB` };
-      const files = [];
-      for (const [i2, a2] of attachments.entries()) {
-        const u2 = this.uploads.get(keys[i2]);
-        const kept = this.taken.get(keys[i2]);
-        if (a2.id && !u2 && kept && BigInt(kept.size) === a2.size && existsSync(kept.path)) {
-          files.push(kept);
-          continue;
-        }
-        if (!a2.id || !u2) return { error: `no file came for ${safeName(a2.name)}` };
-        if (u2.failed) return { error: u2.failed };
-        if (BigInt(u2.received) !== a2.size) return { error: `${safeName(a2.name)} came incomplete` };
-        closeSync2(u2.fd);
-        u2.fd = void 0;
-        const path = join5(u2.dir, safeName(a2.name));
-        renameSync4(join5(u2.dir, ".part"), path);
-        files.push({ path, name: safeName(a2.name), mimeType: safeMime(a2.mimeType), size: u2.received });
-      }
-      for (const [i2, k2] of keys.entries()) {
-        this.forget(k2);
-        this.taken.delete(k2);
-        this.taken.set(k2, files[i2]);
-      }
-      while (this.taken.size > TAKEN_MAX) this.taken.delete(this.taken.keys().next().value);
-      return { files };
-    } finally {
-      for (const k2 of keys) if (this.uploads.has(k2)) this.drop(k2);
-    }
-  }
-  // The session's files and uploads, gone: it has ended.
-  endSession(sessionId) {
-    for (const k2 of [...this.uploads.keys()]) if (k2.startsWith(`${sessionId}/`)) this.drop(k2);
-    for (const k2 of [...this.taken.keys()]) if (k2.startsWith(`${sessionId}/`)) this.taken.delete(k2);
-    if (!this.exists()) return;
-    rmSync2(this.sessionDir(sessionId), { recursive: true, force: true });
-  }
-  // Every session's files older than a day, gone.
-  sweep(now = Date.now()) {
-    if (!this.exists()) return;
-    const base = this.baseDir();
-    for (const session of readdirSync2(base)) {
-      const dir = join5(base, session);
-      let uploads;
-      try {
-        uploads = readdirSync2(dir);
-      } catch {
-        continue;
-      }
-      for (const u2 of uploads) {
-        const path = join5(dir, u2);
-        if (now - lstatSync2(path).mtimeMs > SWEEP_AGE_MS) rmSync2(path, { recursive: true, force: true });
-      }
-      if (readdirSync2(dir).length === 0 && now - lstatSync2(dir).mtimeMs > SWEEP_AGE_MS) rmSync2(dir, { recursive: true, force: true });
-    }
-  }
-  // Every upload let go, as the extension unloads; files stay for their
-  // session.
-  stop() {
-    for (const k2 of [...this.uploads.keys()]) {
-      const u2 = this.uploads.get(k2);
-      clearTimeout(u2.timer);
-      if (u2.fd !== void 0) closeSync2(u2.fd);
-      this.uploads.delete(k2);
-    }
-  }
-  idleTimer(k2) {
-    const t2 = setTimeout(() => this.drop(k2), UPLOAD_IDLE_MS);
-    t2.unref();
-    return t2;
-  }
-  touch(k2, u2) {
-    clearTimeout(u2.timer);
-    u2.timer = this.idleTimer(k2);
-  }
-  fail(u2, why) {
-    u2.failed = why;
-    if (u2.fd !== void 0) closeSync2(u2.fd);
-    u2.fd = void 0;
-    if (u2.dir) rmSync2(u2.dir, { recursive: true, force: true });
-    u2.received = 0;
-  }
-  // The upload done with, its file kept.
-  forget(k2) {
-    const u2 = this.uploads.get(k2);
-    if (!u2) return;
-    clearTimeout(u2.timer);
-    this.uploads.delete(k2);
-  }
-  // The upload done with, its file gone.
-  drop(k2) {
-    const u2 = this.uploads.get(k2);
-    if (!u2) return;
-    clearTimeout(u2.timer);
-    if (u2.fd !== void 0) closeSync2(u2.fd);
-    if (u2.dir) rmSync2(u2.dir, { recursive: true, force: true });
-    this.uploads.delete(k2);
-  }
-};
-
-// extension/src/photos.ts
-import { readFileSync as readFileSync6 } from "node:fs";
-import { dirname as dirname7, join as join7 } from "node:path";
-import { pathToFileURL } from "node:url";
-
-// extension/src/pi.ts
-import { readFileSync as readFileSync5, realpathSync as realpathSync2 } from "node:fs";
-import { dirname as dirname6, join as join6 } from "node:path";
-function piPackageDir() {
-  try {
-    let dir = dirname6(realpathSync2(process.argv[1]));
-    for (let i2 = 0; i2 < 5; i2++, dir = dirname6(dir)) {
-      try {
-        const pkg = JSON.parse(readFileSync5(join6(dir, "package.json"), "utf8"));
-        if (pkg.name === "@earendil-works/pi-coding-agent") return dir;
-      } catch {
-      }
-    }
-  } catch {
-  }
-  return void 0;
-}
-function piVersion() {
-  const dir = piPackageDir();
-  if (!dir) return "unknown";
-  try {
-    return String(JSON.parse(readFileSync5(join6(dir, "package.json"), "utf8")).version);
-  } catch {
-    return "unknown";
-  }
-}
-function piRangeNote(version) {
-  const m2 = /^(\d+)\.\d+\.\d+/.exec(version);
-  if (!m2 || Number(m2[1]) === 1) return void 0;
-  return `pi ${version} is outside the range PiRC is tested with (1.0.0 to 1.x); something may not work`;
-}
-
-// extension/src/photos.ts
-var PHOTO_ENTRY = "pirc:photos";
-var resize;
-var resizer = () => resize;
-var isTui = (m2) => typeof m2?.Image === "function" && typeof m2.getCapabilities === "function" && typeof m2.imageFallback === "function" && typeof m2.getImageDimensions === "function";
-var tui;
-var convertToPng;
-var loading;
-function tuiEntry(pi) {
-  const dirs = [join7(dirname7(pi), "tui")];
-  for (let d2 = pi; ; d2 = dirname7(d2)) {
-    dirs.push(join7(d2, "node_modules", "@earendil-works", "pi-tui"));
-    if (dirname7(d2) === d2) break;
-  }
-  for (const dir of dirs) {
-    try {
-      const pkg = JSON.parse(readFileSync6(join7(dir, "package.json"), "utf8"));
-      return join7(dir, pkg.exports?.["."]?.import ?? pkg.main ?? "dist/index.js");
-    } catch {
-    }
-  }
-  return void 0;
-}
-async function byName(name) {
-  try {
-    return await import(name);
-  } catch {
-    return void 0;
-  }
-}
-async function byPath(path) {
-  try {
-    return { module: await import(pathToFileURL(path).href) };
-  } catch (e) {
-    return { error: e?.message ?? String(e) };
-  }
-}
-function loadPhotos(given = {}, pi = piPackageDir()) {
-  loading ??= (async () => {
-    const from = [];
-    let problem;
-    const named2 = isTui(given.tui) ? void 0 : await byName("@earendil-works/pi-tui");
-    if (isTui(given.tui)) {
-      tui = given.tui;
-      from.push("pi-tui from pi's loader");
-    } else if (isTui(named2)) {
-      tui = named2;
-      from.push("pi-tui by name");
-    } else {
-      const entry = pi && tuiEntry(pi);
-      const got = entry ? await byPath(entry) : { error: pi ? `not found beside pi in ${pi}` : "pi's install was not found from its command line" };
-      if (isTui(got.module)) {
-        tui = got.module;
-        from.push(`pi-tui from ${entry}`);
-      } else {
-        problem = `pi-tui did not load (${got.error ?? `${entry} lacks Image`}), so no photo is drawn`;
-      }
-    }
-    if (typeof given.convertToPng === "function") {
-      convertToPng = given.convertToPng;
-      from.push("conversion from pi's loader");
-    } else {
-      const named3 = await byName("@earendil-works/pi-coding-agent");
-      const got = typeof named3?.convertToPng === "function" || !pi ? { module: named3 } : await byPath(join7(pi, "dist", "utils", "image-convert.js"));
-      const fn = got.module?.convertToPng;
-      if (typeof fn === "function") {
-        convertToPng = fn;
-        from.push(named3 === got.module ? "conversion by name" : "conversion from pi's install");
-      } else if (!problem) {
-        problem = `pi's conversion to PNG did not load (${got.error ?? "no convertToPng"}), so in terminals that speak kitty's protocol a photo shows as a line of text`;
-      }
-    }
-    if (typeof given.resizeImage === "function") {
-      resize = given.resizeImage;
-      from.push("resizing from pi's loader");
-    } else {
-      const named3 = await byName("@earendil-works/pi-coding-agent");
-      const got = typeof named3?.resizeImage === "function" || !pi ? { module: named3 } : await byPath(join7(pi, "dist", "utils", "image-resize.js"));
-      const fn = got.module?.resizeImage;
-      if (typeof fn === "function") {
-        resize = fn;
-        from.push(named3 === got.module ? "resizing by name" : "resizing from pi's install");
-      } else if (!problem) {
-        problem = `pi's image resizing did not load (${got.error ?? "no resizeImage"}), so a tool's large images reach the apps as placeholders`;
-      }
-    }
-    return { problem, from: from.join(", ") || "nothing" };
-  })();
-  return loading;
-}
-function photosOf(message) {
-  const content = message?.role === "user" ? message.content : void 0;
-  if (!Array.isArray(content)) return [];
-  return content.filter((c2) => c2?.type === "image" && typeof c2.data === "string" && c2.data !== "" && typeof c2.mimeType === "string");
-}
-var pngs = /* @__PURE__ */ new WeakMap();
-var converting = /* @__PURE__ */ new WeakSet();
-var converted = () => {
-};
-function onConverted(fn) {
-  converted = fn;
-}
-var needsPng = (p2) => tui?.getCapabilities().images === "kitty" && p2.mimeType !== "image/png";
-function preparePhotos(photos) {
-  for (const p2 of photos) {
-    if (!convertToPng || !needsPng(p2) || pngs.has(p2) || converting.has(p2)) continue;
-    converting.add(p2);
-    convertToPng(p2.data, p2.mimeType).then(
-      (png) => pngs.set(p2, png),
-      () => pngs.set(p2, null)
-    ).finally(() => {
-      converting.delete(p2);
-      converted();
-    });
-  }
-}
-var Photos = class {
-  constructor(messageId, find, shown2) {
-    this.messageId = messageId;
-    this.find = find;
-    this.shown = shown2;
-  }
-  messageId;
-  find;
-  shown;
-  photos;
-  drawn = /* @__PURE__ */ new Map();
-  show(shown2) {
-    if (shown2.width !== this.shown.width) this.drawn.clear();
-    this.shown = shown2;
-    this.invalidate();
-  }
-  render(width) {
-    if (!this.photos) {
-      const m2 = this.find(this.messageId);
-      if (m2 === void 0) return [];
-      this.photos = photosOf(m2);
-    }
-    const lines = [];
-    for (const p2 of this.photos) {
-      const c2 = this.component(p2);
-      if (!c2) continue;
-      if (lines.length > 0) lines.push("");
-      lines.push(...c2.render(width));
-    }
-    return lines;
-  }
-  invalidate() {
-    for (const c2 of this.drawn.values()) c2.invalidate();
-  }
-  component(p2) {
-    const t2 = tui;
-    const line = () => ({
-      render: (width) => {
-        const s2 = this.shown.color(t2.imageFallback(p2.mimeType, t2.getImageDimensions(p2.data, p2.mimeType) ?? void 0));
-        return [t2.truncateToWidth ? t2.truncateToWidth(s2, width) : s2];
-      },
-      invalidate() {
-      }
-    });
-    if (!this.shown.show) return line();
-    let image = p2;
-    if (needsPng(p2)) {
-      if (!convertToPng) return line();
-      const png = pngs.get(p2);
-      if (png === void 0) {
-        preparePhotos([p2]);
-        return void 0;
-      }
-      if (png === null) return line();
-      image = png;
-    }
-    let c2 = this.drawn.get(p2);
-    if (!c2) {
-      c2 = new t2.Image(image.data, image.mimeType, { fallbackColor: this.shown.color }, { maxWidthCells: this.shown.width });
-      this.drawn.set(p2, c2);
-    }
-    return c2;
-  }
-};
-function shown(settings, color) {
-  const width = settings?.terminal?.imageWidthCells;
-  return {
-    show: settings?.terminal?.showImages ?? true,
-    width: typeof width === "number" && Number.isFinite(width) ? Math.max(1, Math.floor(width)) : 60,
-    color
-  };
-}
-function photoRenderer(find, settings) {
-  const made = /* @__PURE__ */ new WeakMap();
-  return (entry, _options, theme) => {
-    if (!tui || typeof entry.data?.message !== "string") return void 0;
-    const now = shown(settings(), (s2) => theme.fg("dim", s2));
-    let c2 = made.get(entry);
-    if (c2) {
-      c2.show(now);
-      return c2;
-    }
-    c2 = new Photos(entry.data.message, find, now);
-    made.set(entry, c2);
-    return c2;
-  };
-}
-
-// extension/src/toolimages.ts
-var TOOL_IMAGE_SIDE = 2e3;
-var TOOL_IMAGE_BYTES = 2 * 1024 * 1024;
-var SHRINK_WAIT_MS = 5e3;
-var shrunk = /* @__PURE__ */ new WeakMap();
-function imageBlocks(content) {
-  if (!Array.isArray(content)) return [];
-  return content.filter((c2) => c2?.type === "image" && typeof c2.data === "string" && c2.data !== "" && typeof c2.mimeType === "string");
-}
-function shareOf(budget, count2) {
-  return Math.max(1024, Math.min(TOOL_IMAGE_BYTES, Math.floor(budget * 0.9 / Math.max(1, count2))));
-}
-function shrinkImages(blocks, maxBytes, resize2 = resizer()) {
-  const todo = blocks.filter((b2) => !shrunk.has(b2));
-  if (todo.length === 0) return Promise.resolve();
-  if (!resize2) {
-    for (const b2 of todo) shrunk.set(b2, null);
-    return Promise.resolve();
-  }
-  return Promise.all(todo.map(async (b2) => {
-    try {
-      const r2 = await resize2(new Uint8Array(Buffer.from(b2.data, "base64")), b2.mimeType, { maxWidth: TOOL_IMAGE_SIDE, maxHeight: TOOL_IMAGE_SIDE, maxBytes: Math.floor(maxBytes * 4 / 3) });
-      shrunk.set(b2, r2 ? create(ImageSchema, { mimeType: r2.mimeType, data: new Uint8Array(Buffer.from(r2.data, "base64")) }) : null);
-    } catch {
-      shrunk.set(b2, null);
-    }
-  })).then(() => void 0);
-}
-function shrinkingDone(blocks) {
-  return blocks.every((b2) => shrunk.has(b2));
-}
-function toolImages(content) {
-  return imageBlocks(content).map((b2) => {
-    const s2 = shrunk.get(b2);
-    return create(ImageSchema, { mimeType: s2?.mimeType ?? b2.mimeType, data: s2?.data ?? new Uint8Array() });
-  });
-}
-
-// extension/src/convert.ts
-var MAX_TEXT = 256 * 1024;
-function clip(s2, max = MAX_TEXT) {
-  return s2.length <= max ? s2 : s2.slice(0, max) + `
-[\u2026 ${s2.length - max} more characters not sent]`;
-}
-function modelRef(m2) {
-  return create(ModelSchema, { provider: m2.provider, id: m2.id, name: m2.name ?? "" });
-}
-function modelInfo(m2) {
-  return create(ModelInfoSchema, {
-    model: modelRef(m2),
-    reasoning: m2.reasoning === true,
-    contextWindow: count(m2.contextWindow),
-    images: m2.input?.includes("image") === true
-  });
-}
-function sessionTotals(entries) {
-  const t2 = { input: 0, output: 0, cacheRead: 0, cacheWrite: 0, cost: 0 };
-  const add = (u2) => {
-    if (!u2) return;
-    t2.input += u2.input ?? 0;
-    t2.output += u2.output ?? 0;
-    t2.cacheRead += u2.cacheRead ?? 0;
-    t2.cacheWrite += u2.cacheWrite ?? 0;
-    t2.cost += u2.cost?.total ?? 0;
-  };
-  for (const e of entries) {
-    if (e.type === "usage" || e.type === "compaction" || e.type === "branch_summary") add(e.usage);
-    else if (e.type === "message" && (e.message?.role === "assistant" || e.message?.role === "toolResult")) add(e.message.usage);
-  }
-  return create(UsageSchema, {
-    inputTokens: count(t2.input),
-    outputTokens: count(t2.output),
-    cacheReadTokens: count(t2.cacheRead),
-    cacheWriteTokens: count(t2.cacheWrite),
-    cost: t2.cost
-  });
-}
-var STOP = {
-  stop: 1 /* STOP */,
-  length: 2 /* LENGTH */,
-  toolUse: 3 /* TOOL_USE */,
-  aborted: 4 /* ABORTED */,
-  error: 5 /* ERROR */,
-  deferred: 6 /* DEFERRED */
-};
-function count(n2) {
-  return Number.isFinite(n2) && n2 > 0 ? BigInt(Math.round(n2)) : 0n;
-}
-function stopReason(r2) {
-  return r2 && STOP[r2] || 0 /* UNSPECIFIED */;
-}
-function textOf(content) {
-  if (content === void 0) return "";
-  if (typeof content === "string") return content;
-  return content.filter((c2) => c2.type === "text").map((c2) => c2.text ?? "").join("");
-}
-function imagesOf(content) {
-  if (content === void 0 || typeof content === "string") return [];
-  return content.filter((c2) => c2.type === "image" && c2.data).map((c2) => create(ImageSchema, { mimeType: c2.mimeType ?? "", data: new Uint8Array(Buffer.from(c2.data, "base64")) }));
-}
-function messageItems(m2, c2, extra = {}) {
-  const base = { entryId: c2.entryId, turnId: c2.turnId, at: c2.at };
-  switch (m2.role) {
-    case "user": {
-      const { text, attachments } = splitAttachments(textOf(m2.content));
-      return [create(ConversationItemSchema, {
-        ...base,
-        body: { case: "userMessage", value: { text: clip(text), images: imagesOf(m2.content), requestId: extra.requestId ?? "", attachments } }
-      })];
-    }
-    case "assistant": {
-      const content = [];
-      const calls = [];
-      for (const b2 of m2.content) {
-        if (b2.type === "text") {
-          content.push(create(ContentBlockSchema, { body: { case: "text", value: clip(b2.text) } }));
-        } else if (b2.type === "thinking") {
-          if (b2.thinking) content.push(create(ContentBlockSchema, { body: { case: "thinking", value: clip(b2.thinking) } }));
-        } else if (b2.type === "toolCall") {
-          calls.push(create(ConversationItemSchema, {
-            ...base,
-            body: { case: "toolCall", value: { toolCallId: b2.id, toolName: b2.name, argumentsJson: clip(JSON.stringify(b2.arguments ?? {})) } }
-          }));
-        }
-      }
-      const u2 = m2.usage;
-      const item = create(ConversationItemSchema, {
-        ...base,
-        body: {
-          case: "assistantMessage",
-          value: {
-            messageId: extra.messageId ?? c2.entryId,
-            content,
-            usage: u2 && {
-              inputTokens: count(u2.input),
-              outputTokens: count(u2.output),
-              cacheReadTokens: count(u2.cacheRead),
-              cacheWriteTokens: count(u2.cacheWrite),
-              cost: u2.cost?.total ?? 0
-            },
-            stopReason: stopReason(m2.stopReason),
-            model: { provider: m2.provider, id: m2.model },
-            errorMessage: m2.stopReason === "error" ? clip(m2.errorMessage ?? "", 4096) : ""
-          }
-        }
-      });
-      return [item, ...calls];
-    }
-    case "toolResult": {
-      const text = textOf(m2.content);
-      return [create(ConversationItemSchema, {
-        ...base,
-        body: { case: "toolResult", value: { toolCallId: m2.toolCallId, isError: m2.isError, text: clip(text), ...resultFacts(m2, text), images: toolImages(m2.content) } }
-      })];
-    }
-    case "custom":
-      return m2.display ? [extensionItem(m2, base)] : [];
-    default:
-      return [];
-  }
-}
-function extensionItem(m2, base) {
-  return create(ConversationItemSchema, {
-    entryId: base.entryId,
-    turnId: base.turnId,
-    at: base.at,
-    body: { case: "extensionMessage", value: { type: clip(String(m2.customType ?? ""), 200), text: clip(textOf(m2.content ?? "")), images: imagesOf(m2.content) } }
-  });
-}
-function resultFacts(m2, text) {
-  const out = {};
-  if (typeof m2.durationMs === "number" && Number.isFinite(m2.durationMs) && m2.durationMs >= 0) out.durationMs = Math.min(Math.round(m2.durationMs), 4294967295);
-  if (m2.toolName === "bash") {
-    const code = /Command exited with code (\d+)\s*$/.exec(text);
-    if (code) out.exitCode = Number(code[1]);
-    else if (!m2.isError) out.exitCode = 0;
-  }
-  const patch = m2.details?.patch;
-  if (m2.toolName === "edit" && typeof patch === "string" && patch) out.diff = clip(patch);
-  return out;
-}
-function atMs(ms) {
-  return timestampFromMs(ms ?? Date.now());
-}
-function atIso(iso) {
-  return timestampFromDate(new Date(iso));
-}
-function historyItems(branch2) {
-  const items = [];
-  let turnId = "";
-  for (const e of branch2) {
-    if (e.type === "message") {
-      if (e.message.role === "user") turnId = e.id;
-      items.push(...messageItems(e.message, { entryId: e.id, turnId, at: atIso(e.timestamp) }));
-    } else if (e.type === "compaction") {
-      items.push(compactionItem(e, turnId));
-    } else if (e.type === "custom_message") {
-      if (e.display) items.push(extensionItem(e, { entryId: e.id, turnId, at: atIso(e.timestamp) }));
-    } else if (e.type === "branch_summary") {
-      items.push(create(ConversationItemSchema, {
-        entryId: e.id,
-        turnId,
-        at: atIso(e.timestamp),
-        body: { case: "branchSummary", value: { summary: clip(e.summary) } }
-      }));
-    }
-  }
-  return items;
-}
-function branches(sm) {
-  const current = sm.getLeafId() ?? "";
-  const here = current ? sm.getBranch(current) : [];
-  const onCurrent = new Set(here.map((e) => e.id));
-  const leaves = [];
-  const stack = [...sm.getTree()];
-  while (stack.length > 0) {
-    const n2 = stack.pop();
-    if (n2.children.length === 0) leaves.push(n2.entry);
-    else stack.push(...n2.children);
-  }
-  const others = [];
-  for (const leaf of leaves) {
-    if (onCurrent.has(leaf.id)) continue;
-    const path = sm.getBranch(leaf.id);
-    let split = path.length;
-    while (split > 0 && !onCurrent.has(path[split - 1].id)) split--;
-    const b2 = branch(leaf.id, false, path.slice(split), path);
-    if (b2.messageCount > 0) others.push(b2);
-  }
-  others.sort((a2, b2) => Number(timestampMs(b2.modifiedAt) - timestampMs(a2.modifiedAt)));
-  return [branch(current, true, here, here), ...others];
-}
-function branch(leafId, current, own2, path) {
-  const messages = own2.flatMap((e) => e.type === "message" && (e.message.role === "user" || e.message.role === "assistant") ? [e.message] : []);
-  const said = (m2) => {
-    const text = textOf(m2.content);
-    return firstLine(m2.role === "user" ? promptText(text) : text);
-  };
-  const prompts = messages.filter((m2) => m2.role === "user");
-  const prompt = current ? prompts[prompts.length - 1] : prompts[0];
-  const last = [...messages].reverse().find((m2) => said(m2));
-  const end = path[path.length - 1];
-  return create(BranchSchema, {
-    leafId,
-    current,
-    prompt: prompt ? said(prompt) : "",
-    last: last ? said(last) : "",
-    modifiedAt: end ? atIso(end.timestamp) : timestampFromMs(0),
-    messageCount: messages.length
-  });
-}
-function compactionItem(e, turnId) {
-  return create(ConversationItemSchema, {
-    entryId: e.id,
-    turnId,
-    at: atIso(e.timestamp),
-    body: { case: "compaction", value: { summary: clip(e.summary), tokensBefore: count(e.tokensBefore) } }
-  });
-}
-function lastTurnId(branch2) {
-  for (let i2 = branch2.length - 1; i2 >= 0; i2--) {
-    const e = branch2[i2];
-    if (e.type === "message" && e.message.role === "user") return e.id;
-  }
-  return "";
-}
-function firstPrompt(branch2) {
-  for (const e of branch2) {
-    if (e.type !== "message" || e.message.role !== "user") continue;
-    const line = firstLine(promptText(textOf(e.message.content)));
-    if (line) return line;
-  }
-  return "";
-}
-function latestOf(branch2) {
-  for (let i2 = branch2.length - 1; i2 >= 0; i2--) {
-    const e = branch2[i2];
-    if (e.type !== "message") continue;
-    const l2 = latestMessage(e.message, atIso(e.timestamp));
-    if (l2) return l2;
-  }
-  return void 0;
-}
-var LATEST_CHARS = 160;
-var LINE_MARK = /^\s*(#+|>|[-*]|\d+\.)\s+/;
-var INLINE_MARK = /\*\*|__|`/g;
-function latestMessage(m2, at2) {
-  let text;
-  if (m2.role === "user") {
-    const split = splitAttachments(textOf(m2.content));
-    const words = promptText(split.text);
-    const images = typeof m2.content === "string" ? 0 : m2.content.filter((c2) => c2.type === "image").length;
-    const files = split.attachments;
-    text = words.trim() ? words : images ? images > 1 ? `${images} images` : "An image" : files.length ? files.length > 1 ? `${files.length} files` : files[0].name : words;
-  } else if (m2.role === "assistant") {
-    const texts = m2.content.filter((b2) => b2.type === "text" && b2.text.trim());
-    text = texts.length ? texts[texts.length - 1].text : m2.stopReason === "error" ? `\u26A0 ${m2.errorMessage || "the model failed"}` : m2.stopReason === "aborted" ? "Stopped." : void 0;
-  }
-  if (text === void 0) return void 0;
-  const line = (text.split("\n").find((l2) => l2.trim()) ?? "").replace(LINE_MARK, "").replace(INLINE_MARK, "").trim();
-  const points = Array.from(line);
-  const cut2 = points.length > LATEST_CHARS ? `${points.slice(0, LATEST_CHARS - 1).join("")}\u2026` : line;
-  return create(LatestMessageSchema, { fromUser: m2.role === "user", text: cut2, at: at2 });
-}
-var SKILL = /^<skill name="([^"]+)" location="[^"]+">\n[\s\S]*?\n<\/skill>(?:\n\n([\s\S]+))?$/;
-function promptText(text) {
-  const m2 = SKILL.exec(text);
-  return m2 ? m2[2]?.trim() || `/skill:${m2[1]}` : text;
-}
-var FIRST_CHARS = 120;
-function firstLine(text) {
-  const line = (text.split("\n").find((l2) => l2.trim()) ?? "").trim();
-  return line.length > FIRST_CHARS ? `${line.slice(0, FIRST_CHARS - 1)}\u2026` : line;
-}
-function fitItem(item, budget) {
-  let size = toBinary(ConversationItemSchema, item).length;
-  if (size <= budget) return item;
-  const b2 = item.body;
-  if ((b2.case === "userMessage" || b2.case === "toolResult" || b2.case === "extensionMessage") && b2.value.images.some((i2) => i2.data.length > 0)) {
-    for (const i2 of b2.value.images) i2.data = new Uint8Array();
-    size = toBinary(ConversationItemSchema, item).length;
-  }
-  for (let round = 0; size > budget && round < 8; round++) {
-    const cut2 = (t2) => clip(t2, Math.max(64, Math.floor(t2.length * budget / size / 2)));
-    switch (b2.case) {
-      case "userMessage":
-        b2.value.text = cut2(b2.value.text);
-        break;
-      case "assistantMessage":
-        for (const c2 of b2.value.content) if (typeof c2.body.value === "string") c2.body.value = cut2(c2.body.value);
-        break;
-      case "toolCall":
-        b2.value.argumentsJson = cut2(b2.value.argumentsJson);
-        break;
-      case "toolResult":
-        b2.value.text = cut2(b2.value.text);
-        b2.value.diff = cut2(b2.value.diff);
-        break;
-      case "compaction":
-      case "branchSummary":
-        b2.value.summary = cut2(b2.value.summary);
-        break;
-      case "extensionMessage":
-        b2.value.text = cut2(b2.value.text);
-        break;
-    }
-    size = toBinary(ConversationItemSchema, item).length;
-  }
-  return item;
-}
-function withNotes(items, notes) {
-  if (notes.length === 0) return items;
-  const out = notes.filter((n2) => n2.after === "").map((n2) => n2.item);
-  items.forEach((item, i2) => {
-    out.push(item);
-    const id = item.entryId;
-    if (id && items[i2 + 1]?.entryId !== id) {
-      for (const n2 of notes) if (n2.after === id) out.push(n2.item);
-    }
-  });
-  return out;
-}
-
-// extension/src/notice.ts
-var NOTICE_CHARS = 120;
-var PLAIN_CHARS = 2e3;
-function plainText(md) {
-  let head = md.slice(0, PLAIN_CHARS);
-  if (/[\ud800-\udbff]$/.test(head)) head = head.slice(0, -1);
-  const lines = [];
-  let fence;
-  for (const line of head.split("\n")) {
-    const f2 = /^\s*(`{3,}|~{3,})/.exec(line)?.[1];
-    if (fence !== void 0) {
-      if (f2 && f2[0] === fence[0] && f2.length >= fence.length && !line.trim().slice(f2.length)) fence = void 0;
-      else lines.push(line);
-      continue;
-    }
-    if (f2) {
-      fence = f2;
-      continue;
-    }
-    if (/^\s*([-*_]\s*){3,}$/.test(line) || /^\s*=+\s*$/.test(line)) continue;
-    if (/^\s*\|?\s*:?-+:?\s*(\|\s*:?-+:?\s*)+\|?\s*$/.test(line)) continue;
-    let l2 = line.replace(/^(\s*>)+\s?/, "");
-    const heading = /^\s{0,3}#{1,6}\s+(.*?)(\s+#+)?\s*$/.exec(l2);
-    if (heading) {
-      const h2 = inline(heading[1]).trim();
-      lines.push(h2 && !/[.:!?…]$/.test(h2) ? `${h2}:` : h2);
-      continue;
-    }
-    l2 = l2.replace(/^\s*([-*+]|\d+[.)])\s+(\[[ xX]\]\s+)?/, "");
-    if (/^\s*\|.*\|\s*$/.test(l2)) {
-      l2 = l2.trim().slice(1, -1).split(/(?<!\\)\|/).map((c2) => c2.trim()).join(" \xB7 ");
-    }
-    lines.push(inline(l2));
-  }
-  return lines.join("\n");
-}
-function inline(s2) {
-  const spans = [];
-  return s2.replace(/\\([\\`*_{}\[\]()#+\-.!|~>])/g, (_2, c2) => String.fromCharCode(57344 + c2.charCodeAt(0))).replace(/(`+)([^`]|[^`].*?[^`])\1(?!`)/g, (_2, _ticks, code) => {
-    spans.push(code.trim() ? code.trim() : code);
-    return String.fromCharCode(57600 + spans.length - 1);
-  }).replace(/!\[([^\]]*)\]\((?:[^()\s]|\([^()\s]*\))*(?:\s+"[^"]*")?\)/g, "$1").replace(/\[([^\]]+)\]\((?:[^()\s]|\([^()\s]*\))*(?:\s+"[^"]*")?\)/g, "$1").replace(/<((https?|mailto):[^>\s]+)>/g, "$1").replace(/(^|[^\w/])(\*\*|__)(?=\S)(.+?)(?<=\S)\2(?![\w/])/g, "$1$3").replace(/~~(?=\S)(.+?)(?<=\S)~~/g, "$1").replace(/(^|[^\w*/])\*(?=[^\s*])(.+?)(?<=[^\s*])\*(?![\w*/])/g, "$1$2").replace(/(^|[^\w])_(?=[^\s_])(.+?)(?<=[^\s_])_(?!\w)/g, "$1$2").replace(/[-]/g, (c2) => spans[c2.charCodeAt(0) - 57600] ?? c2).replace(/[-]/g, (c2) => String.fromCharCode(c2.charCodeAt(0) - 57344));
-}
-function noticeText(s2) {
-  const points = [...s2.replace(/\s+/g, " ").trim()];
-  if (points.length <= NOTICE_CHARS) return points.join("");
-  return `${points.slice(0, NOTICE_CHARS - 1).join("").trimEnd()}\u2026`;
-}
-function nextNumber(last, now = Date.now()) {
-  const n2 = BigInt(now);
-  return last !== void 0 && n2 <= last ? last + 1n : n2;
-}
-function turnNotice(reply, number) {
-  const r2 = reply?.role === "assistant" ? reply : void 0;
-  if (r2?.stopReason === "aborted") return void 0;
-  if (r2?.stopReason === "error") return create(NoticeSchema, { number, kind: 2 /* FAILED */, text: noticeText(r2.errorMessage ?? "") });
-  const text = (r2?.content ?? []).flatMap((c2) => c2.type === "text" ? [c2.text] : []).join("\n");
-  return create(NoticeSchema, { number, kind: 1 /* FINISHED */, text: noticeText(plainText(text)) });
-}
-function questionNotice(q2, number) {
-  return create(NoticeSchema, { number, kind: 3 /* QUESTION */, text: noticeText(plainText([q2.title, q2.message].join("\n"))) });
-}
-
-// extension/src/launch.ts
-import { execFile as execFile2 } from "node:child_process";
-import { accessSync as accessSync2, constants as constants2, existsSync as existsSync2, statSync as statSync2 } from "node:fs";
-import { homedir as homedir2 } from "node:os";
-import { basename as basename2, join as join9 } from "node:path";
-
-// extension/src/place.ts
-import { execFile } from "node:child_process";
-import { createConnection } from "node:net";
-
-// extension/src/rex.ts
-import { accessSync, constants, statSync } from "node:fs";
-import { join as join8 } from "node:path";
-var REX_BACKGROUND = "pirc";
-function rexBin(env, find = onPath) {
-  if (env.REX_BIN_DIR?.startsWith("/")) {
-    const own2 = join8(env.REX_BIN_DIR, "rex");
-    try {
-      accessSync(own2, constants.X_OK);
-      if (statSync(own2).isFile()) return own2;
-    } catch {
-    }
-  }
-  return find("rex", env.PATH ?? "");
-}
-function rexServer(server) {
-  return ["--autostart=false", ...server ? ["-S", server] : []];
-}
-function json(out) {
-  return JSON.parse(out);
-}
-async function rexWhere(run2, rex, env, server, block) {
-  let s2;
-  try {
-    s2 = json(await run2(rex, [...rexServer(server), "session", "inspect", block, "--json"], env));
-  } catch (e) {
-    if (/not found/i.test(e.message)) return void 0;
-    throw e;
-  }
-  const windows = s2.windows ?? [];
-  for (let i2 = 0; i2 < windows.length; i2++) {
-    const w2 = windows[i2];
-    const blocks = (w2.layers ?? []).flatMap((l2) => l2.blocks ?? []);
-    const b2 = blocks.find((x2) => x2.block_id === block);
-    if (!b2) continue;
-    return {
-      block,
-      sessionId: s2.session_id ?? "",
-      session: s2.label ?? "",
-      windowId: w2.window_id ?? "",
-      window: w2.label ?? "",
-      windowNumber: i2 + 1,
-      pane: blocks.length > 1 ? b2.label ?? "" : ""
-    };
-  }
-  return void 0;
-}
-async function rexEndpoint(run2, rex, env, server) {
-  const w2 = json(await run2(rex, [...rexServer(server), "whoami", "--json"], env));
-  if (!w2.endpoint) throw new Error("Rex did not say where its server is");
-  return w2.endpoint;
-}
-async function rexChild(run2, rex, env, server, block) {
-  const p2 = json(await run2(rex, [...rexServer(server), "block", "call", "-b", block, "process"], env));
-  return { pid: p2.child?.pid, exit: p2.last_exit ? { code: p2.last_exit.exit_code ?? -1, error: p2.last_exit.error } : void 0 };
-}
-async function ancestry(run2, env, pid = process.pid) {
-  const parent = /* @__PURE__ */ new Map();
-  for (const line of (await run2("ps", ["-A", "-o", "pid=,ppid="], env)).split("\n")) {
-    const [a2, b2] = line.trim().split(/\s+/).map(Number);
-    if (a2 && b2 !== void 0 && !Number.isNaN(b2)) parent.set(a2, b2);
-  }
-  const out = /* @__PURE__ */ new Set();
-  for (let p2 = pid; p2 && !out.has(p2); p2 = parent.get(p2)) out.add(p2);
-  return out;
-}
-var verified = /* @__PURE__ */ new Map();
-async function rexHere(env, run2, find, pid = process.pid) {
-  const block = env.REX_BLOCK;
-  if (!block?.startsWith("block:")) return void 0;
-  const rex = rexBin(env, find);
-  if (!rex) return void 0;
-  const given = env.REX_SERVER || void 0;
-  const key4 = `${given ?? ""}\0${block}\0${pid}`;
-  let server = verified.get(key4);
-  if (server === null) return void 0;
-  if (server === void 0) {
-    let endpoint;
-    try {
-      endpoint = await rexEndpoint(run2, rex, env, given);
-    } catch {
-      return void 0;
-    }
-    let child;
-    try {
-      child = await rexChild(run2, rex, env, endpoint, block);
-    } catch (e) {
-      if (!/not found/i.test(e.message)) throw e;
-      verified.set(key4, null);
-      return void 0;
-    }
-    if (!child.pid || !(await ancestry(run2, env, pid)).has(child.pid)) {
-      verified.set(key4, null);
-      return void 0;
-    }
-    verified.set(key4, endpoint);
-    server = endpoint;
-  }
-  const at2 = await rexWhere(run2, rex, env, server, block);
-  if (!at2) verified.set(key4, null);
-  return at2 && { server, ...at2 };
-}
-function envArgs(env) {
-  return Object.entries(env).flatMap(([k2, v2]) => ["--env", `${k2}=${v2}`]);
-}
-async function rexNewTab(run2, rex, env, server, near, o2) {
-  const made = json(
-    await run2(rex, [...rexServer(server), "window", "new", "-s", near, "--shell=none", "--focus=false", "-c", o2.cwd, ...envArgs({ ...o2.env, REX_SERVER: server }), "--json", "--", ...o2.command], env)
-  );
-  const block = made.block_ids?.[0];
-  if (!block) throw new Error("Rex did not say which block it opened");
-  if (o2.name && made.window_id) await run2(rex, [...rexServer(server), "window", "rename", "--", made.window_id, o2.name], env);
-  return block;
-}
-async function rexBackground(run2, rex, env, named2, o2) {
-  const server = await rexEndpoint(run2, rex, env, named2);
-  const { sessions = [] } = json(await run2(rex, [...rexServer(server), "ls", "--json"], env));
-  const there = sessions.find((s2) => s2.label === REX_BACKGROUND && s2.session_id);
-  if (there) return { block: await rexNewTab(run2, rex, env, server, there.session_id, o2), server };
-  const made = json(
-    await run2(rex, [...rexServer(server), "new", REX_BACKGROUND, "--shell=none", "-c", o2.cwd, ...o2.name ? [`--window=${o2.name}`] : [], ...envArgs({ ...o2.env, REX_SERVER: server }), "--json", "--", ...o2.command], env)
-  );
-  const block = made.initial_windows?.[0]?.block_ids?.[0];
-  if (!block) throw new Error("Rex did not say which block it opened");
-  return { block, server };
-}
-async function rexStarted(run2, rex, env, server, block, wait) {
-  await wait();
-  let state;
-  try {
-    state = await rexChild(run2, rex, env, server, block);
-  } catch {
-    state = {};
-  }
-  if (state.pid) return;
-  const status = state.exit && state.exit.code >= 0 ? `, with status ${state.exit.code}` : "";
-  throw new Error(`pi closed as soon as it started${status}; start pi by hand in that folder to see why`);
-}
-
-// extension/src/place.ts
-var DETECT_MS = 2e3;
-var MAX_NAME = 128;
-var PLACE_EVENT = "pirc:place";
-function cut(s2) {
-  return typeof s2 === "string" ? cutUtf8(s2.trim(), MAX_NAME) : "";
-}
-function num(n2) {
-  return typeof n2 === "number" && Number.isInteger(n2) && n2 >= 0 && n2 < 2 ** 32 ? n2 : void 0;
-}
-function place(p2) {
-  const v2 = {
-    kind: cut(p2.kind),
-    group: cut(p2.group),
-    window: cut(p2.window),
-    pane: cut(p2.pane),
-    display: cut(p2.display),
-    groupNumber: num(p2.groupNumber),
-    windowNumber: num(p2.windowNumber)
-  };
-  if (!v2.group && !v2.window && !v2.pane && !v2.display) return void 0;
-  return create(PlaceSchema, v2);
-}
-function parseGiven(data) {
-  if (data === null) return null;
-  if (typeof data !== "object" || Array.isArray(data)) throw new Error("pirc:place takes an object, or null");
-  return place(data);
-}
-function run(cmd, args, env) {
-  return new Promise((resolve2, reject) => {
-    execFile(cmd, args, { env, timeout: DETECT_MS, encoding: "utf8" }, (err, out) => err ? reject(err) : resolve2(out));
-  });
-}
-async function tmuxPlace(env) {
-  const pane = env.TMUX_PANE;
-  if (!env.TMUX || !pane) return void 0;
-  const out = await run("tmux", ["display-message", "-p", "-t", pane, "#{session_name}	#{window_index}	#{window_name}"], env);
-  const [group, windowNumber, window2] = out.replace(/\n$/, "").split("	");
-  return place({ kind: "tmux", group, window: window2, windowNumber: Number(windowNumber) });
-}
-function herdrSession(path) {
-  const open = /* @__PURE__ */ new Set();
-  let n2 = 0;
-  let closed = false;
-  return {
-    ask(method, params) {
-      const id = `pirc-${++n2}`;
-      return new Promise((resolve2, reject) => {
-        if (closed) return reject(new Error("herdr did not answer in time"));
-        const socket = createConnection(path);
-        open.add(socket);
-        let buf = "";
-        let done = false;
-        const finish = (err, result) => {
-          if (done) return;
-          done = true;
-          open.delete(socket);
-          socket.destroy();
-          if (err) reject(err);
-          else resolve2(result);
-        };
-        socket.setEncoding("utf8");
-        socket.on("data", (d2) => {
-          buf += d2;
-          let i2;
-          while ((i2 = buf.indexOf("\n")) >= 0) {
-            const line = buf.slice(0, i2);
-            buf = buf.slice(i2 + 1);
-            let m2;
-            try {
-              m2 = JSON.parse(line);
-            } catch {
-              continue;
-            }
-            if (m2.id !== id) continue;
-            if (m2.result) finish(void 0, m2.result);
-            else finish(new Error(`herdr: ${m2.error?.message ?? "no result"}`));
-          }
-        });
-        socket.on("error", (e) => finish(new Error(`herdr: ${e.message}`)));
-        socket.on("close", () => finish(new Error(closed ? "herdr did not answer in time" : "herdr closed the connection")));
-        socket.write(`${JSON.stringify({ id, method, params })}
-`);
-      });
-    },
-    close() {
-      closed = true;
-      for (const s2 of open) s2.destroy();
-    }
-  };
-}
-function herdrPane(env) {
-  const path = env.HERDR_SOCKET_PATH;
-  const paneId = env.HERDR_PANE_ID;
-  if (env.HERDR_ENV !== "1" || !path || !paneId) return void 0;
-  return { socket: process.platform === "win32" ? `\\\\.\\pipe\\${path}` : path, paneId };
-}
-async function herdrPlace(env) {
-  const at2 = herdrPane(env);
-  if (!at2) return void 0;
-  const paneId = at2.paneId;
-  const h2 = herdrSession(at2.socket);
-  const timer = setTimeout(() => h2.close(), DETECT_MS);
-  try {
-    const { pane } = await h2.ask("pane.current", { caller_pane_id: paneId });
-    if (!pane?.workspace_id || !pane.tab_id) return void 0;
-    const [{ workspace }, { tab }] = await Promise.all([
-      h2.ask("workspace.get", { workspace_id: pane.workspace_id }),
-      h2.ask("tab.get", { tab_id: pane.tab_id })
-    ]);
-    return place({
-      kind: "herdr",
-      group: workspace?.label,
-      groupNumber: workspace?.number,
-      window: tab?.label,
-      windowNumber: tab?.number,
-      pane: pane.label
-    });
-  } finally {
-    clearTimeout(timer);
-    h2.close();
-  }
-}
-function rexPlace(at2) {
-  return place({ kind: "rex", group: at2.session, window: at2.window, windowNumber: at2.windowNumber, pane: at2.pane });
-}
-async function detectPlace(env = process.env, seen) {
-  const rex = await rexHere(env, run);
-  seen?.(rex);
-  return (rex && rexPlace(rex)) ?? await herdrPlace(env) ?? await tmuxPlace(env);
-}
-var PlaceTracker = class {
-  constructor(onChange, onError, detect = () => detectPlace()) {
-    this.onChange = onChange;
-    this.onError = onError;
-    this.detect = detect;
-  }
-  onChange;
-  onError;
-  detect;
-  detected;
-  // Given by another extension: replaces detection until null hands back.
-  given;
-  checking;
-  again = false;
-  get current() {
-    return this.given ? this.given.place : this.detected;
-  }
-  // From the pirc:place event.
-  give(data) {
-    const before = key2(this.current);
-    const p2 = parseGiven(data);
-    this.given = p2 === null ? void 0 : { place: p2 };
-    if (key2(this.current) !== before) this.onChange();
-    if (p2 === null) void this.refresh();
-  }
-  // Checks again; concurrent calls share one check, and a call during one
-  // runs another after it.
-  refresh() {
-    if (this.given) return Promise.resolve();
-    if (this.checking) {
-      this.again = true;
-      return this.checking;
-    }
-    this.checking = (async () => {
-      do {
-        this.again = false;
-        let p2;
-        try {
-          p2 = await this.detect();
-        } catch (e) {
-          this.onError(e);
-          continue;
-        }
-        if (this.given) return;
-        if (key2(p2) !== key2(this.detected)) {
-          this.detected = p2;
-          this.onChange();
-        }
-      } while (this.again);
-    })().finally(() => this.checking = void 0);
-    return this.checking;
-  }
-};
-function key2(p2) {
-  return p2 ? JSON.stringify([p2.kind, p2.group, p2.groupNumber, p2.window, p2.windowNumber, p2.pane, p2.display]) : "";
-}
-
-// extension/src/launch.ts
-var LAUNCH_MS = 5e3;
-var STARTED_MS = 2e3;
-var LAUNCH_ENV = "PIRC_LAUNCH";
-var LAUNCHER_EVENT = "pirc:launcher";
-function parseLauncher(data) {
-  if (data === null) return null;
-  if (data === false) return void 0;
-  const l2 = data;
-  if (typeof l2?.name !== "string" || !l2.name.trim() || typeof l2.launch !== "function") {
-    throw new Error("pirc:launcher takes { name, label?, description?, launch({ cwd, command, env, name }) }, false, or null");
-  }
-  const launch = l2.launch.bind(l2);
-  const text = (v2, max) => typeof v2 === "string" && v2.trim() ? v2.replace(/[\p{Cc}\s]+/gu, " ").trim().slice(0, max) : void 0;
-  return { name: l2.name.trim().slice(0, 64), label: text(l2.label, 64), description: text(l2.description, 120), launch: async (o2) => void await launch(o2) };
-}
-function piCommand(argv = process.argv, execPath = process.execPath) {
-  const entry = argv[1];
-  return entry && existsSync2(entry) ? [execPath, entry] : ["pi"];
-}
-function runsPi(command, env) {
-  return new Promise(
-    (resolve2) => execFile2(
-      command[0],
-      [...command.slice(1), "--version"],
-      { env, timeout: LAUNCH_MS, encoding: "utf8" },
-      (err, _out, stderr) => resolve2(err ? (stderr.trim().split("\n")[0] || err.message).slice(0, 300) : void 0)
-    )
-  );
-}
-function onPath(name, path = "") {
-  for (const dir of path.split(":")) {
-    if (!dir.startsWith("/")) continue;
-    const file = join9(dir, name);
-    try {
-      accessSync2(file, constants2.X_OK);
-      if (statSync2(file).isFile()) return file;
-    } catch {
-    }
-  }
-  return void 0;
-}
-async function runnable(command, env = process.env, check = runsPi) {
-  const [runtime, entry, ...rest] = command;
-  const tries = [command];
-  if (runtime && entry && !rest.length) {
-    const named2 = onPath(basename2(runtime), env.PATH);
-    if (named2 && named2 !== runtime) tries.push([named2, entry]);
-    tries.push([entry]);
-  }
-  const pi = onPath("pi", env.PATH);
-  if (pi) tries.push([pi]);
-  let why;
-  const seen = /* @__PURE__ */ new Set();
-  for (const t2 of tries) {
-    const key4 = t2.join("\0");
-    if (seen.has(key4)) continue;
-    seen.add(key4);
-    const problem = await check(t2, env);
-    if (problem === void 0) return t2;
-    why ??= problem;
-  }
-  throw new Error(`pi does not start here: ${why}`);
-}
-function launchEnv(env, launchId) {
-  const out = {};
-  for (const [k2, v2] of Object.entries(env)) {
-    if (v2 === void 0 || !(/^(PI|PIRC)_/.test(k2) || k2 === "REX_SERVER") || k2 === "PIRC_TOKEN" || k2 === LAUNCH_ENV || k2 === "PI_CODING_AGENT") continue;
-    out[k2] = v2;
-  }
-  out[LAUNCH_ENV] = launchId;
-  return out;
-}
-function launchFolder(cwd, home = homedir2()) {
-  const given = cwd.trim();
-  if (!given) return { problem: "no folder given" };
-  const path = given === "~" ? home : given.startsWith("~/") ? join9(home, given.slice(2)) : given;
-  if (!path.startsWith("/")) return { problem: `not a full path: ${given}` };
-  try {
-    if (!statSync2(path).isDirectory()) return { problem: `not a folder: ${path}` };
-  } catch {
-    return { problem: `no such folder: ${path}` };
-  }
-  return { path };
-}
-function launcherDescription(l2, place2) {
-  if (l2.description) return l2.description;
-  if (place2?.group && l2.name === "rex") return `a tab in Rex session ${place2.group}`;
-  if (place2?.group && l2.name === "tmux") return `a window in tmux session ${place2.group}`;
-  if (place2?.group && l2.name === "herdr") return `a tab in herdr workspace ${place2.group}`;
-  return "";
-}
-function launchName(name) {
-  return name.replace(/[\p{Cc}\s]+/gu, " ").trim().slice(0, 64);
-}
-function tmuxLauncher(env, exec2 = run, wait = (ms) => new Promise((r2) => setTimeout(r2, ms))) {
-  const pane = env.TMUX_PANE;
-  if (!env.TMUX || !pane) return void 0;
-  return {
-    name: "tmux",
-    label: "new tmux window",
-    async launch({ cwd, command, env: extra, name }) {
-      const window2 = (await exec2("tmux", ["display-message", "-p", "-t", pane, "#{window_id}"], env)).trim();
-      if (!window2) throw new Error("tmux did not say which window pi is in");
-      const vars2 = Object.entries(extra).flatMap(([k2, v2]) => ["-e", `${k2}=${v2}`]);
-      const named2 = name ? ["-n", name.replaceAll("#", "##")] : [];
-      const opened = (await exec2("tmux", ["new-window", "-d", "-a", "-P", "-F", "#{pane_id}", "-t", window2, ...named2, "-c", cwd.replaceAll("#", "##"), ...vars2, "--", ...command], env)).trim();
-      if (!opened) return;
-      await wait(STARTED_MS);
-      let dead;
-      try {
-        const [id, ...rest] = (await exec2("tmux", ["display-message", "-p", "-t", opened, "#{pane_id} #{pane_dead} #{pane_dead_status}"], env)).trim().split(" ");
-        dead = id === opened ? rest.join(" ") : "1";
-      } catch {
-        dead = "1";
-      }
-      if (dead.startsWith("1")) {
-        const status = dead.split(" ")[1];
-        throw new Error(`pi closed as soon as it started${status ? `, with status ${status}` : ""}; start pi by hand in that folder to see why`);
-      }
-    }
-  };
-}
-function herdrLauncher(env, connect2 = herdrSession) {
-  const at2 = herdrPane(env);
-  if (!at2) return void 0;
-  return {
-    name: "herdr",
-    label: "new herdr tab",
-    async launch({ cwd, command, env: extra, name }) {
-      const h2 = connect2(at2.socket);
-      const timer = setTimeout(() => h2.close(), LAUNCH_MS);
-      try {
-        const { pane } = await h2.ask("pane.current", { caller_pane_id: at2.paneId });
-        if (!pane?.workspace_id) throw new Error("herdr did not say which workspace pi is in");
-        await h2.ask("layout.apply", { workspace_id: pane.workspace_id, ...name ? { tab_label: name } : {}, focus: false, root: { type: "pane", cwd, command, env: extra } });
-      } finally {
-        clearTimeout(timer);
-        h2.close();
-      }
-    }
-  };
-}
-var runLaunch = (cmd, args, env) => new Promise(
-  (resolve2, reject) => execFile2(cmd, args, { env, timeout: LAUNCH_MS, encoding: "utf8" }, (err, out, stderr) => err ? reject(new Error((stderr || err.message).trim().split("\n")[0])) : resolve2(out))
-);
-function rexLauncher(env, at2, exec2 = runLaunch, wait = (ms) => new Promise((r2) => setTimeout(r2, ms)), here = rexHere) {
-  if (!at2) return void 0;
-  return {
-    name: "rex",
-    label: "new Rex tab",
-    async launch({ cwd, command, env: extra, name }) {
-      const now = await here(env, exec2);
-      if (!now) throw new Error("pi's Rex block has gone");
-      const rex = rexBin(env);
-      if (!rex) throw new Error("Rex's command is not on pi's PATH");
-      const block = await rexNewTab(exec2, rex, env, now.server, now.block, { cwd, command, env: extra, name });
-      await rexStarted(exec2, rex, env, now.server, block, () => wait(STARTED_MS));
-    }
-  };
-}
-function builtInLauncher(env = process.env, rex) {
-  return rexLauncher(env, rex) ?? herdrLauncher(env) ?? tmuxLauncher(env);
-}
-var LauncherChoice = class {
-  // builtIn: the built-in one now, as where pi runs is found.
-  constructor(onChange, builtIn = () => builtInLauncher()) {
-    this.onChange = onChange;
-    this.builtIn = builtIn;
-  }
-  onChange;
-  builtIn;
-  given;
-  get current() {
-    return this.given ? this.given.launcher : this.builtIn();
-  }
-  // From the pirc:launcher event.
-  give(data) {
-    const before = this.current?.name ?? "";
-    const l2 = parseLauncher(data);
-    this.given = l2 === null ? void 0 : { launcher: l2 };
-    if ((this.current?.name ?? "") !== before) this.onChange();
-  }
-};
-
-// extension/src/live.ts
-var MUTED_ENTRY = "pirc:muted";
-var ORIGIN = {
-  startup: 1 /* STARTUP */,
-  reload: 5 /* RELOAD */,
-  new: 2 /* NEW */,
-  resume: 3 /* RESUME */,
-  fork: 4 /* FORK */
-};
-var DELTA_MS = 50;
-var PROGRESS_MS = 250;
-var PROMPT_ECHO_MS = 10 * 6e4;
-var CONFIRM_MS = 3e4;
-var STOP_COMING_MS = 5e3;
-var NOTES_KEPT = 200;
-var NOTE_TEXT_MAX = 2e3;
-var LEVEL2 = { info: 1 /* INFO */, warning: 2 /* WARNING */, error: 3 /* ERROR */ };
-var STOP_DELAY_MS = 300;
-var PERSIST_MS = 2e3;
-var SHOWN = /* @__PURE__ */ new Set(["user", "assistant", "toolResult"]);
-var cancelled = (what) => (r2) => r2.cancelled ? `another extension cancelled the ${what}` : void 0;
-var SESSION_COMMANDS = {
-  new: {
-    name: "pirc:new",
-    description: "PiRC: start a new session (used by PiRC's clients)",
-    reason: "new",
-    timeout: "pi did not start a new session",
-    run: async (_args, ctx) => cancelled("new session")(await ctx.newSession())
-  },
-  // Before a user message, its entry ID the argument.
-  fork: {
-    name: "pirc:fork",
-    description: "PiRC: fork before a user message (used by PiRC's clients)",
-    reason: "fork",
-    timeout: "pi did not fork the session",
-    run: async (id, ctx) => forkProblem(ctx, id, "before") ?? cancelled("fork")(await ctx.fork(id))
-  },
-  clone: {
-    name: "pirc:clone",
-    description: "PiRC: clone the session as it is (used by PiRC's clients)",
-    reason: "fork",
-    timeout: "pi did not clone the session",
-    run: async (_args, ctx) => {
-      const leaf = ctx.sessionManager.getLeafId() ?? "";
-      return forkProblem(ctx, leaf, "at") ?? cancelled("clone")(await ctx.fork(leaf, { position: "at" }));
-    }
-  },
-  // A saved session, its file the argument.
-  resume: {
-    name: "pirc:resume",
-    description: "PiRC: resume a saved session (used by PiRC's clients)",
-    reason: "resume",
-    timeout: "pi did not resume the session",
-    run: async (path, ctx) => await resumeProblem(ctx, path) ?? cancelled("resume")(await ctx.switchSession(path))
-  },
-  // To an entry, its ID the argument, then "summarize" to summarise the
-  // branch left first.
-  tree: {
-    name: "pirc:tree",
-    description: "PiRC: move in the session tree (used by PiRC's clients)",
-    timeout: "pi did not move in the session tree",
-    run: async (args, ctx) => {
-      const [id, summarize] = args.split(" ");
-      return treeProblem(ctx, id) ?? cancelled("move in the session tree")(await ctx.navigateTree(id, { summarize: summarize === "summarize" }));
-    }
-  },
-  reload: {
-    name: "pirc:reload",
-    description: "PiRC: reload pi's resources (used by PiRC's clients)",
-    reason: "reload",
-    timeout: "pi did not reload",
-    run: async (_args, ctx) => {
-      await ctx.reload();
-      return void 0;
-    }
-  }
-};
-var reasonOf = (which) => SESSION_COMMANDS[which].reason;
-var REQUESTS = {
-  prompt: "change",
-  abort: "change",
-  setModel: "change",
-  setThinkingLevel: "change",
-  compact: "change",
-  newSession: "change",
-  fork: "change",
-  clone: "change",
-  resume: "change",
-  reload: "change",
-  navigateTree: "change",
-  rename: "change",
-  stop: "change",
-  launch: "change",
-  answer: "change",
-  // Never answered: the host takes it (attachments.ts).
-  attachmentChunk: "question",
-  historyRequest: "question",
-  listModels: "question",
-  statsRequest: "question",
-  listCommands: "question",
-  listPastSessions: "question",
-  listTree: "question",
-  checkFolder: "question",
-  setMuted: "change"
-};
-var LAUNCHER_REQUESTS = ["launch", "checkFolder", "listPastSessions"];
-function forkProblem(ctx, id, position) {
-  const sm = ctx.sessionManager;
-  const e = id ? sm.getEntry(id) : void 0;
-  if (!e) return position === "at" ? "nothing to clone yet" : "no such entry in this session";
-  if (position === "before" && !(e.type === "message" && e.message.role === "user")) return "not a user message of this session";
-  const target = position === "at" ? e.id : e.parentId;
-  const file = sm.getSessionFile();
-  if (target && file && !existsSync3(file)) return "pi has not saved this session yet: it has no reply to keep";
-  return void 0;
-}
-function treeProblem(ctx, id) {
-  return id && ctx.sessionManager.getEntry(id) ? void 0 : "no such entry in this session";
-}
-async function pastSessions(ctx, allFolders) {
-  const sm = ctx.sessionManager;
-  const pi = sm.constructor;
-  if (typeof pi.list !== "function" || typeof pi.listAll !== "function") throw new Error("this pi gives no way to list its sessions");
-  const dir = sm.getSessionDir();
-  if (!allFolders) return pi.list(sm.getCwd(), dir);
-  return sm.usesDefaultSessionDir?.() === false ? pi.listAll(dir) : pi.listAll();
-}
-async function resumeProblem(ctx, path) {
-  if (!path) return "no session given";
-  if (path === ctx.sessionManager.getSessionFile()) return "pi has this session open already";
-  const find = async (all) => (await pastSessions(ctx, all)).find((s2) => s2.path === path);
-  const info = await find(false) ?? await find(true);
-  if (!info) return "pi has no such saved session";
-  if (info.cwd && !existsSync3(info.cwd)) return `its folder no longer exists: ${info.cwd}`;
-  return void 0;
-}
-var BUILTIN_COMMANDS = /* @__PURE__ */ new Set([
-  "settings",
-  "model",
-  "tree",
-  "thinking",
-  "scoped-models",
-  "export",
-  "import",
-  "share",
-  "bug",
-  "copy",
-  "name",
-  "session",
-  "changelog",
-  "hotkeys",
-  "fork",
-  "clone",
-  "trust",
-  "login",
-  "logout",
-  "new",
-  "compact",
-  "resume",
-  "reload",
-  "quit"
-]);
-var ACTION_FOR = {
-  model: "set model",
-  thinking: "set thinking level",
-  name: "rename",
-  new: "new session",
-  fork: "fork",
-  clone: "clone",
-  resume: "resume",
-  reload: "reload",
-  compact: "compact",
-  session: "stats"
-};
-function commandName(text) {
-  return text.startsWith("/") ? text.slice(1).split(/\s/, 1)[0] : void 0;
-}
-var isPircCommand = (name) => name === "pirc" || name.startsWith("pirc:");
-function refusedCommand(name) {
-  if (isPircCommand(name)) return `/${name} is PiRC's own command; it runs only in pi's terminal`;
-  if (!BUILTIN_COMMANDS.has(name)) return void 0;
-  const action = ACTION_FOR[name];
-  return `pi's /${name} runs only in its terminal` + (action ? `; use the ${action} action` : "");
-}
-var SOURCE = {
-  extension: 1 /* EXTENSION */,
-  prompt: 2 /* PROMPT */,
-  skill: 3 /* SKILL */
-};
-var Live = class {
-  constructor(pi, ctx, sink, hostKey, instanceId, reason, replaces, versions, seq = 0n, notice = { notice: void 0, pushed: 0n }) {
-    this.pi = pi;
-    this.ctx = ctx;
-    this.sink = sink;
-    this.hostKey = hostKey;
-    this.instanceId = instanceId;
-    this.replaces = replaces;
-    this.versions = versions;
-    this.seq = seq;
-    this.notice = notice;
-    this.seenQuestions = new Set(sink.questions().map((q2) => q2.id));
-    this.sessionId = ctx.sessionManager.getSessionId();
-    this.origin = ORIGIN[reason] ?? 0 /* UNSPECIFIED */;
-    const branch2 = ctx.sessionManager.getBranch();
-    this.turnId = lastTurnId(branch2);
-    this.firstPrompt = firstPrompt(branch2);
-    this.latest = latestOf(branch2);
-    this.working = !ctx.isIdle();
-  }
-  pi;
-  ctx;
-  sink;
-  hostKey;
-  instanceId;
-  replaces;
-  versions;
-  sessionId;
-  origin;
-  seq;
-  working = false;
-  compacting = false;
-  unconfirmed = [];
-  // pi refuses prompts while it compacts; as its terminal does with what is
-  // typed meanwhile, these wait, in order, until it has finished.
-  held = [];
-  releasing;
-  // Sent the first to an idle pi: the rest wait for its run to start, or
-  // for as long as a prompt may take to, not counting a compaction first.
-  starting = false;
-  // A prompt has come in (pi's input) and its run has not started: a
-  // question asked now (in before_agent_start) holds that run up.
-  runComing = false;
-  // Notifications shown in pi's terminal: those sent, for History; and
-  // they and extensions' messages waiting for the items before them
-  // (resolvePending), a notification to be kept.
-  notes = [];
-  waiting = [];
-  // Until when the run coming is to be stopped as it starts: a dismissed
-  // question held it up (the answer case below).
-  stopComing = 0;
-  startTimer;
-  // A Compact being run, answered when pi finishes it.
-  compaction;
-  // A NewSession, Fork, Clone, Resume, Reload or NavigateTree under way
-  // (SESSION_COMMANDS), answered when pi shuts this session down for its
-  // command's reason, or for NavigateTree when its command has run. While
-  // pi summarises the branch it leaves, the session is compacting.
-  replacement;
-  turnId;
-  firstPrompt;
-  // The latest message, for the list (session.proto, LatestMessage).
-  latest;
-  pending = [];
-  pendingTimer;
-  assistantId = "";
-  delta;
-  deltaTimer;
-  progress = /* @__PURE__ */ new Map();
-  // When each running tool started, then how long it took, for a pi that
-  // does not record it on the result (pi's agent core before 1.4).
-  toolStarts = /* @__PURE__ */ new Map();
-  toolTook = /* @__PURE__ */ new Map();
-  prompts = [];
-  disposed = false;
-  // The announcement onAnnouncementChanged is sending, for the sink to send
-  // as it is rather than build again.
-  building;
-  // The run's last reply, for the notice when it ends.
-  reply;
-  // The questions seen showing, so that only a new one raises a notice.
-  seenQuestions;
-  notice;
-  // The same session after a reload, with pi's new objects.
-  rebind(pi, ctx) {
-    this.pi = pi;
-    this.ctx = ctx;
-  }
-  get lastSeq() {
-    return this.seq;
-  }
-  get ref() {
-    return { hostKey: this.hostKey(), sessionId: this.sessionId, instanceId: this.instanceId };
-  }
-  announcement() {
-    const sm = this.ctx.sessionManager;
-    const model = this.ctx.model;
-    const started = sm.getHeader()?.timestamp;
-    const launcher = this.sink.launcher();
-    const place2 = this.sink.place();
-    return create(SessionAnnouncementSchema, {
-      name: this.pi.getSessionName() ?? "",
-      cwd: this.ctx.cwd,
-      hostname: hostname2(),
-      model: model && modelRef(model),
-      thinkingLevel: thinkingLevel(this.pi.getThinkingLevel()) ?? 0 /* UNSPECIFIED */,
-      working: this.working,
-      compacting: this.compacting,
-      startedAt: started ? atIso(started) : void 0,
-      replacesSessionId: this.replaces,
-      origin: this.origin,
-      piVersion: this.versions.pi,
-      extensionVersion: this.versions.extension,
-      place: place2,
-      firstPrompt: this.firstPrompt,
-      latestMessage: this.latest,
-      requests: (this.sink.startsAgents ? LAUNCHER_REQUESTS : Object.keys(REQUESTS)).map(requestName),
-      startsAgents: this.sink.startsAgents,
-      launcher: launcher && !launcher.unavailable ? launcher.name : "",
-      launcherLabel: launcher && !launcher.unavailable ? launcher.label ?? launcher.name : "",
-      launcherDescription: launcher && !launcher.unavailable ? launcherDescription(launcher, place2) : "",
-      launcherUnavailable: launcher?.unavailable ?? "",
-      updateAvailable: this.sink.updateAvailable(),
-      notificationsMuted: this.muted(),
-      launchId: this.sink.launchId,
-      questions: this.sink.questions(),
-      notice: this.notice.notice,
-      ...this.usage()
-    });
-  }
-  // Whether the person muted the session's notifications: the latest
-  // SetMuted kept in its file, so that a reload or a resume keeps it.
-  muted() {
-    if (this.sink.startsAgents) return false;
-    const entries = this.ctx.sessionManager.getEntries();
-    for (let i2 = entries.length - 1; i2 >= 0; i2--) {
-      const e = entries[i2];
-      if (e.type === "custom" && e.customType === MUTED_ENTRY) return e.data?.muted === true;
-    }
-    return false;
-  }
-  // What the session has cost and how full its context is, as Stats has
-  // them.
-  usage() {
-    const usage = this.ctx.getContextUsage();
-    return {
-      cost: sessionTotals(this.ctx.sessionManager.getEntries()).cost,
-      contextTokens: usage && usage.tokens !== null ? count(usage.tokens) : void 0,
-      contextWindow: count(usage?.contextWindow ?? this.ctx.model?.contextWindow)
-    };
-  }
-  announcementBytes() {
-    return toBinary(SessionAnnouncementSchema, this.building ?? this.announcement());
-  }
-  dispose() {
-    this.disposed = true;
-    clearTimeout(this.pendingTimer);
-    clearTimeout(this.deltaTimer);
-    for (const p2 of this.progress.values()) clearTimeout(p2.timer);
-    clearImmediate(this.releasing);
-    clearTimeout(this.startTimer);
-    this.held = [];
-    for (const u2 of this.unconfirmed.splice(0)) {
-      clearTimeout(u2.timer);
-      u2.respond(errorReply(u2.requestId, 7 /* SESSION_GONE */, "the session ended before the prompt ran"));
-    }
-    this.compaction?.respond(errorReply("", 7 /* SESSION_GONE */, "the session ended before the compaction finished"));
-    this.compaction = void 0;
-    if (this.replacement) {
-      clearTimeout(this.replacement.timer);
-      this.replacement.respond(errorReply("", 7 /* SESSION_GONE */, "the session ended other than by the replacement asked for"));
-      this.replacement = void 0;
-    }
-  }
-  // pi is shutting this session down; a replacement waiting for that is
-  // answered now, before the session's end goes out.
-  onShutdown(reason) {
-    const r2 = this.replacement;
-    if (!r2 || reason !== reasonOf(r2.which)) return;
-    this.endReplacement();
-    r2.respond(accepted(""));
-  }
-  // One of SESSION_COMMANDS is running: one that keeps the session is
-  // answered when it has run, however long that takes (a summary).
-  onCommandStart(which) {
-    const r2 = this.replacement;
-    if (r2?.which === which && !reasonOf(which)) clearTimeout(r2.timer);
-  }
-  // One of SESSION_COMMANDS has run, failing (it was cancelled, or failed)
-  // if failed says why.
-  onCommandRan(which, failed) {
-    const r2 = this.replacement;
-    if (r2?.which !== which || !failed && reasonOf(which)) return;
-    this.endReplacement();
-    r2.respond(failed ? errorReply("", 13 /* PI_FAILED */, failed) : accepted(""));
-  }
-  endReplacement() {
-    const r2 = this.replacement;
-    if (!r2) return;
-    this.replacement = void 0;
-    clearTimeout(r2.timer);
-    if (r2.summarizing) this.onCompactEnd();
-  }
-  // The session moved in its tree, at a client's request or at pi's
-  // terminal: clients ask for the conversation again.
-  onTree(leafId) {
-    this.catchUp();
-    const branch2 = this.ctx.sessionManager.getBranch();
-    this.turnId = lastTurnId(branch2);
-    this.latest = latestOf(branch2);
-    this.emit({ case: "branchChanged", value: { leafId: leafId ?? "" } });
-    if (!this.replacement?.summarizing) this.onAnnouncementChanged();
-  }
-  // Runs a timer's work, keeping its errors from pi.
-  guard(where, fn) {
-    return () => {
-      if (this.disposed) return;
-      try {
-        fn();
-      } catch (e) {
-        this.sink.fail(where, e);
-      }
-    };
-  }
-  // --- Events from pi -------------------------------------------------
-  emit(body) {
-    if (body.case !== "assistantDelta") this.flushDelta();
-    this.seq++;
-    this.sink.broadcast(this, create(SessionMessageSchema, {
-      body: { case: "event", value: { seq: this.seq, at: timestampFromDate(/* @__PURE__ */ new Date()), body } }
-    }));
-  }
-  emitItem(item) {
-    this.emit({ case: "item", value: fitItem(item, this.sink.maxPayloadBytes() - 256) });
-  }
-  // Called first thing on every event: the messages that ended before it
-  // are persisted by now (pi persists after its extension handlers return,
-  // and awaits each event before the next), so their entries are known.
-  catchUp() {
-    this.resolvePending();
-  }
-  findEntry(message) {
-    const entries = this.ctx.sessionManager.getEntries();
-    for (let i2 = entries.length - 1, n2 = 0; i2 >= 0 && n2 < 200; i2--, n2++) {
-      const e = entries[i2];
-      if (e.type === "message" && e.message === message) return e.id;
-    }
-    return void 0;
-  }
-  // Sends the finished messages in order once pi has persisted each; one
-  // still not persisted after PERSIST_MS goes without an entry ID.
-  resolvePending() {
-    const now = Date.now();
-    let replied = false;
-    let wrote = false;
-    while (this.pending.length > 0) {
-      const p2 = this.pending[0];
-      const entryId = this.findEntry(p2.message);
-      if (entryId === void 0 && now - p2.since < PERSIST_MS) break;
-      if (p2.shrinking && !shrinkingDone(p2.shrinking) && now - p2.since < SHRINK_WAIT_MS) break;
-      this.pending.shift();
-      if (p2.message.role === "assistant") replied = true;
-      const at2 = atMs(p2.message.timestamp);
-      const latest = latestMessage(p2.message, at2);
-      if (latest) {
-        this.latest = latest;
-        if (p2.message.role === "user") wrote = true;
-      }
-      if (p2.message.role === "user" && entryId) this.turnId = entryId;
-      if (p2.message.role === "user" && !this.firstPrompt) {
-        this.firstPrompt = firstLine(promptText(textOf(p2.message.content)));
-        if (this.firstPrompt) this.onAnnouncementChanged();
-      }
-      const m2 = p2.took !== void 0 && p2.message.durationMs === void 0 ? { ...p2.message, durationMs: p2.took } : p2.message;
-      for (const item of messageItems(m2, { entryId: entryId ?? "", turnId: this.turnId, at: at2 }, p2)) {
-        this.emitItem(item);
-      }
-      if (p2.requestId && entryId && photosOf(p2.message).length > 0) {
-        this.pi.appendEntry(PHOTO_ENTRY, { message: entryId });
-      }
-    }
-    clearTimeout(this.pendingTimer);
-    this.pendingTimer = void 0;
-    if ((replied || wrote) && !this.disposed) this.onAnnouncementChanged();
-    if (this.pending.length === 0) for (const w2 of this.waiting.splice(0)) w2.note ? this.sendNote(w2.item) : this.emitItem(w2.item);
-    if (this.pending.length > 0 && !this.disposed) this.waitForPending();
-  }
-  // The last message of a run has no next event to resolve it: look again
-  // shortly.
-  waitForPending() {
-    this.pendingTimer = setTimeout(this.guard("pending", () => {
-      this.pendingTimer = void 0;
-      this.resolvePending();
-    }), 10);
-  }
-  onMessageStart(m2) {
-    this.catchUp();
-    if (m2.role === "assistant") {
-      this.assistantId = "m-" + randomBytes4(8).toString("hex");
-    }
-  }
-  onMessageUpdate(e) {
-    this.catchUp();
-    const ev = e.assistantMessageEvent;
-    if (ev.type !== "text_delta" && ev.type !== "thinking_delta") return;
-    const kind = ev.type === "text_delta" ? "text" : "thinking";
-    const d2 = this.delta;
-    if (d2 && d2.messageId === this.assistantId && d2.index === ev.contentIndex && d2.kind === kind) {
-      d2.text += ev.delta;
-      return;
-    }
-    this.flushDelta();
-    this.delta = { messageId: this.assistantId, turnId: this.turnId, index: ev.contentIndex, kind, text: ev.delta };
-    this.deltaTimer = setTimeout(this.guard("delta", () => this.flushDelta()), DELTA_MS);
-  }
-  flushDelta() {
-    clearTimeout(this.deltaTimer);
-    this.deltaTimer = void 0;
-    const d2 = this.delta;
-    if (!d2) return;
-    this.delta = void 0;
-    this.emit({
-      case: "assistantDelta",
-      value: { messageId: d2.messageId, turnId: d2.turnId, blockIndex: d2.index, body: { case: d2.kind, value: d2.text } }
-    });
-  }
-  onMessageEnd(m2) {
-    this.catchUp();
-    if (!SHOWN.has(m2.role)) return;
-    const p2 = { message: m2, since: Date.now() };
-    if (m2.role === "toolResult") {
-      p2.took = this.toolTook.get(m2.toolCallId);
-      this.toolTook.delete(m2.toolCallId);
-      const blocks = imageBlocks(m2.content);
-      if (blocks.length > 0) {
-        p2.shrinking = blocks;
-        void shrinkImages(blocks, shareOf(this.sink.maxPayloadBytes() - 1024, blocks.length)).then(this.guard("tool images", () => this.resolvePending()));
-      }
-    }
-    if (m2.role === "user") {
-      p2.requestId = this.matchPrompt(textOf(m2.content), Array.isArray(m2.content) && m2.content.some((c2) => c2.type === "image"));
-      if (p2.requestId) this.confirm((u2) => u2.requestId === p2.requestId);
-      if (p2.requestId) preparePhotos(photosOf(m2));
-    }
-    if (m2.role === "assistant") {
-      p2.messageId = this.assistantId;
-      this.reply = m2;
-    }
-    this.pending.push(p2);
-    if (!this.pendingTimer) this.waitForPending();
-  }
-  onToolUpdate(e) {
-    this.catchUp();
-    if (e.parentToolCallId) return;
-    const text = clip(textOf(e.partialResult?.content), Math.floor(this.sink.maxPayloadBytes() / 4));
-    let p2 = this.progress.get(e.toolCallId);
-    if (!p2) {
-      p2 = { text, timer: void 0, sentAt: 0 };
-      this.progress.set(e.toolCallId, p2);
-    }
-    p2.text = text;
-    if (p2.timer) return;
-    const send = () => {
-      p2.timer = void 0;
-      p2.sentAt = Date.now();
-      this.emit({ case: "toolProgress", value: { toolCallId: e.toolCallId, turnId: this.turnId, text: p2.text } });
-    };
-    const wait = PROGRESS_MS - (Date.now() - p2.sentAt);
-    if (wait <= 0) send();
-    else p2.timer = setTimeout(this.guard("progress", send), wait);
-  }
-  onToolStart(toolCallId) {
-    this.toolStarts.set(toolCallId, Date.now());
-  }
-  onToolEnd(toolCallId) {
-    this.catchUp();
-    const start2 = this.toolStarts.get(toolCallId);
-    this.toolStarts.delete(toolCallId);
-    if (start2 !== void 0) {
-      if (this.toolTook.size > 100) this.toolTook.clear();
-      this.toolTook.set(toolCallId, Date.now() - start2);
-    }
-    const p2 = this.progress.get(toolCallId);
-    if (p2) clearTimeout(p2.timer);
-    this.progress.delete(toolCallId);
-  }
-  // A notification an extension showed in pi's terminal (ctx.ui.notify),
-  // into the chat where it was shown: after the messages that came before
-  // it, which may still be waiting for pi to save them.
-  onNotify(text, type) {
-    this.catchUp();
-    const item = create(ConversationItemSchema, {
-      turnId: this.turnId,
-      at: timestampFromDate(/* @__PURE__ */ new Date()),
-      body: { case: "notification", value: { id: randomBytes4(8).toString("hex"), level: LEVEL2[type] ?? 1 /* INFO */, text: clip(text, NOTE_TEXT_MAX) } }
-    });
-    if (this.pending.length > 0 || this.waiting.length > 0) this.waiting.push({ item, note: true });
-    else this.sendNote(item);
-  }
-  // A message another extension put in the conversation (extmessages.ts),
-  // just saved: after the messages before it, as a notification.
-  onExtensionMessage(m2) {
-    this.catchUp();
-    const item = extensionItem(m2, { entryId: m2.id, turnId: this.turnId, at: atIso(m2.timestamp) });
-    if (this.pending.length > 0 || this.waiting.length > 0) this.waiting.push({ item, note: false });
-    else this.emitItem(item);
-  }
-  sendNote(item) {
-    this.notes.push({ after: this.ctx.sessionManager.getLeafId() ?? "", item });
-    if (this.notes.length > NOTES_KEPT) this.notes.splice(0, this.notes.length - NOTES_KEPT);
-    this.emitItem(item);
-  }
-  // Other extensions' widgets or status texts changed (widgets.ts).
-  onExtensionUi() {
-    this.emit({ case: "extensionUi", value: this.sink.extensionUi() });
-  }
-  // pi has taken a prompt in; its run starts after before_agent_start.
-  onInput() {
-    if (!this.working) this.runComing = true;
-  }
-  onWorking(working) {
-    this.catchUp();
-    this.runComing = false;
-    if (working && Date.now() < this.stopComing) this.ctx.abort();
-    this.stopComing = 0;
-    if (working && !this.working) this.reply = void 0;
-    if (!working && this.working) this.raise(turnNotice(this.reply, this.nextNumber()));
-    if (working) {
-      this.confirm((u2, i2) => i2 === 0 && u2.text.startsWith("/"));
-    } else if (!this.compaction) {
-      this.compacting = false;
-    }
-    if (working) {
-      clearTimeout(this.startTimer);
-      this.starting = false;
-    }
-    this.release();
-    if (working === this.working) return;
-    this.working = working;
-    this.emit({ case: "workingChanged", value: { working } });
-    this.onAnnouncementChanged();
-  }
-  onAnnouncementChanged() {
-    const a2 = this.announcement();
-    this.emit({ case: "announcement", value: a2 });
-    this.building = a2;
-    try {
-      this.sink.announce(this);
-    } finally {
-      this.building = void 0;
-    }
-  }
-  // pi refuses prompts while it compacts. A compaction before a prompt's
-  // run (pi compacts first when the context is full) pauses its deadline.
-  onCompactStart() {
-    for (const u2 of this.unconfirmed) clearTimeout(u2.timer);
-    clearTimeout(this.startTimer);
-    if (this.compacting) return;
-    this.compacting = true;
-    this.onAnnouncementChanged();
-  }
-  onCompactEnd() {
-    if (!this.sink.questions().length) for (const u2 of this.unconfirmed) this.armConfirm(u2);
-    if (this.starting) this.armStart();
-    this.release();
-    if (!this.compacting) return;
-    this.compacting = false;
-    this.onAnnouncementChanged();
-  }
-  // A question an extension asks before a prompt's run (in
-  // before_agent_start, say) holds the run up: the prompt's deadline waits
-  // while one is asked.
-  onQuestionsChanged() {
-    const now = this.sink.questions();
-    const fresh = now.filter((q2) => !this.seenQuestions.has(q2.id));
-    this.seenQuestions = new Set(now.map((q2) => q2.id));
-    if (fresh.length > 0) this.raise(questionNotice(fresh[fresh.length - 1], this.nextNumber()));
-    const asking = now.length > 0;
-    for (const u2 of this.unconfirmed) {
-      if (asking) clearTimeout(u2.timer);
-      else if (!this.compacting) this.armConfirm(u2);
-    }
-  }
-  onCompact(entry) {
-    this.catchUp();
-    this.emitItem(compactionItem(entry, this.turnId));
-    this.onCompactEnd();
-  }
-  // --- Requests from clients ------------------------------------------
-  prunePrompts() {
-    const now = Date.now();
-    this.prompts = this.prompts.filter((p2) => now - p2.at < PROMPT_ECHO_MS);
-  }
-  // The request a user message echoes: the same text, or failing that the
-  // oldest prompt it starts with, since pi appends notes to a prompt with
-  // images ("[image resized]"), also to one with no text.
-  matchPrompt(text, images) {
-    this.prunePrompts();
-    let i2 = this.prompts.findIndex((p2) => p2.text === text);
-    if (i2 < 0) i2 = this.prompts.findIndex((p2) => p2.text === "" ? p2.images && images : text.startsWith(p2.text));
-    if (i2 < 0) return void 0;
-    return this.prompts.splice(i2, 1)[0].requestId;
-  }
-  // Sends the held prompts once pi has finished compacting: pi clears its
-  // compaction only after its hooks return, so not before then. An idle pi
-  // starts a run with the first; the rest go once it has, as pi queues
-  // only what comes mid-run.
-  release() {
-    if (this.held.length === 0 || this.releasing || this.starting) return;
-    this.releasing = setImmediate(this.guard("release", () => {
-      this.releasing = void 0;
-      while (this.held.length > 0 && !this.compacting && !this.starting && !this.disposed) {
-        const idle = this.ctx.isIdle();
-        const h2 = this.held.shift();
-        this.prunePrompts();
-        this.prompts.push({ requestId: h2.requestId, text: h2.text, images: h2.images, at: Date.now() });
-        this.pi.sendUserMessage(h2.content, { deliverAs: h2.deliverAs, expandPromptTemplates: true });
-        if (idle) {
-          this.starting = true;
-          this.armStart();
-        }
-      }
-    }));
-  }
-  armStart() {
-    clearTimeout(this.startTimer);
-    this.startTimer = setTimeout(this.guard("start", () => {
-      this.starting = false;
-      this.release();
-    }), CONFIRM_MS);
-  }
-  nextNumber() {
-    return nextNumber(this.notice.notice?.number);
-  }
-  // A notice goes out with the next announcement.
-  raise(n2) {
-    if (n2) this.notice = { ...this.notice, notice: n2 };
-  }
-  // Answers Accepted to the unconfirmed prompts `which` picks.
-  confirm(which) {
-    const keep = [];
-    this.unconfirmed.forEach((u2, i2) => {
-      if (!which(u2, i2)) return keep.push(u2);
-      clearTimeout(u2.timer);
-      u2.respond(accepted(u2.requestId));
-    });
-    this.unconfirmed = keep;
-  }
-  armConfirm(u2) {
-    clearTimeout(u2.timer);
-    u2.timer = setTimeout(this.guard("confirm", () => {
-      this.unconfirmed = this.unconfirmed.filter((x2) => x2 !== u2);
-      u2.respond(errorReply(u2.requestId, 9 /* TIMEOUT */, "pi did not start the prompt; it may have refused it (see pi's screen)"));
-    }), CONFIRM_MS);
-  }
-  // Whether text runs an extension command, which pi handles at once, even
-  // mid-run, and which starts no run.
-  isCommand(text) {
-    const name = commandName(text);
-    if (name === void 0) return false;
-    return this.pi.getCommands().some((c2) => c2.source === "extension" && c2.name === name);
-  }
-  // Why compacting or replacing the session cannot start now, if so.
-  busy() {
-    if (this.compacting || this.compaction) return "pi is compacting the session";
-    if (this.replacement) return this.replacement.which === "tree" ? "the session is moving in its tree" : "the session is being replaced";
-    if (this.unconfirmed.length > 0 || this.held.length > 0) return "a prompt is starting";
-    if (this.working || !this.ctx.isIdle()) return "the agent is working; stop it first";
-    return void 0;
-  }
-  // Runs then with what a promise of pi's gives, unless the session has
-  // ended by then; a rejection is answered PI_FAILED.
-  whenSettled(requestId, where, p2, respond, then) {
-    p2.then(
-      (v2) => {
-        if (this.disposed) return respond(errorReply(requestId, 7 /* SESSION_GONE */, "the session ended"));
-        this.guard(where, () => then(v2))();
-      },
-      (e) => respond(errorReply(requestId, 13 /* PI_FAILED */, errorText(e)))
-    );
-  }
-  // Changes the session through one of PiRC's commands, answered when pi
-  // shuts this session down for its reason (onShutdown), or when it has
-  // run (onCommandRan).
-  replace(requestId, which, args, respond, summarizing = false) {
-    const { name, timeout } = SESSION_COMMANDS[which];
-    const command = args ? `/${name} ${args}` : `/${name}`;
-    const why = this.busy();
-    if (why) return respond(errorReply(requestId, 8 /* BUSY */, why));
-    const timer = setTimeout(this.guard("replacement", () => {
-      if (this.replacement?.timer !== timer) return;
-      this.endReplacement();
-      respond(errorReply(requestId, 9 /* TIMEOUT */, timeout));
-    }), CONFIRM_MS);
-    this.replacement = { respond: (r2) => respond(withRequestId(r2, requestId)), timer, which, summarizing };
-    if (summarizing) this.onCompactStart();
-    try {
-      this.pi.sendUserMessage(command, { deliverAs: "followUp", expandPromptTemplates: true });
-    } catch (e) {
-      this.onCommandRan(which, errorText(e));
-    }
-  }
-  // Handles one request, answering it through respond, now or later.
-  onRequest(m2, respond, files = []) {
-    const body = m2.body;
-    if (this.sink.startsAgents && body.case && !LAUNCHER_REQUESTS.includes(body.case)) {
-      return respond(errorReply(messageRequestId(m2), 4 /* INVALID */, "this pi only starts agents"));
-    }
-    switch (body.case) {
-      case "prompt": {
-        const { requestId, images, delivery } = body.value;
-        const text = withAttachments(body.value.text, files);
-        if (!text && images.length === 0) return respond(errorReply(requestId, 4 /* INVALID */, "empty prompt"));
-        const name = commandName(text);
-        const refused = name === void 0 ? void 0 : refusedCommand(name);
-        if (refused) return respond(errorReply(requestId, 4 /* INVALID */, refused));
-        const command = images.length === 0 && files.length === 0 && this.isCommand(text);
-        if (!command && !this.ctx.model) return respond(errorReply(requestId, 13 /* PI_FAILED */, "no model is selected in pi"));
-        const content = images.length === 0 ? text : [
-          ...text ? [{ type: "text", text }] : [],
-          ...images.map((i2) => ({ type: "image", mimeType: i2.mimeType, data: Buffer.from(i2.data).toString("base64") }))
-        ];
-        const deliverAs = delivery === 1 /* STEER */ ? "steer" : "followUp";
-        if (!command && (this.compacting || this.held.length > 0)) {
-          this.held.push({ requestId, text, images: images.length > 0, content, deliverAs });
-          return respond(accepted(requestId));
-        }
-        const idle = this.ctx.isIdle();
-        this.prunePrompts();
-        if (!command) this.prompts.push({ requestId, text, images: images.length > 0, at: Date.now() });
-        this.pi.sendUserMessage(content, { deliverAs, expandPromptTemplates: true });
-        if (command || !idle) return respond(accepted(requestId));
-        const u2 = { requestId, text, respond, timer: void 0 };
-        this.unconfirmed.push(u2);
-        if (!this.compacting && !this.sink.questions().length) this.armConfirm(u2);
-        return;
-      }
-      case "abort":
-        this.ctx.abort();
-        return respond(accepted(body.value.requestId));
-      case "historyRequest":
-        return respond(this.history(body.value.requestId, body.value.limit, body.value.afterEntryId));
-      case "listModels": {
-        const current = this.ctx.model;
-        return respond(create(SessionMessageSchema, {
-          body: {
-            case: "models",
-            value: {
-              requestId: body.value.requestId,
-              models: this.ctx.modelRegistry.getAvailable().map(modelInfo),
-              current: current && modelInfo(current)
-            }
-          }
-        }));
-      }
-      case "setModel": {
-        const { requestId, model } = body.value;
-        if (!model?.provider || !model.id) return respond(errorReply(requestId, 4 /* INVALID */, "no model given"));
-        const found = this.ctx.modelRegistry.find(model.provider, model.id);
-        if (!found) return respond(errorReply(requestId, 4 /* INVALID */, `pi has no model ${model.provider}/${model.id}`));
-        return this.whenSettled(requestId, "set model", this.pi.setModel(found), respond, (ok) => {
-          if (!ok) return respond(errorReply(requestId, 13 /* PI_FAILED */, `pi has no credentials for ${model.provider}`));
-          this.onAnnouncementChanged();
-          respond(accepted(requestId));
-        });
-      }
-      case "setThinkingLevel": {
-        const { requestId, level } = body.value;
-        const name = thinkingName(level);
-        if (!name) return respond(errorReply(requestId, 4 /* INVALID */, "no thinking level given"));
-        this.pi.setThinkingLevel(name);
-        this.onAnnouncementChanged();
-        return respond(accepted(requestId));
-      }
-      case "rename": {
-        const { requestId } = body.value;
-        const name = body.value.name.trim();
-        if (!name) return respond(errorReply(requestId, 4 /* INVALID */, "empty name"));
-        this.pi.setSessionName(name);
-        this.onAnnouncementChanged();
-        return respond(accepted(requestId));
-      }
-      case "compact": {
-        const { requestId, instructions } = body.value;
-        const why = this.busy();
-        if (why) return respond(errorReply(requestId, 8 /* BUSY */, why));
-        if (!this.ctx.model) return respond(errorReply(requestId, 13 /* PI_FAILED */, "no model is selected in pi"));
-        const c2 = { respond: (r2) => respond(withRequestId(r2, requestId)) };
-        this.compaction = c2;
-        this.onCompactStart();
-        const finish = (reply) => this.guard("compact", () => {
-          if (this.compaction !== c2) return;
-          this.compaction = void 0;
-          this.onCompactEnd();
-          c2.respond(reply);
-        })();
-        this.ctx.compact({
-          customInstructions: instructions || void 0,
-          onComplete: () => finish(accepted(requestId)),
-          onError: (e) => finish(errorReply(requestId, 13 /* PI_FAILED */, e.message))
-        });
-        return;
-      }
-      case "newSession":
-        return this.replace(body.value.requestId, "new", "", respond);
-      case "fork": {
-        const { requestId, entryId } = body.value;
-        const problem = forkProblem(this.ctx, entryId, "before");
-        if (problem) return respond(errorReply(requestId, 4 /* INVALID */, problem));
-        return this.replace(requestId, "fork", entryId, respond);
-      }
-      case "clone": {
-        const { requestId } = body.value;
-        const problem = forkProblem(this.ctx, this.ctx.sessionManager.getLeafId() ?? "", "at");
-        if (problem) return respond(errorReply(requestId, 4 /* INVALID */, problem));
-        return this.replace(requestId, "clone", "", respond);
-      }
-      case "listPastSessions": {
-        const { requestId, allFolders } = body.value;
-        return this.whenSettled(requestId, "past sessions", pastSessions(this.ctx, allFolders), respond, (all) => respond(this.pastSessions(requestId, all)));
-      }
-      case "resume": {
-        const { requestId, path } = body.value;
-        const why = this.busy();
-        if (why) return respond(errorReply(requestId, 8 /* BUSY */, why));
-        return this.whenSettled(requestId, "resume", resumeProblem(this.ctx, path), respond, (problem) => {
-          if (problem) return respond(errorReply(requestId, 4 /* INVALID */, problem));
-          this.replace(requestId, "resume", path, respond);
-        });
-      }
-      case "reload":
-        return this.replace(body.value.requestId, "reload", "", respond);
-      case "navigateTree": {
-        const { requestId, entryId, summarize } = body.value;
-        const problem = treeProblem(this.ctx, entryId);
-        if (problem) return respond(errorReply(requestId, 4 /* INVALID */, problem));
-        if (summarize && !this.ctx.model) return respond(errorReply(requestId, 13 /* PI_FAILED */, "no model is selected in pi to summarise with"));
-        return this.replace(requestId, "tree", summarize ? `${entryId} summarize` : entryId, respond, summarize);
-      }
-      case "listTree": {
-        const { requestId } = body.value;
-        const all = branches(this.ctx.sessionManager);
-        return respond(fitting(all.slice().reverse(), this.sink.maxPayloadBytes() - 1024, (kept) => create(SessionMessageSchema, { body: { case: "tree", value: { requestId, branches: kept.slice().reverse(), truncated: kept.length < all.length } } })));
-      }
-      case "stop": {
-        const { requestId } = body.value;
-        const why = this.busy();
-        if (why) return respond(errorReply(requestId, 8 /* BUSY */, why));
-        respond(accepted(requestId));
-        setTimeout(this.guard("stop", () => this.ctx.shutdown()), STOP_DELAY_MS);
-        return;
-      }
-      case "setMuted": {
-        const { requestId, muted } = body.value;
-        if (muted !== this.muted()) this.pi.appendEntry(MUTED_ENTRY, { muted });
-        this.onAnnouncementChanged();
-        return respond(accepted(requestId));
-      }
-      case "checkFolder": {
-        const { requestId } = body.value;
-        const folder2 = launchFolder(body.value.path);
-        return respond("problem" in folder2 ? errorReply(requestId, 4 /* INVALID */, folder2.problem) : accepted(requestId));
-      }
-      case "launch": {
-        const { requestId } = body.value;
-        const launcher = this.sink.launcher();
-        if (!launcher) return respond(errorReply(requestId, 4 /* INVALID */, "this pi cannot open another: it runs in none of Rex, tmux and herdr, and no extension gives a launcher"));
-        if (launcher.unavailable) return respond(errorReply(requestId, 4 /* INVALID */, launcher.unavailable));
-        const folder2 = launchFolder(body.value.cwd);
-        if ("problem" in folder2) return respond(errorReply(requestId, 4 /* INVALID */, folder2.problem));
-        return this.whenSettled(requestId, "launch", this.sink.piCommand().then((command) => launcher.launch({ cwd: folder2.path, command, env: launchEnv(process.env, requestId), name: launchName(body.value.name) })), respond, () => respond(accepted(requestId)));
-      }
-      case "answer": {
-        const { requestId, value } = body.value;
-        const note = value.case === "questionnaire" ? "" : body.value.note.trim();
-        const turn = this.working;
-        const why = this.sink.answer(body.value, () => {
-          if (note && turn) this.pi.sendUserMessage(note, { deliverAs: "steer" });
-        });
-        if (why) return respond(errorReply(requestId, 4 /* INVALID */, why));
-        if (value.case === "dismissed") {
-          if (turn || !this.ctx.isIdle()) this.ctx.abort();
-          if (!turn && this.runComing) this.stopComing = Date.now() + STOP_COMING_MS;
-        }
-        if (note && !turn) setImmediate(this.guard("note", () => this.pi.sendUserMessage(note, { deliverAs: "followUp" })));
-        return respond(accepted(requestId));
-      }
-      case "statsRequest": {
-        const usage = this.ctx.getContextUsage();
-        return respond(create(SessionMessageSchema, {
-          body: {
-            case: "stats",
-            value: {
-              requestId: body.value.requestId,
-              total: sessionTotals(this.ctx.sessionManager.getEntries()),
-              contextTokens: usage && usage.tokens !== null ? count(usage.tokens) : void 0,
-              contextWindow: count(usage?.contextWindow ?? this.ctx.model?.contextWindow)
-            }
-          }
-        }));
-      }
-      case "listCommands":
-        return respond(create(SessionMessageSchema, {
-          body: {
-            case: "commands",
-            value: {
-              requestId: body.value.requestId,
-              commands: this.pi.getCommands().filter((c2) => !isPircCommand(c2.name)).map((c2) => ({ name: c2.name, description: c2.description ?? "", source: SOURCE[c2.source] ?? 0 /* UNSPECIFIED */ }))
-            }
-          }
-        }));
-      default:
-        return respond(errorReply(m2.requestId, 4 /* INVALID */, body.case ? `not a request: ${body.case}` : `this session's extension (${this.versions.extension}) does not take that request; update it`));
-    }
-  }
-  // The saved sessions but this one, newest first, within one frame.
-  pastSessions(requestId, all) {
-    return pastSessionsReply(requestId, all, this.ctx.sessionManager.getSessionFile(), this.sink.maxPayloadBytes() - 1024);
-  }
-  // The conversation on the current branch, newest last, within one frame.
-  history(requestId, limit, afterEntryId = "") {
-    this.flushDelta();
-    this.resolvePending();
-    const budget = this.sink.maxPayloadBytes() - 1024;
-    for (const e of this.ctx.sessionManager.getBranch()) {
-      if (e.type !== "message" || e.message.role !== "toolResult") continue;
-      const blocks = imageBlocks(e.message.content);
-      if (blocks.length > 0 && !shrinkingDone(blocks)) void shrinkImages(blocks, shareOf(budget, blocks.length)).catch(() => {
-      });
-    }
-    const ui = this.sink.extensionUi();
-    const extensionUi = ui.widgets.length > 0 || ui.statuses.length > 0 ? ui : void 0;
-    const all = withNotes(historyItems(this.ctx.sessionManager.getBranch()), this.notes).map((i2) => fitItem(i2, budget - 256));
-    const at2 = afterEntryId ? all.findLastIndex((i2) => i2.entryId === afterEntryId) : -1;
-    if (at2 >= 0 && (limit === 0 || all.length - at2 - 1 <= limit)) {
-      const after = all.slice(at2 + 1);
-      const m2 = fitting(after, budget, (kept) => create(SessionMessageSchema, { body: { case: "history", value: create(HistorySchema, { requestId, items: kept, seq: this.seq, fromEntry: true, extensionUi }) } }));
-      if (m2.body.case === "history" && m2.body.value.items.length === after.length) return m2;
-    }
-    const items = limit > 0 ? all.slice(-limit) : all;
-    return fitting(items, budget, (kept) => create(SessionMessageSchema, { body: { case: "history", value: create(HistorySchema, { requestId, items: kept, seq: this.seq, truncated: kept.length < all.length, extensionUi }) } }));
-  }
-};
-function pastSessionsReply(requestId, all, current, budget) {
-  const shown2 = all.filter((s2) => s2.path !== current).map((s2) => ({
-    path: s2.path,
-    sessionId: s2.id,
-    cwd: s2.cwd,
-    name: s2.name ?? "",
-    firstPrompt: firstLine(promptText(s2.firstMessage)),
-    createdAt: timestampFromDate(s2.created),
-    modifiedAt: timestampFromDate(s2.modified),
-    messageCount: s2.messageCount
-  }));
-  return fitting(shown2.slice().reverse(), budget, (kept) => create(SessionMessageSchema, {
-    body: { case: "pastSessions", value: { requestId, sessions: kept.slice().reverse(), truncated: kept.length < shown2.length } }
-  }));
-}
-function fitting(items, budget, build) {
-  let kept = items;
-  let m2 = build(kept);
-  while (kept.length > 0 && toBinary(SessionMessageSchema, m2).length > budget) {
-    kept = kept.slice(Math.max(1, Math.floor(kept.length / 8)));
-    m2 = build(kept);
-  }
-  return m2;
-}
-function errorText(e) {
-  return e?.message ?? String(e);
-}
-function withRequestId(m2, requestId) {
-  if (m2.body.case === "accepted" || m2.body.case === "error") m2.body.value.requestId = requestId;
-  return m2;
-}
-
 // extension/src/launching.ts
 import { execFile as execFile3, spawn as spawnChild } from "node:child_process";
 import { userInfo as userInfo2 } from "node:os";
@@ -16987,8 +19875,8 @@ var Launching = class {
   // Whether a Rex server answers, by Rex's command and server: when last
   // asked, and the answer.
   rexUp = /* @__PURE__ */ new Map();
-  find(name, path) {
-    return (this.o.find ?? onPath)(name, path);
+  find(name, path2) {
+    return (this.o.find ?? onPath)(name, path2);
   }
   // rex: Rex's command when a Rex server answers, for a background session.
   method(s2, r2, rex) {
@@ -17131,13 +20019,13 @@ var Launching = class {
   }
   // A new tab in the pi's Rex session, found from its block, wherever the
   // block is now, left in the background.
-  async rexBeside(at2, cwd, command, env, name, r2) {
+  async rexBeside(at3, cwd, command, env, name, r2) {
     const run2 = this.o.run ?? runTool;
     const e = this.toolEnv(r2);
     const rex = this.rexCommand(r2);
     if (!rex) throw new Error("Rex's command is not on the PATH of the pi in Rex");
-    const block = await rexNewTab(run2, rex, e, at2.server, at2.block, { cwd, command, env, name });
-    await rexStarted(run2, rex, e, at2.server, block, () => (this.o.wait ?? sleep)(STARTED_MS));
+    const block = await rexNewTab(run2, rex, e, at3.server, at3.block, { cwd, command, env, name });
+    await rexStarted(run2, rex, e, at3.server, block, () => (this.o.wait ?? sleep)(STARTED_MS));
   }
   // A tab in the background session "pirc" on the Rex server that
   // answers, made if missing.
@@ -17198,12 +20086,12 @@ var Launching = class {
     }
   }
   // A new tab in the pi's herdr workspace, not focused.
-  async herdr(at2, cwd, command, env, name) {
-    const h2 = herdrSession(at2.socket);
+  async herdr(at3, cwd, command, env, name) {
+    const h2 = herdrSession(at3.socket);
     const timer = setTimeout(() => h2.close(), TMUX_MS);
     try {
-      const { pane } = await h2.ask("pane.current", { caller_pane_id: at2.pane });
-      const workspace = pane?.workspace_id || at2.workspace;
+      const { pane } = await h2.ask("pane.current", { caller_pane_id: at3.pane });
+      const workspace = pane?.workspace_id || at3.workspace;
       if (!workspace) throw new Error("herdr did not say which workspace pi is in");
       await h2.ask("layout.apply", { workspace_id: workspace, ...name ? { tab_label: name } : {}, focus: false, root: { type: "pane", cwd, command, env } });
     } finally {
@@ -17277,16 +20165,16 @@ function folder(cwd) {
 function vars(env) {
   return Object.entries(env).flatMap(([k2, v2]) => ["-e", `${k2}=${v2}`]);
 }
-var sleep = (ms) => new Promise((r2) => setTimeout(r2, ms));
+var sleep = (ms2) => new Promise((r2) => setTimeout(r2, ms2));
 async function ownReport(env, command, tmuxAt2, herdrWorkspace, rexAt = async () => void 0) {
   const rex = await rexAt().catch(() => void 0);
   const r2 = envReport(env, command, rex);
   if (r2.rex) return r2;
   if (r2.herdr) r2.herdr.workspace = await herdrWorkspace().catch(() => void 0) ?? "";
   else if (r2.tmux) {
-    const at2 = await tmuxAt2().catch(() => void 0);
-    r2.tmux.session = at2?.session ?? "";
-    r2.tmux.window = at2?.window ?? "";
+    const at3 = await tmuxAt2().catch(() => void 0);
+    r2.tmux.session = at3?.session ?? "";
+    r2.tmux.window = at3?.window ?? "";
   }
   return r2;
 }
@@ -17343,9 +20231,9 @@ var KIT_TOOLS = {
     textMax: 4e3
   }
 };
-function kitVersion(path) {
+function kitVersion(path2) {
   try {
-    let dir = statSync3(path).isDirectory() ? path : dirname8(path);
+    let dir = statSync3(path2).isDirectory() ? path2 : dirname8(path2);
     for (; ; ) {
       const pkg = join10(dir, "node_modules", KIT, "package.json");
       if (existsSync4(pkg)) {
@@ -17391,8 +20279,8 @@ function keysFor(questions, replies) {
   const review = questions.length > 1;
   for (const [i2, r2] of replies.entries()) {
     const n2 = questions[i2].options.length;
-    const at2 = r2.option ?? n2;
-    for (let j2 = 0; j2 < at2; j2++) keys.push(key3("tui.select.down"));
+    const at3 = r2.option ?? n2;
+    for (let j2 = 0; j2 < at3; j2++) keys.push(key3("tui.select.down"));
     if (r2.option !== void 0) {
       if (r2.note) keys.push(NOTE, paste(r2.note), key3("tui.input.submit"));
       keys.push(key3("tui.select.confirm"));
@@ -17417,18 +20305,18 @@ var KIT_MENUS = [
 function kitMenu(lines) {
   const text = lines.join("\n");
   return KIT_MENUS.find((m2) => {
-    let at2 = text.indexOf(m2.title);
-    if (at2 < 0) return false;
+    let at3 = text.indexOf(m2.title);
+    if (at3 < 0) return false;
     for (const item of m2.items) {
-      at2 = text.indexOf(item, at2);
-      if (at2 < 0) return false;
-      at2 += item.length;
+      at3 = text.indexOf(item, at3);
+      if (at3 < 0) return false;
+      at3 += item.length;
     }
     return true;
   });
 }
-function menuKeys(index) {
-  return [...Array.from({ length: index }, () => key3("tui.select.down")), key3("tui.select.confirm")];
+function menuKeys(index2) {
+  return [...Array.from({ length: index2 }, () => key3("tui.select.down")), key3("tui.select.confirm")];
 }
 
 // extension/src/widgets.ts
@@ -17576,7 +20464,7 @@ var Widgets = class {
 };
 
 // extension/src/questions.ts
-var TEXT_MAX = 2e3;
+var TEXT_MAX2 = 2e3;
 var OPTION_MAX = 500;
 var OPTIONS_MAX = 200;
 var ORIGINALS2 = /* @__PURE__ */ Symbol.for("pirc.questions.originals");
@@ -17615,7 +20503,7 @@ function watched(dialog, kit) {
     }
   });
 }
-var clip2 = (s2, n2) => s2.length > n2 ? `${s2.slice(0, n2 - 1)}\u2026` : s2;
+var clip3 = (s2, n2) => s2.length > n2 ? `${s2.slice(0, n2 - 1)}\u2026` : s2;
 var Questions = class {
   constructor(onChange, onNotify = () => {
   }) {
@@ -17625,6 +20513,7 @@ var Questions = class {
   onChange;
   onNotify;
   pending = [];
+  ends = /* @__PURE__ */ new Map();
   // Where questionnaires are answered, and the verdict on the answer being
   // given, which the extension sends back at once.
   bus;
@@ -17677,10 +20566,10 @@ var Questions = class {
       question: create(QuestionSchema, {
         id: randomBytes5(8).toString("hex"),
         kind: q2.kind,
-        title: clip2(q2.title ?? "", TEXT_MAX),
-        message: clip2(q2.message ?? "", TEXT_MAX),
-        options: fits ? options.map((o2) => clip2(String(o2), OPTION_MAX)) : [],
-        placeholder: clip2(q2.placeholder ?? "", TEXT_MAX),
+        title: clip3(q2.title ?? "", TEXT_MAX2),
+        message: clip3(q2.message ?? "", TEXT_MAX2),
+        options: fits ? options.map((o2) => clip3(String(o2), OPTION_MAX)) : [],
+        placeholder: clip3(q2.placeholder ?? "", TEXT_MAX2),
         answerable: answerable && fits,
         askedAt: atMs(Date.now())
       }),
@@ -17690,11 +20579,19 @@ var Questions = class {
     this.changed();
     return p2;
   }
-  remove(p2) {
+  // How a question went: answered at pi's terminal unless said otherwise;
+  // "client" when a client's answer was taken.
+  remove(p2, how = "answered") {
     const i2 = this.pending.indexOf(p2);
     if (i2 < 0) return;
     this.pending.splice(i2, 1);
+    this.ends.set(p2.question.id, how);
+    if (this.ends.size > 64) this.ends.delete(this.ends.keys().next().value);
     this.changed();
+  }
+  /** How a question no longer asked went, if it was one of the last few. */
+  ended(id) {
+    return this.ends.get(id);
   }
   changed() {
     try {
@@ -17712,23 +20609,39 @@ var Questions = class {
     const p2 = this.add(q2, true);
     return new Promise((resolve2, reject) => {
       let settled = false;
-      const settle = (f2) => {
+      const settle = (how, f2) => {
         if (settled) return;
         settled = true;
-        this.remove(p2);
+        this.remove(p2, how);
         f2();
       };
       p2.answer = (value) => {
-        settle(() => resolve2(value));
+        settle("client", () => resolve2(value));
         closing.abort();
       };
-      run2({ ...opts, signal: closing.signal }).then((v2) => settle(() => resolve2(v2)), (e) => settle(() => reject(e)));
+      const since = Date.now();
+      run2({ ...opts, signal: closing.signal }).then(
+        (v2) => settle(
+          given?.aborted ? "withdrawn" : v2 !== void 0 ? "answered" : opts?.timeout && Date.now() - since >= opts.timeout - 50 ? "expired" : "dismissed",
+          () => resolve2(v2)
+        ),
+        (e) => settle("withdrawn", () => reject(e))
+      );
     });
   }
   // Shown to clients until the terminal answers it.
   show(q2, run2) {
     const p2 = this.add(q2, false);
-    return run2().finally(() => this.remove(p2));
+    return run2().then(
+      (v2) => {
+        this.remove(p2, v2 === void 0 ? "dismissed" : "answered");
+        return v2;
+      },
+      (e) => {
+        this.remove(p2, "withdrawn");
+        throw e;
+      }
+    );
   }
   // A dialog an extension draws itself. One of an open questionnaire's is
   // the questionnaire, shown already. A pi-tui-kit one's is given PiRC's
@@ -17738,7 +20651,7 @@ var Questions = class {
     if (!mine) return this.drawnDialog(factory, run2);
     mine.drawn = true;
     const kit = mine.kit;
-    if (!kit) return run2(factory);
+    if (!kit) return run2(factory).then((v2) => (mine.endedAs = dialogEnded(v2), v2), (e) => (mine.endedAs = "withdrawn", Promise.reject(e)));
     const kept = (tui2, theme, keybindings, done) => {
       kit.keybindings = keybindings;
       const made = factory(tui2, theme, withKeys(keybindings), (r2) => {
@@ -17750,7 +20663,21 @@ var Questions = class {
         return watched(d2, kit);
       });
     };
-    return run2(kept).finally(() => this.remove(mine));
+    return this.whenDone(mine, run2(kept));
+  }
+  // Removes `p` as `done` settles: dismissed when the dialog gave nothing
+  // or was cancelled, withdrawn when it failed (its tool stopped).
+  whenDone(p2, done) {
+    return done.then(
+      (v2) => {
+        this.remove(p2, dialogEnded(v2));
+        return v2;
+      },
+      (e) => {
+        this.remove(p2, "withdrawn");
+        throw e;
+      }
+    );
   }
   // A dialog of an extension's own, shown to clients as waiting; asked as
   // a select if it is a kit's menu PiRC knows (tuikit.ts, KIT_MENUS), when
@@ -17771,7 +20698,7 @@ var Questions = class {
         return watched(d2, dialog);
       });
     };
-    return run2(kept).finally(() => this.remove(p2));
+    return this.whenDone(p2, run2(kept));
   }
   // Whether the kit's menus are a version checked, as the tools known to
   // use it load it (index.ts).
@@ -17825,7 +20752,7 @@ var Questions = class {
       this.changed();
       return "pi's dialog did not take the answer; answer it in pi's terminal";
     }
-    this.remove(p2);
+    this.remove(p2, "client");
     return void 0;
   }
   // A tool call starting: a pi-tui-kit questionnaire if it is one of the
@@ -17846,7 +20773,7 @@ var Questions = class {
   // A tool call ended: its questionnaire, if still asked, no longer is.
   toolEnded(toolCallId) {
     const p2 = this.pending.find((x2) => x2.kit && x2.toolCallId === toolCallId);
-    if (p2) this.remove(p2);
+    if (p2) this.remove(p2, "withdrawn");
   }
   // Listens for questionnaires on pi's event bus; returns how to stop.
   listen(bus) {
@@ -17881,10 +20808,10 @@ var Questions = class {
   }
   addQuestionnaire(given, toolCallId, answerable, more) {
     const items = given.map((i2) => ({
-      header: clip2(i2.header, HEADER_MAX),
-      question: clip2(i2.question, TEXT_MAX),
+      header: clip3(i2.header, HEADER_MAX),
+      question: clip3(i2.question, TEXT_MAX2),
       multiSelect: i2.multiSelect,
-      options: i2.options.map((o2) => ({ label: clip2(o2.label, OPTION_MAX), description: clip2(o2.description, OPTION_MAX) }))
+      options: i2.options.map((o2) => ({ label: clip3(o2.label, OPTION_MAX), description: clip3(o2.description, OPTION_MAX) }))
     }));
     const fits = items.length <= ITEMS_MAX && items.every((i2) => i2.options.length <= ITEM_OPTIONS_MAX);
     const p2 = {
@@ -17935,7 +20862,7 @@ ${note}` : r2.text };
   }
   closeQuestionnaire(toolCallId) {
     const p2 = this.pending.find((x2) => x2.toolCallId === toolCallId);
-    if (p2) this.remove(p2);
+    if (p2) this.remove(p2, p2.endedAs ?? "answered");
   }
   // A client's answer to a questionnaire, given through the extension's
   // event: why it was refused, if it was.
@@ -17968,8 +20895,8 @@ ${note}` : r2.text };
     }
     const result = verdict.result;
     if (!result) return "the extension asking did not take the answer; update rpiv-ask-user-question, or answer in pi's terminal";
-    if (result.ok !== true) return result.code === "not_found" ? "that question is no longer asked" : `the extension refused the answer: ${clip2(str2(result.reason) || str2(result.code), 300)}`;
-    this.remove(p2);
+    if (result.ok !== true) return result.code === "not_found" ? "that question is no longer asked" : `the extension refused the answer: ${clip3(str2(result.reason) || str2(result.code), 300)}`;
+    this.remove(p2, "client");
     return void 0;
   }
   // A client's answer: why it cannot be taken, or undefined once given.
@@ -18029,6 +20956,11 @@ function repliesProblem(q2, a2) {
   }
   return void 0;
 }
+function dialogEnded(v2) {
+  if (v2 === void 0 || v2 === null) return "dismissed";
+  if (typeof v2 === "object" && v2.cancelled === true) return "dismissed";
+  return "answered";
+}
 
 // extension/src/host.ts
 var isChange = (c2) => c2 !== void 0 && Object.hasOwn(REQUESTS, c2) && REQUESTS[c2] === "change";
@@ -18046,6 +20978,9 @@ var Host = class _Host {
   config;
   key;
   conn;
+  // Enrolling with a token on a self-hosted relay that pircd serves: this
+  // pi's own connection registers the key, then hands over to pircd.
+  enrolling = false;
   // In a hosted account (account.ts) instead of conn.
   hosted;
   hostedStatus;
@@ -18170,10 +21105,10 @@ var Host = class _Host {
     return this.live?.pi === pi ? this.live : void 0;
   }
   log(msg) {
-    const path = process.env.PIRC_LOG;
-    if (!path) return;
+    const path2 = process.env.PIRC_LOG;
+    if (!path2) return;
     try {
-      appendFileSync(path, `${(/* @__PURE__ */ new Date()).toISOString()} [${process.pid}] ${msg}
+      appendFileSync(path2, `${(/* @__PURE__ */ new Date()).toISOString()} [${process.pid}] ${msg}
 `);
     } catch {
     }
@@ -18209,7 +21144,7 @@ var Host = class _Host {
     else if (this.state.kind === "ready") this.announce(this.live);
     this.showStatus();
   }
-  unbind(pi, reason) {
+  unbind(pi, reason, targetSessionFile) {
     const live = this.liveFor(pi);
     if (!live) return;
     this.live = void 0;
@@ -18220,7 +21155,7 @@ var Host = class _Host {
     }
     this.previousSessionId = live.sessionId;
     live.onShutdown(reason);
-    this.endSession(live);
+    this.endSession(live, endedOf(reason, targetSessionFile));
     if (reason === "quit") {
       this.conn?.stop();
       this.hosted?.stop();
@@ -18228,7 +21163,7 @@ var Host = class _Host {
       this.releasePredecessor();
     }
   }
-  endSession(live) {
+  endSession(live, ended = { reason: 1, replacedBy: "" }) {
     this.seqs.set(live.sessionId, live.lastSeq);
     this.notices.set(live.sessionId, live.notice);
     live.dispose();
@@ -18237,6 +21172,13 @@ var Host = class _Host {
     } catch (e) {
       this.fail("attachments", e);
     }
+    const m2 = this.models.get(live);
+    if (m2) {
+      this.models.delete(live);
+      m2.model.model.ended(ended.reason, ended.replacedBy);
+      m2.adapter.remove(live.sessionId);
+    }
+    if (m2 && this.carrier?.model) return;
     if (this.carrier) this.carrier.send({ case: "sessionGone", value: { sessionId: live.sessionId } });
     else if (this.hosted) this.hosted.end(live);
     else this.conn?.send(create(FrameSchema, { body: { case: "sessionEnd", value: { session: live.ref } } }));
@@ -18276,7 +21218,13 @@ var Host = class _Host {
       }
       return this.connectHosted(n2, config);
     }
-    this.pircd = void 0;
+    this.enrolling = !!token && selfHostedPircd(config);
+    if (selfHostedPircd(config) && this.pircd?.kind !== "direct" && !this.enrolling) {
+      if (!this.pircd || this.pircd.kind === "stopped") this.pircd = { kind: "waiting" };
+      if (carried) return this.usePircd(this.pircd);
+      return this.showStatus();
+    }
+    if (!selfHostedPircd(config)) this.pircd = void 0;
     if (config.relay?.startsWith("pirc-e2e:")) return this.showStatus();
     if (!config.relay || config.removed) return this.showStatus();
     try {
@@ -18409,13 +21357,17 @@ var Host = class _Host {
   usePircd(u2) {
     if (u2.kind === "stopped" && !this.inAccount()) {
       this.pircd = void 0;
+      if (!this.conn && selfHostedPircd(this.config ?? loadConfig())) return this.connect();
       return this.showStatus();
     }
     const was = this.pircd;
     this.pircd = u2;
+    if (this.enrolling) return this.showStatus();
     if (u2.kind === "carried") {
       this.hosted?.stop();
       this.hosted = void 0;
+      this.conn?.stop();
+      this.conn = void 0;
       this.state = { kind: "ready", maxFrameBytes: HOSTED_PAYLOAD_BYTES + 512 };
       this.hostedStatus = this.relayStatus();
       if (this.live) this.announce(this.live);
@@ -18425,6 +21377,7 @@ var Host = class _Host {
     }
     if (u2.kind === "direct") {
       if (!this.hosted && this.inAccount()) this.connectHosted(++this.connects, this.config ?? loadConfig());
+      else if (!this.conn && !this.inAccount() && selfHostedPircd(this.config ?? loadConfig())) this.connect();
       return this.showStatus();
     }
     if (was?.kind === "carried" || u2.kind === "stopped") this.state = { kind: "connecting" };
@@ -18478,6 +21431,13 @@ var Host = class _Host {
     this.hostedStatus = s2;
     this.log(`hosted ${s2.kind}${"reason" in s2 ? `: ${s2.reason}` : ""}`);
     this.state = s2.kind === "ready" ? { kind: "ready", maxFrameBytes: HOSTED_PAYLOAD_BYTES + 512 } : s2.kind === "connecting" ? { kind: "connecting" } : { kind: "offline", reason: s2.kind };
+    if (s2.kind === "ready" && this.enrolling) {
+      this.enrolling = false;
+      this.log("enrolled: pircd carries this pi's sessions");
+      this.connect();
+      this.onAccountChanged?.();
+      return;
+    }
     if (s2.kind === "ready") {
       if (this.live) this.announce(this.live);
       if (this.suspended) this.announce(this.suspended);
@@ -18489,10 +21449,10 @@ var Host = class _Host {
     this.state = s2;
     this.log(`relay ${s2.kind}${"reason" in s2 ? `: ${s2.reason}` : ""}`);
     if (s2.kind === "refused" && s2.removed && this.config) {
-      const at2 = /* @__PURE__ */ new Date();
-      this.config = { ...this.config, removed: at2.toISOString() };
+      const at3 = /* @__PURE__ */ new Date();
+      this.config = { ...this.config, removed: at3.toISOString() };
       try {
-        saveRemoved(at2);
+        saveRemoved(at3);
       } catch (e) {
         this.fail("config", e);
       }
@@ -18599,6 +21559,47 @@ var Host = class _Host {
   redraw() {
     this.showStatus();
   }
+  // Each session's model, on a link at version 4: made on its first
+  // message, read whole, then added to the adapter.
+  // The adapter it is on is the link's: a new link (another account) gets
+  // the session added afresh.
+  models = /* @__PURE__ */ new Map();
+  modelOf(live, adapter) {
+    const m2 = this.models.get(live);
+    if (m2) {
+      if (m2.adapter !== adapter) {
+        m2.adapter.remove(live.sessionId);
+        m2.adapter = adapter;
+        if (m2.loaded) adapter.add(m2.model.model);
+      }
+      return m2.model;
+    }
+    const entry = {
+      model: new PiModel(live, {
+        sessionId: live.sessionId,
+        emit: (b2) => entry.adapter.emitter(live.sessionId)(b2),
+        saveFile: (client, name, mimeType, data) => this.uploads.saveWhole(live.sessionId, client, name, mimeType, data)
+      }),
+      adapter,
+      loaded: false
+    };
+    this.models.set(live, entry);
+    void entry.model.load().then(
+      () => {
+        entry.loaded = true;
+        if (this.models.get(live) === entry) entry.adapter.add(entry.model.model);
+      },
+      (e) => this.fail("session model", e)
+    );
+    return entry.model;
+  }
+  /** pi's past sessions, for pircd (local PastSessionsRequest): a page of them. */
+  async pastSessions(list) {
+    const live = this.live;
+    if (!live) throw new Refused(GONE, "no pi session runs here");
+    const all = (await live.listPast(!list.folder || list.folder !== live.cwd)).filter((x2) => x2.id !== live.sessionId && (!list.folder || x2.cwd === list.folder)).map((x2) => ({ id: x2.path, title: x2.name ?? "", folder: x2.cwd, firstPrompt: x2.firstMessage, createdAt: BigInt(ms(x2.created)), modifiedAt: BigInt(ms(x2.modified)), messages: x2.messageCount }));
+    return { agent: "pi", ...page(all, list) };
+  }
   // --- Sink -------------------------------------------------------------
   routed(session, clientKey, m2) {
     this.conn?.send(create(FrameSchema, {
@@ -18607,6 +21608,10 @@ var Host = class _Host {
   }
   broadcast(live, m2) {
     if (live !== this.live) return;
+    const adapter = this.carrier?.model;
+    const model = adapter ? this.modelOf(live, adapter) : this.models.get(live)?.model;
+    model?.onLive(m2);
+    if (adapter) return;
     if (this.carrier) this.carrier.send({ case: "broadcast", value: { sessionId: live.sessionId, message: toBinary(SessionMessageSchema, m2) } });
     else if (this.hosted) this.hosted.broadcast(live.sessionId, m2);
     else this.routed(live.ref, new Uint8Array(), m2);
@@ -18621,6 +21626,11 @@ var Host = class _Host {
   announce(live) {
     if (this.state.kind !== "ready") return;
     const c2 = this.carrier;
+    if (c2?.model) {
+      this.modelOf(live, c2.model).refresh();
+      this.announced();
+      return;
+    }
     if (c2) {
       try {
         if (c2.send({ case: "announce", value: { sessionId: live.sessionId, announcement: live.announcementBytes(), pushed: live.notice.pushed } })) this.announced();
@@ -18696,6 +21706,9 @@ var Host = class _Host {
   }
   questions() {
     return this.dialogs.list();
+  }
+  questionEnded(id) {
+    return this.dialogs.ended(id);
   }
   extensionUi() {
     return this.widgets.state();
@@ -18801,6 +21814,16 @@ var Host = class _Host {
     if (this.replies.size > IDEMPOTENCY_ENTRIES) this.replies.delete(this.replies.keys().next().value);
   }
 };
+function ms(d2) {
+  const t2 = d2?.getTime();
+  return t2 !== void 0 && Number.isFinite(t2) ? t2 : 0;
+}
+function endedOf(reason, file) {
+  const replacedBy = /_([0-9a-f-]{36})\.jsonl$/.exec(file ?? "")?.[1] ?? "";
+  if (reason === "new") return { reason: 2, replacedBy };
+  if (reason === "resume" || reason === "fork") return { reason: 3, replacedBy };
+  return { reason: 1, replacedBy: "" };
+}
 
 // extension/src/extmessages.ts
 var STATE = /* @__PURE__ */ Symbol.for("pirc.extmessages.state");
@@ -18834,7 +21857,7 @@ function watchMessages(manager, listener) {
 
 // extension/src/launcher.ts
 import { execFile as execFile4 } from "node:child_process";
-import { existsSync as existsSync5, mkdirSync as mkdirSync6, readFileSync as readFileSync8, rmSync as rmSync3, writeFileSync as writeFileSync5 } from "node:fs";
+import { existsSync as existsSync5, mkdirSync as mkdirSync6, readFileSync as readFileSync8, rmSync as rmSync3, writeFileSync as writeFileSync6 } from "node:fs";
 import { homedir as homedir3 } from "node:os";
 import { dirname as dirname9, join as join11 } from "node:path";
 var LAUNCHER_FLAG = "pirc-launcher";
@@ -18860,7 +21883,7 @@ function readSettings(config) {
 }
 function writeSettings(config, s2) {
   mkdirSync6(dirname9(config), { recursive: true, mode: 448 });
-  writeFileSync5(settingsPath(config), `${JSON.stringify(s2, null, 2)}
+  writeFileSync6(settingsPath(config), `${JSON.stringify(s2, null, 2)}
 `, { mode: 384 });
 }
 function keptEnv(env) {
@@ -18882,12 +21905,12 @@ function newerInstalled(loaded3, installed2) {
   return loaded3 !== "dev" && installed2 !== void 0 && installed2 !== loaded3;
 }
 function newerRelease(latest, loaded3) {
-  const parse = (v2) => {
+  const parse2 = (v2) => {
     const m2 = /^(\d+)\.(\d+)\.(\d+)(-[^+]*)?(\+.*)?$/.exec(v2.trim());
     return m2 ? { n: [Number(m2[1]), Number(m2[2]), Number(m2[3])], pre: m2[4] !== void 0 } : void 0;
   };
-  const a2 = parse(latest);
-  const b2 = parse(loaded3);
+  const a2 = parse2(latest);
+  const b2 = parse2(loaded3);
   if (!a2 || !b2 || a2.pre) return false;
   for (let i2 = 0; i2 < 3; i2++) if (a2.n[i2] !== b2.n[i2]) return a2.n[i2] > b2.n[i2];
   return b2.pre;
@@ -18972,11 +21995,11 @@ async function enable(o2) {
   if (platform === "darwin") {
     const domain = `gui/${o2.uid ?? process.getuid?.() ?? 0}`;
     await run2("launchctl", ["bootout", `${domain}/${LABEL}`]).catch(() => "");
-    writeFileSync5(file, launchdPlist(command, { PATH: o2.settings.path, ...o2.settings.env }, join11(home, "Library", "Logs", "pirc-launcher.log")));
+    writeFileSync6(file, launchdPlist(command, { PATH: o2.settings.path, ...o2.settings.env }, join11(home, "Library", "Logs", "pirc-launcher.log")));
     await run2("launchctl", ["bootstrap", domain, file]);
     return `pirc: this computer now starts agents for your devices, in tmux session "${TMUX_SESSION}" (${updates}); /pirc launcher off stops it`;
   }
-  writeFileSync5(file, systemdUnit(command, { PATH: o2.settings.path, ...o2.settings.env }));
+  writeFileSync6(file, systemdUnit(command, { PATH: o2.settings.path, ...o2.settings.env }));
   await run2("systemctl", ["--user", "daemon-reload"]);
   await run2("systemctl", ["--user", "enable", UNIT]);
   await run2("systemctl", ["--user", "restart", UNIT]);
@@ -19005,58 +22028,58 @@ function enabled(config, platform = process.platform, home = homedir3()) {
 }
 
 // extension/src/service.ts
-import { existsSync as existsSync7, mkdirSync as mkdirSync7, rmSync as rmSync4, writeFileSync as writeFileSync6 } from "node:fs";
+import { existsSync as existsSync8, mkdirSync as mkdirSync8, rmSync as rmSync5, writeFileSync as writeFileSync7 } from "node:fs";
 import { homedir as homedir4 } from "node:os";
-import { dirname as dirname10, join as join13 } from "node:path";
+import { dirname as dirname11, join as join14 } from "node:path";
 
 // extension/src/pircd/link.ts
 import { spawn as spawnChild2 } from "node:child_process";
-import { closeSync as closeSync3, existsSync as existsSync6, openSync as openSync3 } from "node:fs";
+import { closeSync as closeSync3, existsSync as existsSync7, openSync as openSync3 } from "node:fs";
 import { connect } from "node:net";
-import { join as join12 } from "node:path";
+import { join as join13 } from "node:path";
 import { performance } from "node:perf_hooks";
 
-// extension/src/pircd/wire.ts
-var LOCAL_MIN_VERSION = 1;
-var LOCAL_MAX_VERSION = 3;
-var FRAME_LIMIT = 16 * 1024 * 1024;
-function encodePi(kind) {
-  return frame(toBinary(PiFrameSchema, create(PiFrameSchema, { kind })));
+// extension/src/pircd/builds.ts
+import { appendFileSync as appendFileSync2, copyFileSync, existsSync as existsSync6, mkdirSync as mkdirSync7, readdirSync as readdirSync3, readFileSync as readFileSync9, realpathSync as realpathSync3, renameSync as renameSync5, rmSync as rmSync4, statSync as statSync4 } from "node:fs";
+import { dirname as dirname10, join as join12 } from "node:path";
+var BUILD_FILE = "pircd.js";
+var SOURCES_FILE = "sources";
+function buildsDir(stateDir) {
+  return join12(dirname10(stateDir), "builds");
 }
-function frame(body) {
-  const out = Buffer.allocUnsafe(4 + body.length);
-  out.writeUInt32BE(body.length, 0);
-  out.set(body, 4);
-  return out;
+function parse(v2) {
+  const m2 = /^(\d+)\.(\d+)\.(\d+)(?:-([0-9A-Za-z.-]+))?$/.exec(v2.trim());
+  return m2 ? { n: [Number(m2[1]), Number(m2[2]), Number(m2[3])], pre: m2[4] } : void 0;
 }
-function readFrames(socket, decode, on, bad) {
-  let buf = Buffer.alloc(0);
-  socket.on("data", (chunk) => {
-    buf = buf.length ? Buffer.concat([buf, chunk]) : chunk;
-    while (buf.length >= 4) {
-      const n2 = buf.readUInt32BE(0);
-      if (n2 > FRAME_LIMIT) {
-        bad(`a frame of ${n2} bytes`);
-        socket.destroy();
-        return;
-      }
-      if (buf.length < 4 + n2) break;
-      const body = buf.subarray(4, 4 + n2);
-      buf = buf.subarray(4 + n2);
-      let f2;
-      try {
-        f2 = decode(body);
-      } catch (e) {
-        bad(`a frame that does not decode: ${e.message}`);
-        socket.destroy();
-        return;
-      }
-      on(f2);
-      if (socket.destroyed) return;
-    }
-  });
+function isRelease(v2) {
+  return parse(v2) !== void 0;
 }
-var decodePircd = (b2) => fromBinary(PircdFrameSchema, b2);
+function publishBuild(dir, version, file) {
+  if (!isRelease(version) || !/\.m?js$/.test(file) || !existsSync6(file)) return;
+  const target = join12(dir, version, BUILD_FILE);
+  mkdirSync7(join12(dir, version), { recursive: true, mode: 448 });
+  if (realpathSync3(file).startsWith(`${realpathSync3(dir)}/`)) return;
+  const st2 = statSync4(file);
+  const line = `${realpathSync3(file)}	${st2.size}	${Math.trunc(st2.mtimeMs)}`;
+  if (!sourcesOf(dir, version).includes(line)) appendFileSync2(join12(dir, version, SOURCES_FILE), `${line}
+`, { mode: 384 });
+  if (existsSync6(target)) return;
+  const temp = `${target}.${process.pid}.${Date.now()}`;
+  copyFileSync(file, temp);
+  try {
+    renameSync5(temp, target);
+  } catch (e) {
+    rmSync4(temp, { force: true });
+    if (!existsSync6(target)) throw e;
+  }
+}
+function sourcesOf(dir, version) {
+  try {
+    return readFileSync9(join12(dir, version, SOURCES_FILE), "utf8").split("\n").filter(Boolean);
+  } catch {
+    return [];
+  }
+}
 
 // extension/src/pircd/link.ts
 var PI_PING_MS = 3e3;
@@ -19087,13 +22110,20 @@ var PircdLink = class {
   sys;
   readers = /* @__PURE__ */ new WeakMap();
   get pidPath() {
-    return join12(this.o.paths.stateDir, PID_FILE);
+    return join13(this.o.paths.stateDir, PID_FILE);
   }
   setState(s2) {
     this.state = s2;
     this.o.onState?.(s2);
   }
   start() {
+    if (this.o.build) {
+      try {
+        publishBuild(buildsDir(this.o.paths.stateDir), this.o.build.version, this.o.build.file);
+      } catch (e) {
+        this.o.log(`pircd: could not keep this build for the computer: ${e.message}`);
+      }
+    }
     void this.run();
   }
   close() {
@@ -19104,11 +22134,11 @@ var PircdLink = class {
     this.socket?.destroy();
     this.setState({ kind: "closed" });
   }
-  later(ms, fn) {
+  later(ms2, fn) {
     const t2 = setTimeout(() => {
       this.timers.delete(t2);
       if (!this.closed) fn();
-    }, ms);
+    }, ms2);
     t2.unref();
     this.timers.add(t2);
   }
@@ -19143,7 +22173,7 @@ var PircdLink = class {
     this.failures++;
     this.o.log(`pircd: ${why} (${this.failures} in a row)`);
     if (this.failures >= FAILED_STARTS) {
-      if (this.state.kind !== "direct") this.o.say(`pirc: pircd failed to start ${this.failures} times; this pi connects directly and tries pircd again every minute (log: ${join12(this.o.paths.stateDir, LOG_FILE)})`, "warning");
+      if (this.state.kind !== "direct") this.o.say(`pirc: pircd failed to start ${this.failures} times; this pi connects directly and tries pircd again every minute (log: ${join13(this.o.paths.stateDir, LOG_FILE)})`, "warning");
       this.setState({ kind: "direct", why: `pircd failed to start: ${why}` });
       this.later(RETRY_MS, () => void this.run());
       return;
@@ -19159,9 +22189,9 @@ var PircdLink = class {
     });
   }
   connectOnce() {
-    const path = readRecord(this.pidPath)?.socket || this.o.paths.socket;
+    const path2 = readRecord(this.pidPath)?.socket || this.o.paths.socket;
     return new Promise((resolve2) => {
-      const s2 = connect(path);
+      const s2 = connect(path2);
       s2.once("connect", () => {
         s2.removeAllListeners("error");
         resolve2(s2);
@@ -19169,8 +22199,8 @@ var PircdLink = class {
       s2.once("error", () => resolve2(void 0));
     });
   }
-  async waitConnect(ms) {
-    const until = Date.now() + ms;
+  async waitConnect(ms2) {
+    const until = Date.now() + ms2;
     for (; ; ) {
       const s2 = await this.connectOnce();
       if (s2 || Date.now() > until || this.closed) return s2;
@@ -19187,7 +22217,7 @@ var PircdLink = class {
     const first = await this.connectOnce();
     if (first) return first;
     privateDir(this.o.paths.stateDir, this.o.uid);
-    const release = await takeLock(join12(this.o.paths.stateDir, LOCK_FILE), this.me(), { timeoutMs: 2 * LISTEN_WAIT_MS + 5e3, sys: this.sys });
+    const release = await takeLock(join13(this.o.paths.stateDir, LOCK_FILE), this.me(), { timeoutMs: 2 * LISTEN_WAIT_MS + 5e3, sys: this.sys });
     try {
       const again = await this.connectOnce();
       if (again) return again;
@@ -19237,11 +22267,12 @@ var PircdLink = class {
   }
   spawn() {
     const cmd = this.o.command();
-    const log = openSync3(join12(this.o.paths.stateDir, LOG_FILE), "a", 384);
+    const log = openSync3(join13(this.o.paths.stateDir, LOG_FILE), "a", 384);
     const spawn = this.o.spawn ?? spawnChild2;
     const opts = { detached: true, stdio: ["ignore", log, log], env: this.o.env, cwd: this.o.cwd };
     const plain2 = () => {
-      const c2 = spawn(cmd[0], cmd.slice(1), opts);
+      const [file, args] = !this.o.spawn && process.platform !== "win32" ? ["/bin/sh", ["-c", '"$@" &', "sh", ...cmd]] : [cmd[0], cmd.slice(1)];
+      const c2 = spawn(file, args, opts);
       c2.on("error", (e) => this.o.log(`pircd: ${e.message}`));
       c2.unref();
     };
@@ -19289,7 +22320,7 @@ var PircdLink = class {
         }
         done(void 0);
       }, (why) => settled ? reader.bad(why) : done(void 0));
-      this.send(socket, { case: "hello", value: { minVersion: LOCAL_MIN_VERSION, maxVersion: LOCAL_MAX_VERSION, instanceId: this.o.instanceId, extensionVersion: this.o.version, pid: this.o.pid ?? process.pid } });
+      this.send(socket, { case: "hello", value: { minVersion: LOCAL_MIN_VERSION, maxVersion: this.o.maxVersion ?? LOCAL_LEGACY_MAX_VERSION, instanceId: this.o.instanceId, extensionVersion: this.o.version, pid: this.o.pid ?? process.pid } });
     });
   }
   send(socket, kind) {
@@ -19372,7 +22403,7 @@ var PircdLink = class {
   async replaceHung(welcome) {
     try {
       privateDir(this.o.paths.stateDir, this.o.uid);
-      const release = await takeLock(join12(this.o.paths.stateDir, LOCK_FILE), this.me(), { timeoutMs: 2 * LISTEN_WAIT_MS + 5e3, sys: this.sys });
+      const release = await takeLock(join13(this.o.paths.stateDir, LOCK_FILE), this.me(), { timeoutMs: 2 * LISTEN_WAIT_MS + 5e3, sys: this.sys });
       try {
         const rec = readRecord(this.pidPath);
         if (rec && rec.pid === welcome.pid) await this.kill(rec);
@@ -19433,7 +22464,7 @@ var PircdLink = class {
    */
   async restart() {
     privateDir(this.o.paths.stateDir, this.o.uid);
-    const release = await takeLock(join12(this.o.paths.stateDir, LOCK_FILE), this.me(), { timeoutMs: 2 * LISTEN_WAIT_MS + 5e3, sys: this.sys });
+    const release = await takeLock(join13(this.o.paths.stateDir, LOCK_FILE), this.me(), { timeoutMs: 2 * LISTEN_WAIT_MS + 5e3, sys: this.sys });
     try {
       const rec = readRecord(this.pidPath);
       if (rec && rec.pid && alive(rec, this.sys)) {
@@ -19447,6 +22478,7 @@ var PircdLink = class {
         removeRecordOf(this.pidPath, rec);
       } else clearStale(this.pidPath, this.sys);
       this.spawn();
+      (await this.waitConnect(LISTEN_WAIT_MS))?.destroy();
     } finally {
       release();
     }
@@ -19473,18 +22505,18 @@ var PircdLink = class {
 function same2(a2, b2) {
   return a2.length === b2.length && a2.every((x2, i2) => x2 === b2[i2]);
 }
-function cleanEnv(env) {
+function cleanEnv(env, model = false) {
   const out = {};
-  for (const k2 of ["PATH", "HOME", "USER", "LANG", "TMPDIR", "PIRC_CONFIG", "PIRC_PIRCD"]) {
+  for (const k2 of ["PATH", "HOME", "USER", "LANG", "TMPDIR", "PIRC_CONFIG", "PIRC_PIRCD", "PIRC_MODEL", ...model ? ["PIRC_TOKEN"] : []]) {
     const v2 = env[k2];
     if (v2) out[k2] = v2;
   }
   return out;
 }
 function pircdCommand(root, node) {
-  const bundle = join12(root, "pircd.js");
-  if (existsSync6(bundle)) return [node, bundle];
-  return [node, "--experimental-transform-types", "--no-warnings", join12(root, "pircd-cli.ts")];
+  const bundle = join13(root, "pircd.js");
+  if (existsSync7(bundle)) return [node, bundle];
+  return [node, "--experimental-transform-types", "--no-warnings", join13(root, "pircd-cli.ts")];
 }
 
 // extension/src/service.ts
@@ -19495,10 +22527,10 @@ function managed(env = process.env) {
   return env.PIRC_SERVICE_MANAGER !== "none";
 }
 function serviceFile2(id, platform = process.platform, home = homedir4()) {
-  return platform === "darwin" ? join13(home, "Library", "LaunchAgents", `${label(id)}.plist`) : join13(home, ".config", "systemd", "user", unit(id));
+  return platform === "darwin" ? join14(home, "Library", "LaunchAgents", `${label(id)}.plist`) : join14(home, ".config", "systemd", "user", unit(id));
 }
 function installed(id, platform = process.platform, home = homedir4()) {
-  return existsSync7(serviceFile2(id, platform, home));
+  return existsSync8(serviceFile2(id, platform, home));
 }
 function serviceCommand(root) {
   return ["/usr/bin/env", ...pircdCommand(root, "node")];
@@ -19572,7 +22604,7 @@ async function systemdSteps(run2) {
 var BOOTOUT_WAIT_MS = 5e3;
 var BOOTSTRAP_TRIES = 5;
 var LAUNCHD_NAP_MS = 200;
-var nap = (ms) => new Promise((r2) => setTimeout(r2, ms));
+var nap = (ms2) => new Promise((r2) => setTimeout(r2, ms2));
 async function loaded2(run2, target) {
   try {
     await run2("launchctl", ["print", target]);
@@ -19596,7 +22628,7 @@ async function install(o2) {
   const run2 = o2.run ?? exec;
   const platform = o2.platform ?? process.platform;
   const file = serviceFile2(o2.id, platform, o2.home);
-  mkdirSync7(dirname10(file), { recursive: true });
+  mkdirSync8(dirname11(file), { recursive: true });
   const command = serviceCommand(o2.root);
   const env = serviceEnv(o2);
   if (platform === "darwin") {
@@ -19605,11 +22637,11 @@ async function install(o2) {
     const sleep2 = o2.sleep ?? nap;
     await run2("launchctl", ["bootout", target]).catch(() => "");
     for (const until = Date.now() + BOOTOUT_WAIT_MS; Date.now() < until && await loaded2(run2, target); ) await sleep2(LAUNCHD_NAP_MS);
-    writeFileSync6(file, launchdPlist2(o2.id, command, env, o2.log));
+    writeFileSync7(file, launchdPlist2(o2.id, command, env, o2.log));
     await bootstrap(run2, domain, file, sleep2);
     return;
   }
-  writeFileSync6(file, systemdUnit2(command, env, await systemdSteps(run2)));
+  writeFileSync7(file, systemdUnit2(command, env, await systemdSteps(run2)));
   await run2("systemctl", ["--user", "daemon-reload"]);
   await run2("systemctl", ["--user", "enable", unit(o2.id)]);
   if (o2.restart) await run2("systemctl", ["--user", "restart", unit(o2.id)]);
@@ -19619,10 +22651,10 @@ async function remove(o2) {
   const run2 = o2.run ?? exec;
   const platform = o2.platform ?? process.platform;
   const file = serviceFile2(o2.id, platform, o2.home);
-  if (!existsSync7(file)) return;
+  if (!existsSync8(file)) return;
   if (platform === "darwin") await run2("launchctl", ["bootout", `gui/${o2.uid ?? process.getuid?.() ?? 0}/${label(o2.id)}`]).catch(() => "");
   else await run2("systemctl", ["--user", "disable", "--now", unit(o2.id)]).catch(() => "");
-  rmSync4(file, { force: true });
+  rmSync5(file, { force: true });
   if (platform !== "darwin") await run2("systemctl", ["--user", "daemon-reload"]).catch(() => "");
 }
 async function start(o2) {
@@ -19634,7 +22666,7 @@ async function start(o2) {
       await run2("launchctl", ["kickstart", `${domain}/${label(o2.id)}`]);
     } catch (e) {
       const file = serviceFile2(o2.id, platform, o2.home);
-      if (!existsSync7(file)) throw e;
+      if (!existsSync8(file)) throw e;
       await bootstrap(run2, domain, file, o2.sleep ?? nap);
     }
     return;
@@ -19643,7 +22675,7 @@ async function start(o2) {
   await run2("systemctl", ["--user", "start", unit(o2.id)]);
 }
 function oldInstalled(platform = process.platform, home = homedir4()) {
-  return existsSync7(serviceFile(platform, home));
+  return existsSync8(serviceFile(platform, home));
 }
 async function lockService(config) {
   const me2 = processId(process.pid);
@@ -19662,8 +22694,8 @@ async function migrate(o2) {
 }
 
 // extension/src/index.ts
-var EXTENSION_VERSION = true ? "0.5.3" : "dev";
-var LOAD = true ? "0.5.3" : `dev ${randomBytes7(4).toString("hex")}`;
+var EXTENSION_VERSION = true ? "0.6.0" : "dev";
+var LOAD = true ? "0.6.0" : `dev ${randomBytes7(4).toString("hex")}`;
 var KEY = /* @__PURE__ */ Symbol.for("pirc.extension");
 var proc = globalThis[KEY] ??= {};
 var USAGE = "usage: /pirc [status | enrol <relay-url> [token] | join [relay-origin] | leave | reconnect | launcher [on | off | status] | pircd restart]";
@@ -19718,12 +22750,37 @@ function linkPircd(root, again = false) {
   if (proc.pircd && proc.pircdLoad === LOAD && !again) return;
   proc.pircd?.close();
   proc.pircd = void 0;
-  if (!settings.enabled || !hasAccount(dir)) return;
+  const served = () => hasAccount(dir) || selfHostedPircd(loadConfig());
+  if (!settings.enabled || !served()) return;
   let mode = 0 /* UNSPECIFIED */;
   let version = 0;
-  const carried = (welcome) => ({ kind: "carried", send: (k2) => link.sendFrame(k2), signingKey: welcome.signingKey });
+  let model;
+  let launch = [];
+  if (settings.model) {
+    void proc.host.piCommand().then(
+      (c2) => {
+        launch = c2;
+        model?.manifestChanged();
+      },
+      () => {
+      }
+    );
+  }
+  const adapter = () => model ??= new ModelAdapter(
+    { sendFrame: (f2) => link.sendFrame(f2) },
+    () => create(ManifestSchema, {
+      agent: { id: "pi", name: "pi", version: proc.host.versions.pi, adapterVersion: EXTENSION_VERSION },
+      launchCommand: launch,
+      nameArgs: ["--name", "{}"],
+      resumeArgs: ["--session", "{}"],
+      minor: MODEL_MINOR
+    }),
+    (line) => proc.host.log(line),
+    (list) => proc.host.pastSessions(list)
+  );
+  const carried = (welcome) => ({ kind: "carried", send: (k2) => link.sendFrame(k2), signingKey: welcome.signingKey, ...welcome.version >= 4 ? { model: adapter() } : {} });
   const uid = userInfo3().uid;
-  const node = existsSync8(process.execPath) ? process.execPath : onPath("node", process.env.PATH) ?? "node";
+  const node = existsSync9(process.execPath) ? process.execPath : onPath("node", process.env.PATH) ?? "node";
   const link = new PircdLink({
     paths: pircdPaths(config, settings),
     uid,
@@ -19731,16 +22788,21 @@ function linkPircd(root, again = false) {
     version: EXTENSION_VERSION,
     expected: () => {
       try {
+        if (!hasAccount(dir)) return selfHostedPircd(loadConfig()) ? { accountId: new Uint8Array(), signingKey: new Uint8Array() } : void 0;
         return { accountId: readInfo(dir).accountId, signingKey: signingKeyOf(readSecrets(dir).signing) };
       } catch {
         return void 0;
       }
     },
-    enabled: () => pircdSettings(config).enabled && hasAccount(dir),
+    enabled: () => pircdSettings(config).enabled && served(),
     command: () => pircdCommand(root, node),
-    env: cleanEnv(process.env),
+    ...settings.model ? { maxVersion: 4 } : {},
+    // One pircd per computer, the newest build: with the model, which the
+    // agents' other packages share.
+    ...settings.model ? { build: { version: EXTENSION_VERSION, file: join15(root, "pircd.js") } } : {},
+    env: cleanEnv(process.env, settings.model),
     cwd: userInfo3().homedir,
-    systemd: process.platform === "linux" && existsSync8(`/run/user/${uid}/systemd/private`),
+    systemd: process.platform === "linux" && existsSync9(`/run/user/${uid}/systemd/private`),
     startService: async () => {
       const id = pircdPaths(config, pircdSettings(config)).id;
       if (!managed() || !pircdSettings(config).launcher || !installed(id)) return false;
@@ -19755,18 +22817,24 @@ function linkPircd(root, again = false) {
         case "connected":
           version = st2.welcome.version;
           mode = 0 /* UNSPECIFIED */;
+          if (version >= 4) adapter().onConnected();
+          else model?.lost();
           if (version >= 3) void reportTo(link);
           return proc.host.usePircd(version >= 2 ? carried(st2.welcome) : { kind: "direct" });
         case "connecting":
+          model?.lost();
           return proc.host.usePircd({ kind: "waiting" });
         case "direct":
+          model?.lost();
           return proc.host.usePircd({ kind: "direct" });
         case "stopped":
+          model?.lost();
           return proc.host.usePircd({ kind: "stopped", why: st2.why });
       }
     },
     onFrame: (f2) => {
       if (proc.pircd !== link) return;
+      if (model?.onFrame(f2)) return;
       const k2 = f2.kind;
       switch (k2.case) {
         case "relay": {
@@ -19894,7 +22962,7 @@ async function index_default(pi) {
   pi.on("session_shutdown", (e) => {
     if (!active) return;
     try {
-      proc.host.unbind(pi, e.reason);
+      proc.host.unbind(pi, e.reason, e.targetSessionFile);
     } catch (err) {
       proc.host.fail("session_shutdown", err);
     }
@@ -19906,8 +22974,8 @@ async function index_default(pi) {
   pi.on("tool_execution_update", on("tool_execution_update", (live, e) => live.onToolUpdate(e)));
   pi.on("tool_execution_end", on("tool_execution_end", (live, e) => live.onToolEnd(e.toolCallId)));
   const kitTested = (tool) => {
-    const path = pi.getAllTools().find((t2) => t2.name === tool)?.sourceInfo?.path ?? "";
-    return path !== "" && KIT_TESTED.test(kitVersion(path));
+    const path2 = pi.getAllTools().find((t2) => t2.name === tool)?.sourceInfo?.path ?? "";
+    return path2 !== "" && KIT_TESTED.test(kitVersion(path2));
   };
   pi.on("tool_execution_start", (e) => {
     try {
@@ -20033,6 +23101,7 @@ ${p2}` : proc.host.statusReport(), "info");
             return ctx.ui.notify(`pirc: ${err.message}`, "error");
           }
           proc.host.connect(token);
+          if (!token && selfHostedPircd(loadConfig()) && !proc.pircd) proc.host.onAccountChanged?.();
           ctx.ui.notify(`pirc: enrolling with ${url}; /pirc status shows the result`, "info");
           return;
         }
